@@ -1,0 +1,76 @@
+{
+ "assets": [
+  {
+   "id": "study/clerk_hatch_0",
+   "endpoint": "inpaint-v3",
+   "prompt": "Seen through the open reception hatch: an elderly council records clerk sitting at the desk in the back office, facing the viewer, head bowed, writing in a ledger. Thin grey hair, heavy-rimmed glasses, a mustard-yellow cardigan over a shirt and dark tie. Small figure, head and shoulders above the counter, dim cold teal light from the office behind and a little warm lamp light on one side of the face. Same flat pixel-art colour clusters and one-pixel dark contours as the rest of the picture, no text.",
+   "seed": 301,
+   "inpaint": {
+    "image": "art/work/hatch_key.png",
+    "mask": "art/work/mask_clerk_hatch.png"
+   },
+   "extra": {
+    "crop_to_mask": true
+   }
+  },
+  {
+   "id": "study/clerk_desk_0",
+   "endpoint": "inpaint-v3",
+   "prompt": "Seen through the glass of the reception hatch: an elderly council records clerk standing in the dim back office, facing the viewer, head bowed over some papers. Thin grey hair, heavy-rimmed glasses, a mustard-yellow cardigan over a shirt and dark tie. Small figure, head and shoulders only, dim cold teal light, a little warm lamp light on one side of the face. Same flat pixel-art colour clusters and one-pixel dark contours as the rest of the picture, no text.",
+   "seed": 311,
+   "inpaint": {
+    "image": "art/work/desk_key.png",
+    "mask": "art/work/mask_clerk_desk.png"
+   },
+   "extra": {
+    "crop_to_mask": true
+   }
+  },
+  {
+   "id": "study/clerk_hatch_1",
+   "endpoint": "inpaint-v3",
+   "prompt": "Seen through the open reception hatch: an elderly council records clerk sitting at the desk in the back office, facing the viewer, head bowed, writing in a ledger. Thin grey hair, heavy-rimmed glasses, a mustard-yellow cardigan over a shirt and dark tie. Small figure, head and shoulders above the counter, dim cold teal light from the office behind and a little warm lamp light on one side of the face. Same flat pixel-art colour clusters and one-pixel dark contours as the rest of the picture, no text.",
+   "seed": 302,
+   "inpaint": {
+    "image": "art/work/hatch_key.png",
+    "mask": "art/work/mask_clerk_hatch.png"
+   },
+   "extra": {
+    "crop_to_mask": true
+   }
+  },
+  {
+   "id": "study/clerk_desk_1",
+   "endpoint": "inpaint-v3",
+   "prompt": "Seen through the glass of the reception hatch: an elderly council records clerk standing in the dim back office, facing the viewer, head bowed over some papers. Thin grey hair, heavy-rimmed glasses, a mustard-yellow cardigan over a shirt and dark tie. Small figure, head and shoulders only, dim cold teal light, a little warm lamp light on one side of the face. Same flat pixel-art colour clusters and one-pixel dark contours as the rest of the picture, no text.",
+   "seed": 312,
+   "inpaint": {
+    "image": "art/work/desk_key.png",
+    "mask": "art/work/mask_clerk_desk.png"
+   },
+   "extra": {
+    "crop_to_mask": true
+   }
+  },
+  {
+   "id": "study/reel_hatch",
+   "endpoint": "animate-with-text-v3",
+   "prompt": "Both tape reels rotate clockwise at a slow steady speed, the spokes turning. The tape machine body, the counter and everything else stay perfectly still.",
+   "seed": 401,
+   "first_frame": "art/work/reel_hatch_src.png",
+   "extra": {
+    "frame_count": 4
+   }
+  },
+  {
+   "id": "study/reel_desk",
+   "endpoint": "animate-with-text-v3",
+   "prompt": "Both tape reels rotate clockwise at a slow steady speed, the spokes turning. The tape machine body, the counter and everything else stay perfectly still.",
+   "seed": 402,
+   "first_frame": "art/work/reel_desk_src.png",
+   "extra": {
+    "frame_count": 4
+   }
+  }
+ ]
+}

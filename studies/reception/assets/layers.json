@@ -1,0 +1,88 @@
+{
+ "desk": {
+  "w": 480,
+  "h": 270,
+  "clerk": {
+   "box": [
+    20,
+    86,
+    58,
+    124
+   ],
+   "frames": 3,
+   "bytes": 2868
+  },
+  "reels": {
+   "box": [
+    9,
+    144,
+    49,
+    170
+   ],
+   "frames": 4,
+   "bytes": 2332
+  },
+  "clock": {
+   "cx": 251.5,
+   "cy": 76.5,
+   "hour": 4,
+   "minute": 6,
+   "face": "#777c58"
+  },
+  "rain": {
+   "box": [
+    390,
+    58,
+    480,
+    164
+   ],
+   "frames": 6,
+   "bytes": 3917
+  },
+  "plate_bytes": 15328,
+  "colours": 18
+ },
+ "hatch": {
+  "w": 216,
+  "h": 288,
+  "clerk": {
+   "box": [
+    72,
+    104,
+    108,
+    150
+   ],
+   "frames": 3,
+   "bytes": 3868
+  },
+  "reels": {
+   "box": [
+    144,
+    145,
+    192,
+    171
+   ],
+   "frames": 4,
+   "bytes": 3026
+  },
+  "clock": {
+   "cx": 54.5,
+   "cy": 35.5,
+   "hour": 7,
+   "minute": 11,
+   "face": "#a9bfb9"
+  },
+  "rain": {
+   "box": [
+    200,
+    4,
+    216,
+    286
+   ],
+   "frames": 6,
+   "bytes": 2086
+  },
+  "plate_bytes": 10302,
+  "colours": 24
+ }
+}

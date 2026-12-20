@@ -1,0 +1,12 @@
+{
+ "id": "study/hatch216_0",
+ "prompt": "Tall portrait view of an English town-council enquiry hatch at night after closing, seen square-on at standing eye level. A sliding glass reception hatch set in a wood-veneer wall fills the middle of the picture. On the worn counter beneath it: a green-shaded desk lamp casting a pool of warm amber light, a brass call bell, a stack of manila folders and a chunky 1970s reel-to-reel tape recorder. Through the hatch a dim back office with filing cabinets, pigeonholes and an empty swivel chair. Above the hatch an empty sign panel and a round wall clock under a tired fluorescent tube. At the right edge a sliver of wired-glass window with rain running down it and cold blue-green street light. Below the counter, veneer panelling and plain brown carpet tiles. Deserted, slightly dilapidated, quietly strange, still welcoming. Deep petrol-green shadows, one warm amber light. Background painting for a 1990s point-and-click adventure game, VGA era, pixelled by hand. Flat clusters of colour, selective one-pixel dark contours on important objects, restrained ordered dithering in shadow only, no anti-aliasing, no glow effects. No text, no letters, no numbers, no logos, no people, no interface.",
+ "w": 216,
+ "h": 288,
+ "palette": "master",
+ "no_background": false,
+ "seed": 201,
+ "endpoint": "generate-image-v2",
+ "images": 1,
+ "seconds": 51
+}

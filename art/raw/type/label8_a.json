@@ -1,0 +1,13 @@
+{
+ "id": "type/label8_a",
+ "endpoint": "generate-font-pro",
+ "prompt": "A very legible small bitmap font for the interface of a 1990s point-and-click adventure game: plain humanist sans serif, upright, even spacing, clear difference between I, l and 1 and between O and 0. Plain solid dark letters, crisp one-bit pixels, no outline, no shadow, no decoration.",
+ "seed": 621,
+ "extra": {
+  "weight": "Regular",
+  "glyph_px": 8,
+  "font_name": "Viruette Label"
+ },
+ "images": 1,
+ "seconds": 82
+}

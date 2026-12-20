@@ -1,0 +1,13 @@
+{
+  "name": "Viruette site master v0.1",
+  "note": "28 swatches in six named ramps. Every pixel of every plate and sprite sits on one of these. No pure black or white.",
+  "ramps": {
+    "petrol": ["#0E1B1D", "#152E30", "#192F30", "#24474A", "#3A6466", "#789998", "#A9BFB9"],
+    "lino":   ["#3D4330", "#5A6044", "#777C58", "#9BA07A", "#BFC29E"],
+    "wood":   ["#2E1A14", "#4E2C20", "#6B3E2A", "#855237", "#A66F47", "#C6935F"],
+    "paper":  ["#D9C79A", "#F4E9C5", "#FBF7EC"],
+    "lamp":   ["#B98A3E", "#F1C967", "#FBE7A4"],
+    "stamp":  ["#6E2A22", "#A63D2D", "#C96449"],
+    "tube":   ["#DDE6D2"]
+  }
+}

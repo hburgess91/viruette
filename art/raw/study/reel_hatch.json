@@ -1,0 +1,12 @@
+{
+ "id": "study/reel_hatch",
+ "endpoint": "animate-with-text-v3",
+ "prompt": "Both tape reels rotate clockwise at a slow steady speed, the spokes turning. The tape machine body, the counter and everything else stay perfectly still.",
+ "seed": 401,
+ "first_frame": "art/work/reel_hatch_src.png",
+ "extra": {
+  "frame_count": 4
+ },
+ "images": 5,
+ "seconds": 32
+}

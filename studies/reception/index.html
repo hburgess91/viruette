@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#192F30">
+<title>Viruette / Boston indie rock / Reception (design study)</title>
+<meta name="claude:search" content="Design study for a band website front page, drawn as a pixel-art council reception hall at night in the style of a 1990s point-and-click adventure. Visitors press a large Play key, ring the desk bell, and browse a directory of departments. Petrol green, wood brown and lamp yellow, with bitmap lettering. Plays a synthetic test tone only.">
+<meta name="description" content="Design study for the Viruette website.">
+<link rel="preload" href="assets/fonts/viruette-sign.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/viruette-text.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="study.css">
+</head>
+<body>
+<a class="skip" href="#desk">Skip to the music</a>
+
+<p class="study-note">Design study / test tone</p>
+
+<header class="bar">
+  <a class="brand" href="#top" aria-label="Viruette, Boston indie rock">
+    <span class="brand-name">Viruette</span>
+    <span class="brand-tag">Boston indie rock</span>
+  </a>
+  <nav class="nav" aria-label="Main">
+    <a class="nav-wide" href="#records">Music</a>
+    <a class="nav-shows" href="#shows">Shows</a>
+    <a class="nav-wide" href="#directory">Demos</a>
+    <a class="nav-wide" href="#enquiries">Press / booking</a>
+    <button type="button" id="menu-open" aria-haspopup="dialog" aria-controls="menu">Menu</button>
+  </nav>
+</header>
+
+<main id="top">
+  <section class="room" aria-label="Reception">
+
+    <!-- Phone: composed around the hatch -->
+    <div class="scene scene-hatch" data-w="216" data-h="288" data-band="180" data-fx="118" data-fy="109">
+      <div class="inner" role="img" aria-label="A council enquiry hatch at night. A clerk in a mustard cardigan writes in a ledger behind the glass. On the counter: a green lamp, a brass bell, a stack of folders and a reel-to-reel tape machine. Rain runs down the window at the right.">
+        <i class="layer clerk" style="--x:72;--y:104;--w:36;--h:46;--n:3"></i>
+        <i class="layer reels" style="--x:144;--y:145;--w:48;--h:26;--n:4"></i>
+        <i class="layer rain"  style="--x:200;--y:4;--w:16;--h:282;--n:6"></i>
+        <canvas class="clock px" width="32" height="32" style="--x:38.5;--y:19.5;--w:32;--h:32" data-hour="7" data-minute="11" data-second="12" aria-hidden="true"></canvas>
+        <span class="sign px" style="--x:88;--y:30;--w:86;--h:24" aria-hidden="true">Enquiries</span>
+        <button type="button" class="spot px" data-act="play" data-say="Use tape machine" style="--x:144;--y:140;--w:50;--h:54"><span class="tag tag-key" data-play-label>Play</span></button>
+        <a class="spot px" href="#exhibit" data-say="Open file" style="--x:104;--y:166;--w:40;--h:28"><span class="tag">Exhibit 01</span></a>
+        <button type="button" class="spot px" data-act="bell" data-say="Ring bell" style="--x:44;--y:170;--w:24;--h:24"><span class="tag">Bell</span></button>
+      </div>
+    </div>
+
+    <!-- Wide screens: the whole reception hall -->
+    <div class="scene scene-desk" data-w="480" data-h="270" data-band="150" data-fx="240" data-fy="132">
+      <div class="inner" role="img" aria-label="A council reception hall at night. At the left, a long counter with a tape machine, folders, a bell and a green lamp; a clerk stands behind the glass. In the middle, a cork noticeboard, a wall clock, a lift and a lit stairwell. At the right, rain on a wired-glass window above a radiator, a photocopier and a rubber plant.">
+        <i class="layer clerk" style="--x:20;--y:86;--w:38;--h:38;--n:3"></i>
+        <i class="layer reels" style="--x:9;--y:144;--w:40;--h:26;--n:4"></i>
+        <i class="layer rain"  style="--x:390;--y:58;--w:90;--h:106;--n:6"></i>
+        <canvas class="clock px" width="20" height="20" style="--x:241.5;--y:66.5;--w:20;--h:20" data-hour="4" data-minute="6" aria-hidden="true"></canvas>
+        <button type="button" class="spot px" data-act="play" data-say="Use tape machine" style="--x:4;--y:140;--w:48;--h:58"><span class="tag tag-key tag-mid" data-play-label>Play</span></button>
+        <button type="button" class="spot px" data-act="bell" data-say="Ring bell" style="--x:106;--y:146;--w:26;--h:26"><span class="tag tag-low">Bell</span></button>
+        <a class="spot px" href="#enquiries" data-say="Ask at hatch" style="--x:62;--y:86;--w:78;--h:58"><span class="tag">Press / booking</span></a>
+        <a class="spot px" href="#shows" data-say="Read noticeboard" style="--x:156;--y:97;--w:64;--h:50"><span class="tag">Shows</span></a>
+        <a class="spot px" href="#directory" data-say="Call lift" style="--x:226;--y:94;--w:54;--h:108"><span class="tag">Directory</span></a>
+        <a class="spot px" href="#directory" data-say="Take stairs" style="--x:294;--y:86;--w:60;--h:114"><span class="tag">Basement</span></a>
+        <button type="button" class="spot px" data-act="copy" data-say="Use photocopier" style="--x:398;--y:170;--w:58;--h:90"><span class="tag">Copy link</span></button>
+      </div>
+    </div>
+
+    <p class="sentence" role="status" aria-live="polite"><span id="say" data-rest="Please ring for attention.">Please ring for attention.</span></p>
+
+    <div class="desk" id="desk">
+      <h1 class="vh">Viruette, Boston indie rock</h1>
+
+      <button type="button" class="key" data-act="play" aria-pressed="false">
+        <svg class="ico" viewBox="0 0 12 12" aria-hidden="true"><path class="ico-play" d="M2 0h2v1h2v1h2v1h2v2h1v2h-1v2H8v1H6v1H4v1H2z"/><path class="ico-pause" d="M1 0h4v12H1zM7 0h4v12H7z"/></svg>
+        <span class="key-text"><span class="key-verb" data-play-verb>Play</span><span class="key-title">PUNKTURED</span></span>
+      </button>
+
+      <a class="card exhibit" id="exhibit" href="#exhibit">
+        <span class="card-ref">Exhibit 01 <i class="stamp">Proposed</i></span>
+        <strong>Two accounts of Friday night</strong>
+      </a>
+
+      <a class="row" id="shows" href="#shows">
+        <span class="row-label">Shows</span>
+        <span class="row-value">None announced</span>
+      </a>
+
+      <div class="pair">
+        <a class="row" href="#directory"><span class="row-label">Directory</span></a>
+        <a class="row" id="enquiries" href="#enquiries"><span class="row-label">Press / booking</span></a>
+      </div>
+    </div>
+  </section>
+
+  <section class="below" id="records" aria-labelledby="h-rec">
+    <h2 id="h-rec"><span class="h-ref">Records</span> Recently accessioned</h2>
+    <div class="cards">
+      <a class="card" href="https://viruette.bandcamp.com/album/meridian" rel="noopener">
+        <span class="card-ref">LP / 16 June 2026</span>
+        <strong class="big">MERIDIAN</strong>
+        <span class="card-out">Bandcamp</span>
+      </a>
+      <a class="card" href="https://viruette.bandcamp.com/music" rel="noopener">
+        <span class="card-ref">Single / April 2026</span>
+        <strong class="big">SWAYA</strong>
+        <span class="card-out">Bandcamp</span>
+      </a>
+    </div>
+  </section>
+
+  <section class="below" id="directory" aria-labelledby="h-dir">
+    <h2 id="h-dir"><span class="h-ref">Directory</span> All departments</h2>
+    <ul class="board" id="directory-list">
+      <li><a href="#records"><b>Music</b><span>Records</span></a></li>
+      <li><a href="#shows"><b>Shows</b><span>Transport</span></a></li>
+      <li><a href="#directory"><b>Demos</b><span>Basement</span></a></li>
+      <li><a href="#directory"><b>Songs and lyrics</b><span>Reading room</span></a></li>
+      <li><a href="#directory"><b>Press</b><span>Newspapers</span></a></li>
+      <li><a href="#directory"><b>Photos</b><span>Photography</span></a></li>
+      <li><a href="#directory"><b>Videos</b><span>Cinema</span></a></li>
+      <li><a href="#directory"><b>Shop</b><span>Gift shop</span></a></li>
+      <li><a href="#directory"><b>About</b><span>Staff room</span></a></li>
+      <li><a href="#enquiries"><b>Press kit / booking</b><span>Enquiries</span></a></li>
+    </ul>
+  </section>
+</main>
+
+<footer class="foot">
+  <button type="button" class="link" id="motion" aria-pressed="false">Pause rain and clock</button>
+</footer>
+
+<div class="dock" id="dock" hidden>
+  <button type="button" class="dock-play" data-act="play" aria-label="Pause">
+    <svg class="ico" viewBox="0 0 12 12" aria-hidden="true"><path class="ico-play" d="M2 0h2v1h2v1h2v1h2v2h1v2h-1v2H8v1H6v1H4v1H2z"/><path class="ico-pause" d="M1 0h4v12H1zM7 0h4v12H7z"/></svg>
+  </button>
+  <div class="dock-text">
+    <span class="dock-title">Test tone</span>
+    <span class="dock-time" id="dock-time" aria-label="Elapsed">0:00</span>
+    <span class="dock-sub">Development fixture</span>
+  </div>
+  <div class="dock-bar" aria-hidden="true"><i id="dock-fill"></i></div>
+</div>
+<p class="vh" id="announce" role="status" aria-live="polite"></p>
+
+<dialog class="menu" id="menu" aria-labelledby="menu-h">
+  <div class="menu-head">
+    <h2 id="menu-h">Directory</h2>
+    <button type="button" id="menu-close">Close</button>
+  </div>
+  <ul class="board" id="menu-list"></ul>
+</dialog>
+
+<audio id="audio" preload="none" src="assets/fixture-tone.mp3"></audio>
+<script src="study.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,70 @@
+{
+ "assets": [
+  {
+   "id": "type/sign16_a",
+   "endpoint": "generate-font-pro",
+   "prompt": "Capital and lowercase letters in the manner of 1930s British transport and civic signage, a humanist monoline sans serif like hand-cut letters on a town hall door plate: perfectly round O, pointed M and W, straight-legged R, single-storey simplicity, generous spacing. Plain solid dark letters, crisp one-bit pixels, no outline, no shadow, no gradient, no decoration.",
+   "seed": 611,
+   "extra": {
+    "weight": "Bold",
+    "glyph_px": 16,
+    "font_name": "Viruette Sign"
+   }
+  },
+  {
+   "id": "type/sign16_b",
+   "endpoint": "generate-font-pro",
+   "prompt": "Capital and lowercase letters in the manner of 1930s British transport and civic signage, a humanist monoline sans serif like hand-cut letters on a town hall door plate: perfectly round O, pointed M and W, straight-legged R, single-storey simplicity, generous spacing. Plain solid dark letters, crisp one-bit pixels, no outline, no shadow, no gradient, no decoration.",
+   "seed": 612,
+   "extra": {
+    "weight": "Regular",
+    "glyph_px": 16,
+    "font_name": "Viruette Sign"
+   }
+  },
+  {
+   "id": "type/sign12_a",
+   "endpoint": "generate-font-pro",
+   "prompt": "Capital and lowercase letters in the manner of 1930s British transport and civic signage, a humanist monoline sans serif like hand-cut letters on a town hall door plate: perfectly round O, pointed M and W, straight-legged R, single-storey simplicity, generous spacing. Plain solid dark letters, crisp one-bit pixels, no outline, no shadow, no gradient, no decoration.",
+   "seed": 613,
+   "extra": {
+    "weight": "Bold",
+    "glyph_px": 12,
+    "font_name": "Viruette Sign Small"
+   }
+  },
+  {
+   "id": "type/label8_a",
+   "endpoint": "generate-font-pro",
+   "prompt": "A very legible small bitmap font for the interface of a 1990s point-and-click adventure game: plain humanist sans serif, upright, even spacing, clear difference between I, l and 1 and between O and 0. Plain solid dark letters, crisp one-bit pixels, no outline, no shadow, no decoration.",
+   "seed": 621,
+   "extra": {
+    "weight": "Regular",
+    "glyph_px": 8,
+    "font_name": "Viruette Label"
+   }
+  },
+  {
+   "id": "type/label12_a",
+   "endpoint": "generate-font-pro",
+   "prompt": "A very legible small bitmap font for the interface of a 1990s point-and-click adventure game: plain humanist sans serif, upright, even spacing, clear difference between I, l and 1 and between O and 0. Plain solid dark letters, crisp one-bit pixels, no outline, no shadow, no decoration.",
+   "seed": 622,
+   "extra": {
+    "weight": "Regular",
+    "glyph_px": 12,
+    "font_name": "Viruette Text"
+   }
+  },
+  {
+   "id": "type/typed12_a",
+   "endpoint": "generate-font-pro",
+   "prompt": "A bitmap typewriter font, like a worn office typewriter on an index card: monospaced slab serif letters, slightly heavy, very legible. Plain solid dark letters, crisp one-bit pixels, no outline, no shadow.",
+   "seed": 631,
+   "extra": {
+    "weight": "Regular",
+    "glyph_px": 12,
+    "font_name": "Viruette Typed"
+   }
+  }
+ ]
+}

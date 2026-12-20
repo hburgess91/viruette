@@ -1,0 +1,12 @@
+{
+ "id": "study/glance_hatch",
+ "endpoint": "animate-with-text-v3",
+ "prompt": "The old clerk slowly lifts his head from his work and looks straight out at the viewer over his glasses, holds the look for a moment, then lowers his head again. He stays where he is; the room, the furniture and everything else stay perfectly still.",
+ "seed": 501,
+ "first_frame": "art/work/glance_hatch_src.png",
+ "extra": {
+  "frame_count": 4
+ },
+ "images": 5,
+ "seconds": 19
+}

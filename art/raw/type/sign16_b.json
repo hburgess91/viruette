@@ -1,0 +1,13 @@
+{
+ "id": "type/sign16_b",
+ "endpoint": "generate-font-pro",
+ "prompt": "Capital and lowercase letters in the manner of 1930s British transport and civic signage, a humanist monoline sans serif like hand-cut letters on a town hall door plate: perfectly round O, pointed M and W, straight-legged R, single-storey simplicity, generous spacing. Plain solid dark letters, crisp one-bit pixels, no outline, no shadow, no gradient, no decoration.",
+ "seed": 612,
+ "extra": {
+  "weight": "Regular",
+  "glyph_px": 16,
+  "font_name": "Viruette Sign"
+ },
+ "images": 1,
+ "seconds": 94
+}

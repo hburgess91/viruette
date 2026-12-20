@@ -1,0 +1,13 @@
+{
+ "id": "type/typed12_a",
+ "endpoint": "generate-font-pro",
+ "prompt": "A bitmap typewriter font, like a worn office typewriter on an index card: monospaced slab serif letters, slightly heavy, very legible. Plain solid dark letters, crisp one-bit pixels, no outline, no shadow.",
+ "seed": 631,
+ "extra": {
+  "weight": "Regular",
+  "glyph_px": 12,
+  "font_name": "Viruette Typed"
+ },
+ "images": 1,
+ "seconds": 38
+}

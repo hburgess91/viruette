@@ -1,0 +1,15 @@
+{
+ "id": "study/clerk_hatch_1",
+ "endpoint": "inpaint-v3",
+ "prompt": "Seen through the open reception hatch: an elderly council records clerk sitting at the desk in the back office, facing the viewer, head bowed, writing in a ledger. Thin grey hair, heavy-rimmed glasses, a mustard-yellow cardigan over a shirt and dark tie. Small figure, head and shoulders above the counter, dim cold teal light from the office behind and a little warm lamp light on one side of the face. Same flat pixel-art colour clusters and one-pixel dark contours as the rest of the picture, no text.",
+ "seed": 302,
+ "inpaint": {
+  "image": "art/work/hatch_key.png",
+  "mask": "art/work/mask_clerk_hatch.png"
+ },
+ "extra": {
+  "crop_to_mask": true
+ },
+ "images": 2,
+ "seconds": 45
+}

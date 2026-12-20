@@ -1,0 +1,15 @@
+{
+ "id": "study/clerk_desk_0",
+ "endpoint": "inpaint-v3",
+ "prompt": "Seen through the glass of the reception hatch: an elderly council records clerk standing in the dim back office, facing the viewer, head bowed over some papers. Thin grey hair, heavy-rimmed glasses, a mustard-yellow cardigan over a shirt and dark tie. Small figure, head and shoulders only, dim cold teal light, a little warm lamp light on one side of the face. Same flat pixel-art colour clusters and one-pixel dark contours as the rest of the picture, no text.",
+ "seed": 311,
+ "inpaint": {
+  "image": "art/work/desk_key.png",
+  "mask": "art/work/mask_clerk_desk.png"
+ },
+ "extra": {
+  "crop_to_mask": true
+ },
+ "images": 2,
+ "seconds": 63
+}

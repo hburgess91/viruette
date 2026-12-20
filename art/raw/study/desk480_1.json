@@ -1,0 +1,12 @@
+{
+ "id": "study/desk480_1",
+ "prompt": "Interior of a small English town-council reception hall at night after closing, seen square-on at standing eye level, flat one-point perspective, horizon just above the middle. LEFT THIRD: a long worn wood-veneer reception counter with a sliding glass enquiry hatch above it. On the counter a green-shaded desk lamp casting one pool of warm amber light, a brass call bell, a stack of manila folders and a chunky 1970s reel-to-reel tape recorder. Behind the hatch a dim back office with filing cabinets and pigeonholes. CENTRE: wood-panelled back wall with an empty cork noticeboard, a round wall clock, a narrow closed lift door with a small call button, and an open doorway to a stairwell going down, a bare bulb glowing warm from below. RIGHT THIRD: a tall window of wired safety glass with rain running down it and a broken venetian blind hanging crooked, cold blue-green street light outside, a radiator beneath, an old photocopier and a rubber plant. Ceiling of suspended tiles with one tired fluorescent tube. Floor of brown carpet tiles; the bottom fifth of the picture is plain empty carpet. Deserted, slightly dilapidated, quietly strange, still welcoming. Deep petrol-green shadows, amber lamp light from the left meeting cold rain light from the right. Background painting for a 1990s point-and-click adventure game, VGA era, pixelled by hand. Flat clusters of colour, selective one-pixel dark contours on important objects, restrained ordered dithering in shadow only, no anti-aliasing, no glow effects. No text, no letters, no numbers, no logos, no people, no interface.",
+ "w": 480,
+ "h": 270,
+ "palette": "master",
+ "no_background": false,
+ "seed": 102,
+ "endpoint": "generate-image-v2",
+ "images": 1,
+ "seconds": 100
+}
