@@ -1,0 +1,4 @@
+# built by the private publisher; contains only what was approved, but is a build product
+/snapshot/
+/snapshot.building/
+node_modules/
