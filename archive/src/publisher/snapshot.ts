@@ -91,7 +91,9 @@ async function run(payload: Payload, o: Options, now: Date): Promise<Result> {
   const permitted = (kind: string, d: Doc, use: string, fileRevision?: number): boolean => {
     const mine = grants.filter((g) => refOf(g.subject) === key(kind, d.id) && g.use === use && (!g.startsAt || new Date(g.startsAt) <= now))
     const at = (g: Doc) => new Date(g.reviewDate ?? g.updatedAt).getTime()
-    const yes = mine.filter((g) => g.decision === 'allowed' && (!g.expiresAt || new Date(g.expiresAt) > now) && (g.subjectFileRevision == null || fileRevision == null || g.subjectFileRevision === fileRevision))
+    // a private what-if preview may count permissions that are still being asked for; a release never does
+    const ok = o.asIfApproved && o.mode === 'preview' ? ['allowed', 'pending'] : ['allowed']
+    const yes = mine.filter((g) => ok.includes(g.decision) && (!g.expiresAt || new Date(g.expiresAt) > now) && (g.subjectFileRevision == null || fileRevision == null || g.subjectFileRevision === fileRevision))
     if (!yes.length) return false
     const lastYes = Math.max(...yes.map(at))
     return !mine.some((g) => ['refused', 'withdrawn'].includes(g.decision) && at(g) >= lastYes) // the latest refusal wins

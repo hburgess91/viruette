@@ -18,7 +18,9 @@
     "publish:preview": "cross-env NODE_OPTIONS=--no-deprecation payload run scripts/publish.ts",
     "publish:release": "cross-env NODE_OPTIONS=--no-deprecation payload run scripts/publish.ts -- --production",
     "test": "cross-env NODE_OPTIONS=--no-deprecation vitest run --config ./vitest.config.mts",
-    "typecheck": "tsc --noEmit -p ."
+    "typecheck": "tsc --noEmit -p .",
+    "import": "cross-env NODE_OPTIONS=--no-deprecation payload run scripts/import.ts --",
+    "publish:asif": "cross-env NODE_OPTIONS=--no-deprecation payload run scripts/publish.ts -- --as-if-approved"
   },
   "dependencies": {
     "@payloadcms/next": "3.97.0",
