@@ -1,0 +1,8 @@
+node_modules
+/build
+/.svelte-kit
+/static/media
+.env
+.env.*
+!.env.example
+vite.config.*.timestamp-*

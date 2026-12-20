@@ -6,6 +6,7 @@ import sharp from 'sharp'
 import { fileURLToPath } from 'url'
 
 import { entities } from './schema/entities'
+import { FrontDesk } from './schema/desk'
 import { Users } from './schema/users'
 
 const dirname = path.dirname(fileURLToPath(import.meta.url))
@@ -17,6 +18,7 @@ export default buildConfig({
     meta: { titleSuffix: ' / Viruette Municipal Archive (private)' },
   },
   collections: [Users, ...entities],
+  globals: [FrontDesk],
   editor: lexicalEditor(),
   secret: process.env.PAYLOAD_SECRET || '',
   typescript: { outputFile: path.resolve(dirname, 'payload-types.ts') },

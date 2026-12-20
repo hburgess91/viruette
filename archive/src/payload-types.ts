@@ -190,8 +190,12 @@ export interface Config {
     defaultIDType: number;
   };
   fallbackLocale: null;
-  globals: {};
-  globalsSelect: {};
+  globals: {
+    'front-desk': FrontDesk;
+  };
+  globalsSelect: {
+    'front-desk': FrontDeskSelect<false> | FrontDeskSelect<true>;
+  };
   locale: null;
   widgets: {
     collections: CollectionsWidget;
@@ -5730,6 +5734,76 @@ export interface PayloadMigrationsSelect<T extends boolean = true> {
   batch?: T;
   updatedAt?: T;
   createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "front-desk".
+ */
+export interface FrontDesk {
+  id: number;
+  /**
+   * What the Play key on the front page plays. It must be public and have a stream grant, or the key falls back to the newest playable issued recording.
+   */
+  featuredRecording?: (number | null) | Recording;
+  homeAct?: (number | null) | Act;
+  /**
+   * Public. Shown on the press kit.
+   */
+  bookingContact?: string | null;
+  pressContact?: string | null;
+  mailingListUrl?: string | null;
+  /**
+   * About 50 words. Written or approved by the band.
+   */
+  bioShort?: string | null;
+  /**
+   * About 250 words. Written or approved by the band.
+   */
+  bioLong?: string | null;
+  liveClip?: (number | null) | Film;
+  links?:
+    | {
+        label: string;
+        url: string;
+        id?: string | null;
+      }[]
+    | null;
+  /**
+   * Nothing on this page is published until this is ticked.
+   */
+  approved?: boolean | null;
+  /**
+   * DEVELOPMENT FIXTURE. A production build refuses it.
+   */
+  fixture?: boolean | null;
+  updatedAt?: string | null;
+  createdAt?: string | null;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "front-desk_select".
+ */
+export interface FrontDeskSelect<T extends boolean = true> {
+  featuredRecording?: T;
+  homeAct?: T;
+  bookingContact?: T;
+  pressContact?: T;
+  mailingListUrl?: T;
+  bioShort?: T;
+  bioLong?: T;
+  liveClip?: T;
+  links?:
+    | T
+    | {
+        label?: T;
+        url?: T;
+        id?: T;
+      };
+  approved?: T;
+  fixture?: T;
+  updatedAt?: T;
+  createdAt?: T;
+  globalType?: T;
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema

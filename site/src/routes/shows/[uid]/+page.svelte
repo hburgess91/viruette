@@ -1,0 +1,37 @@
+<script lang="ts">let { data } = $props();</script>
+<svelte:head><title>{data.title} / Viruette</title><meta name="description" content="Viruette at {data.title}." /></svelte:head>
+<div class="page">
+	<p class="crumb"><a href="/">Front desk</a> / <a href="/shows">Transport</a> / Show</p>
+	<h1 class="title">{data.venue?.name ?? data.title}</h1>
+	<p class="facts"><span>{#if data.iso}<time datetime={data.iso}>{data.date}</time>{:else}{data.date}{/if}</span>{#if data.venue?.room}<span>{data.venue.room}</span>{/if}{#if data.venue?.place}<span>{data.venue.place}</span>{/if}<span>{data.status}</span>{#if data.fixture}<span class="fx">Development fixture</span>{/if}</p>
+	<div class="grid2">
+		<div style="display:grid;gap:calc(8 * var(--t))">
+			{#if data.facts.length}<p class="facts">{#each data.facts as f}<span>{f}</span>{/each}</p>{/if}
+			{#if data.tickets}<div class="btns"><a class="btn lamp" href={data.tickets} rel="noopener">Tickets</a></div>{/if}
+			{#if data.bill.length}
+				<h2 class="label">Bill</h2>
+				<ul class="ledger">{#each data.bill as b}<li><div class="line two"><span class="name">{b.act}</span><span class="aside">{b.note}</span></div></li>{/each}</ul>
+			{/if}
+			{#if data.set.length}
+				<h2 class="label">Set{#if data.setQuality}<small>{data.setQuality}</small>{/if}</h2>
+				<ol class="ledger">
+					{#each data.set as i}
+						<li><div class="line"><span class="n">{i.n}</span>{#if i.href}<a class="name" href={i.href} style="color:inherit;text-decoration:none">{i.title}</a>{:else}<span class="name">{i.title}</span>{/if}<span class="aside">{i.aside}</span></div>
+						{#if i.note}<p class="unavailable">{i.note}</p>{/if}</li>
+					{/each}
+				</ol>
+			{/if}
+			{#if data.notes}<div class="paper"><p>{data.notes}</p></div>{/if}
+		</div>
+		<div style="display:grid;gap:calc(8 * var(--t))">
+			{#if data.poster}<figure class="picture"><img src={data.poster.url} width={data.poster.width} height={data.poster.height} alt={data.poster.alt} />{#if data.poster.credit}<figcaption><small>{data.poster.credit}</small></figcaption>{/if}</figure>{/if}
+			{#each data.objects as o}
+				<a class="card" href={o.href}>
+					<span class="card-ref">Object / {o.type}</span>
+					{#if o.pic}<img src={o.pic.url} width={o.pic.width} height={o.pic.height} alt={o.pic.alt} loading="lazy" style="width:100%;height:auto;display:block" />{/if}
+					<strong>{o.title}</strong>
+				</a>
+			{/each}
+		</div>
+	</div>
+</div>

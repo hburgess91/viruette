@@ -1,0 +1,19 @@
+import { all, desk, featured, get, photo, releases, upcomingShows } from '#lib/server/archive.ts';
+import { when } from '#lib/format.ts';
+
+export const load = () => {
+	const home = get(desk?.homeAct?.uid), latest = releases()[0];
+	return {
+		fixture: !!desk?.fixture, name: (home?.displayName ?? 'Viruette') as string,
+		short: (desk?.bioShort ?? null) as string | null, long: (desk?.bioLong ?? null) as string | null,
+		booking: (desk?.bookingContact ?? null) as string | null, press: (desk?.pressContact ?? null) as string | null,
+		links: ((desk?.links ?? []) as { label: string; url: string }[]),
+		featured: featured(),
+		latest: latest ? { href: `/releases/${latest.slug}`, title: latest.title as string, issued: when(latest.issued) } : null,
+		// only frames cleared for press reuse are offered here
+		photos: all('photos').filter((p) => p.pressOk && p.image).map((p) => ({ ...photo(p as any)!, file: `viruette-${p.slug ?? p.uid}.${String(p.image.url).split('.').pop()}` })),
+		quotes: all('press').filter((p) => p.excerptIfApproved).map((p) => ({ text: p.excerptIfApproved as string, outlet: p.outlet as string, url: (p.url ?? null) as string | null, date: when(p.published) })),
+		coverage: all('press').filter((p) => !p.excerptIfApproved).map((p) => ({ title: p.title as string, outlet: p.outlet as string, url: (p.url ?? null) as string | null, date: when(p.published), fixture: !!p.fixture })),
+		shows: upcomingShows().slice(0, 5).map((s) => ({ href: `/shows/${s.uid}`, when: when(s.localDate), where: (get(s.venue?.uid)?.name ?? s.venue?.title ?? '') as string }))
+	};
+};

@@ -165,7 +165,9 @@ async function run(payload: Payload, o: Options, now: Date): Promise<Result> {
     for (const d of byKind[kind]) {
       const k = key(kind, d.id)
       if (!visible(k)) { if (!vis.get(k) && live(d) === false && !rejected.some((r) => r.uid === d.uid)) reject(kind, d, d.hideAt && new Date(d.hideAt) <= now ? 'came down at its hide time' : d.state === 'scheduled' ? 'scheduled for later' : `state is ${d.state}`); continue }
-      const p: Doc = { kind, uid: d.uid, slug: d.slug ?? null, ...project(cfg(kind).fields, d, (cfg(kind).custom?.publicFields as string[]) ?? []) }
+      // "kind" always names the collection; a record's own kind field (review, setlist, trail...) is published as "type"
+      const { kind: type, ...own } = project(cfg(kind).fields, d, (cfg(kind).custom?.publicFields as string[]) ?? [])
+      const p: Doc = { kind, uid: d.uid, slug: d.slug ?? null, ...(type == null ? {} : { type }), ...own }
       // a record that exists to join two things says nothing once one of them is not public
       const dangling = (flat(cfg(kind).fields) as any[]).find((f) => f.type === 'relationship' && f.required && d[f.name] != null && p[f.name] == null)
       if (dangling) { vis.set(k, false); reject(kind, d, `its ${dangling.name} is not public`); continue }
@@ -191,11 +193,22 @@ async function run(payload: Payload, o: Options, now: Date): Promise<Result> {
   }
   // a comparison needs both sides to be playable
   const playable = new Set((records['recordings'] ?? []).filter((r) => r.audio).map((r) => r.uid))
+  const playableUid = (uid: string) => playable.has(uid)
   records['cue-pairs'] = (records['cue-pairs'] ?? []).filter((c) => playable.has(c.recordingA?.uid) && playable.has(c.recordingB?.uid))
+
+  // ---- the front desk: published only when ticked, and only what is itself public ----------------
+  const fd = (await payload.findGlobal({ slug: 'front-desk' as never, depth: 0, overrideAccess: true })) as Doc
+  let desk: Doc | null = null
+  if (fd?.approved || (o.asIfApproved && o.mode === 'preview')) {
+    const featured = link(refOf(fd.featuredRecording, 'recordings'))
+    desk = { featuredRecording: featured && playableUid(featured.uid) ? featured : null, homeAct: link(refOf(fd.homeAct, 'acts')), bookingContact: fd.bookingContact ?? null, pressContact: fd.pressContact ?? null, mailingListUrl: fd.mailingListUrl ?? null,
+      bioShort: fd.bioShort ?? null, bioLong: fd.bioLong ?? null, liveClip: link(refOf(fd.liveClip, 'films')), links: (fd.links ?? []).map((l: Doc) => ({ label: l.label, url: l.url })), fixture: !!fd.fixture }
+    if (fd.fixture) fixtures++
+  }
 
   // ---- 5. refuse fixtures in a real release -----------------------------------------------------
   if (o.mode === 'production' && fixtures) {
-    const list = Object.values(records).flat().filter((r) => r.fixture).map((r) => r.uid).slice(0, 12).join(', ')
+    const list = [...Object.values(records).flat().filter((r) => r.fixture).map((r) => r.uid), ...(desk?.fixture ? ['front desk'] : [])].slice(0, 12).join(', ')
     throw new Error(`Refusing to release: ${fixtures} record(s) marked ${FIXTURE_LABEL} are public (${list}). Nothing was written.`)
   }
 
@@ -215,7 +228,7 @@ async function run(payload: Payload, o: Options, now: Date): Promise<Result> {
     used.add(m.to)
   }
   const meta = { snapshotId, mode: o.mode, builtAt: now.toISOString(), fixtures, label: fixtures ? FIXTURE_LABEL : null, asIfApproved: !!o.asIfApproved && o.mode === 'preview' }
-  fs.writeFileSync(path.join(tmp, 'data', 'archive.json'), JSON.stringify({ meta, records }, null, 1))
+  fs.writeFileSync(path.join(tmp, 'data', 'archive.json'), JSON.stringify({ meta, desk, records }, null, 1))
 
   // ---- 7. look for anything that should not be there ---------------------------------------------
   const text = fs.readFileSync(path.join(tmp, 'data', 'archive.json'), 'utf8')

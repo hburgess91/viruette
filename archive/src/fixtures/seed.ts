@@ -126,6 +126,9 @@ export async function seedFixtures(payload: Payload, now = new Date()) {
   await mk('claims', { entity: { relationTo: 'releases', value: release.id }, fieldName: 'issued', assertedValue: '2002-06', source: src.id, conflictGroup: 'fixture-release-date', reviewStatus: 'accepted', decisionNote: 'CANARY-DECISION-NOTE', state: 'draft' })
   await mk('claims', { entity: { relationTo: 'releases', value: release.id }, fieldName: 'issued', assertedValue: '2002-07-01', source: src.id, conflictGroup: 'fixture-release-date', reviewStatus: 'disputed', state: 'draft' })
 
+  await payload.updateGlobal({ slug: 'front-desk' as never, overrideAccess: true, data: { featuredRecording: issued.id, homeAct: act.id, bookingContact: 'booking@example.invalid', pressContact: 'press@example.invalid',
+    bioShort: 'DEVELOPMENT FIXTURE. A placeholder for the fifty-word biography the band will supply.', bioLong: 'DEVELOPMENT FIXTURE. A placeholder for the longer biography the band will supply. It stands in for about two hundred and fifty words so that the press kit can be laid out and tested before any real text exists.',
+    links: [{ label: 'Fixture link', url: 'https://example.com/fixture' }], approved: true, fixture: true } as never })
   fs.rmSync(tmp, { recursive: true, force: true })
   return { act, pA, pB, w1, w2, w3, early, issued, fragment, expired, withdrawnTake, draftTake, later, due, takenDown, cue, lyr, release, hall, played, upcoming, shoot, f1, f2, excluded, noGrant, object, note, press, exhibit, src, role, era, tones: { tA, tB, tC }, cards: { c1, c3 } }
 }
