@@ -1,0 +1,12 @@
+{
+ "id": "bust/turn_desk_0",
+ "endpoint": "animate-with-text-v3",
+ "prompt": "The white plaster mannequin bust slowly swivels on its base to face straight out toward the viewer, its long earring swinging, holds still for a moment, then swivels back to where it started. It stays a rigid plaster object: no eyes, no arms, the top of the head stays sliced off flat. The room, the furniture and everything else stay perfectly still.",
+ "seed": 960,
+ "first_frame": "art/work/turn_desk_src.png",
+ "extra": {
+  "frame_count": 4
+ },
+ "images": 5,
+ "seconds": 25
+}

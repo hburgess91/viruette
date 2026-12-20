@@ -17,5 +17,4 @@
 	ul { list-style: none; margin: 0; padding: 0; display: grid; gap: calc(2 * var(--t)); }
 	h3 { margin: calc(6 * var(--t)) 0 calc(2 * var(--t)); font: inherit; font-family: var(--typed); text-transform: uppercase; color: var(--stamp); }
 	h3 a { color: inherit; }
-	.signed { font-weight: 700; }
 </style>

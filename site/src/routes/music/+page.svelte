@@ -5,11 +5,12 @@
 <div class="page">
 	<p class="crumb"><a href="/">Front desk</a> / Records</p>
 	<h1 class="title">Music</h1>
-	<div class="cards">
+	<div class="racks">
 		{#each data.releases as r}
-			<a class="card" href={r.href}>
-				<span class="card-ref">{r.kind} / {r.issued}{#if r.fixture} <i class="stamp">Fixture</i>{/if}</span>
-				<strong class="big">{r.title}</strong>
+			<a class="card sleeve-card" href={r.href}>
+				{#if r.art}<img class="cover" src={r.art.thumb} alt={r.art.alt} width="480" height="480" loading="lazy" />{/if}
+				<span class="card-ref"><span>{r.kind}{#if r.fixture} <i class="stamp">Fixture</i>{/if}</span><span>{r.issued}</span></span>
+				<strong>{r.title}</strong>
 				<span class="card-out">{r.tracks} {r.tracks === 1 ? 'track' : 'tracks'}</span>
 			</a>
 		{/each}

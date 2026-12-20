@@ -1,0 +1,12 @@
+{
+ "id": "chrome/fasciab_1",
+ "endpoint": "generate-ui-v2",
+ "prompt": "A long horizontal painted wooden signboard fixed above a public counter: deep petrol-green gloss paint, a thin cream sign-painter's line inset around the edge, a brass screw at each end, paint chipped at the corners showing bare wood. Hand-pixelled interface art for a 1990s point-and-click adventure game set in a shabby English council office in the 1970s. Seen perfectly flat from the front, no perspective. Flat colour clusters, one-pixel dark contours, restrained dithering, visible wear. Completely blank: no letters, no numbers, no symbols. The board is tall and fills almost the whole height of the picture.",
+ "w": 256,
+ "h": 64,
+ "seed": 1201,
+ "palette": true,
+ "no_background": true,
+ "images": 2,
+ "seconds": 31
+}

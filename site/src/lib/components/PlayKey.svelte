@@ -5,7 +5,7 @@
 	const on = $derived(player.is(item.uid) && player.playing);
 	function press() { if (player.is(item.uid)) player.toggle(); else player.playNow(item, at); }
 </script>
-<button type="button" class="key" aria-pressed={on} onclick={press}>
+<button type="button" class="key fit fit-key" aria-pressed={on} onclick={press}>
 	<Icon playing={on} />
 	<span class="key-text"><span class="key-verb">{on ? 'Pause' : 'Play'}</span><span class="key-title">{label ?? item.title}</span></span>
 </button>

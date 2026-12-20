@@ -1,0 +1,11 @@
+{
+ "id": "tex/ledger_0",
+ "prompt": "A flat square swatch of an aged cream index card: slightly yellowed paper with faint foxing spots, soft uneven tone, a few pale fibres. Very low contrast. Even lighting, fills the whole picture edge to edge, seamless repeating texture. Pixel art, flat colour clusters, restrained ordered dithering, no text.",
+ "w": 128,
+ "h": 128,
+ "seed": 1100,
+ "palette": true,
+ "endpoint": "generate-image-v2",
+ "images": 4,
+ "seconds": 62
+}

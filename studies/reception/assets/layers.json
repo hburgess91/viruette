@@ -4,13 +4,13 @@
   "h": 270,
   "clerk": {
    "box": [
-    20,
+    10,
     86,
     58,
-    124
+    144
    ],
    "frames": 3,
-   "bytes": 2868
+   "bytes": 3506
   },
   "reels": {
    "box": [
@@ -20,7 +20,7 @@
     170
    ],
    "frames": 4,
-   "bytes": 2332
+   "bytes": 2322
   },
   "clock": {
    "cx": 251.5,
@@ -39,7 +39,7 @@
    "frames": 6,
    "bytes": 3917
   },
-  "plate_bytes": 15560,
+  "plate_bytes": 15536,
   "colours": 19
  },
  "hatch": {
@@ -47,13 +47,13 @@
   "h": 288,
   "clerk": {
    "box": [
-    72,
-    104,
-    108,
-    150
+    62,
+    112,
+    122,
+    172
    ],
    "frames": 3,
-   "bytes": 3868
+   "bytes": 5405
   },
   "reels": {
    "box": [
@@ -82,7 +82,7 @@
    "frames": 6,
    "bytes": 2086
   },
-  "plate_bytes": 10302,
+  "plate_bytes": 10137,
   "colours": 24
  }
 }

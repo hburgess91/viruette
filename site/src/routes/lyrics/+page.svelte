@@ -21,7 +21,7 @@
 			</ul>
 		{:else}
 			{#each data.shelves as shelf}
-				<h2 class="label"><a href={shelf.href} style="color:inherit;text-decoration:none">{shelf.title}</a><small>{shelf.issued}</small></h2>
+				<h2 class="label shelf">{#if shelf.art}<img src={shelf.art.thumb} alt="" width="96" height="96" loading="lazy" />{/if}<a href={shelf.href} style="color:inherit;text-decoration:none">{shelf.title}</a><small>{shelf.issued}</small></h2>
 				<ol class="ledger">
 					{#each shelf.sheets as s}<li><a class="line" href={s.href}><span class="n">{s.n}</span><span class="name">{s.title}</span><span class="aside">{s.versions > 1 ? `${s.versions} versions` : ''}</span></a></li>{/each}
 				</ol>

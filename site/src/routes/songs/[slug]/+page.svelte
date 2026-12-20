@@ -12,7 +12,7 @@
 	<div class="grid2">
 		<div style="display:grid;gap:calc(8 * var(--t))" id="words">
 			{#each data.words as v}
-				<div class="paper" lang={v.lang}><span class="ref">Words / {v.label}{v.dated ? ` / ${v.dated}` : ''}</span><p class="lyrics">{v.body}</p></div>
+				<div class="paper sheet" lang={v.lang}><span class="ref">Words / {v.label}{v.dated ? ` / ${v.dated}` : ''}</span><p class="lyrics">{v.body}</p></div>
 			{/each}
 			{#if data.summary}<div class="paper"><p>{data.summary}</p></div>{/if}
 			{#if data.story}<div class="paper"><p>{data.story}</p></div>{/if}

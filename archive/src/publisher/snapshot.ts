@@ -7,8 +7,10 @@
 // The public site is built from the folder this writes and never talks to the archive.
 import { createHash } from 'crypto'
 import fs from 'fs'
+import os from 'os'
 import path from 'path'
 import type { Field, Payload } from 'payload'
+import { displayCopy } from '../media/derive'
 import { PRIVATE_DIR } from '../schema/entities'
 import { FIXTURE_LABEL } from '../schema/shared'
 
@@ -113,7 +115,7 @@ async function run(payload: Payload, o: Options, now: Date): Promise<Result> {
   }
 
   // Some kinds are only worth showing with their file. Decide that before anything links to them.
-  const photoImage = new Map<string, Doc>()
+  const photoImage = new Map<string, Doc>(), THUMB = 480, thumbDir = fs.mkdtempSync(path.join(os.tmpdir(), 'thumbs-'))
   for (const p of byKind['photos'] ?? []) {
     const k = key('photos', p.id)
     if (!visible(k)) continue
@@ -121,6 +123,13 @@ async function run(payload: Payload, o: Options, now: Date): Promise<Result> {
     const img = copyOf(p.display, 'display', 'img')
     if (!img) { vis.set(k, false); reject('photos', p, 'no approved, metadata-stripped display copy'); continue }
     if (!permitted('photos', p, 'display', r?.fileRevision)) { vis.set(k, false); reject('photos', p, 'no display grant'); media.pop(); continue }
+    // a small copy for lists and cards, made from the approved display copy (so it carries no metadata either)
+    if (img.width && img.height && Math.max(img.width, img.height) > THUMB) {
+      const f = THUMB / Math.max(img.width, img.height), small = path.join(thumbDir, `${img.sha256.slice(0, 20)}-${THUMB}.jpg`)
+      displayCopy(media[media.length - 1].from, small, THUMB)
+      img.thumb = { url: `media/img/${img.sha256.slice(0, 20)}-${THUMB}.jpg`, width: Math.round(img.width * f), height: Math.round(img.height * f) }
+      media.push({ from: small, to: img.thumb.url })
+    }
     photoImage.set(k, img)
   }
   for (const c of byKind['cue-pairs'] ?? []) {

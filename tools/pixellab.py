@@ -74,7 +74,7 @@ def build(e):
     body = dict(e.get("extra", {}))
     if "prompt" in e:
         body["action" if ep.startswith("animate-with-text") else "description"] = e["prompt"]
-    if "w" in e and ep in ("generate-image-v2", "edit-images-v2"):
+    if "w" in e and ep in ("generate-image-v2", "edit-images-v2", "generate-ui-v2"):
         body["image_size"] = {"width": e["w"], "height": e["h"]}
     for k in ("seed", "no_background"):
         if k in e: body[k] = e[k]

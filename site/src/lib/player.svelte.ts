@@ -1,5 +1,5 @@
 // One sound source for the whole site. It lives in the root layout, so moving between pages never interrupts it.
-export interface Item { uid: string; title: string; url: string; durationS: number; href: string; fixture?: boolean }
+export interface Item { uid: string; title: string; url: string; durationS: number; href: string; fixture?: boolean; art?: string | null }
 
 class Player {
 	current = $state<Item | null>(null);

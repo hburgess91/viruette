@@ -20,6 +20,7 @@
     "test": "cross-env NODE_OPTIONS=--no-deprecation vitest run --config ./vitest.config.mts",
     "typecheck": "tsc --noEmit -p .",
     "import": "cross-env NODE_OPTIONS=--no-deprecation payload run scripts/import.ts --",
+    "pictures": "cross-env NODE_OPTIONS=--no-deprecation payload run scripts/pictures.ts --",
     "publish:asif": "cross-env NODE_OPTIONS=--no-deprecation payload run scripts/publish.ts -- --as-if-approved",
     "backup": "cross-env NODE_OPTIONS=--no-deprecation payload run scripts/backup.ts --",
     "user": "cross-env NODE_OPTIONS=--no-deprecation payload run scripts/user.ts"

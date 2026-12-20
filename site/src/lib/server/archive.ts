@@ -66,7 +66,7 @@ export const billOf = (show: string) => all('bill-rows').filter((b) => b.show?.u
 export const showsWith = (work: string) => all('set-items').filter((i) => i.work?.uid === work).map((i) => get(i.show.uid)!).filter(Boolean).sort((a, b) => dateKey(a.localDate).localeCompare(dateKey(b.localDate)));
 export const photosOf = (shoot: string) => all('photos').filter((p) => p.shoot?.uid === shoot).sort(pos);
 export const objectsAbout = (uid: string) => all('objects').filter((o) => o.about?.some((a: Ref) => a.uid === uid));
-export const photo = (ref?: Ref | null) => { const p = get(ref?.uid); return p?.image ? { uid: p.uid, url: '/' + p.image.url, width: p.image.width, height: p.image.height, alt: p.altText as string, caption: p.caption as string, credit: (p.creditPublic ?? p.image.credit ?? null) as string | null, pressOk: !!p.pressOk } : null; };
+export const photo = (ref?: Ref | null) => { const p = get(ref?.uid); return p?.image ? { uid: p.uid, url: '/' + p.image.url, width: p.image.width, height: p.image.height, thumb: '/' + (p.image.thumb ?? p.image).url, alt: p.altText as string, caption: p.caption as string, credit: (p.creditPublic ?? p.image.credit ?? null) as string | null, pressOk: !!p.pressOk } : null; };
 
 const INVERSE: Record<string, [string, string]> = {
 	depicts: ['depicts', 'is depicted in'], discusses: ['discusses', 'is discussed in'], developed_from: ['grew out of', 'led to'],
@@ -92,6 +92,8 @@ export function nextSteps(uid: string): { label: string; reason: string; href: s
 }
 
 /** What the player needs to know about a recording, and nothing else. */
-export const playable = (r?: Rec | null) => r?.audio ? { uid: r.uid as string, title: r.displayTitle as string, url: '/' + r.audio.url, durationS: (r.audio.durationS ?? r.durationS ?? 0) as number, href: `/recordings/${r.uid}`, fixture: !!r.fixture } : null;
+/** The sleeve a recording came in: the artwork of the first release it is on. */
+export const coverOf = (recording: string) => releasesOf(recording).map((x) => photo(x.release.artwork)).find((p) => p !== null) ?? null;
+export const playable = (r?: Rec | null) => r?.audio ? { uid: r.uid as string, title: r.displayTitle as string, url: '/' + r.audio.url, durationS: (r.audio.durationS ?? r.durationS ?? 0) as number, href: `/recordings/${r.uid}`, fixture: !!r.fixture, art: coverOf(r.uid)?.thumb ?? null } : null;
 export const featured = () => playable(get(desk?.featuredRecording?.uid)) ?? playable(all('recordings').filter((r) => r.audio && r.issued).sort((a, b) => dateKey(b.recorded).localeCompare(dateKey(a.recorded)))[0]);
 export const upcomingShows = (today = new Date().toISOString().slice(0, 10)) => all('shows').filter((s) => ['announced', 'postponed'].includes(s.status) && dateKey(s.localDate) >= today).sort((a, b) => dateKey(a.localDate).localeCompare(dateKey(b.localDate)));

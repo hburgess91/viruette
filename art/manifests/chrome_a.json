@@ -1,0 +1,392 @@
+{
+ "assets": [
+  {
+   "id": "bust/desk_0",
+   "endpoint": "inpaint-v3",
+   "prompt": "A white matte jewellery display bust standing where a shopkeeper would stand: a smooth plaster mannequin form of head, long slender neck and armless shoulders. The head is sliced off flat just above the nose, so there are NO eyes, no forehead and no hair, only the nose, closed lips and chin, turned in profile to face left. One ear, with a long thin dark spike earring hanging from it. A fine silver chain necklace with a tiny silver skull pendant resting on the chest. Off-white plaster lit warm amber on one side by the desk lamp, with cool blue-green shadow on the other. It stands behind the counter, in front of the dim back office with dark filing cabinets; its base is hidden behind the tape recorder. No person, no clothes, no face with eyes. Same flat pixel-art colour clusters and one-pixel dark contours as the rest of the picture, no text.",
+   "seed": 900,
+   "inpaint": {
+    "image": "art/raw/study/stairs_desk_2.png",
+    "mask": "art/work/mask_bust_desk.png"
+   },
+   "extra": {
+    "crop_to_mask": true
+   }
+  },
+  {
+   "id": "bust/hatch_0",
+   "endpoint": "inpaint-v3",
+   "prompt": "A white matte jewellery display bust standing where a shopkeeper would stand: a smooth plaster mannequin form of head, long slender neck and armless shoulders. The head is sliced off flat just above the nose, so there are NO eyes, no forehead and no hair, only the nose, closed lips and chin, turned in profile to face left. One ear, with a long thin dark spike earring hanging from it. A fine silver chain necklace with a tiny silver skull pendant resting on the chest. Off-white plaster lit warm amber on one side by the desk lamp, with cool blue-green shadow on the other. It stands on the counter behind the open glass hatch, centred, in front of dim office shelving; the counter top in front of it is bare. No person, no clothes, no face with eyes. Same flat pixel-art colour clusters and one-pixel dark contours as the rest of the picture, no text.",
+   "seed": 920,
+   "inpaint": {
+    "image": "art/raw/study/clerk_hatch_0.png",
+    "mask": "art/work/mask_bust_hatch.png"
+   },
+   "extra": {
+    "crop_to_mask": true
+   }
+  },
+  {
+   "id": "bust/desk_1",
+   "endpoint": "inpaint-v3",
+   "prompt": "A white matte jewellery display bust standing where a shopkeeper would stand: a smooth plaster mannequin form of head, long slender neck and armless shoulders. The head is sliced off flat just above the nose, so there are NO eyes, no forehead and no hair, only the nose, closed lips and chin, turned in profile to face left. One ear, with a long thin dark spike earring hanging from it. A fine silver chain necklace with a tiny silver skull pendant resting on the chest. Off-white plaster lit warm amber on one side by the desk lamp, with cool blue-green shadow on the other. It stands behind the counter, in front of the dim back office with dark filing cabinets; its base is hidden behind the tape recorder. No person, no clothes, no face with eyes. Same flat pixel-art colour clusters and one-pixel dark contours as the rest of the picture, no text.",
+   "seed": 901,
+   "inpaint": {
+    "image": "art/raw/study/stairs_desk_2.png",
+    "mask": "art/work/mask_bust_desk.png"
+   },
+   "extra": {
+    "crop_to_mask": true
+   }
+  },
+  {
+   "id": "bust/hatch_1",
+   "endpoint": "inpaint-v3",
+   "prompt": "A white matte jewellery display bust standing where a shopkeeper would stand: a smooth plaster mannequin form of head, long slender neck and armless shoulders. The head is sliced off flat just above the nose, so there are NO eyes, no forehead and no hair, only the nose, closed lips and chin, turned in profile to face left. One ear, with a long thin dark spike earring hanging from it. A fine silver chain necklace with a tiny silver skull pendant resting on the chest. Off-white plaster lit warm amber on one side by the desk lamp, with cool blue-green shadow on the other. It stands on the counter behind the open glass hatch, centred, in front of dim office shelving; the counter top in front of it is bare. No person, no clothes, no face with eyes. Same flat pixel-art colour clusters and one-pixel dark contours as the rest of the picture, no text.",
+   "seed": 921,
+   "inpaint": {
+    "image": "art/raw/study/clerk_hatch_0.png",
+    "mask": "art/work/mask_bust_hatch.png"
+   },
+   "extra": {
+    "crop_to_mask": true
+   }
+  },
+  {
+   "id": "bust/desk_2",
+   "endpoint": "inpaint-v3",
+   "prompt": "A white matte jewellery display bust standing where a shopkeeper would stand: a smooth plaster mannequin form of head, long slender neck and armless shoulders. The head is sliced off flat just above the nose, so there are NO eyes, no forehead and no hair, only the nose, closed lips and chin, turned in profile to face left. One ear, with a long thin dark spike earring hanging from it. A fine silver chain necklace with a tiny silver skull pendant resting on the chest. Off-white plaster lit warm amber on one side by the desk lamp, with cool blue-green shadow on the other. It stands behind the counter, in front of the dim back office with dark filing cabinets; its base is hidden behind the tape recorder. No person, no clothes, no face with eyes. Same flat pixel-art colour clusters and one-pixel dark contours as the rest of the picture, no text.",
+   "seed": 902,
+   "inpaint": {
+    "image": "art/raw/study/stairs_desk_2.png",
+    "mask": "art/work/mask_bust_desk.png"
+   },
+   "extra": {
+    "crop_to_mask": true
+   }
+  },
+  {
+   "id": "bust/hatch_2",
+   "endpoint": "inpaint-v3",
+   "prompt": "A white matte jewellery display bust standing where a shopkeeper would stand: a smooth plaster mannequin form of head, long slender neck and armless shoulders. The head is sliced off flat just above the nose, so there are NO eyes, no forehead and no hair, only the nose, closed lips and chin, turned in profile to face left. One ear, with a long thin dark spike earring hanging from it. A fine silver chain necklace with a tiny silver skull pendant resting on the chest. Off-white plaster lit warm amber on one side by the desk lamp, with cool blue-green shadow on the other. It stands on the counter behind the open glass hatch, centred, in front of dim office shelving; the counter top in front of it is bare. No person, no clothes, no face with eyes. Same flat pixel-art colour clusters and one-pixel dark contours as the rest of the picture, no text.",
+   "seed": 922,
+   "inpaint": {
+    "image": "art/raw/study/clerk_hatch_0.png",
+    "mask": "art/work/mask_bust_hatch.png"
+   },
+   "extra": {
+    "crop_to_mask": true
+   }
+  },
+  {
+   "id": "bust/desk_3",
+   "endpoint": "inpaint-v3",
+   "prompt": "A white matte jewellery display bust standing where a shopkeeper would stand: a smooth plaster mannequin form of head, long slender neck and armless shoulders. The head is sliced off flat just above the nose, so there are NO eyes, no forehead and no hair, only the nose, closed lips and chin, turned in profile to face left. One ear, with a long thin dark spike earring hanging from it. A fine silver chain necklace with a tiny silver skull pendant resting on the chest. Off-white plaster lit warm amber on one side by the desk lamp, with cool blue-green shadow on the other. It stands behind the counter, in front of the dim back office with dark filing cabinets; its base is hidden behind the tape recorder. No person, no clothes, no face with eyes. Same flat pixel-art colour clusters and one-pixel dark contours as the rest of the picture, no text.",
+   "seed": 903,
+   "inpaint": {
+    "image": "art/raw/study/stairs_desk_2.png",
+    "mask": "art/work/mask_bust_desk.png"
+   },
+   "extra": {
+    "crop_to_mask": true
+   }
+  },
+  {
+   "id": "bust/hatch_3",
+   "endpoint": "inpaint-v3",
+   "prompt": "A white matte jewellery display bust standing where a shopkeeper would stand: a smooth plaster mannequin form of head, long slender neck and armless shoulders. The head is sliced off flat just above the nose, so there are NO eyes, no forehead and no hair, only the nose, closed lips and chin, turned in profile to face left. One ear, with a long thin dark spike earring hanging from it. A fine silver chain necklace with a tiny silver skull pendant resting on the chest. Off-white plaster lit warm amber on one side by the desk lamp, with cool blue-green shadow on the other. It stands on the counter behind the open glass hatch, centred, in front of dim office shelving; the counter top in front of it is bare. No person, no clothes, no face with eyes. Same flat pixel-art colour clusters and one-pixel dark contours as the rest of the picture, no text.",
+   "seed": 923,
+   "inpaint": {
+    "image": "art/raw/study/clerk_hatch_0.png",
+    "mask": "art/work/mask_bust_hatch.png"
+   },
+   "extra": {
+    "crop_to_mask": true
+   }
+  },
+  {
+   "id": "chrome/fascia_0",
+   "endpoint": "generate-ui-v2",
+   "prompt": "A long horizontal painted wooden signboard, the kind fixed above a public counter: dark petrol-green gloss paint over timber, a thin cream sign-painter's line inset around the edge, a brass round-head screw at each end, paint chipped at the corners showing bare wood, faintly sun-faded. Hand-pixelled interface art for a 1990s point-and-click adventure game set in a shabby English council office in the 1970s. Seen perfectly flat from the front, no perspective. Flat colour clusters, one-pixel dark contours, restrained dithering, visible wear. Completely blank: no letters, no numbers, no symbols.",
+   "w": 256,
+   "h": 32,
+   "seed": 1000,
+   "palette": true,
+   "no_background": true
+  },
+  {
+   "id": "chrome/fascia_1",
+   "endpoint": "generate-ui-v2",
+   "prompt": "A long horizontal painted wooden signboard, the kind fixed above a public counter: dark petrol-green gloss paint over timber, a thin cream sign-painter's line inset around the edge, a brass round-head screw at each end, paint chipped at the corners showing bare wood, faintly sun-faded. Hand-pixelled interface art for a 1990s point-and-click adventure game set in a shabby English council office in the 1970s. Seen perfectly flat from the front, no perspective. Flat colour clusters, one-pixel dark contours, restrained dithering, visible wear. Completely blank: no letters, no numbers, no symbols.",
+   "w": 256,
+   "h": 32,
+   "seed": 1001,
+   "palette": true,
+   "no_background": true
+  },
+  {
+   "id": "chrome/rail_0",
+   "endpoint": "generate-ui-v2",
+   "prompt": "A long horizontal strip of dark stained wood panelling rail with a moulded top edge and a strip of worn brass along the bottom, a brass screw at each end, scuffed varnish. Hand-pixelled interface art for a 1990s point-and-click adventure game set in a shabby English council office in the 1970s. Seen perfectly flat from the front, no perspective. Flat colour clusters, one-pixel dark contours, restrained dithering, visible wear. Completely blank: no letters, no numbers, no symbols.",
+   "w": 256,
+   "h": 32,
+   "seed": 1000,
+   "palette": true,
+   "no_background": true
+  },
+  {
+   "id": "chrome/rail_1",
+   "endpoint": "generate-ui-v2",
+   "prompt": "A long horizontal strip of dark stained wood panelling rail with a moulded top edge and a strip of worn brass along the bottom, a brass screw at each end, scuffed varnish. Hand-pixelled interface art for a 1990s point-and-click adventure game set in a shabby English council office in the 1970s. Seen perfectly flat from the front, no perspective. Flat colour clusters, one-pixel dark contours, restrained dithering, visible wear. Completely blank: no letters, no numbers, no symbols.",
+   "w": 256,
+   "h": 32,
+   "seed": 1001,
+   "palette": true,
+   "no_background": true
+  },
+  {
+   "id": "chrome/plate_0",
+   "endpoint": "generate-ui-v2",
+   "prompt": "A small engraved plastic door nameplate: matte black laminate with a bevelled edge showing a white core line, one tiny chrome screw at each end, slightly scratched. Hand-pixelled interface art for a 1990s point-and-click adventure game set in a shabby English council office in the 1970s. Seen perfectly flat from the front, no perspective. Flat colour clusters, one-pixel dark contours, restrained dithering, visible wear. Completely blank: no letters, no numbers, no symbols.",
+   "w": 96,
+   "h": 32,
+   "seed": 1000,
+   "palette": true,
+   "no_background": true
+  },
+  {
+   "id": "chrome/plate_1",
+   "endpoint": "generate-ui-v2",
+   "prompt": "A small engraved plastic door nameplate: matte black laminate with a bevelled edge showing a white core line, one tiny chrome screw at each end, slightly scratched. Hand-pixelled interface art for a 1990s point-and-click adventure game set in a shabby English council office in the 1970s. Seen perfectly flat from the front, no perspective. Flat colour clusters, one-pixel dark contours, restrained dithering, visible wear. Completely blank: no letters, no numbers, no symbols.",
+   "w": 96,
+   "h": 32,
+   "seed": 1001,
+   "palette": true,
+   "no_background": true
+  },
+  {
+   "id": "chrome/brassplate_0",
+   "endpoint": "generate-ui-v2",
+   "prompt": "A small rectangular brass door plate, polished but tarnished at the edges, a slotted screw at each end, soft highlights. Hand-pixelled interface art for a 1990s point-and-click adventure game set in a shabby English council office in the 1970s. Seen perfectly flat from the front, no perspective. Flat colour clusters, one-pixel dark contours, restrained dithering, visible wear. Completely blank: no letters, no numbers, no symbols.",
+   "w": 96,
+   "h": 32,
+   "seed": 1000,
+   "palette": true,
+   "no_background": true
+  },
+  {
+   "id": "chrome/brassplate_1",
+   "endpoint": "generate-ui-v2",
+   "prompt": "A small rectangular brass door plate, polished but tarnished at the edges, a slotted screw at each end, soft highlights. Hand-pixelled interface art for a 1990s point-and-click adventure game set in a shabby English council office in the 1970s. Seen perfectly flat from the front, no perspective. Flat colour clusters, one-pixel dark contours, restrained dithering, visible wear. Completely blank: no letters, no numbers, no symbols.",
+   "w": 96,
+   "h": 32,
+   "seed": 1001,
+   "palette": true,
+   "no_background": true
+  },
+  {
+   "id": "chrome/drawer_0",
+   "endpoint": "generate-ui-v2",
+   "prompt": "The front of one wooden card-index filing drawer: mid-brown oak veneer with visible grain, a slightly darker bevelled edge all round, worn varnish, small dents. No handle, no label. Hand-pixelled interface art for a 1990s point-and-click adventure game set in a shabby English council office in the 1970s. Seen perfectly flat from the front, no perspective. Flat colour clusters, one-pixel dark contours, restrained dithering, visible wear. Completely blank: no letters, no numbers, no symbols.",
+   "w": 128,
+   "h": 64,
+   "seed": 1000,
+   "palette": true,
+   "no_background": true
+  },
+  {
+   "id": "chrome/drawer_1",
+   "endpoint": "generate-ui-v2",
+   "prompt": "The front of one wooden card-index filing drawer: mid-brown oak veneer with visible grain, a slightly darker bevelled edge all round, worn varnish, small dents. No handle, no label. Hand-pixelled interface art for a 1990s point-and-click adventure game set in a shabby English council office in the 1970s. Seen perfectly flat from the front, no perspective. Flat colour clusters, one-pixel dark contours, restrained dithering, visible wear. Completely blank: no letters, no numbers, no symbols.",
+   "w": 128,
+   "h": 64,
+   "seed": 1001,
+   "palette": true,
+   "no_background": true
+  },
+  {
+   "id": "chrome/holder_0",
+   "endpoint": "generate-ui-v2",
+   "prompt": "A brass label holder from a filing drawer: a thin brass frame with a small rivet at each end holding a blank, slightly yellowed cream card. Hand-pixelled interface art for a 1990s point-and-click adventure game set in a shabby English council office in the 1970s. Seen perfectly flat from the front, no perspective. Flat colour clusters, one-pixel dark contours, restrained dithering, visible wear. Completely blank: no letters, no numbers, no symbols.",
+   "w": 96,
+   "h": 32,
+   "seed": 1000,
+   "palette": true,
+   "no_background": true
+  },
+  {
+   "id": "chrome/holder_1",
+   "endpoint": "generate-ui-v2",
+   "prompt": "A brass label holder from a filing drawer: a thin brass frame with a small rivet at each end holding a blank, slightly yellowed cream card. Hand-pixelled interface art for a 1990s point-and-click adventure game set in a shabby English council office in the 1970s. Seen perfectly flat from the front, no perspective. Flat colour clusters, one-pixel dark contours, restrained dithering, visible wear. Completely blank: no letters, no numbers, no symbols.",
+   "w": 96,
+   "h": 32,
+   "seed": 1001,
+   "palette": true,
+   "no_background": true
+  },
+  {
+   "id": "chrome/pull_0",
+   "endpoint": "generate-ui-v2",
+   "prompt": "A brass cup pull handle from a filing-cabinet drawer, half-round shell shape, two tiny screws, worn where fingers touch. Hand-pixelled interface art for a 1990s point-and-click adventure game set in a shabby English council office in the 1970s. Seen perfectly flat from the front, no perspective. Flat colour clusters, one-pixel dark contours, restrained dithering, visible wear. Completely blank: no letters, no numbers, no symbols.",
+   "w": 48,
+   "h": 24,
+   "seed": 1000,
+   "palette": true,
+   "no_background": true
+  },
+  {
+   "id": "chrome/pull_1",
+   "endpoint": "generate-ui-v2",
+   "prompt": "A brass cup pull handle from a filing-cabinet drawer, half-round shell shape, two tiny screws, worn where fingers touch. Hand-pixelled interface art for a 1990s point-and-click adventure game set in a shabby English council office in the 1970s. Seen perfectly flat from the front, no perspective. Flat colour clusters, one-pixel dark contours, restrained dithering, visible wear. Completely blank: no letters, no numbers, no symbols.",
+   "w": 48,
+   "h": 24,
+   "seed": 1001,
+   "palette": true,
+   "no_background": true
+  },
+  {
+   "id": "chrome/key_0",
+   "endpoint": "generate-ui-v2",
+   "prompt": "One large chunky push key from a 1970s reel-to-reel tape recorder: cream-yellow bakelite, slightly yellowed and worn, a bright highlight along the top edge, a darker lower lip and a deep shadow recess beneath, softly rounded corners. Hand-pixelled interface art for a 1990s point-and-click adventure game set in a shabby English council office in the 1970s. Seen perfectly flat from the front, no perspective. Flat colour clusters, one-pixel dark contours, restrained dithering, visible wear. Completely blank: no letters, no numbers, no symbols.",
+   "w": 128,
+   "h": 64,
+   "seed": 1000,
+   "palette": true,
+   "no_background": true
+  },
+  {
+   "id": "chrome/key_1",
+   "endpoint": "generate-ui-v2",
+   "prompt": "One large chunky push key from a 1970s reel-to-reel tape recorder: cream-yellow bakelite, slightly yellowed and worn, a bright highlight along the top edge, a darker lower lip and a deep shadow recess beneath, softly rounded corners. Hand-pixelled interface art for a 1990s point-and-click adventure game set in a shabby English council office in the 1970s. Seen perfectly flat from the front, no perspective. Flat colour clusters, one-pixel dark contours, restrained dithering, visible wear. Completely blank: no letters, no numbers, no symbols.",
+   "w": 128,
+   "h": 64,
+   "seed": 1001,
+   "palette": true,
+   "no_background": true
+  },
+  {
+   "id": "chrome/deck_0",
+   "endpoint": "generate-ui-v2",
+   "prompt": "The front control panel of a 1970s reel-to-reel tape recorder as a long horizontal strip: dark brushed-aluminium fascia with a wood-veneer end cheek at the far left and far right, a small chrome screw near each end, fine horizontal brushing lines. Hand-pixelled interface art for a 1990s point-and-click adventure game set in a shabby English council office in the 1970s. Seen perfectly flat from the front, no perspective. Flat colour clusters, one-pixel dark contours, restrained dithering, visible wear. Completely blank: no letters, no numbers, no symbols.",
+   "w": 256,
+   "h": 48,
+   "seed": 1000,
+   "palette": true,
+   "no_background": true
+  },
+  {
+   "id": "chrome/deck_1",
+   "endpoint": "generate-ui-v2",
+   "prompt": "The front control panel of a 1970s reel-to-reel tape recorder as a long horizontal strip: dark brushed-aluminium fascia with a wood-veneer end cheek at the far left and far right, a small chrome screw near each end, fine horizontal brushing lines. Hand-pixelled interface art for a 1990s point-and-click adventure game set in a shabby English council office in the 1970s. Seen perfectly flat from the front, no perspective. Flat colour clusters, one-pixel dark contours, restrained dithering, visible wear. Completely blank: no letters, no numbers, no symbols.",
+   "w": 256,
+   "h": 48,
+   "seed": 1001,
+   "palette": true,
+   "no_background": true
+  },
+  {
+   "id": "chrome/enamel_0",
+   "endpoint": "generate-ui-v2",
+   "prompt": "A long narrow red enamel warning sign strip, brick-red glossy enamel on steel, a rivet hole at each end, chipped edges showing rust and dark metal. Hand-pixelled interface art for a 1990s point-and-click adventure game set in a shabby English council office in the 1970s. Seen perfectly flat from the front, no perspective. Flat colour clusters, one-pixel dark contours, restrained dithering, visible wear. Completely blank: no letters, no numbers, no symbols.",
+   "w": 256,
+   "h": 24,
+   "seed": 1000,
+   "palette": true,
+   "no_background": true
+  },
+  {
+   "id": "chrome/enamel_1",
+   "endpoint": "generate-ui-v2",
+   "prompt": "A long narrow red enamel warning sign strip, brick-red glossy enamel on steel, a rivet hole at each end, chipped edges showing rust and dark metal. Hand-pixelled interface art for a 1990s point-and-click adventure game set in a shabby English council office in the 1970s. Seen perfectly flat from the front, no perspective. Flat colour clusters, one-pixel dark contours, restrained dithering, visible wear. Completely blank: no letters, no numbers, no symbols.",
+   "w": 256,
+   "h": 24,
+   "seed": 1001,
+   "palette": true,
+   "no_background": true
+  },
+  {
+   "id": "chrome/ticket_0",
+   "endpoint": "generate-ui-v2",
+   "prompt": "A blank manila luggage-label ticket lying flat: buff card with a reinforced punched hole at the left end, a thin red ruled border, soft creases and a faint tea stain. Hand-pixelled interface art for a 1990s point-and-click adventure game set in a shabby English council office in the 1970s. Seen perfectly flat from the front, no perspective. Flat colour clusters, one-pixel dark contours, restrained dithering, visible wear. Completely blank: no letters, no numbers, no symbols.",
+   "w": 128,
+   "h": 64,
+   "seed": 1000,
+   "palette": true,
+   "no_background": true
+  },
+  {
+   "id": "chrome/ticket_1",
+   "endpoint": "generate-ui-v2",
+   "prompt": "A blank manila luggage-label ticket lying flat: buff card with a reinforced punched hole at the left end, a thin red ruled border, soft creases and a faint tea stain. Hand-pixelled interface art for a 1990s point-and-click adventure game set in a shabby English council office in the 1970s. Seen perfectly flat from the front, no perspective. Flat colour clusters, one-pixel dark contours, restrained dithering, visible wear. Completely blank: no letters, no numbers, no symbols.",
+   "w": 128,
+   "h": 64,
+   "seed": 1001,
+   "palette": true,
+   "no_background": true
+  },
+  {
+   "id": "tex/wallpaper_0",
+   "prompt": "A flat square swatch of old embossed anaglypta wallpaper painted in dark petrol-green gloss paint, a small repeating raised geometric pattern, grimy, with subtle scuffs. Even lighting, fills the whole picture edge to edge, seamless repeating texture. Pixel art, flat colour clusters, restrained ordered dithering, no text.",
+   "w": 128,
+   "h": 128,
+   "seed": 1100,
+   "palette": true
+  },
+  {
+   "id": "tex/wallpaper_1",
+   "prompt": "A flat square swatch of old embossed anaglypta wallpaper painted in dark petrol-green gloss paint, a small repeating raised geometric pattern, grimy, with subtle scuffs. Even lighting, fills the whole picture edge to edge, seamless repeating texture. Pixel art, flat colour clusters, restrained ordered dithering, no text.",
+   "w": 128,
+   "h": 128,
+   "seed": 1101,
+   "palette": true
+  },
+  {
+   "id": "tex/hessian_0",
+   "prompt": "A flat square swatch of dark brown hessian wall covering, coarse woven fabric texture, faded and dusty with faint water marks. Even lighting, fills the whole picture edge to edge, seamless repeating texture. Pixel art, flat colour clusters, restrained ordered dithering, no text.",
+   "w": 128,
+   "h": 128,
+   "seed": 1100,
+   "palette": true
+  },
+  {
+   "id": "tex/hessian_1",
+   "prompt": "A flat square swatch of dark brown hessian wall covering, coarse woven fabric texture, faded and dusty with faint water marks. Even lighting, fills the whole picture edge to edge, seamless repeating texture. Pixel art, flat colour clusters, restrained ordered dithering, no text.",
+   "w": 128,
+   "h": 128,
+   "seed": 1101,
+   "palette": true
+  },
+  {
+   "id": "tex/panelling_0",
+   "prompt": "A flat square swatch of dark stained vertical tongue-and-groove wood panelling, narrow boards, worn varnish, a few scuffs. Even lighting, fills the whole picture edge to edge, seamless repeating texture. Pixel art, flat colour clusters, restrained ordered dithering, no text.",
+   "w": 128,
+   "h": 128,
+   "seed": 1100,
+   "palette": true
+  },
+  {
+   "id": "tex/panelling_1",
+   "prompt": "A flat square swatch of dark stained vertical tongue-and-groove wood panelling, narrow boards, worn varnish, a few scuffs. Even lighting, fills the whole picture edge to edge, seamless repeating texture. Pixel art, flat colour clusters, restrained ordered dithering, no text.",
+   "w": 128,
+   "h": 128,
+   "seed": 1101,
+   "palette": true
+  },
+  {
+   "id": "tex/ledger_0",
+   "prompt": "A flat square swatch of an aged cream index card: slightly yellowed paper with faint foxing spots, soft uneven tone, a few pale fibres. Very low contrast. Even lighting, fills the whole picture edge to edge, seamless repeating texture. Pixel art, flat colour clusters, restrained ordered dithering, no text.",
+   "w": 128,
+   "h": 128,
+   "seed": 1100,
+   "palette": true
+  },
+  {
+   "id": "tex/ledger_1",
+   "prompt": "A flat square swatch of an aged cream index card: slightly yellowed paper with faint foxing spots, soft uneven tone, a few pale fibres. Very low contrast. Even lighting, fills the whole picture edge to edge, seamless repeating texture. Pixel art, flat colour clusters, restrained ordered dithering, no text.",
+   "w": 128,
+   "h": 128,
+   "seed": 1101,
+   "palette": true
+  }
+ ]
+}

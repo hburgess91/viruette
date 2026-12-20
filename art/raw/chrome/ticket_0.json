@@ -1,0 +1,12 @@
+{
+ "id": "chrome/ticket_0",
+ "endpoint": "generate-ui-v2",
+ "prompt": "A blank manila luggage-label ticket lying flat: buff card with a reinforced punched hole at the left end, a thin red ruled border, soft creases and a faint tea stain. Hand-pixelled interface art for a 1990s point-and-click adventure game set in a shabby English council office in the 1970s. Seen perfectly flat from the front, no perspective. Flat colour clusters, one-pixel dark contours, restrained dithering, visible wear. Completely blank: no letters, no numbers, no symbols.",
+ "w": 128,
+ "h": 64,
+ "seed": 1000,
+ "palette": true,
+ "no_background": true,
+ "images": 8,
+ "seconds": 142
+}

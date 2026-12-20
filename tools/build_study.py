@@ -2,8 +2,8 @@
 """Assemble the Reception scene study from raw PixelLab output.
 
 Everything is locked to art/palette.json. Layers written to studies/reception/assets/:
-  <scene>.png            the plate: clerk at rest, clock face blank (hands are drawn live), reels at rest
-  <scene>_clerk.png      horizontal strip: rest / rising / looking
+  <scene>.png            the plate: the mannequin bust at rest, clock face blank (hands are drawn live), reels at rest
+  <scene>_clerk.png      horizontal strip: the bust at rest / turning / facing the visitor
   <scene>_reels.png      horizontal strip, 4 frames
   <scene>_rain.png       horizontal strip, 6 frames, transparent except the streaks
 plus layers.json with every box in art pixels, which the page reads.
@@ -94,7 +94,7 @@ def scene(name, plate_file, glance, glance_origin, head_box, reel, reel_origin, 
         for y in range(y0, y1):
             for x in range(x0, x1):
                 if was is None or plate.getpixel((x, y)) == was: plate.putpixel((x, y), now)
-    # clerk: rest frame is the plate itself; later frames only replace the head box
+    # the bust (layer still named clerk): rest frame is the plate itself; later frames replace its box
     gx, gy = glance_origin; hx0, hy0, hx1, hy1 = head_box
     frames = [lock(raw(f"{glance}.{i}.png" if i else f"{glance}.png")) for i in use]
     clerk = [plate.crop(head_box)]
@@ -121,12 +121,12 @@ def scene(name, plate_file, glance, glance_origin, head_box, reel, reel_origin, 
 
 
 L = {
-    "desk": scene("desk", "stairs_desk_2.png", "glance_desk", (0, 76), (20, 86, 58, 124), "reel_desk", (0, 136),
+    "desk": scene("desk", "../bust/desk_2.png", "../bust/turn_desk_0", (2, 84), (10, 86, 58, 144), "reel_desk", (0, 136),
                   [(21, 157, 10), (38, 156, 9)], (9, 144, 49, 170), (251.5, 76.5, 6.6, 4, 6),
-                  (390, 58, 480, 164), [(393, 84, 421, 152), (424, 68, 464, 160), (466, 58, 480, 162)], use=[0, 2, 4],
+                  (390, 58, 480, 164), [(393, 84, 421, 152), (424, 68, 464, 160), (466, 58, 480, 162)], use=[0, 2, 3],
                   # the streetlamp outside read as a pair of eyes: one sodium bar instead
                   touch=[((430, 86, 450, 94), (251, 247, 236), (241, 201, 103)), ((442, 89, 443, 91), None, (241, 201, 103)), ((435, 89, 436, 90), None, (241, 201, 103))]),
-    "hatch": scene("hatch", "clerk_hatch_0.png", "glance_hatch", (52, 90), (72, 104, 108, 150), "reel_hatch", (140, 136),
+    "hatch": scene("hatch", "../bust/hatch_1.png", "../bust/turn_hatch_1", (60, 112), (62, 112, 122, 172), "reel_hatch", (140, 136),
                    [(157, 158, 11), (178, 157, 11)], (144, 145, 192, 171), (54.5, 35.5, 11.6, 7, 11),
                    (200, 4, 216, 286), [(202, 4, 216, 286)], use=[0, 1, 2]),
 }

@@ -1,0 +1,12 @@
+{
+ "id": "chrome/enamel_0",
+ "endpoint": "generate-ui-v2",
+ "prompt": "A long narrow red enamel warning sign strip, brick-red glossy enamel on steel, a rivet hole at each end, chipped edges showing rust and dark metal. Hand-pixelled interface art for a 1990s point-and-click adventure game set in a shabby English council office in the 1970s. Seen perfectly flat from the front, no perspective. Flat colour clusters, one-pixel dark contours, restrained dithering, visible wear. Completely blank: no letters, no numbers, no symbols.",
+ "w": 256,
+ "h": 24,
+ "seed": 1000,
+ "palette": true,
+ "no_background": true,
+ "images": 2,
+ "seconds": 99
+}

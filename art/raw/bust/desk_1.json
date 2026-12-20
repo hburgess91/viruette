@@ -1,0 +1,15 @@
+{
+ "id": "bust/desk_1",
+ "endpoint": "inpaint-v3",
+ "prompt": "A white matte jewellery display bust standing where a shopkeeper would stand: a smooth plaster mannequin form of head, long slender neck and armless shoulders. The head is sliced off flat just above the nose, so there are NO eyes, no forehead and no hair, only the nose, closed lips and chin, turned in profile to face left. One ear, with a long thin dark spike earring hanging from it. A fine silver chain necklace with a tiny silver skull pendant resting on the chest. Off-white plaster lit warm amber on one side by the desk lamp, with cool blue-green shadow on the other. It stands behind the counter, in front of the dim back office with dark filing cabinets; its base is hidden behind the tape recorder. No person, no clothes, no face with eyes. Same flat pixel-art colour clusters and one-pixel dark contours as the rest of the picture, no text.",
+ "seed": 901,
+ "inpaint": {
+  "image": "art/raw/study/stairs_desk_2.png",
+  "mask": "art/work/mask_bust_desk.png"
+ },
+ "extra": {
+  "crop_to_mask": true
+ },
+ "images": 2,
+ "seconds": 50
+}

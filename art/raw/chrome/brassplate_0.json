@@ -1,0 +1,12 @@
+{
+ "id": "chrome/brassplate_0",
+ "endpoint": "generate-ui-v2",
+ "prompt": "A small rectangular brass door plate, polished but tarnished at the edges, a slotted screw at each end, soft highlights. Hand-pixelled interface art for a 1990s point-and-click adventure game set in a shabby English council office in the 1970s. Seen perfectly flat from the front, no perspective. Flat colour clusters, one-pixel dark contours, restrained dithering, visible wear. Completely blank: no letters, no numbers, no symbols.",
+ "w": 96,
+ "h": 32,
+ "seed": 1000,
+ "palette": true,
+ "no_background": true,
+ "images": 8,
+ "seconds": 87
+}

@@ -13,8 +13,8 @@
 	const point = (text: string) => ({ onpointerenter: (e: PointerEvent) => { if (e.pointerType === 'mouse') setSay(text); }, onpointerleave: () => setSay(REST), onfocus: () => setSay(text), onblur: () => setSay(REST) });
 	function bell() {
 		setSay('Ding.', 2600); if (busy) return; busy = true;
-		for (const [f, at] of ui.still ? [[0, 0]] : [[1, 0], [2, 130], [1, 1700], [0, 1830]]) setTimeout(() => (clerk = f), at);
-		setTimeout(() => (busy = false), 1900);
+		for (const [f, at] of ui.still ? [[0, 0]] : [[1, 0], [2, 200], [1, 2000], [0, 2200]]) setTimeout(() => (clerk = f), at);
+		setTimeout(() => (busy = false), 2300);
 	}
 	function play() { if (!featured) return; if (player.is(featured.uid)) player.toggle(); else player.playNow(featured); }
 
@@ -65,29 +65,29 @@
 </script>
 
 <div class={["scene", "scene-hatch", { playing: on }]} bind:this={hatch} data-w="216" data-h="288" data-band="180" data-fx="118" data-fy="109">
-	<div class="inner" role="img" aria-label="A council enquiry hatch at night. A clerk in a mustard cardigan writes in a ledger behind the glass. On the counter: a green lamp, a brass bell, a stack of folders and a reel-to-reel tape machine. Rain runs down the window at the right.">
-		<i class="layer clerk" data-f={clerk} style="--x:72;--y:104;--w:36;--h:46;--n:3"></i>
+	<div class="inner" role="img" aria-label="A council enquiry hatch at night. Behind the glass, where a clerk would sit, stands a white jewellery display bust with a spike earring and a skull pendant. On the counter: a green lamp, a brass bell, a stack of folders and a reel-to-reel tape machine. Rain runs down the window at the right.">
+		<i class="layer clerk" data-f={clerk} style="--x:62;--y:112;--w:60;--h:60;--n:3"></i>
 		<i class="layer reels" style="--x:144;--y:145;--w:48;--h:26;--n:4"></i>
 		<i class="layer rain" style="--x:200;--y:4;--w:16;--h:282;--n:6"></i>
 		<canvas class="clock px" bind:this={clockA} width="32" height="32" style="--x:38.5;--y:19.5;--w:32;--h:32" data-hour="7" data-minute="11" data-second="12" aria-hidden="true"></canvas>
 		<span class="sign px" style="--x:88;--y:30;--w:86;--h:24" aria-hidden="true">Enquiries</span>
-		{#if featured}<button type="button" class="spot px" style="--x:144;--y:140;--w:50;--h:54" onclick={play} {...point('Use tape machine')}><span class="tag tag-key">{on ? 'Pause' : 'Play'}</span></button>{/if}
-		<a class="spot px" href="/music" style="--x:104;--y:166;--w:40;--h:28" {...point('Open file')}><span class="tag">Records</span></a>
-		<button type="button" class="spot px" style="--x:44;--y:170;--w:24;--h:24" onclick={bell} {...point('Ring bell')}><span class="tag">Bell</span></button>
+		{#if featured}<button type="button" class="spot px" style="--x:144;--y:140;--w:50;--h:54" onclick={play} {...point('Use tape machine')}><span class="tag tag-key fit fit-holder">{on ? 'Pause' : 'Play'}</span></button>{/if}
+		<a class="spot px" href="/music" style="--x:104;--y:166;--w:40;--h:28" {...point('Open file')}><span class="tag fit fit-plate">Records</span></a>
+		<button type="button" class="spot px" style="--x:44;--y:170;--w:24;--h:24" onclick={bell} {...point('Ring bell')}><span class="tag fit fit-plate">Bell</span></button>
 	</div>
 </div>
 <div class={["scene", "scene-desk", { playing: on }]} bind:this={hall} data-w="480" data-h="270" data-band="150" data-fx="240" data-fy="132">
-	<div class="inner" role="img" aria-label="A council reception hall at night. At the left, a long counter with a tape machine, folders, a bell and a green lamp; a clerk stands behind the glass. In the middle, a cork noticeboard, a wall clock, a lift and an open door to the basement stairs. At the right, rain on a wired-glass window above a radiator, a photocopier and a rubber plant.">
-		<i class="layer clerk" data-f={clerk} style="--x:20;--y:86;--w:38;--h:38;--n:3"></i>
+	<div class="inner" role="img" aria-label="A council reception hall at night. At the left, a long counter with a tape machine, folders, a bell and a green lamp; a white jewellery display bust stands behind it in place of a clerk. In the middle, a cork noticeboard, a wall clock, a lift and an open door to the basement stairs. At the right, rain on a wired-glass window above a radiator, a photocopier and a rubber plant.">
+		<i class="layer clerk" data-f={clerk} style="--x:10;--y:86;--w:48;--h:58;--n:3"></i>
 		<i class="layer reels" style="--x:9;--y:144;--w:40;--h:26;--n:4"></i>
 		<i class="layer rain" style="--x:390;--y:58;--w:90;--h:106;--n:6"></i>
 		<canvas class="clock px" bind:this={clockB} width="20" height="20" style="--x:241.5;--y:66.5;--w:20;--h:20" data-hour="4" data-minute="6" aria-hidden="true"></canvas>
-		{#if featured}<button type="button" class="spot px" style="--x:4;--y:140;--w:48;--h:58" onclick={play} {...point('Use tape machine')}><span class="tag tag-key tag-mid">{on ? 'Pause' : 'Play'}</span></button>{/if}
-		<button type="button" class="spot px" style="--x:106;--y:146;--w:26;--h:26" onclick={bell} {...point('Ring bell')}><span class="tag tag-low">Bell</span></button>
-		<a class="spot px" href="/epk" style="--x:62;--y:86;--w:78;--h:58" {...point('Ask at hatch')}><span class="tag">Press / booking</span></a>
-		<a class="spot px" href="/shows" style="--x:156;--y:97;--w:64;--h:50" {...point('Read noticeboard')}><span class="tag">Shows</span></a>
-		<a class="spot px" href="/directory" style="--x:226;--y:94;--w:54;--h:108" {...point('Call lift')}><span class="tag">Directory</span></a>
-		<a class="spot px" href="/demos" style="--x:294;--y:86;--w:60;--h:114" {...point('Take stairs down')}><span class="tag">Basement</span></a>
+		{#if featured}<button type="button" class="spot px" style="--x:4;--y:140;--w:48;--h:58" onclick={play} {...point('Use tape machine')}><span class="tag tag-key tag-mid fit fit-holder">{on ? 'Pause' : 'Play'}</span></button>{/if}
+		<button type="button" class="spot px" style="--x:106;--y:146;--w:26;--h:26" onclick={bell} {...point('Ring bell')}><span class="tag tag-low fit fit-plate">Bell</span></button>
+		<a class="spot px" href="/epk" style="--x:62;--y:86;--w:78;--h:58" {...point('Ask at hatch')}><span class="tag fit fit-plate">Press / booking</span></a>
+		<a class="spot px" href="/shows" style="--x:156;--y:97;--w:64;--h:50" {...point('Read noticeboard')}><span class="tag fit fit-plate">Shows</span></a>
+		<a class="spot px" href="/directory" style="--x:226;--y:94;--w:54;--h:108" {...point('Call lift')}><span class="tag fit fit-plate">Directory</span></a>
+		<a class="spot px" href="/demos" style="--x:294;--y:86;--w:60;--h:114" {...point('Take stairs down')}><span class="tag fit fit-plate">Basement</span></a>
 	</div>
 </div>
-<p class="sentence" role="status" aria-live="polite">{say}</p>
+<p class="sentence fit fit-plate" role="status" aria-live="polite">{say}</p>

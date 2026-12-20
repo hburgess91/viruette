@@ -1,5 +1,5 @@
 import { error } from '@sveltejs/kit';
-import { all, creditGroup, cuePairsOf, get, href, linksOf, lyricsOf, nextSteps, notesOf, objectsAbout, photo, playable, releasesOf, worksOf } from '#lib/server/archive.ts';
+import { all, coverOf, creditGroup, cuePairsOf, get, href, linksOf, lyricsOf, nextSteps, notesOf, objectsAbout, photo, playable, releasesOf, worksOf } from '#lib/server/archive.ts';
 import { sentence, when } from '#lib/format.ts';
 
 export const entries = () => all('recordings').map((r) => ({ uid: r.uid as string }));
@@ -11,7 +11,7 @@ export const load = ({ params }) => {
 		uid: r.uid as string, title: r.displayTitle as string, fixture: !!r.fixture, issued: !!r.issued,
 		facts: [sentence(r.stage), r.form ? sentence(r.form) : null, r.recorded?.value ? when(r.recorded) : null, (() => { const s = get(r.session?.uid); return s?.placePublic ? `Recorded at ${s.placePublic}` : (s?.title ?? null); })(), r.displayFilename ?? null].filter(Boolean) as string[],
 		story: r.storyPublic ?? null, quality: r.qualityNote ?? null, outcome: r.outcome && r.outcome !== 'unknown' ? sentence(r.outcome) : null,
-		play: playable(r), elsewhere: releasesOf(r.uid).flatMap((x) => linksOf(x.release.uid)).filter((l) => l.linkStatus !== 'dead').map((l) => ({ text: l.linkText as string, url: l.canonicalUrl as string })), downloadOk: !!r.downloadOk,
+		art: coverOf(r.uid), play: playable(r), elsewhere: releasesOf(r.uid).flatMap((x) => linksOf(x.release.uid)).filter((l) => l.linkStatus !== 'dead').map((l) => ({ text: l.linkText as string, url: l.canonicalUrl as string })), downloadOk: !!r.downloadOk,
 		peaks: peaks.length ? Array.from({ length: Math.min(bars, peaks.length) }, (_, i) => Math.max(...peaks.slice(i * step, (i + 1) * step))) : [],
 		songs: worksOf(r.uid).map((w) => ({ title: w.title, href: href(w) })),
 		// the words sung on this recording if a version is tied to it, otherwise the song's first approved version

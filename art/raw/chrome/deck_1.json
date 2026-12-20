@@ -1,0 +1,12 @@
+{
+ "id": "chrome/deck_1",
+ "endpoint": "generate-ui-v2",
+ "prompt": "The front control panel of a 1970s reel-to-reel tape recorder as a long horizontal strip: dark brushed-aluminium fascia with a wood-veneer end cheek at the far left and far right, a small chrome screw near each end, fine horizontal brushing lines. Hand-pixelled interface art for a 1990s point-and-click adventure game set in a shabby English council office in the 1970s. Seen perfectly flat from the front, no perspective. Flat colour clusters, one-pixel dark contours, restrained dithering, visible wear. Completely blank: no letters, no numbers, no symbols.",
+ "w": 256,
+ "h": 48,
+ "seed": 1001,
+ "palette": true,
+ "no_background": true,
+ "images": 2,
+ "seconds": 68
+}

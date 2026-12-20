@@ -113,8 +113,10 @@ describe('the publication boundary', () => {
   it('copies out only approved files, under names that say nothing', () => {
     const files = everyFile(path.join(out, 'media')).map((f) => path.relative(out, f))
     expect(files.filter((f) => f.startsWith('media/audio/'))).toHaveLength(3)
-    expect(files.filter((f) => f.startsWith('media/img/'))).toHaveLength(4)
-    for (const f of files) expect(f).toMatch(/^media\/(audio|img)\/[0-9a-f]{20}\.(mp3|jpg)$/)
+    const pictures = files.filter((f) => f.startsWith('media/img/'))
+    expect(pictures.filter((f) => !f.includes('-'))).toHaveLength(4)
+    expect(pictures.filter((f) => f.endsWith('-480.jpg'))).toHaveLength(4)   // one small copy of each, for cards
+    for (const f of files) expect(f).toMatch(/^media\/(audio|img)\/[0-9a-f]{20}(-480)?\.(mp3|jpg)$/)
     const mp3 = fs.readFileSync(path.join(out, files.find((f) => f.endsWith('.mp3'))!))
     expect(mp3.subarray(0, 3).toString('latin1')).not.toBe('ID3') // no tags travel with the audio
   })

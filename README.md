@@ -9,8 +9,13 @@ hosting project before anything is released. Nothing outside this folder has bee
 
 ## Where things stand
 
-Milestone A: audit, visual direction and one responsive scene study, for review. Nothing here is released and nothing is
-deployed. See `docs/milestone-a.md`.
+Milestone B: a private editor, a publication boundary and one complete public journey, built on development fixtures.
+Nothing here is released and nothing is deployed. See `docs/milestone-b.md` (and `docs/milestone-a.md` for the audit,
+palette and first scene study).
+
+    archive/    private editor and record store. Its data folder is ignored by git.
+    snapshot/   the publisher's output, the only thing the public site reads (ignored by git)
+    site/       the public site
 
 ## Look at the study
 
@@ -32,6 +37,8 @@ Screenshots of every review state:
     art/final/type/         the three bitmap typefaces
     tools/pixellab.py       runs a manifest
     tools/build_study.py    turns raw plates into palette-locked layers for the page
+    tools/build_chrome.py   cuts the page fittings (signboard, plates, keys, drawers, wallpaper)
+    tools/build_textures.py aged index card and rubber stamp
     tools/study_shots.cjs   review screenshots
     studies/reception/      the scene study
     docs/                   milestone notes, review screenshots, change log

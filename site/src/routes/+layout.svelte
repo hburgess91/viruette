@@ -23,16 +23,16 @@
 </script>
 
 <a class="skip" href="#main">Skip to the page</a>
-{#if data.meta.fixtures}<p class="study-note">Development fixture preview{data.meta.asIfApproved ? ' / as if approved' : ''}</p>{/if}
+{#if data.meta.fixtures}<p class="study-note fit fit-notice">Development fixture preview{data.meta.asIfApproved ? ' / as if approved' : ''}</p>{/if}
 
-<header class="bar">
+<header class="bar fit fit-sign">
 	<a class="brand" href="/" aria-label="Viruette, Boston indie rock. Front desk."><span class="brand-name">Viruette</span><span class="brand-tag">Boston indie rock</span></a>
 	<nav class="nav" aria-label="Main">
-		<a class="nav-wide" href="/music">Music</a>
-		<a class="nav-shows" href="/shows">Shows</a>
-		<a class="nav-wide" href="/demos">Demos</a>
-		<a class="nav-wide" href="/epk">Press / booking</a>
-		<button type="button" aria-haspopup="dialog" onclick={() => menu.showModal()}>Menu</button>
+		<a class="nav-wide fit fit-plate" href="/music">Music</a>
+		<a class="nav-shows fit fit-plate" href="/shows">Shows</a>
+		<a class="nav-wide fit fit-plate" href="/demos">Demos</a>
+		<a class="nav-wide fit fit-plate" href="/epk">Press / booking</a>
+		<button type="button" class="fit fit-holder" aria-haspopup="dialog" onclick={() => menu.showModal()}>Menu</button>
 	</nav>
 </header>
 
@@ -46,7 +46,7 @@
 
 <Dock />
 <dialog class="menu" bind:this={menu} aria-labelledby="menu-h" onclick={(e) => { if (e.target === menu || (e.target as HTMLElement).closest('a')) menu.close(); }}>
-	<div class="menu-head"><h2 id="menu-h">Directory</h2><button type="button" onclick={() => menu.close()}>Close</button></div>
+	<div class="menu-head"><h2 id="menu-h">Directory</h2><button type="button" class="fit fit-holder" onclick={() => menu.close()}>Close</button></div>
 	<ul class="board">
 		<li><a href="/"><b>Front desk</b><span>Reception</span></a></li>
 		{#each data.rooms as r}<li><a href={r.href}><b>{r.name}</b><span>{r.room}</span></a></li>{/each}

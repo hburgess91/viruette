@@ -71,7 +71,7 @@
 			{/each}
 
 			{#each data.words as v}
-				<div class="paper" lang={v.lang} id="words"><span class="ref">Words{data.words.length > 1 ? ` / ${v.title}` : ''}</span><p class="lyrics">{v.body}</p>{#if v.more}<p><a href={v.more}>Other versions</a></p>{/if}</div>
+				<div class="paper sheet" lang={v.lang} id="words"><span class="ref">Words{data.words.length > 1 ? ` / ${v.title}` : ''}</span><p class="lyrics">{v.body}</p>{#if v.more}<p><a href={v.more}>Other versions</a></p>{/if}</div>
 			{/each}
 			{#each data.notes as n}
 				<div class="paper">
@@ -84,6 +84,7 @@
 		</div>
 
 		<div style="display:grid;gap:calc(8 * var(--t))">
+			{#if data.art}<figure class="picture sleeve"><img src={data.art.url} width={data.art.width} height={data.art.height} alt={data.art.alt} />{#if data.art.credit}<figcaption><small>{data.art.credit}</small></figcaption>{/if}</figure>{/if}
 			{#if data.songs.length || data.releases.length}
 				<ul class="ledger">
 					{#each data.songs as s}<li><a class="line two" href={s.href}><span class="name">{s.title}</span><span class="aside">Song</span></a></li>{/each}

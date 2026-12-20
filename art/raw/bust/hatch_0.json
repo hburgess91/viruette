@@ -1,0 +1,15 @@
+{
+ "id": "bust/hatch_0",
+ "endpoint": "inpaint-v3",
+ "prompt": "A white matte jewellery display bust standing where a shopkeeper would stand: a smooth plaster mannequin form of head, long slender neck and armless shoulders. The head is sliced off flat just above the nose, so there are NO eyes, no forehead and no hair, only the nose, closed lips and chin, turned in profile to face left. One ear, with a long thin dark spike earring hanging from it. A fine silver chain necklace with a tiny silver skull pendant resting on the chest. Off-white plaster lit warm amber on one side by the desk lamp, with cool blue-green shadow on the other. It stands on the counter behind the open glass hatch, centred, in front of dim office shelving; the counter top in front of it is bare. No person, no clothes, no face with eyes. Same flat pixel-art colour clusters and one-pixel dark contours as the rest of the picture, no text.",
+ "seed": 920,
+ "inpaint": {
+  "image": "art/raw/study/clerk_hatch_0.png",
+  "mask": "art/work/mask_bust_hatch.png"
+ },
+ "extra": {
+  "crop_to_mask": true
+ },
+ "images": 2,
+ "seconds": 50
+}

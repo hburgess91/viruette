@@ -1,0 +1,68 @@
+{
+ "sign": {
+  "file": "sign.png",
+  "w": 248,
+  "h": 38,
+  "bytes": 2809
+ },
+ "notice": {
+  "file": "notice.png",
+  "w": 256,
+  "h": 38,
+  "bytes": 3096
+ },
+ "deck": {
+  "file": "deck.png",
+  "w": 253,
+  "h": 26,
+  "bytes": 1152
+ },
+ "plate": {
+  "file": "plate.png",
+  "w": 89,
+  "h": 28,
+  "bytes": 656
+ },
+ "holder": {
+  "file": "holder.png",
+  "w": 80,
+  "h": 30,
+  "bytes": 1196
+ },
+ "pull": {
+  "file": "pull.png",
+  "w": 36,
+  "h": 18,
+  "bytes": 852
+ },
+ "tag": {
+  "file": "tag.png",
+  "w": 116,
+  "h": 53,
+  "bytes": 2021
+ },
+ "key": {
+  "file": "key.png",
+  "w": 96,
+  "h": 42,
+  "bytes": 953
+ },
+ "key_down": {
+  "file": "key_down.png",
+  "w": 96,
+  "h": 42,
+  "bytes": 943
+ },
+ "drawer": {
+  "file": "drawer.png",
+  "w": 122,
+  "h": 58,
+  "bytes": 2458
+ },
+ "wallpaper": {
+  "file": "wallpaper.png",
+  "w": 256,
+  "h": 256,
+  "bytes": 15318
+ }
+}
