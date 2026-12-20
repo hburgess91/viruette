@@ -88,7 +88,7 @@
     } else audio.pause();
   }
 
-  // ---- the bell, the clerk and the photocopier ----
+  // ---- the bell and the clerk ----
   let busy = false;
   function bell() {
     setSay('Ding.', 2600);
@@ -96,10 +96,6 @@
     const frames = still ? [[0, 0]] : [[1, 0], [2, 130], [1, 1700], [0, 1830]];
     for (const [f, at] of frames) setTimeout(() => $$('.clerk').forEach((c) => { c.dataset.f = f; }), at);
     setTimeout(() => { busy = false; }, 1900);
-  }
-  async function copy() {
-    try { await navigator.clipboard.writeText(location.href.split('#')[0]); setSay('Link copied.', 2600); }
-    catch { setSay('Out of order.', 2600); }
   }
   let sayTimer = 0;
   function setSay(text, hold) {
@@ -110,7 +106,6 @@
     const el = e.target.closest('[data-act]'); if (!el) return;
     if (el.dataset.act === 'play') toggle();
     if (el.dataset.act === 'bell') bell();
-    if (el.dataset.act === 'copy') copy();
   });
   // pointing at an object says what it does; nothing depends on this
   $$('.spot').forEach((el) => {

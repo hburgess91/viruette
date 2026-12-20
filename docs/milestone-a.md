@@ -35,14 +35,8 @@ The page is a small adventure-game screen. Objects in the room are real links an
 visible, a sentence line names what the pointer is on, and everything in the room is also an ordinary control beneath
 it, so nobody has to play to get anywhere.
 
-**Name.** "The Viruette Institute" is retired as too close to an existing artist's project. The first screen does not
-need an institution name at all: the fascia reads VIRUETTE / BOSTON INDIE ROCK and the building is implied by its signs.
-Where a name is wanted (about page, stamps, letterheads), candidates in order of preference:
-
-1. Viruette Public Record Office
-2. Viruette and District Sound Archive
-3. Viruette Civic Centre
-4. Viruette Cultural Services
+**Name.** The building is the Viruette Municipal Archive. The fascia still reads VIRUETTE / BOSTON INDIE ROCK, so a
+first-time visitor sees a band before they see a joke; the archive name appears on the footer, stamps and letterheads.
 
 ## 3. Palette
 
@@ -107,7 +101,8 @@ the second hand, and the same happens by itself for anyone who has asked their d
 and nothing plays until asked.
 
 Everything on the page is either public and dated (two release titles with their dates and store links), a label, or a
-fixture. "Exhibit 01" is a proposal and is stamped as one. The sound is a synthetic test tone.
+fixture. The Play key names the newest release; which recording it plays will be the band's choice in the editor. The
+sound is a synthetic test tone.
 
 ## 6. Content model
 
@@ -162,10 +157,11 @@ Running costs when live are expected to be a domain registration and little else
 small media bucket fit inside free allowances. These are estimates to confirm against current prices before anything
 is bought.
 
-## 8. Questions for review
+## 8. Review outcome
 
-1. Is this the room, the clerk and the lettering?
-2. Which name, if any, for the institution?
-3. Is "Two accounts of Friday night" the right first exhibit?
-4. Photocopier as "Copy link": keep or drop?
-5. The stairs read as going up. Redraw as a way down for the Basement?
+- Room, clerk and lettering: go ahead.
+- Name: Viruette Municipal Archive.
+- "Two accounts of Friday night" dropped. No exhibit titles or framing lines are written for the band; exhibits carry
+  only words the band supplies.
+- Photocopier is scenery, not a control.
+- Stairs redrawn as a way down to the Basement.

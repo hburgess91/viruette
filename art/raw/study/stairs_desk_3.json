@@ -1,0 +1,15 @@
+{
+ "id": "study/stairs_desk_3",
+ "endpoint": "inpaint-v3",
+ "prompt": "An open doorway at the top of a narrow staircase that goes DOWN to a basement, seen from the hall. The stairs descend away from the viewer: only the top landing and the first two or three treads are visible before they drop out of sight below floor level, each lower step smaller and darker. Dark olive lino treads with worn brass nosing seen from above. A black handrail on the right wall slopes downward and away. Plain cream painted walls that fall into shadow lower down, a bare bulb over the landing, and a faint cold teal glow rising from the basement below. Same flat pixel-art colour clusters and one-pixel dark contours as the rest of the picture, no text, no people.",
+ "seed": 703,
+ "inpaint": {
+  "image": "art/raw/study/clerk_desk_0.png",
+  "mask": "art/work/mask_stairs_desk.png"
+ },
+ "extra": {
+  "crop_to_mask": true
+ },
+ "images": 2,
+ "seconds": 32
+}

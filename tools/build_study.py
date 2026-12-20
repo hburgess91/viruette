@@ -121,7 +121,7 @@ def scene(name, plate_file, glance, glance_origin, head_box, reel, reel_origin, 
 
 
 L = {
-    "desk": scene("desk", "clerk_desk_0.png", "glance_desk", (0, 76), (20, 86, 58, 124), "reel_desk", (0, 136),
+    "desk": scene("desk", "stairs_desk_2.png", "glance_desk", (0, 76), (20, 86, 58, 124), "reel_desk", (0, 136),
                   [(21, 157, 10), (38, 156, 9)], (9, 144, 49, 170), (251.5, 76.5, 6.6, 4, 6),
                   (390, 58, 480, 164), [(393, 84, 421, 152), (424, 68, 464, 160), (466, 58, 480, 162)], use=[0, 2, 4],
                   # the streetlamp outside read as a pair of eyes: one sodium bar instead

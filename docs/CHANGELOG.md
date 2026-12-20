@@ -13,3 +13,5 @@ setting, no bucket and no DNS record has been changed.
 - After review notes: retired the "Institute" name; replaced web type with three bitmap faces made for the site and
   set all first-screen lettering on the pixel grid; cut the wording back to titles, dates and labels.
 - Not done, by design: no deployment, no domain, no private editor yet, no real recording, lyric or photograph.
+- After the review: named the building Viruette Municipal Archive; removed the proposed exhibit and its wording; removed
+  the photocopier control; redrew the stairwell as stairs going down; the Play key now names the newest release.
