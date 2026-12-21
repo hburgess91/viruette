@@ -7,7 +7,7 @@ setting, no bucket and no DNS record has been changed.
 
 - The mailing-list form moves off the home page into a paper card, opened by an envelope beside the band's links (Esc or a tap outside closes it; without a script the form still posts and the card reopens with its answer).
 - The next show becomes a small date tag on the Shows key, in place of the ticket under the keys.
-- An album's Apple Music link added; a single's release date corrected from Apple Music and the owner.
+- Listening links filled in: an album's Apple Music page and two singles' Spotify pages (supplied by the owner); a single's release date corrected from Apple Music and the owner.
 
 ## Milestone A
 
