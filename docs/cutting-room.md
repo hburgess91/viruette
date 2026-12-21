@@ -73,7 +73,7 @@ All optional. `Tracks.json` is never changed; these only alter what is printed.
 | `eras` | The outtake shelves, in order: `{ "key", "label", "sessions": [...] }`. |
 | `sessionTags` | A small tag for a session that is not an era of its own; `provisional: true` marks it uncertain. |
 | `songs` | By `song` value: `title`, `release`, `tracks` (track numbers), `era`, `provisional`, `order` (recording IDs first), `lead` (the take a shelf plays), `sameAs` (fold into another song). |
-| `recordings` | By ID: `label`, `kind`, `provisional`, `primary`, `note`. |
+| `recordings` | By ID: `label`, `kind`, `provisional`, `primary`, `note`, `song` (file it under another song value). |
 | `vocabulary` | Words found in working titles and what to print instead, lower-case keys. |
 
 How a recording is presented when nothing is overridden:

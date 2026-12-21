@@ -32,7 +32,7 @@ export interface Curation {
   /** Per song, keyed by the `song` value in Tracks.json. */
   songs?: Record<string, { title?: string; release?: string; tracks?: number[]; era?: string; provisional?: boolean; order?: string[]; sameAs?: string; /** the take a shelf plays for this song */ lead?: string }>
   /** Per recording, keyed by ID. */
-  recordings?: Record<string, { label?: string; kind?: Kind; provisional?: boolean; primary?: boolean; note?: string }>
+  recordings?: Record<string, { label?: string; kind?: Kind; provisional?: boolean; primary?: boolean; note?: string; /** file this recording under another song value */ song?: string }>
   /** Words in brackets or after the song name, and what to print instead. Keys are lower case. */
   vocabulary?: Record<string, string>
 }
@@ -202,7 +202,8 @@ export function buildCuttingRoom(o: BuildOptions): CuttingRoom {
   // ---- group recordings into songs ----
   const groups = new Map<string, DemoTrack[]>()
   for (const t of tracks) {
-    const key = cur.songs?.[t.song]?.sameAs ?? t.song
+    const own = cur.recordings?.[t.id]?.song ?? t.song
+    const key = cur.songs?.[own]?.sameAs ?? own
     groups.set(key, [...(groups.get(key) ?? []), t])
   }
   const eraOfSession = (s: string) => cur.eras?.find((e) => e.sessions.includes(s)) ?? null
@@ -239,7 +240,7 @@ export function buildCuttingRoom(o: BuildOptions): CuttingRoom {
       const to = `media/demos/${copy.hash}.m4a`
       media.push({ from: copy.file, to })
       const tag = cur.sessionTags?.[t.session] ?? null
-      if (t.review) flags.push({ id: t.id, song: key, what: `“${t.title}” is linked to this song on the strength of its title only` })
+      if (t.review && rc.provisional !== false) flags.push({ id: t.id, song: key, what: `“${t.title}” is linked to this song on the strength of its title only` })
       if (/status/i.test(t.kind) && !c.release) flags.push({ id: t.id, song: key, what: 'release status still to be checked' })
       return {
         id: t.id, slug: t.id.toLowerCase(), label: curly(rc.label ?? versionLabel(t, title, vocab, kind)), kind, before,
