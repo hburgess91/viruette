@@ -1,10 +1,12 @@
 <script lang="ts">
 	import { onMount } from 'svelte';
 	import SongRow from '#lib/components/SongRow.svelte';
+	import Icon from '#lib/components/Icon.svelte';
 	import ShelfPicker, { type PickGroup } from '#lib/components/ShelfPicker.svelte';
 	import { player } from '#lib/player.svelte.ts';
 	let { data } = $props();
 	let current: string | null = $state(null);
+	let opened: string | null = $state(null); // one song open at a time
 	const shelves = $derived(data.groups.flatMap((g) => g.shelves));
 	const groups: PickGroup[] = $derived(data.groups.map((g) => ({ label: g.label, picks: g.shelves.map((x) => ({ key: x.key, title: x.title, sub: x.sub, arts: x.arts })) })));
 	// one run through everything, in the order the shelves are shown
@@ -27,7 +29,7 @@
 		<div class="floor-title">
 			<h1 class="title">The Cutting Room Floor</h1>
 			{#if data.recordings}<p class="floor-count">{data.recordings} recordings of {data.songs} songs{#if data.fixture} / development fixtures{/if}</p>
-			<div class="floor-actions"><button type="button" onclick={() => player.playFrom(run, 0)}>Play all</button><button type="button" onclick={shuffle}>Shuffle</button></div>
+			<div class="floor-actions"><button type="button" onclick={shuffle}><Icon /> Shuffle everything</button></div>
 			{/if}
 		</div>
 	</header>
@@ -41,12 +43,12 @@
 		<div class="floor-main">
 		{#each shelves as x (x.key)}
 			<section class={['shelf', x.kind === 'record' ? 'records' : x.kind === 'era' ? 'outtakes' : 'before']} aria-labelledby="h-{x.key}" id={x.key} hidden={!shown(x.key)}>
-				<header class="record-head plain">
-					<h2 id="h-{x.key}">{x.title}</h2>
-					<p>{x.meta}{#if x.href}{' / '}<a href={x.href}>the record as released</a>{/if}</p>
-					{#if current !== null && x.songs.length > 1}<p><button type="button" class="link-btn" onclick={() => player.playFrom(run, at(x.songs[0].slug))}>Play {x.kind === 'record' ? 'the demos in order' : 'these in order'}</button></p>{/if}
+				<header class="record-head">
+					{#if x.kind === 'record' && x.arts.length === 1}{#if x.href}<a class="head-art" href={x.href} aria-label="{x.title}, the record as released"><img src={x.arts[0]} alt="" width="96" height="96" /></a>{:else}<img class="head-art" src={x.arts[0]} alt="" width="96" height="96" />{/if}{/if}
+					<div class="head-text"><h2 id="h-{x.key}">{x.title}</h2><p>{x.sub}</p></div>
+					{#if x.songs.length > 1}<button type="button" class="head-play" onclick={() => player.playFrom(run, at(x.songs[0].slug))}><Icon /> Play all</button>{/if}
 				</header>
-				<ul class="songs">{#each x.songs as s (s.slug)}<SongRow song={s} numbered={x.kind === 'record' && x.key !== 'singles'} {run} at={at(s.slug)} aside={s.aside} />{/each}</ul>
+				<ul class="songs">{#each x.songs as s, i (s.slug)}<SongRow song={s} numbered={x.kind === 'record' && x.key !== 'singles'} n={i + 1} {run} at={at(s.slug)} aside={s.aside} bind:open={() => opened === s.slug, (v) => (opened = v ? s.slug : opened === s.slug ? null : opened)} />{/each}</ul>
 			</section>
 		{/each}
 		</div>

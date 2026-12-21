@@ -1,4 +1,4 @@
-import { all, bandLinks, featured, meta } from '#lib/server/archive.ts';
+import { all, bandLinks, desk, featured, meta } from '#lib/server/archive.ts';
 import { meta as floor } from '#lib/server/cuttingRoom.ts';
 
 export const load = () => {
@@ -10,7 +10,7 @@ export const load = () => {
 		{ name: 'Lyrics', room: 'Reading room', href: '/lyrics', n: all('lyric-versions').filter((l) => l.body).length },
 		{ name: 'Songs', room: 'Card index', href: '/songs', n: all('works').length },
 		{ name: 'Objects', room: 'Stores', href: '/objects', n: all('objects').length },
-		{ name: 'Press kit / booking', room: 'Enquiries', href: '/epk', n: 1 }
+		{ name: 'Press', room: 'Enquiries', href: '/epk', n: all('press').length }
 	].filter((r) => r.n > 0);
 	// the header: five plain words, the same on every page and every screen
 	const nav = [
@@ -20,5 +20,5 @@ export const load = () => {
 		{ text: 'Lyrics', href: '/lyrics', show: rooms.some((r) => r.href === '/lyrics') },
 		{ text: 'Press', href: '/epk', show: true }
 	].filter((n) => n.show).map(({ text, href }) => ({ text, href }));
-	return { nav, meta: { fixtures: meta.fixtures as number, asIfApproved: !!meta.asIfApproved, mode: meta.mode as string }, rooms, featured: featured(), social: bandLinks() };
+	return { nav, meta: { fixtures: meta.fixtures as number, asIfApproved: !!meta.asIfApproved, mode: meta.mode as string }, rooms, featured: featured(), social: bandLinks(), contact: (desk?.bookingContact ?? desk?.pressContact ?? null) as string | null };
 };

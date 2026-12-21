@@ -20,7 +20,7 @@
 			{#if !t.label.toLowerCase().startsWith(t.kindText.toLowerCase()) && t.kind !== 'demo'}<span class="take-kind k-{t.kind}">{t.kindText}</span>{/if}{#if t.before}<span class="take-kind k-before">Before Viruette</span>{/if}{#if t.tag}<span class="take-kind k-tag">{t.tag}</span>{/if}</div>
 		<span class="take-when">{t.when}</span>
 		<span class="take-len">{t.length}</span>
-		<a class="take-no" href={t.href} aria-label="Link to {song.title}, {t.label}, take {t.id}">{t.id}</a>
+		<a class="take-no" href={t.href} aria-label="Link to {song.title}, {t.label}, take {t.id}" title="Link to this version">#</a>
 		{#if full}<p class="take-detail">{t.detail.join('. ')}.{#if t.note} {t.note}{/if}</p>{/if}
 	</li>
 {/snippet}

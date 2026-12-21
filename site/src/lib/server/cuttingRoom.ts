@@ -80,7 +80,7 @@ export function floorShelves(): { label: string; shelves: FloorShelf[] }[] {
 		const ys = old.map((s) => s.lead.when.match(/\d{4}/)?.[0]).filter(Boolean) as string[], span = ys.length ? (ys[0] === ys[ys.length - 1] ? ys[0] : `${ys[0]}–${ys[ys.length - 1]}`) : '';
 		unreleased.push({ key: 'before-the-band', kind: 'before', title: 'Before the band', sub: [span, plural(old.length, 'song')].filter(Boolean).join(' / '), arts: [], meta: [span, plural(old.length, 'song')].filter(Boolean).join(' / '), href: null, songs: old });
 	}
-	return [{ label: 'On the records', shelves: records }, { label: 'Never released', shelves: unreleased }];
+	return [{ label: 'Records', shelves: records }, { label: 'Unreleased', shelves: unreleased }];
 }
 /** The shelf a song sits on, for links back from its own page. */
 export function floorShelfOf(slug: string) {

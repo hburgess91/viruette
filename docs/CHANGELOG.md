@@ -157,3 +157,16 @@ The owner wanted less scrolling, but not the page-turning layout. Each page keep
 - Music: four sleeves across on a computer.
 - Demos: on a computer the record and era picker stays put in a column on the left while the chosen shelf scrolls on the right, so another record is always one click away. The title row runs across the top.
 - Shorter rows in lists, with touch targets still at least 44 pixels.
+- Demos (21 December 2026, at the owner's word): two more recordings withdrawn and one song moved to another era. The details are in the private archive.
+
+## Music, home, Press and a quieter Demos page
+
+- Music: the newest record up front, its sleeve with the record half out, a key to listen where it is sold, its tracklist, and its demos played in place. Earlier records stand on a wooden shelf; pointing at one slides its record out.
+- Home: the band's pages, as pixel icons on small tiles, and the press and booking address now sit under the name. The address lives on the front desk record in the private archive, not in the code. The front desk's development placeholders were cleared so it is real.
+- Press is now only the archive of coverage, by year.
+- Demos, after research into how archives and record pages present long tracklists (one line per track, mixed case, detail on demand):
+  - each song is one line: a number that turns into a play key when pointed at (always a play key on touch screens), the title, the length of its main recording, and a quiet count of versions
+  - the versions open one song at a time, in mixed case, with a small link mark for each
+  - shelf headings: cover (linking to the record as released), title, one quiet line and a Play all key
+  - the picker shows titles only, under "Records" and "Unreleased"
+  - the page heading keeps the count and one Shuffle key

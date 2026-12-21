@@ -26,11 +26,11 @@ const check = (ok, what) => { (ok ? notes : problems).push(`${ok ? 'ok  ' : 'FAI
 		check((await p.locator('input[type=search]').count()) === 0, `${name} demos: no search box`);
 
 		check(audio.length === 0, `${name} records: no audio fetched before a tap`);
-		const many = p.locator('section.shelf:not([hidden]) .song:has(.song-more)').first();
+		const many = p.locator('section.shelf:not([hidden]) .song:has(button.song-more)').first();
 		const title = (await many.locator('.song-name a').innerText()).trim();
 		check((await p.locator('button button, a button, button a').count()) === 0, `${name} records: no control inside another`);
-		await many.locator('.song-more').click();
-		check((await many.locator('.song-more').getAttribute('aria-expanded')) === 'true', `${name} records: opener reports open`);
+		await many.locator('button.song-more').click();
+		check((await many.locator('button.song-more').getAttribute('aria-expanded')) === 'true', `${name} records: opener reports open`);
 		const takes = await many.locator('.take').count(); check(takes > 1, `${name} records: "${title}" opens to ${takes} recordings`);
 		await many.locator('.take-play').first().click();
 		await p.waitForFunction(() => { const a = document.querySelector('audio'); return !a.paused && a.currentTime > 0.4; }, null, { timeout: 15000 }).catch(() => {});
@@ -57,8 +57,8 @@ const check = (ok, what) => { (ok ? notes : problems).push(`${ok ? 'ok  ' : 'FAI
 		check(!(await state()).paused, `${name} browsing: still playing on the outtakes shelf`);
 		await shot('04-outtakes');
 		// a song with one recording plays at once, and a shelf carries on to the next song
-		const single = p.locator('section.shelf:not([hidden]) .song:not(:has(.song-more))').first();
-		await single.locator('.btn.lamp').click();
+		const single = p.locator('section.shelf:not([hidden]) .song:not(:has(button.song-more))').first();
+		await single.locator('.song-play').click();
 		await p.waitForFunction((old) => { const a = document.querySelector('audio'); return a.currentSrc.split('/').pop() !== old && !a.paused; }, s4.src, { timeout: 15000 }).catch(() => {});
 		const s5 = await state(); check(s5.src !== s4.src && !s5.paused, `${name} single recording: plays straight away`);
 		const queued = await p.locator('.dock-step[aria-label="Next"]').isEnabled(); check(queued, `${name} shelf: more songs are lined up after it`);
@@ -72,7 +72,7 @@ const check = (ok, what) => { (ok ? notes : problems).push(`${ok ? 'ok  ' : 'FAI
 		check((await p.locator('section#before-the-band:not([hidden])').count()) === 1, `${name} address: #before-the-band opens that shelf`);
 		await p.goto(base + '/cutting-room/records', { waitUntil: 'networkidle' }); await p.waitForURL('**/cutting-room'); check(true, `${name} old shelf address leads to the one page`);
 		await p.waitForTimeout(300);
-		const link = await p.locator('section.shelf:not([hidden]) .song:has(.song-more) .song-name a').first().getAttribute('href');
+		const link = await p.locator('section.shelf:not([hidden]) .song:has(button.song-more) .song-name a').first().getAttribute('href');
 		await p.goto(base + link, { waitUntil: 'networkidle' }); await overflow('song'); await shot('06-song');
 		const takeLink = await p.locator('.take-no').nth(1).getAttribute('href');
 		await p.goto(base + takeLink, { waitUntil: 'networkidle' });
