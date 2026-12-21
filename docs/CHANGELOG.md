@@ -100,3 +100,14 @@ setting, no bucket and no DNS record has been changed.
 - No search anywhere: removed from Demos, Lyrics and Songs at the owner's request. The sleeves and lists do the finding.
 - Preview deploy: a failed media upload (Cloudflare's free daily write allowance) no longer stops the pages going up;
   those files are tried again next time. The three new recordings are held back until they can be uploaded.
+
+## The weather
+
+- Clicking or tapping the bust on the home page changes the weather: rain, storm, snow, a clear night with a
+  moon and stars. The choice is remembered in the browser. A storm brings frequent lightning; rain brings it rarely.
+- Removed both "Pause rain" buttons (home page and footer).
+- Removed every reduced-motion switch at the owner's request: the site animates the same for everyone. Animation
+  still stops while the tab is hidden. The reduced-motion check is gone from `tools/access_checks.cjs`.
+- Phone portrait: smaller lettering on the home page, and the picture scales in half steps so it fills its space.
+- Checked: playback checks locally and on the preview, access checks and private-name scan on the fixture build,
+  every inner page at 390 px wide with no sideways scroll. Screenshots: `docs/review/central/weather_*.png`.

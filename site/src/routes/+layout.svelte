@@ -14,20 +14,18 @@
 
 	onMount(() => {
 		player.attach(audio);
-		const root = document.documentElement, reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
+		const root = document.documentElement;
 		// lettering and fittings sit on their own grid: a whole number of device pixels
 		const grid = () => { const dpr = window.devicePixelRatio || 1, wide = window.matchMedia('(min-width: 760px)').matches;
 			root.style.setProperty('--t', `${(wide ? Math.max(1, Math.round(2 * dpr)) : Math.max(Math.ceil(dpr), Math.floor((window.innerWidth * dpr) / 232))) / dpr}px`); };
 		grid(); window.addEventListener('resize', grid);
-		ui.still = reduce.matches;
-		reduce.addEventListener('change', (e) => (ui.still = e.matches));
 		document.addEventListener('visibilitychange', () => root.classList.toggle('away', document.hidden));
 		return () => window.removeEventListener('resize', grid);
 	});
 	$effect(() => { document.documentElement.classList.toggle('still', ui.still); });
 	$effect(() => { document.documentElement.classList.toggle('on-home', home); });
 	// between pages the keys slide and resize into their new places (the same key keeps the same name on every page);
-	// skipped for anyone who asked for less movement, and in browsers without view transitions
+	// skipped in browsers without view transitions
 	onNavigate((nav) => {
 		if (!document.startViewTransition || ui.still || nav.from?.url.pathname === nav.to?.url.pathname) return;
 		return new Promise((resolve) => { document.startViewTransition(async () => { resolve(); await nav.complete; }); });
@@ -49,7 +47,6 @@
 {#if !home}<footer class="foot">
 	<p class="foot-name">Viruette</p>
 	<ul class="foot-links">{#each data.rooms as r}<li><a class="link" href={r.href}>{r.name}</a></li>{/each}</ul>
-	<button type="button" class="link" aria-pressed={ui.still} onclick={() => (ui.still = !ui.still)}>{ui.still ? 'Resume rain and clock' : 'Pause rain and clock'}</button>
 </footer>{/if}
 
 <Dock />

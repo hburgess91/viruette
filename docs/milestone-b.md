@@ -76,7 +76,7 @@ Review screenshots, phone and desktop, from the fixture-only build: `docs/review
 ## Checks
 
     cd site && npm run check                       # 0 errors, 0 warnings
-    node tools/access_checks.cjs                   # no script, target sizes, alt text, keyboard, moment link, reduced motion
+    node tools/access_checks.cjs                   # no script, target sizes, alt text, keyboard, moment link
     node tools/journey_shots.cjs docs/review/milestone-b
     cd archive && npm test && npm run typecheck
 

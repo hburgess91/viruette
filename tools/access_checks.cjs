@@ -1,4 +1,4 @@
-// Keyboard, no-script, reduced-motion and target-size checks on the built site.  node tools/access_checks.cjs [base url]
+// Keyboard, no-script and target-size checks on the built site.  node tools/access_checks.cjs [base url]
 const { chromium } = require('playwright');
 const base = process.argv[2] || 'http://localhost:4173';
 const PAGES = ['/', '/music', '/releases/fixture-release', '/recordings/rec_1maatf0x3k7rdy9s', '/objects/fixture-setlist-sheet', '/epk', '/lyrics', '/songs/fixture-song-one', '/shows', '/cutting-room', '/cutting-room/records', '/cutting-room/outtakes', '/cutting-room/before-viruette', '/cutting-room/fixture-song-one', '/directory'];
@@ -32,8 +32,6 @@ const PAGES = ['/', '/music', '/releases/fixture-release', '/recordings/rec_1maa
 	await p.goto(base + '/recordings/rec_1maatf0x3k7rdy9s#t=12', { waitUntil: 'networkidle' }); await p.waitForTimeout(400);
 	const cue = await p.evaluate(() => ({ paused: document.querySelector('audio').paused, label: document.querySelector('.deck').innerText })); if (!cue.paused || !/0:12/.test(cue.label)) out.push(`cue link: paused=${cue.paused}`);
 	await ctx.close();
-	// 4. reduced motion: nothing animating on the front desk
-	ctx = await b.newContext({ reducedMotion: 'reduce', viewport: { width: 1440, height: 900 } }); p = await ctx.newPage(); await p.goto(base + '/', { waitUntil: 'networkidle' });
-	const moving = await p.evaluate(() => document.getAnimations().filter((a) => a.playState === 'running').length); if (moving) out.push(`reduced motion: ${moving} animations still running`);
+	// (no reduced-motion check: the owner chose one animated site for everyone, 21 December 2026)
 	await b.close(); console.log(out.length ? out.join('\n') : `all checks passed on ${PAGES.length} pages`);
 })();
