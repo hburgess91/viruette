@@ -109,7 +109,10 @@ with open(os.open(meta, os.O_WRONLY | os.O_CREAT, 0o600), 'w') as h:
                             # no password file: the preview is open to anyone with the address (the owner asked for this
                             # on 21 December 2026); put a password file back to close it again
                             {'type': 'plain_text', 'name': 'OPEN', 'text': '1'} if not os.path.exists(password_file) else
-                            {'type': 'secret_text', 'name': 'PREVIEW_PASSWORD', 'text': open(password_file).read().strip()}]}, h)
+                            {'type': 'secret_text', 'name': 'PREVIEW_PASSWORD', 'text': open(password_file).read().strip()}]
+                            # the public address (launched 21 December 2026, with the owner's approval): every other host
+                            # redirects there, and only there may search engines index
+                            + ([{'type': 'plain_text', 'name': 'PUBLIC_HOST', 'text': os.environ['PUBLIC_HOST']}] if os.environ.get('PUBLIC_HOST') else [])}, h)
 print('  open: no password' if not os.path.exists(password_file) else '  behind the password')
 try:
     call('PUT', f'{A}/workers/scripts/{name}', form=[('metadata', f'@{meta};type=application/json'),

@@ -1,4 +1,5 @@
-// A preview of the built site, served by a Cloudflare Worker from Workers KV, normally behind a password.
+// The built site, served by a Cloudflare Worker from Workers KV. It began as a password-gated preview.
+// With the plain variable PUBLIC_HOST set (the public domain), any other host redirects there, and only that host may be indexed.
 // Every request, pages and sound alike, passes the gate. The password is the Worker secret PREVIEW_PASSWORD.
 // With the plain variable OPEN set to "1" (the owner's choice) there is no gate; with neither, nothing is served. A correct password sets a signed cookie for 90 days, which changes with the password.
 // Pages, scripts, styles and art come inside the Worker (site.bin, indexed by site.txt); media/ is stored under its
@@ -10,7 +11,9 @@ const COOKIE = 'viruette_preview';
 const enc = new TextEncoder();
 const TYPES = { html: 'text/html; charset=utf-8', json: 'application/json', js: 'text/javascript', css: 'text/css', png: 'image/png', jpg: 'image/jpeg',
 	webp: 'image/webp', svg: 'image/svg+xml', woff2: 'font/woff2', mp3: 'audio/mpeg', m4a: 'audio/mp4', txt: 'text/plain; charset=utf-8', xml: 'application/xml', ico: 'image/x-icon' };
-const quiet = { 'X-Robots-Tag': 'noindex, nofollow', 'Referrer-Policy': 'no-referrer', 'X-Content-Type-Options': 'nosniff' };
+const open = { 'Referrer-Policy': 'strict-origin-when-cross-origin', 'X-Content-Type-Options': 'nosniff' };
+const hidden = { 'X-Robots-Tag': 'noindex, nofollow', 'Referrer-Policy': 'no-referrer', 'X-Content-Type-Options': 'nosniff' };
+const quiet = hidden;
 
 async function sign(secret, message) {
 	const key = await crypto.subtle.importKey('raw', enc.encode(secret), { name: 'HMAC', hash: 'SHA-256' }, false, ['sign']);
@@ -44,11 +47,14 @@ function candidates(pathname) {
 
 async function serve(request, env) {
 	const url = new URL(request.url);
+	const pub = env.PUBLIC_HOST;
+	if (pub && url.hostname !== pub) { url.hostname = pub; url.protocol = 'https:'; url.port = ''; return Response.redirect(url.toString(), 301); }
+	const quiet = pub ? open : hidden;
 	if (request.method !== 'GET' && request.method !== 'HEAD') return new Response('Method not allowed', { status: 405, headers: quiet });
 	for (const key of candidates(url.pathname)) {
 		const ext = key.split('.').pop().toLowerCase(), type = TYPES[ext] || 'application/octet-stream';
 		const hashed = /^(_app\/immutable|media)\//.test(key);
-		const base = { 'Content-Type': type, 'Accept-Ranges': 'bytes', 'Cache-Control': hashed ? 'private, max-age=31536000, immutable' : 'private, no-cache', ...quiet };
+		const base = { 'Content-Type': type, 'Accept-Ranges': 'bytes', 'Cache-Control': hashed ? 'public, max-age=31536000, immutable' : 'public, no-cache', ...quiet };
 		const range = request.headers.get('Range'), inner = INDEX[key];
 		if (inner && !range) return new Response(request.method === 'HEAD' ? null : SITE.slice(inner[0], inner[0] + inner[1]), { status: 200, headers: base });
 		if (range) {

@@ -260,3 +260,9 @@ was inferred from the folder they came in are marked provisional in the grant ev
 ## Most played (21 December 2026)
 
 - Shows gains a Most played page: every song in a known setlist, ranked by how many shows it was played at, against every show with a setlist in date order. A lit square links to that show; hovering names the venue and date. Covers carry the original artist.
+
+## Launch on viruette.com (21 December 2026)
+
+- With the owner's approval, the site moved to its own domain. The domain's DNS moved to Cloudflare (the registration stays with its registrar); the earlier hosted site's records were replaced by the site's Worker on the bare domain and www. Other existing records were carried across unchanged.
+- The Worker takes a PUBLIC_HOST setting: every other address it answers on (www, the test subdomain, the workers.dev preview) redirects permanently to the bare domain, and only the bare domain is open to search engines. robots.txt now allows indexing and points to a sitemap written at deploy time.
+- Page and media responses are now cacheable publicly; link previews use the real domain.
