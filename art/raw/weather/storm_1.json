@@ -1,0 +1,12 @@
+{
+ "id": "weather/storm_1",
+ "endpoint": "inpaint-v3",
+ "prompt": "Keep the same pixel-art style, palette and arched window panes; only the view through the glass changes. Seen through the dark arched window glass: a violent thunderstorm over a city at night. Black storm clouds, a jagged bright white lightning bolt forking down the sky behind the rooftops, sheets of slanting rain, the lit windows of the city dimmed and blurred.",
+ "seed": 2111,
+ "inpaint": {
+  "image": "art/work/weather_src.png",
+  "mask": "art/work/mask_glass.png"
+ },
+ "images": 2,
+ "seconds": 32
+}

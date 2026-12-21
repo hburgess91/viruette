@@ -1,0 +1,12 @@
+{
+ "id": "weather/snow_0",
+ "endpoint": "inpaint-v3",
+ "prompt": "Keep the same pixel-art style, palette and arched window panes; only the view through the glass changes. Seen through the dark arched window glass: a city at night in heavy snow. Snow lies thick on the distant rooftops and window ledges, big soft snowflakes fill the air, warm yellow lit windows glow through the falling snow, pale blue-grey snowy sky.",
+ "seed": 2100,
+ "inpaint": {
+  "image": "art/work/weather_src.png",
+  "mask": "art/work/mask_glass.png"
+ },
+ "images": 2,
+ "seconds": 20
+}

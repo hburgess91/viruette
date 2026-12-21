@@ -1,0 +1,12 @@
+{
+ "id": "weather/clear_0",
+ "endpoint": "inpaint-v3",
+ "prompt": "Keep the same pixel-art style, palette and arched window panes; only the view through the glass changes. Seen through the dark arched window glass: a clear still night over a city. A big bright pale yellow full moon high in the sky, many small twinkling stars, a deep navy sky, the dark silhouettes of rooftops and chimneys with a few warm lit windows below.",
+ "seed": 2120,
+ "inpaint": {
+  "image": "art/work/weather_src.png",
+  "mask": "art/work/mask_glass.png"
+ },
+ "images": 2,
+ "seconds": 31
+}

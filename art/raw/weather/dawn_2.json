@@ -1,0 +1,12 @@
+{
+ "id": "weather/dawn_2",
+ "endpoint": "inpaint-v3",
+ "prompt": "Keep the same pixel-art style, palette and arched window panes; only the view through the glass changes. Seen through the dark arched window glass: a misty dawn over a city after rain. A soft pink and amber sunrise glow low on the horizon, wisps of fog between the rooftops, the sky fading from dusky teal to peach, wet glistening roofs.",
+ "seed": 2132,
+ "inpaint": {
+  "image": "art/work/weather_src.png",
+  "mask": "art/work/mask_glass.png"
+ },
+ "images": 2,
+ "seconds": 31
+}

@@ -1,0 +1,124 @@
+{
+ "assets": [
+  {
+   "id": "weather/snow_0",
+   "endpoint": "inpaint-v3",
+   "prompt": "Keep the same pixel-art style, palette and arched window panes; only the view through the glass changes. Seen through the dark arched window glass: a city at night in heavy snow. Snow lies thick on the distant rooftops and window ledges, big soft snowflakes fill the air, warm yellow lit windows glow through the falling snow, pale blue-grey snowy sky.",
+   "seed": 2100,
+   "inpaint": {
+    "image": "art/work/weather_src.png",
+    "mask": "art/work/mask_glass.png"
+   }
+  },
+  {
+   "id": "weather/snow_1",
+   "endpoint": "inpaint-v3",
+   "prompt": "Keep the same pixel-art style, palette and arched window panes; only the view through the glass changes. Seen through the dark arched window glass: a city at night in heavy snow. Snow lies thick on the distant rooftops and window ledges, big soft snowflakes fill the air, warm yellow lit windows glow through the falling snow, pale blue-grey snowy sky.",
+   "seed": 2101,
+   "inpaint": {
+    "image": "art/work/weather_src.png",
+    "mask": "art/work/mask_glass.png"
+   }
+  },
+  {
+   "id": "weather/snow_2",
+   "endpoint": "inpaint-v3",
+   "prompt": "Keep the same pixel-art style, palette and arched window panes; only the view through the glass changes. Seen through the dark arched window glass: a city at night in heavy snow. Snow lies thick on the distant rooftops and window ledges, big soft snowflakes fill the air, warm yellow lit windows glow through the falling snow, pale blue-grey snowy sky.",
+   "seed": 2102,
+   "inpaint": {
+    "image": "art/work/weather_src.png",
+    "mask": "art/work/mask_glass.png"
+   }
+  },
+  {
+   "id": "weather/storm_0",
+   "endpoint": "inpaint-v3",
+   "prompt": "Keep the same pixel-art style, palette and arched window panes; only the view through the glass changes. Seen through the dark arched window glass: a violent thunderstorm over a city at night. Black storm clouds, a jagged bright white lightning bolt forking down the sky behind the rooftops, sheets of slanting rain, the lit windows of the city dimmed and blurred.",
+   "seed": 2110,
+   "inpaint": {
+    "image": "art/work/weather_src.png",
+    "mask": "art/work/mask_glass.png"
+   }
+  },
+  {
+   "id": "weather/storm_1",
+   "endpoint": "inpaint-v3",
+   "prompt": "Keep the same pixel-art style, palette and arched window panes; only the view through the glass changes. Seen through the dark arched window glass: a violent thunderstorm over a city at night. Black storm clouds, a jagged bright white lightning bolt forking down the sky behind the rooftops, sheets of slanting rain, the lit windows of the city dimmed and blurred.",
+   "seed": 2111,
+   "inpaint": {
+    "image": "art/work/weather_src.png",
+    "mask": "art/work/mask_glass.png"
+   }
+  },
+  {
+   "id": "weather/storm_2",
+   "endpoint": "inpaint-v3",
+   "prompt": "Keep the same pixel-art style, palette and arched window panes; only the view through the glass changes. Seen through the dark arched window glass: a violent thunderstorm over a city at night. Black storm clouds, a jagged bright white lightning bolt forking down the sky behind the rooftops, sheets of slanting rain, the lit windows of the city dimmed and blurred.",
+   "seed": 2112,
+   "inpaint": {
+    "image": "art/work/weather_src.png",
+    "mask": "art/work/mask_glass.png"
+   }
+  },
+  {
+   "id": "weather/clear_0",
+   "endpoint": "inpaint-v3",
+   "prompt": "Keep the same pixel-art style, palette and arched window panes; only the view through the glass changes. Seen through the dark arched window glass: a clear still night over a city. A big bright pale yellow full moon high in the sky, many small twinkling stars, a deep navy sky, the dark silhouettes of rooftops and chimneys with a few warm lit windows below.",
+   "seed": 2120,
+   "inpaint": {
+    "image": "art/work/weather_src.png",
+    "mask": "art/work/mask_glass.png"
+   }
+  },
+  {
+   "id": "weather/clear_1",
+   "endpoint": "inpaint-v3",
+   "prompt": "Keep the same pixel-art style, palette and arched window panes; only the view through the glass changes. Seen through the dark arched window glass: a clear still night over a city. A big bright pale yellow full moon high in the sky, many small twinkling stars, a deep navy sky, the dark silhouettes of rooftops and chimneys with a few warm lit windows below.",
+   "seed": 2121,
+   "inpaint": {
+    "image": "art/work/weather_src.png",
+    "mask": "art/work/mask_glass.png"
+   }
+  },
+  {
+   "id": "weather/clear_2",
+   "endpoint": "inpaint-v3",
+   "prompt": "Keep the same pixel-art style, palette and arched window panes; only the view through the glass changes. Seen through the dark arched window glass: a clear still night over a city. A big bright pale yellow full moon high in the sky, many small twinkling stars, a deep navy sky, the dark silhouettes of rooftops and chimneys with a few warm lit windows below.",
+   "seed": 2122,
+   "inpaint": {
+    "image": "art/work/weather_src.png",
+    "mask": "art/work/mask_glass.png"
+   }
+  },
+  {
+   "id": "weather/dawn_0",
+   "endpoint": "inpaint-v3",
+   "prompt": "Keep the same pixel-art style, palette and arched window panes; only the view through the glass changes. Seen through the dark arched window glass: a misty dawn over a city after rain. A soft pink and amber sunrise glow low on the horizon, wisps of fog between the rooftops, the sky fading from dusky teal to peach, wet glistening roofs.",
+   "seed": 2130,
+   "inpaint": {
+    "image": "art/work/weather_src.png",
+    "mask": "art/work/mask_glass.png"
+   }
+  },
+  {
+   "id": "weather/dawn_1",
+   "endpoint": "inpaint-v3",
+   "prompt": "Keep the same pixel-art style, palette and arched window panes; only the view through the glass changes. Seen through the dark arched window glass: a misty dawn over a city after rain. A soft pink and amber sunrise glow low on the horizon, wisps of fog between the rooftops, the sky fading from dusky teal to peach, wet glistening roofs.",
+   "seed": 2131,
+   "inpaint": {
+    "image": "art/work/weather_src.png",
+    "mask": "art/work/mask_glass.png"
+   }
+  },
+  {
+   "id": "weather/dawn_2",
+   "endpoint": "inpaint-v3",
+   "prompt": "Keep the same pixel-art style, palette and arched window panes; only the view through the glass changes. Seen through the dark arched window glass: a misty dawn over a city after rain. A soft pink and amber sunrise glow low on the horizon, wisps of fog between the rooftops, the sky fading from dusky teal to peach, wet glistening roofs.",
+   "seed": 2132,
+   "inpaint": {
+    "image": "art/work/weather_src.png",
+    "mask": "art/work/mask_glass.png"
+   }
+  }
+ ]
+}

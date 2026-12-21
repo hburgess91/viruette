@@ -946,6 +946,7 @@ a.tl-title:hover b { text-decoration: underline; text-decoration-thickness: var(
 /* the mailing list, opened from the envelope beside the band's links */
 .list-card { position: fixed; inset: 0; margin: auto; width: min(calc(100vw - 32px), calc(210 * var(--t))); height: fit-content; padding: calc(8 * var(--t)) calc(10 * var(--t)) calc(6 * var(--t)); color: var(--ink);
   opacity: 0; transform: translateY(calc(6 * var(--t))) scale(.96); transition: opacity .18s, transform .22s cubic-bezier(.2, .8, .2, 1), overlay .22s allow-discrete, display .22s allow-discrete; }
+.list-card:not(:popover-open) { display: none; }
 .list-card:popover-open { opacity: 1; transform: none; }
 @starting-style { .list-card:popover-open { opacity: 0; transform: translateY(calc(6 * var(--t))) scale(.96); } }
 .list-card::backdrop { background: rgba(14, 27, 29, .55); }
@@ -1114,3 +1115,10 @@ a.tl-title:hover b { text-decoration: underline; text-decoration-thickness: var(
 .ros-text small { font: min(calc(var(--f) * .8), 3.1vw) / 1.2 var(--typed); color: var(--petrol-2); text-transform: uppercase; overflow-wrap: anywhere; }
 .awards > .label { font-size: min(var(--f), 3.5vw); }
 @media (max-width: 759px) { .year-tabs .plate.key-s { flex: 1 1 calc(25% - 4 * var(--t)); min-width: 0; padding-inline: calc(2 * var(--t)); font-size: min(var(--f), 3.8vw); } }
+
+/* the bust when pressed: a pixel wobble (two names so each press restarts it) */
+.hero-swap { pointer-events: none; }
+.hero-weather.wob { animation: bust-wob .42s steps(6) both; }
+.hero-weather.wob2 { animation: bust-wob2 .42s steps(6) both; }
+@keyframes bust-wob { 0% { transform: none; } 20% { transform: rotate(-1.6deg) translateY(calc(-2 * var(--k))); } 45% { transform: rotate(1.2deg); } 70% { transform: rotate(-.6deg); } 100% { transform: none; } }
+@keyframes bust-wob2 { 0% { transform: none; } 20% { transform: rotate(1.6deg) translateY(calc(-2 * var(--k))); } 45% { transform: rotate(-1.2deg); } 70% { transform: rotate(.6deg); } 100% { transform: none; } }

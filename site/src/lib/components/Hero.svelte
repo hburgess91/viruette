@@ -5,11 +5,15 @@
 	// With `weather`, the picture is a button: each press changes the weather (rain, storm, snow, a clear night).
 	// Nothing runs while the tab is hidden.
 	import { onMount } from 'svelte';
-	let { src, alt, w, h, flash = null, rain = null, fill = 0.56, cell = false, weather = false }: { src: string; alt: string; w: number; h: number; flash?: string | null; rain?: string | null; fill?: number; cell?: boolean; weather?: boolean } = $props();
-	const SKIES = ['rain', 'storm', 'snow', 'clear'] as const;
-	const SAY: Record<(typeof SKIES)[number], string> = { rain: 'Rain', storm: 'A storm', snow: 'Snow', clear: 'A clear night' };
+	import { playFile, preload } from '#lib/sfx.ts';
+	let { src, alt, w, h, flash = null, rain = null, fill = 0.56, cell = false, weather = false, scenes = {}, stormFlash = null }: { src: string; alt: string; w: number; h: number; flash?: string | null; rain?: string | null; fill?: number; cell?: boolean; weather?: boolean; scenes?: Partial<Record<string, string>>; stormFlash?: string | null } = $props();
+	const SKIES = ['rain', 'storm', 'snow', 'clear', 'dawn'] as const;
+	const SAY: Record<(typeof SKIES)[number], string> = { rain: 'Rain', storm: 'A storm', snow: 'Snow', clear: 'A clear night', dawn: 'Dawn' };
 	let sky: (typeof SKIES)[number] = $state('rain'), change = () => {};
-	let box: HTMLElement | undefined = $state(), flashEl: HTMLImageElement | undefined = $state(), canvas: HTMLCanvasElement | undefined = $state();
+	let box: HTMLElement | undefined = $state(), flashEl: HTMLImageElement | undefined = $state(), canvas: HTMLCanvasElement | undefined = $state(), swap: HTMLCanvasElement | undefined = $state();
+	let wobble = $state(0);
+	const sceneOf = (k: string) => scenes[k] ?? src;
+	const flashOf = (k: string) => (k === 'storm' && stormFlash ? stormFlash : flash);
 
 	onMount(() => {
 		const el = box!;
@@ -31,25 +35,19 @@
 		let bits: Bit[] = [];
 		const mask = new Image(), ctx = canvas?.getContext('2d') ?? null, r = Math.random;
 		const seed = () => {
-			const n = { rain: 70, storm: 170, snow: 90, clear: 14 }[sky];
+			const n = { rain: 70, storm: 170, snow: 90, clear: 18, dawn: 16 }[sky];
 			bits = Array.from({ length: n }, () => sky === 'rain' ? { x: r() * w, y: r() * h, v: 2.2 + r() * 2.4, l: 3 + Math.floor(r() * 4), p: 0 }
 				: sky === 'storm' ? { x: r() * w, y: r() * h, v: 5 + r() * 3, l: 5 + Math.floor(r() * 5), p: 0 }
 				: sky === 'snow' ? { x: r() * w, y: r() * h, v: 0.35 + r() * 0.55, l: r() < 0.25 ? 2 : 1, p: r() * 6.3 }
+				: sky === 'dawn' ? { x: r() * w, y: h * 0.3 + r() * h * 0.45, v: 0.12 + r() * 0.2, l: 3 + Math.floor(r() * 5), p: 0 }
 				: { x: r() * w, y: r() * h * 0.45, v: 0, l: 1, p: r() * 6.3 });
 		};
 		const draw = (move: boolean) => {
 			if (!ctx || !mask.complete) return;
 			ctx.globalCompositeOperation = 'source-over'; ctx.clearRect(0, 0, w, h);
 			// each weather tints the glass: the storm darker, snow paler, the clear night dim with a moon
-			const tint = { rain: '', storm: 'rgba(14, 27, 29, 0.28)', snow: 'rgba(221, 230, 210, 0.13)', clear: 'rgba(14, 27, 29, 0.42)' }[sky];
+			const tint = { rain: '', storm: 'rgba(14, 27, 29, 0.3)', snow: '', clear: '', dawn: '' }[sky];
 			if (tint) { ctx.fillStyle = tint; ctx.fillRect(0, 0, w, h); }
-			if (sky === 'clear') { // a small pixel moon high in the right-hand pane
-				const mx = Math.round(w * 0.27), my = Math.round(h * 0.13), R = 7;
-				for (let y = -R; y <= R; y++) for (let x = -R; x <= R; x++) {
-					const inMoon = x * x + y * y <= R * R, bite = (x + 3) * (x + 3) + (y - 2) * (y - 2) <= (R - 1) * (R - 1);
-					if (inMoon && !bite) { ctx.fillStyle = x * x + y * y > (R - 1.5) * (R - 1.5) ? 'rgba(241, 201, 103, 0.9)' : 'rgba(251, 231, 164, 0.95)'; ctx.fillRect(mx + x, my + y, 1, 1); }
-				}
-			}
 			for (const d of bits) {
 				if (sky === 'rain' || sky === 'storm') {
 					if (move) { d.y += d.v; if (sky === 'storm') d.x -= d.v * 0.25; if (d.y > h) { d.y = -d.l; d.x = r() * (w + 20); } }
@@ -58,6 +56,9 @@
 				} else if (sky === 'snow') {
 					if (move) { d.y += d.v; d.p += 0.05; d.x += Math.sin(d.p) * 0.3; if (d.y > h) { d.y = -2; d.x = r() * w; } }
 					ctx.fillStyle = 'rgba(251, 247, 236, 0.85)'; ctx.fillRect(Math.round(d.x), Math.round(d.y), d.l, d.l);
+				} else if (sky === 'dawn') { // mist drifting between the roofs
+					if (move) { d.x += d.v; if (d.x > w) { d.x = -d.l; d.y = h * 0.3 + r() * h * 0.45; } }
+					ctx.fillStyle = 'rgba(251, 231, 214, 0.22)'; ctx.fillRect(Math.round(d.x), Math.round(d.y), d.l, 1);
 				} else {
 					if (move) d.p += 0.04 + r() * 0.02;
 					ctx.fillStyle = `rgba(251, 231, 164, ${0.25 + 0.45 * (0.5 + 0.5 * Math.sin(d.p))})`; ctx.fillRect(Math.round(d.x), Math.round(d.y), 1, 1);
@@ -83,23 +84,44 @@
 			raf = requestAnimationFrame(step);
 			plan();
 		}
+		// the old view breaks up into blocks over the new one: a retro dissolve
+		const order = (() => { const B = 4, cells: number[] = []; for (let y = 0; y < Math.ceil(h / B); y++) for (let x = 0; x < Math.ceil(w / B); x++) cells.push(y * 1000 + x); for (let i = cells.length - 1; i > 0; i--) { const j = Math.floor(r() * (i + 1)); [cells[i], cells[j]] = [cells[j], cells[i]]; } return cells; })();
+		let dissolving = 0;
+		const dissolve = (from: HTMLImageElement) => {
+			const sc = swap?.getContext('2d'); if (!sc || !swap) return;
+			cancelAnimationFrame(dissolving); sc.globalCompositeOperation = 'source-over'; sc.clearRect(0, 0, w, h); sc.drawImage(from, 0, 0);
+			const t0 = performance.now(), D = 520, B = 4; let done = 0;
+			const go = (t: number) => {
+				const upto = Math.min(order.length, Math.floor(order.length * Math.min(1, (t - t0) / D)));
+				for (; done < upto; done++) { const c = order[done]; sc.clearRect((c % 1000) * B, Math.floor(c / 1000) * B, B, B); }
+				if (done < order.length) dissolving = requestAnimationFrame(go);
+			};
+			dissolving = requestAnimationFrame(go);
+		};
+		const base = el.querySelector<HTMLImageElement>('.hero-base');
+		for (const k of SKIES) { const i = new Image(); i.src = sceneOf(k); const f = flashOf(k); if (f) { const j = new Image(); j.src = f; } }
 		change = () => {
+			if (base?.complete) { const old = new Image(); old.src = base.currentSrc || base.src; dissolve(old); }
 			sky = SKIES[(SKIES.indexOf(sky) + 1) % SKIES.length];
 			try { localStorage.setItem('viruette-weather', sky); } catch { /* private mode */ }
 			seed(); draw(false); plan();
-			if (sky === 'storm') strike();
+			playFile(`/sfx/sky_${sky}.mp3`, 0.55);
+			preload(SKIES.map((k) => `/sfx/sky_${k}.mp3`));
+			wobble++;
+			if (sky === 'storm') setTimeout(strike, 450);
 		};
-		return () => { seen.disconnect(); window.removeEventListener('resize', fit); cancelAnimationFrame(raf); clearTimeout(timer); };
+		return () => { cancelAnimationFrame(dissolving); seen.disconnect(); window.removeEventListener('resize', fit); cancelAnimationFrame(raf); clearTimeout(timer); };
 	});
 </script>
 
 {#snippet layers()}
-	<img class="hero-base" {src} {alt} width={w} height={h} />
-	{#if flash}<img class="hero-flash" src={flash} alt="" width={w} height={h} bind:this={flashEl} />{/if}
+	<img class="hero-base" src={sceneOf(sky)} {alt} width={w} height={h} />
+	{#if flashOf(sky)}<img class="hero-flash" src={flashOf(sky)} alt="" width={w} height={h} bind:this={flashEl} />{/if}
 	{#if rain}<canvas class="hero-rain" width={w} height={h} bind:this={canvas} aria-hidden="true"></canvas>{/if}
+	{#if weather}<canvas class="hero-swap" width={w} height={h} bind:this={swap} aria-hidden="true"></canvas>{/if}
 {/snippet}
 {#if weather && rain}
-	<button type="button" class="hero-art hero-weather" bind:this={box} style="--w:{w};--h:{h}" onclick={() => change()} aria-label="Change the weather (now: {SAY[sky].toLowerCase()})">{@render layers()}</button>
+	<button type="button" class={['hero-art hero-weather', { wob: wobble % 2 === 1, wob2: wobble > 0 && wobble % 2 === 0 }]} bind:this={box} style="--w:{w};--h:{h}" onclick={() => change()} aria-label="Change the weather (now: {SAY[sky].toLowerCase()})">{@render layers()}</button>
 {:else}
 	<div class="hero-art" bind:this={box} style="--w:{w};--h:{h}">{@render layers()}</div>
 {/if}

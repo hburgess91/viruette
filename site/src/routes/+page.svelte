@@ -25,7 +25,7 @@
 		{#if data.contact}<p class="home-contact"><span>Press and booking</span><a href="mailto:{data.contact}">{data.contact}</a></p>{/if}
 	</div>
 	<div class="home-picture">
-		<Hero cell weather src="/art/hero/bust.png" flash="/art/hero/bust_flash.png" rain="/art/hero/bust_rain.png" w={212} h={308}
+		<Hero cell weather src="/art/hero/bust.png" flash="/art/hero/bust_flash.png" rain="/art/hero/bust_rain.png" stormFlash="/art/hero/bust_storm_flash.png" scenes={{ snow: "/art/hero/bust_snow.png", clear: "/art/hero/bust_clear.png", dawn: "/art/hero/bust_dawn.png" }} w={212} h={308}
 			alt="A white jewellery display bust, cut off above the nose, with a spike earring and a skull pendant, on a wooden plinth before an arched window. Rain runs down the glass; the city is lit behind it." />
 	</div>
 	<div class="home-side">

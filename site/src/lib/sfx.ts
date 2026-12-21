@@ -3,13 +3,30 @@
 let ctx: AudioContext | null = null;
 let buf: AudioBuffer | null = null;
 let loading: Promise<void> | null = null;
+const bufs = new Map<string, Promise<AudioBuffer | null>>();
 let last = 0;
 const KEYS = '.plate, .btn, .tag-key, .year-tabs button, .elsewhere a, .elsewhere button';
 
+const audio = () => (ctx ??= new AudioContext());
+/** Any short sound, fetched once and kept. Starts only after a press, as browsers require. */
+export function playFile(url: string, volume = 0.5) {
+	const c = audio();
+	if (c.state === 'suspended') c.resume();
+	if (!bufs.has(url)) bufs.set(url, fetch(url).then((r) => r.arrayBuffer()).then((d) => c.decodeAudioData(d)).catch(() => null));
+	bufs.get(url)!.then((b) => {
+		if (!b) return;
+		const src = c.createBufferSource(), gain = c.createGain();
+		src.buffer = b; gain.gain.value = volume;
+		src.connect(gain).connect(c.destination); src.start();
+	});
+}
+/** Fetch sounds ahead of their first use. */
+export const preload = (urls: string[]) => { if (!ctx) return; for (const u of urls) if (!bufs.has(u)) bufs.set(u, fetch(u).then((r) => r.arrayBuffer()).then((d) => ctx!.decodeAudioData(d)).catch(() => null)); };
+
 async function load() {
-	ctx = new AudioContext();
+	audio();
 	const data = await (await fetch('/sfx/pop.mp3')).arrayBuffer();
-	buf = await ctx.decodeAudioData(data);
+	buf = await audio().decodeAudioData(data);
 }
 
 function pop() {
