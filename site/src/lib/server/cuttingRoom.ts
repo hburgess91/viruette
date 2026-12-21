@@ -54,3 +54,36 @@ export function beforeShelf() {
 	return years.map((year) => ({ year, songs: early.filter((s) => firstDate(s, true).slice(0, 4) === year).sort((a, b) => firstDate(a, true).localeCompare(firstDate(b, true)) || a.title.localeCompare(b.title)).map((s) => songView(s, (v) => v.before, s.leadBefore)) }));
 }
 export const counts = () => ({ records: songs.filter((s) => s.release).length, outtakes: songs.filter((s) => s.shelf === 'outtakes').length, before: songs.filter((s) => s.versions.some((v) => v.before)).length, recordings: meta.recordings, songs: meta.songs });
+
+/** The whole Cutting Room Floor on one page: the records (newest first, then the singles), then the songs that were
+ *  never released, by era (newest first) and, last, the songs from before the band. Every take of a song stays
+ *  with it, early ones included. */
+export interface FloorShelf { key: string; kind: 'record' | 'era' | 'before'; title: string; sub: string; arts: string[]; meta: string; href: string | null; songs: SongView[] }
+const plural = (n: number, w: string) => `${n} ${w}${n === 1 ? '' : 's'}`;
+const takes = (list: SongView[]) => list.reduce((n, s) => n + s.count, 0);
+export function floorShelves(): { label: string; shelves: FloorShelf[] }[] {
+	const recs = recordShelf().filter((x) => x.songs.length), albums = recs.filter((x) => !x.release.single), singles = recs.filter((x) => x.release.single);
+	const records: FloorShelf[] = albums.map((x) => ({ key: x.release.key, kind: 'record', title: x.release.title, sub: [x.release.year, plural(x.songs.length, 'song')].filter(Boolean).join(' / '),
+		arts: x.release.art ? ['/' + x.release.art.url] : [], meta: [x.release.year, `${plural(x.songs.length, 'song')}, ${plural(takes(x.songs), 'recording')}`].filter(Boolean).join(' / '), href: x.release.href,
+		songs: x.songs.map((s) => ({ ...s, aside: s.takes.every((t) => t.before) ? 'before Viruette' : null })) }));
+	if (singles.length) {
+		const list = singles.flatMap((x) => x.songs.map((s) => ({ ...s, aside: [x.release.year ? `single, ${x.release.year}` : 'single', s.takes.every((t) => t.before) ? 'before Viruette' : null].filter(Boolean).join(' / ') })));
+		records.push({ key: 'singles', kind: 'record', title: 'Singles', sub: plural(list.length, 'song'), arts: singles.flatMap((x) => (x.release.art ? ['/' + x.release.art.url] : [])), meta: `${plural(list.length, 'song')}, ${plural(takes(list), 'recording')}`, href: null, songs: list });
+	}
+	const years = (e: Era) => (e.from === e.to ? e.from ?? '' : [e.from, e.to].filter(Boolean).join('–'));
+	const unreleased: FloorShelf[] = eras.map((e) => {
+		const list = songs.filter((s) => s.shelf === 'outtakes' && s.era === e.key).sort((a, b) => firstDate(a).localeCompare(firstDate(b)) || a.title.localeCompare(b.title)).map((s) => songView(s));
+		return { key: `unreleased-${e.key}`, kind: 'era' as const, title: e.label, sub: [years(e), plural(list.length, 'song')].filter(Boolean).join(' / '), arts: [], meta: [years(e), plural(list.length, 'song'), e.provisional ? 'filed provisionally' : ''].filter(Boolean).join(' / '), href: null, songs: list.map((s) => ({ ...s, aside: s.takes.find((t) => t.tag)?.tag ?? null })) };
+	}).filter((x) => x.songs.length).reverse();
+	const old = songs.filter((s) => s.shelf === 'before').sort((a, b) => firstDate(a, true).localeCompare(firstDate(b, true)) || a.title.localeCompare(b.title)).map((s) => songView(s));
+	if (old.length) {
+		const ys = old.map((s) => s.lead.when.match(/\d{4}/)?.[0]).filter(Boolean) as string[], span = ys.length ? (ys[0] === ys[ys.length - 1] ? ys[0] : `${ys[0]}–${ys[ys.length - 1]}`) : '';
+		unreleased.push({ key: 'before-the-band', kind: 'before', title: 'Before the band', sub: [span, plural(old.length, 'song')].filter(Boolean).join(' / '), arts: [], meta: [span, plural(old.length, 'song')].filter(Boolean).join(' / '), href: null, songs: old });
+	}
+	return [{ label: 'On the records', shelves: records }, { label: 'Never released', shelves: unreleased }];
+}
+/** The shelf a song sits on, for links back from its own page. */
+export function floorShelfOf(slug: string) {
+	for (const g of floorShelves()) for (const x of g.shelves) if (x.songs.some((s) => s.slug === slug)) return { key: x.key, title: x.title };
+	return null;
+}

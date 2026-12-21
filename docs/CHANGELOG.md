@@ -85,3 +85,18 @@ setting, no bucket and no DNS record has been changed.
   demos in order" link; the address carries the choice (`#your-lacuna`). Without a script every record stays listed.
 - The Outtakes: the same picker by era, with "All eras" first.
 - Fixed: on phones the sleeve row widened the page and the browser zoomed out. The playback check now fails on that.
+
+## Keys on every page, page-change animation, one Demos page (December 2026)
+
+- Inner pages: no header bar. The home page's keys, small, in a row at the top, with the small lettering leading
+  home; the current page's key is lit. Every page shares the home page's dark wall and pool of light.
+- Moving between pages, the keys slide and resize into their new places and the page fades in (view transitions);
+  instant for anyone who asked for less movement, and in browsers without view transitions.
+- Demos: the entrance and its three doors are gone. One page: the tape machine beside the title, search, Play all,
+  Shuffle, then sleeves in two groups (On the records; Never released, ending with Before the band) and one shelf at a
+  time. The old shelf addresses forward to it. See `docs/cutting-room.md`.
+- Demo archive metadata updated from the owner's Dropbox (134 recordings; the previous 131-recording files kept
+  privately for reference). Three new recordings filed.
+- No search anywhere: removed from Demos, Lyrics and Songs at the owner's request. The sleeves and lists do the finding.
+- Preview deploy: a failed media upload (Cloudflare's free daily write allowance) no longer stops the pages going up;
+  those files are tried again next time. The three new recordings are held back until they can be uploaded.

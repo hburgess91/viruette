@@ -1,43 +1,48 @@
 <script lang="ts">
 	import { onMount } from 'svelte';
 	import SongRow from '#lib/components/SongRow.svelte';
-	import Hero from '#lib/components/Hero.svelte';
+	import ShelfPicker, { type PickGroup } from '#lib/components/ShelfPicker.svelte';
+	import { player } from '#lib/player.svelte.ts';
 	let { data } = $props();
-	let q = $state(''), era = $state(''), rel = $state('');
-	const active = $derived(q.trim().length > 0 || era !== '' || rel !== '');
-	const found = $derived(!active ? [] : data.index.filter((s) => (!q.trim() || q.trim().toLowerCase().split(/\s+/).every((w) => s.search.includes(w))) && (!era || (era === 'before' ? s.early : s.era === era)) && (!rel || s.rel === rel)));
-	onMount(() => { const p = new URLSearchParams(location.search); q = p.get('q') ?? ''; era = p.get('era') ?? ''; rel = p.get('release') ?? ''; });
-	$effect(() => { // keep the address in step, so a search can be sent to someone
-		const p = new URLSearchParams(); if (q.trim()) p.set('q', q.trim()); if (era) p.set('era', era); if (rel) p.set('release', rel);
-		const next = `${location.pathname}${p.size ? '?' + p : ''}`; if (next !== location.pathname + location.search) history.replaceState(history.state, '', next);
+	let current: string | null = $state(null);
+	const shelves = $derived(data.groups.flatMap((g) => g.shelves));
+	const groups: PickGroup[] = $derived(data.groups.map((g) => ({ label: g.label, picks: g.shelves.map((x) => ({ key: x.key, title: x.title, sub: x.sub, arts: x.arts })) })));
+	// one run through everything, in the order the shelves are shown
+	const all = $derived(shelves.flatMap((x) => x.songs));
+	const run = $derived(all.map((s) => s.lead.play));
+	const at = (slug: string) => all.findIndex((s) => s.slug === slug);
+	const shown = (key: string) => current === null || current === key;
+	const resolve = (h: string) => { const slug = h.replace(/^song-/, ''); return shelves.find((x) => x.songs.some((s) => s.slug === slug))?.key ?? null; };
+	function shuffle() { const r = [...run]; for (let i = r.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [r[i], r[j]] = [r[j], r[i]]; } player.playFrom(r, 0); }
+	onMount(() => {
+		// arriving at a song's own fragment: open its shelf, then bring the song into view
+		const h = decodeURIComponent(location.hash.slice(1));
+		if (h && !shelves.some((x) => x.key === h)) requestAnimationFrame(() => document.getElementById('song-' + h.replace(/^song-/, ''))?.scrollIntoView({ block: 'center' }));
 	});
-	const c = $derived(data.counts);
 </script>
-<svelte:head><title>The Cutting Room Floor / Viruette</title><meta name="description" content="Demos, outtakes and early recordings by Viruette." /></svelte:head>
+<svelte:head><title>Demos / The Cutting Room Floor / Viruette</title><meta name="description" content="Demos, outtakes and early recordings by Viruette, record by record and era by era." /></svelte:head>
 <div class="page room-floor">
-	<div class="splash floor-splash poster">
-		<div class="poster-name"><h1 class="title">The Cutting Room Floor</h1>
-		{#if c.recordings}<p class="floor-count">{c.recordings} recordings of {c.songs} songs{#if data.fixture} / development fixtures{/if}</p>{/if}</div>
-		<Hero src="/art/hero/tape.png" w={240} h={284} fill={0.72}
-			alt="A reel-to-reel tape machine alone on a dark basement floor under a bare bulb, loose tape spilling from its reels in loops, scissors beside it." />
-		{#if c.recordings}<nav class="plates" aria-label="Collections">
-			<a class="plate" href="/cutting-room/records">The Records<small>{c.records} songs</small></a>
-			<a class="plate" href="/cutting-room/outtakes">The Outtakes<small>{c.outtakes} songs</small></a>
-			<a class="plate" href="/cutting-room/before-viruette">Before Viruette<small>{c.before} songs</small></a>
-		</nav>{/if}
-	</div>
-	{#if c.recordings}
-		<section class="find" aria-labelledby="h-find">
-			<h2 class="label" id="h-find">Find a recording</h2>
-			<div class="find-row">
-				<label class="find-q"><span class="vh">Song, version or take number</span><input type="search" bind:value={q} placeholder="Song, version or take number" autocomplete="off" spellcheck="false" /></label>
-				<label><span class="vh">Era</span><select bind:value={era}><option value="">Any era</option>{#each data.eras as e}<option value={e.key}>{e.label}</option>{/each}</select></label>
-				<label><span class="vh">Release</span><select bind:value={rel}><option value="">Any release</option>{#each data.releases as r}<option value={r.key}>{r.label}</option>{/each}</select></label>
-			</div>
-			<p class="find-n" role="status" aria-live="polite">{active ? `${found.length} song${found.length === 1 ? '' : 's'}` : ''}</p>
-			{#if active && found.length}
-				<div class="shelf outtakes"><ul class="songs">{#each found as s (s.slug)}<SongRow song={s} aside={s.release?.title ?? null} />{/each}</ul></div>
-			{:else if active}<p class="unavailable">Nothing by that name down here.</p>{/if}
-		</section>
-	{:else}<p class="unavailable">Nothing has been brought up from the basement yet.</p>{/if}
+	<header class="floor-head">
+		<img class="floor-art" src="/art/hero/tape.png" alt="" width="240" height="284" />
+		<div class="floor-title">
+			<h1 class="title">The Cutting Room Floor</h1>
+			{#if data.recordings}<p class="floor-count">{data.recordings} recordings of {data.songs} songs{#if data.fixture} / development fixtures{/if}</p>
+			<div class="floor-actions"><button type="button" onclick={() => player.playFrom(run, 0)}>Play all</button><button type="button" onclick={shuffle}>Shuffle</button></div>
+			{/if}
+		</div>
+	</header>
+	{#if !data.recordings}<p class="unavailable">Nothing has been brought up from the basement yet.</p>
+	{:else}
+		<ShelfPicker {groups} label="Records and eras" bind:current {resolve} />
+		{#each shelves as x (x.key)}
+			<section class={['shelf', x.kind === 'record' ? 'records' : x.kind === 'era' ? 'outtakes' : 'before']} aria-labelledby="h-{x.key}" id={x.key} hidden={!shown(x.key)}>
+				<header class="record-head plain">
+					<h2 id="h-{x.key}">{x.title}</h2>
+					<p>{x.meta}{#if x.href}{' / '}<a href={x.href}>the record as released</a>{/if}</p>
+					{#if current !== null && x.songs.length > 1}<p><button type="button" class="link-btn" onclick={() => player.playFrom(run, at(x.songs[0].slug))}>Play {x.kind === 'record' ? 'the demos in order' : 'these in order'}</button></p>{/if}
+				</header>
+				<ul class="songs">{#each x.songs as s (s.slug)}<SongRow song={s} numbered={x.kind === 'record' && x.key !== 'singles'} {run} at={at(s.slug)} aside={s.aside} />{/each}</ul>
+			</section>
+		{/each}
+	{/if}
 </div>

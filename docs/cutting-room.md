@@ -1,14 +1,18 @@
 # The Cutting Room Floor
 
-The demo archive, as a room of the site. Three entrances:
+The demo archive, as one page of the site (the Demos key). A row of sleeves in two groups picks one shelf at a time:
 
-- **The Records**: demos of songs that reached a release, shelved by release in the official track order.
-- **The Outtakes**: songs that never reached a release, shelved by the period they were written in.
-- **Before Viruette**: anything recorded before the band began, by year. A song that later reached a record is
-  shown on both shelves and cross-referenced.
+- **On the records**: one sleeve per record, newest first, then the standalone singles. Each record's demos in the
+  official track order. A song's early recordings, including any from before the band, stay with it.
+- **Never released**: one tape box per era, newest first, and last **Before the band**: songs from before the band
+  began that never reached a record.
 
-Addresses: `/cutting-room`, `/cutting-room/records`, `/cutting-room/outtakes`, `/cutting-room/before-viruette`,
-`/cutting-room/<song>` and `/cutting-room/<song>/<recording id>`. `/demos` forwards to the room.
+Search, Play all and Shuffle sit above the sleeves. The chosen shelf is in the address (`/cutting-room#your-lacuna`,
+`#unreleased-<era>`, `#before-the-band`); a song's slug as the fragment opens the shelf that holds it. Without a script
+every shelf is listed and the sleeves jump to them.
+
+Addresses: `/cutting-room`, `/cutting-room/<song>` and `/cutting-room/<song>/<recording id>`. The old
+`/cutting-room/records`, `/outtakes` and `/before-viruette` pages, and `/demos`, forward to `/cutting-room`.
 
 ## Where the data comes from
 
@@ -69,7 +73,7 @@ All optional. `Tracks.json` is never changed; these only alter what is printed.
 
 | Key | Use |
 | --- | --- |
-| `bandStart` | `"YYYY-MM"`. Recordings dated before it are filed under Before Viruette. |
+| `bandStart` | `"YYYY-MM"`. Recordings dated before it are marked as before the band; a song with nothing later and no record goes under Before the band. |
 | `eras` | The outtake shelves, in order: `{ "key", "label", "sessions": [...] }`. |
 | `sessionTags` | A small tag for a session that is not an era of its own; `provisional: true` marks it uncertain. |
 | `songs` | By `song` value: `title`, `release`, `tracks` (track numbers), `era`, `provisional`, `order` (recording IDs first), `lead` (the take a shelf plays), `sameAs` (fold into another song). |

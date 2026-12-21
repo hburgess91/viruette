@@ -1,12 +1,15 @@
 <script lang="ts" module>
 	export interface Pick { key: string; title: string; sub: string; arts: string[] }
+	export interface PickGroup { label: string; picks: Pick[] }
 </script>
 <script lang="ts">
-	// A row of sleeves above a collection. Each sleeve is a link to its shelf (#key), so without a script every
-	// shelf stays on the page and the links jump to it; with a script only the chosen shelf is shown.
+	// Rows of sleeves above a collection, in labelled groups. Each sleeve is a link to its shelf (#key), so without a
+	// script every shelf stays on the page and the links jump to it; with a script only the chosen shelf is shown.
+	// `resolve` turns any other address fragment (a song's slug, say) into the shelf that holds it.
 	import { onMount } from 'svelte';
-	let { picks, label, current = $bindable(null) }: { picks: Pick[]; label: string; current?: string | null } = $props();
-	const fromHash = () => { const h = decodeURIComponent(location.hash.slice(1)); return picks.some((p) => p.key === h) ? h : picks[0]?.key ?? null; };
+	let { groups, label, current = $bindable(null), resolve = () => null }: { groups: PickGroup[]; label: string; current?: string | null; resolve?: (hash: string) => string | null } = $props();
+	const all = $derived(groups.flatMap((g) => g.picks));
+	const fromHash = () => { const h = decodeURIComponent(location.hash.slice(1)); return all.some((p) => p.key === h) ? h : (h && resolve(h)) || all[0]?.key || null; };
 	onMount(() => {
 		current = fromHash();
 		const on = () => (current = fromHash());
@@ -20,18 +23,24 @@
 		history.replaceState(history.state, '', '#' + key);
 	}
 </script>
-<nav class={["picker", { wide: picks.every((p) => !p.arts.length) }]} aria-label={label}>
-	<ul>
-		{#each picks as p (p.key)}
-			<li>
-				<a class={["sleeve-pick", { on: current === p.key, tape: !p.arts.length }]} href="#{p.key}" aria-current={current === p.key ? 'true' : undefined} onclick={(e) => choose(e, p.key)}>
-					{#if p.arts.length === 1}<img src={p.arts[0]} alt="" width="64" height="64" loading="lazy" />
-					{:else if p.arts.length > 1}<span class="mosaic">{#each p.arts.slice(0, 4) as a}<img src={a} alt="" width="32" height="32" loading="lazy" />{/each}</span>
-					{/if}
-					{#if p.arts.length}<span class="pick-title">{p.title}</span>{:else}<span class="tape-pick"><span class="pick-title">{p.title}</span></span>{/if}
-					<span class="pick-sub">{p.sub}</span>
-				</a>
-			</li>
-		{/each}
-	</ul>
+<nav class="picker" aria-label={label}>
+	{#each groups as g (g.label)}
+		{#if g.picks.length}
+			<div class="pick-group">
+				{#if groups.length > 1}<p class="pick-label">{g.label}</p>{/if}
+				<ul>
+					{#each g.picks as p (p.key)}
+						<li>
+							<a class={['sleeve-pick', { on: current === p.key, tape: !p.arts.length }]} href="#{p.key}" aria-current={current === p.key ? 'true' : undefined} onclick={(e) => choose(e, p.key)}>
+								{#if p.arts.length === 1}<img src={p.arts[0]} alt="" width="64" height="64" loading="lazy" />
+								{:else if p.arts.length > 1}<span class="mosaic">{#each p.arts.slice(0, 4) as a}<img src={a} alt="" width="32" height="32" loading="lazy" />{/each}</span>{/if}
+								{#if p.arts.length}<span class="pick-title">{p.title}</span>{:else}<span class="tape-pick"><span class="pick-title">{p.title}</span></span>{/if}
+								<span class="pick-sub">{p.sub}</span>
+							</a>
+						</li>
+					{/each}
+				</ul>
+			</div>
+		{/if}
+	{/each}
 </nav>

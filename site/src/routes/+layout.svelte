@@ -2,6 +2,8 @@
 	import '../app.css';
 	import { onMount } from 'svelte';
 	import { page } from '$app/state';
+	import { onNavigate } from '$app/navigation';
+	import { keyName } from '#lib/keys.ts';
 	import Dock from '#lib/components/Dock.svelte';
 	import { player } from '#lib/player.svelte.ts';
 	import { ui } from '#lib/ui.svelte.ts';
@@ -24,15 +26,21 @@
 	});
 	$effect(() => { document.documentElement.classList.toggle('still', ui.still); });
 	$effect(() => { document.documentElement.classList.toggle('on-home', home); });
+	// between pages the keys slide and resize into their new places (the same key keeps the same name on every page);
+	// skipped for anyone who asked for less movement, and in browsers without view transitions
+	onNavigate((nav) => {
+		if (!document.startViewTransition || ui.still || nav.from?.url.pathname === nav.to?.url.pathname) return;
+		return new Promise((resolve) => { document.startViewTransition(async () => { resolve(); await nav.complete; }); });
+	});
 </script>
 
 <a class="skip" href="#main">Skip to the page</a>
 {#if data.meta.fixtures}<p class="study-note fit fit-notice">Development fixture preview{data.meta.asIfApproved ? ' / as if approved' : ''}</p>{/if}
 
-{#if !home}<header class="bar fit fit-sign">
-	<a class="brand" href="/" aria-label="Viruette, home"><img class="brand-logo" src="/art/logo/logo_small.png" alt="" width="76" height="44" /><span class="brand-tag">Boston indie rock</span></a>
-	<nav class="nav" aria-label="Main">
-		{#each data.nav as n}<a href={n.href} aria-current={here(n.href) ? 'page' : undefined}>{n.text}</a>{/each}
+{#if !home}<header class="keys-bar">
+	<a class="brand" href="/" aria-label="Viruette, home"><img class="brand-logo" src="/art/logo/logo_small.png" alt="" width="76" height="44" style:view-transition-name="vt-logo" /></a>
+	<nav class="keys" aria-label="Main">
+		{#each data.nav as n}<a class="plate key-s" href={n.href} aria-current={here(n.href) ? 'page' : undefined} style:view-transition-name={keyName(n.href)}>{n.text}</a>{/each}
 	</nav>
 </header>{/if}
 

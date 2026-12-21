@@ -15,7 +15,7 @@
 		if (at >= 0 && run[at]) player.playFrom(run, at); else player.playFrom([song.lead.play], 0);
 	}
 </script>
-<li class={["song", { playing: mine, open: open && many }]} id={song.slug}>
+<li class={["song", { playing: mine, open: open && many }]} id="song-{song.slug}">
 	<div class={["song-line", { numbered }]}>
 		<button type="button" class="btn lamp" aria-label="{leadOn && player.playing ? 'Pause' : 'Play'} {song.title}, {song.lead.label}" onclick={play}><Icon playing={leadOn && player.playing} /></button>
 		{#if numbered}<span class="song-no" aria-hidden="true">{song.no || '--'}</span>{/if}

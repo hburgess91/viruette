@@ -66,12 +66,15 @@ gone = sorted(k for k in before if k not in now)
 print(f'{len(inner)} files inside the Worker; {len(now)} media files: {len(changed)} to write, {len(gone)} to delete, {len(now) - len(changed)} unchanged')
 
 import base64
-batch, size = [], 0
+batch, size, unwritten = [], 0, []
 def flush():
     global batch, size
     if batch:
-        call('PUT', f'{K}/bulk', [{'key': k, 'value': base64.b64encode(open(os.path.join(build, k), 'rb').read()).decode(), 'base64': True} for k in batch])
-        print(f'  wrote {len(batch)}')
+        try:
+            call('PUT', f'{K}/bulk', [{'key': k, 'value': base64.b64encode(open(os.path.join(build, k), 'rb').read()).decode(), 'base64': True} for k in batch])
+            print(f'  wrote {len(batch)}')
+        except SystemExit as e:  # out of today's allowance: the pages still go up; these files are written next time
+            unwritten.extend(batch); print(f'  could not write {len(batch)} media files today ({e})')
     batch, size = [], 0
 for k in changed:
     n = os.path.getsize(os.path.join(build, k))
@@ -86,6 +89,7 @@ for i in range(0, len(gone), 5000):
         call('POST', f'{K}/bulk/delete', gone[i:i + 5000])
     except SystemExit as e:  # out of today's allowance: stale keys are harmless, the manifest no longer lists them
         print(f'  left {len(gone) - i} old keys for another day ({e})'); break
+for k in unwritten: now.pop(k, None)  # not stored, so not listed: the next deploy tries them again
 try:
     call('PUT', f'{K}/values/__manifest', json.dumps(now).encode())
 except SystemExit as e:  # the list is only a record of what is stored; it is written again next time
