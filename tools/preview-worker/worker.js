@@ -70,6 +70,23 @@ async function serve(request, env) {
 	return new Response(nf ? SITE.slice(nf[0], nf[0] + nf[1]) : 'Not found', { status: 404, headers: { 'Content-Type': TYPES.html, 'Cache-Control': 'no-store', ...quiet } });
 }
 
+// The mailing list: an address is kept in its own namespace (LIST), keyed by itself, so signing up twice changes nothing.
+// Read it with subscribers.py beside this file. A filled-in hidden field marks a robot, which is thanked and ignored.
+const EMAIL = /^[^\s@<>()",;:]{1,64}@[A-Za-z0-9.-]{1,190}\.[A-Za-z]{2,24}$/;
+async function subscribe(request, env) {
+	const form = await request.formData().catch(() => null), json = (request.headers.get('Accept') || '').includes('application/json');
+	const email = String(form?.get('email') || '').trim().toLowerCase(), back = safeBack(form?.get('back'));
+	const answer = (ok, status) => json
+		? new Response(JSON.stringify({ ok }), { status, headers: { 'Content-Type': TYPES.json, 'Cache-Control': 'no-store', ...quiet } })
+		: new Response(null, { status: 303, headers: { Location: `${back}${back.includes('?') ? '&' : '?'}list=${ok ? 'thanks' : 'check'}`, 'Cache-Control': 'no-store', ...quiet } });
+	if (!form || !env.LIST) return answer(false, 503);
+	if (form.get('website')) return answer(true, 200);
+	if (!EMAIL.test(email)) return answer(false, 400);
+	const key = `sub:${email}`;
+	if (!(await env.LIST.get(key))) await env.LIST.put(key, JSON.stringify({ email, at: new Date().toISOString(), page: back }));
+	return answer(true, 200);
+}
+
 export default {
 	async fetch(request, env) {
 		const password = env.PREVIEW_PASSWORD;
@@ -83,6 +100,7 @@ export default {
 		}
 		const given = (request.headers.get('Cookie') || '').split(/;\s*/).find((c) => c.startsWith(COOKIE + '='))?.slice(COOKIE.length + 1);
 		if (given !== token) return loginPage(url.pathname + url.search, false);
+		if (url.pathname === '/__subscribe' && request.method === 'POST') return subscribe(request, env);
 		return serve(request, env);
 	}
 };

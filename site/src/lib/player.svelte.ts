@@ -1,5 +1,5 @@
 // One sound source for the whole site. It lives in the root layout, so moving between pages never interrupts it.
-export interface Item { uid: string; title: string; url: string; durationS: number; href: string; fixture?: boolean; art?: string | null; /** second line: which version, and when */ sub?: string; /** outline of the sound, 0 to 100 */ peaks?: number[] }
+export interface Item { uid: string; title: string; url: string; durationS: number; href: string; fixture?: boolean; art?: string | null; /** second line: which version, and when */ sub?: string; /** outline of the sound, 0 to 100 */ peaks?: number[]; /** the same song's other side: the released recording for a demo, a demo for a released track */ alt?: Item }
 
 class Player {
 	current = $state<Item | null>(null);
@@ -52,6 +52,16 @@ class Player {
 	seek(t: number) { const el = this.#el; if (el && this.current) { el.currentTime = Math.max(0, Math.min(t, this.duration || t)); this.time = el.currentTime; } }
 	next() { if (this.index < this.queue.length - 1) { this.index += 1; this.#start(this.queue[this.index]); } }
 	previous() { if (this.time > 3) this.seek(0); else if (this.index > 0) { this.index -= 1; this.#start(this.queue[this.index]); } }
+	/** Swap a demo for the released recording (or back) at the same moment in the song, playing or not. */
+	flip() {
+		const el = this.#el, cur = this.current, alt = cur?.alt; if (!el || !cur || !alt) return;
+		const at = Math.min(el.currentTime, Math.max(0, (alt.durationS || Infinity) - 1)), was = !el.paused;
+		const next: Item = { ...alt, alt: { ...cur, alt: undefined } };
+		if (this.index >= 0 && this.queue[this.index]?.uid === cur.uid) this.queue[this.index] = next;
+		if (was) return this.#start(next, at);
+		++this.#token; el.src = next.url; this.current = next; this.duration = next.durationS; this.time = at;
+		el.addEventListener('loadedmetadata', () => { el.currentTime = at; }, { once: true });
+	}
 	pauseForVideo() { this.#el?.pause(); }
 	is(uid: string) { return this.current?.uid === uid; }
 }

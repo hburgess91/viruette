@@ -8,7 +8,8 @@ somewhere other than this workspace: without it the backup cannot be opened by a
 
 What is kept: the record store, intake sheets and documents, picture and audio intake (private/), receipts, the demo
 archive's metadata and curation file, and the preview password. What is left out, because it can be made again:
-the demo recordings (their source is the Dropbox archive), listening copies, previews and builds.
+the demo recordings (their source is the Dropbox archive), listening copies (including those of the issued
+recordings, released-*.mp3, made again by intake/released_audio.ts), previews and builds.
 
 Encryption: AES-256-CBC with a key derived by PBKDF2-SHA256 (600,000 rounds, random salt), through openssl.
 The plaintext's SHA-256 is recorded so a restore can tell a wrong key or a damaged part from a good copy.
@@ -20,6 +21,8 @@ DATA = os.path.join(ROOT, 'archive', 'data')
 OUT = os.path.join(ROOT, 'private-backup')
 KEEP = ['archive.db', 'intake', 'private', 'receipts', 'demo-archive/meta', 'demo-archive/curation.json', 'demo-archive/tools', 'deploy/password.txt']
 PART = 45 * 1024 * 1024
+# listening copies of the issued recordings: made again from the masters with archive/data/intake/released_audio.ts
+SKIP = lambda name: os.path.basename(name).startswith('released-') and '/renditions/' in '/' + name
 NAME = 'archive.tar.xz.enc'
 
 
@@ -50,7 +53,7 @@ def backup():
         for rel in KEEP:
             p = os.path.join(DATA, rel)
             if os.path.exists(p):
-                tar.add(p, arcname=rel, filter=lambda t: (setattr(t, 'uid', 0), setattr(t, 'gid', 0), setattr(t, 'uname', ''), setattr(t, 'gname', ''), t)[-1])
+                tar.add(p, arcname=rel, filter=lambda t: None if SKIP(t.name) else (setattr(t, 'uid', 0), setattr(t, 'gid', 0), setattr(t, 'uname', ''), setattr(t, 'gname', ''), t)[-1])
     plain = buf.getvalue()
     sealed = openssl(['-salt'], plain)
     os.makedirs(OUT, exist_ok=True)

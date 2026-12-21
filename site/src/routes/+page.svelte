@@ -1,8 +1,14 @@
 <script lang="ts">
 	import Hero from '#lib/components/Hero.svelte';
 	import Elsewhere from '#lib/components/Elsewhere.svelte';
+	import MailingList from '#lib/components/MailingList.svelte';
 	import { keyName } from '#lib/keys.ts';
+	import { onMount } from 'svelte';
 	let { data } = $props();
+	// built pages are static: a show whose day has gone stops showing without waiting for the next build
+	let today = $state('');
+	onMount(() => { const d = new Date(); today = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`; });
+	const next = $derived(data.next && (!today || data.next.date >= today) ? data.next : null);
 </script>
 <svelte:head>
 	<title>Viruette / Boston indie rock</title>
@@ -13,6 +19,7 @@
 	<div class="home-brand">
 		<h1 id="h-name" class="home-name"><span class="vh">Viruette</span><span class="logo-wave" aria-hidden="true" style:view-transition-name="vt-logo"></span></h1>
 		<Elsewhere links={data.social} />
+		<MailingList />
 		{#if data.contact}<p class="home-contact"><span>Press and booking</span><a href="mailto:{data.contact}">{data.contact}</a></p>{/if}
 	</div>
 	<div class="home-picture">
@@ -23,5 +30,13 @@
 		<nav class="plates home-plates" aria-label="Main">
 			{#each data.nav as n}<a class="plate" href={n.href} style:view-transition-name={keyName(n.href)}>{n.text}</a>{/each}
 		</nav>
+		{#if next}
+			<a class="stub" href={next.tickets ?? next.href} {...next.tickets ? { target: '_blank', rel: 'noopener' } : {}}>
+				<span class="stub-head">Next show</span>
+				<span class="stub-when">{next.when}</span>
+				<span class="stub-where">{next.venue}{next.place ? `, ${next.place}` : ''}</span>
+				<span class="stub-go">{next.tickets ? 'Tickets' : 'Details'}</span>
+			</a>
+		{/if}
 	</div>
 </section>

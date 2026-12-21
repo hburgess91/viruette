@@ -1,4 +1,5 @@
-import { all, bandLinks, desk, featured, meta } from '#lib/server/archive.ts';
+import { all, bandLinks, desk, featured, get, meta, upcomingShows } from '#lib/server/archive.ts';
+import { when } from '#lib/format.ts';
 import { meta as floor } from '#lib/server/cuttingRoom.ts';
 
 export const load = () => {
@@ -10,15 +11,23 @@ export const load = () => {
 		{ name: 'Lyrics', room: 'Reading room', href: '/lyrics', n: all('lyric-versions').filter((l) => l.body).length },
 		{ name: 'Songs', room: 'Card index', href: '/songs', n: all('works').length },
 		{ name: 'Objects', room: 'Stores', href: '/objects', n: all('objects').length },
-		{ name: 'Press', room: 'Enquiries', href: '/epk', n: all('press').length }
+		{ name: 'Press', room: 'Enquiries', href: '/epk', n: all('press').length },
+		{ name: 'Videos', room: 'Screening room', href: '/videos', n: all('films').filter((f) => f.embedOk).length },
+		{ name: 'Timeline', room: 'Ledger', href: '/timeline', n: all('releases').length }
 	].filter((r) => r.n > 0);
-	// the header: five plain words, the same on every page and every screen
+	// the header: six plain words, the same on every page and every screen
 	const nav = [
 		{ text: 'Music', href: '/music', show: true },
 		{ text: 'Shows', href: '/shows', show: true },
 		{ text: 'Demos', href: '/cutting-room', show: floor.recordings > 0 },
+		{ text: 'Videos', href: '/videos', show: all('films').some((f) => f.embedOk) },
 		{ text: 'Lyrics', href: '/lyrics', show: rooms.some((r) => r.href === '/lyrics') },
 		{ text: 'Press', href: '/epk', show: true }
 	].filter((n) => n.show).map(({ text, href }) => ({ text, href }));
-	return { nav, meta: { fixtures: meta.fixtures as number, asIfApproved: !!meta.asIfApproved, mode: meta.mode as string }, rooms, featured: featured(), social: bandLinks(), contact: (desk?.bookingContact ?? desk?.pressContact ?? null) as string | null };
+	// the next show, for the stub on the home page (the page hides it again once its day has passed)
+	const n = upcomingShows()[0], v = get(n?.venue?.uid);
+	const next = n ? { date: (n.localDate?.value ?? '') as string, when: when(n.localDate), venue: (v?.name ?? n.venue?.title ?? n.title) as string, place: (v?.city ?? '') as string, href: `/shows/${n.uid}`, tickets: (n.status === 'announced' && n.ticketsUrl) || null } : null;
+	// where the site lives, for link previews (absolute addresses); set SITE_ORIGIN when it moves to its own domain
+	const origin = (process.env.SITE_ORIGIN ?? 'https://viruette-preview.viruetteband.workers.dev').replace(/\/$/, '');
+	return { nav, next, origin, meta: { fixtures: meta.fixtures as number, asIfApproved: !!meta.asIfApproved, mode: meta.mode as string }, rooms, featured: featured(), social: bandLinks(), contact: (desk?.bookingContact ?? desk?.pressContact ?? null) as string | null };
 };

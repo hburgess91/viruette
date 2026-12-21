@@ -2,6 +2,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import type { Item } from '#lib/player.svelte.ts';
+import { get, playable, tracksOf, type Rec } from '#lib/server/archive.ts';
 
 export interface Take { id: string; slug: string; label: string; kind: 'demo' | 'sketch' | 'alternate' | 'section' | 'remix' | 'export'; before: boolean; date: string; dateText: string; basis: 'file' | 'band' | 'filename' | 'stems'; dateNote: string | null; durationS: number; url: string; peaks: number[]; primary: boolean; near: string[]; provisional: boolean; sessionTag: string | null; note: string | null; fixture?: boolean }
 export interface Song { slug: string; title: string; shelf: 'records' | 'outtakes' | 'before'; release: string | null; trackNos: number[]; finished: string | null; words: string | null; era: string | null; provisional: boolean; lead: string | null; leadBefore: string | null; years: string[]; versions: Take[]; fixture?: boolean }
@@ -19,7 +20,12 @@ const BASIS: Record<Take['basis'], string> = { file: 'Dated from the file', band
 export const clock = (s: number) => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, '0')}`;
 
 /** What the player needs for one take. */
-export const item = (s: Song, v: Take): Item => ({ uid: `take:${v.id}`, title: s.title, sub: `${v.label} / ${v.dateText}`, url: '/' + v.url, durationS: v.durationS, href: `/cutting-room/${s.slug}/${v.slug}`, fixture: !!v.fixture, art: releaseOf(s)?.art ? '/' + releaseOf(s)!.art!.url : null, peaks: v.peaks });
+/** The released recording of a demo's song, as the player's other side. */
+export const releasedItem = (s: Song): Item | undefined => {
+	const p = s.finished?.startsWith('/recordings/') ? playable(get(s.finished.slice(12))) : null;
+	return p ? { ...p, title: s.title, sub: `Released / ${releaseOf(s)?.title ?? ''}`.replace(/ \/ $/, ''), peaks: get(p.uid)?.audio?.peaks } : undefined;
+};
+export const item = (s: Song, v: Take): Item => ({ alt: releasedItem(s), uid: `take:${v.id}`, title: s.title, sub: `${v.label} / ${v.dateText}`, url: '/' + v.url, durationS: v.durationS, href: `/cutting-room/${s.slug}/${v.slug}`, fixture: !!v.fixture, art: releaseOf(s)?.art ? '/' + releaseOf(s)!.art!.url : null, peaks: v.peaks });
 
 export interface TakeView { id: string; href: string; label: string; kind: Take['kind']; kindText: string; when: string; length: string; before: boolean; primary: boolean; provisional: boolean; tag: string | null; note: string | null; detail: string[]; play: Item }
 export interface SongView { slug: string; href: string; title: string; no: string; shelf: Song['shelf']; provisional: boolean; fixture: boolean; count: number; extras: number; lead: TakeView; takes: TakeView[]; finished: string | null; words: string | null; release: { title: string; href: string | null } | null; single: boolean; aside: string | null; search: string }
@@ -87,3 +93,12 @@ export function floorShelfOf(slug: string) {
 	for (const g of floorShelves()) for (const x of g.shelves) if (x.songs.some((s) => s.slug === slug)) return { key: x.key, title: x.title };
 	return null;
 }
+
+/** A released track for the player, carrying its song's main demo so the player can flip between them. */
+export const trackItem = (rec: Rec | undefined, title: string): Item | null => {
+	const p = playable(rec); if (!p || !rec) return null;
+	const s = songs.find((x) => x.finished === `/recordings/${rec.uid}`), v = s && (s.versions.find((x) => x.id === s.lead) ?? s.versions[0]);
+	return { ...p, sub: title, peaks: rec.audio?.peaks, alt: s && v ? { ...item(s, v), alt: undefined } : undefined };
+};
+/** A whole release, in running order, for the player. */
+export const recordRun = (r: Rec) => tracksOf(r.uid).map((t) => trackItem(get(t.recording?.uid), r.title as string)).filter((x): x is Item => x !== null);

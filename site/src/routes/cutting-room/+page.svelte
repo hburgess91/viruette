@@ -30,7 +30,7 @@
 		<div class="floor-title">
 			<h1 class="title">The Cutting Room Floor</h1>
 			{#if data.recordings}<p class="floor-count">{data.recordings} recordings of {data.songs} songs{#if data.fixture} / development fixtures{/if}</p>
-			<div class="floor-actions"><button type="button" onclick={shuffle}><Icon /> Shuffle everything</button></div>
+			<div class="floor-actions"><button type="button" onclick={shuffle}><Icon /> Shuffle everything</button><a href="/timeline">By date</a></div>
 			{/if}
 		</div>
 	</header>

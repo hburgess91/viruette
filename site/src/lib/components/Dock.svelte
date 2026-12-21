@@ -3,6 +3,7 @@
 	import { player } from '#lib/player.svelte.ts';
 	import Icon from './Icon.svelte';
 	const total = $derived(player.duration || player.current?.durationS || 0);
+	const demo = $derived(!!player.current?.uid.startsWith('take:'));
 	const done = $derived(total ? Math.min(1, player.time / total) : 0);
 	// the dock's height, so a page that fills the screen can leave room for it
 	function room(el: HTMLElement) {
@@ -26,6 +27,12 @@
 				<button type="button" class="dock-step fit fit-plate" aria-label="Next" disabled={player.index >= player.queue.length - 1} onclick={() => player.next()}>&gt;</button>
 			</div>
 		{/if}
+		{#if player.current.alt}
+			<div class="dock-flip" role="group" aria-label="Version">
+				<button type="button" class="plate key-s" aria-pressed={demo} onclick={() => demo || player.flip()}>Demo</button>
+				<button type="button" class="plate key-s" aria-pressed={!demo} onclick={() => demo && player.flip()}>Released</button>
+			</div>
+		{/if}
 		<div class="dock-seek">
 			{#if player.current.peaks?.length}
 				<div class="dock-wave" aria-hidden="true">{#each player.current.peaks as p, i}<i class={{ done: (i + 0.5) / player.current.peaks.length <= done }} style:height="{Math.max(12, p)}%"></i>{/each}</div>
@@ -39,6 +46,19 @@
 	.dock { grid-template-columns: auto auto 1fr auto; }
 	.dock-art { width: calc(34 * var(--t)); height: calc(34 * var(--t)); min-width: 44px; min-height: 44px; object-fit: cover; image-rendering: auto; box-shadow: 0 0 0 var(--t) #000; }
 	.dock:not(:has(.dock-art)) { grid-template-columns: auto 1fr auto; }
+	.dock:has(.dock-flip) { grid-template-columns: auto auto 1fr auto auto; }
+	.dock:has(.dock-flip):not(:has(.dock-art)) { grid-template-columns: auto 1fr auto auto; }
+	.dock:has(.dock-flip):not(:has(.dock-skip)) { grid-template-columns: auto auto 1fr auto; }
+	.dock:has(.dock-flip):not(:has(.dock-skip)):not(:has(.dock-art)) { grid-template-columns: auto 1fr auto; }
+	.dock-flip { display: flex; gap: var(--t); }
+	.dock-flip button { min-height: 44px; padding-inline: calc(6 * var(--t)); font-size: calc(7 * var(--t)); }
+	@media (max-width: 759px) {
+		.dock:has(.dock-flip) .dock-art { display: none; }
+		.dock:has(.dock-flip) { grid-template-columns: auto 1fr auto auto; }
+		.dock:has(.dock-flip):not(:has(.dock-skip)) { grid-template-columns: auto 1fr auto; }
+		.dock-flip { flex-direction: column; }
+		.dock-flip button { min-height: 30px; padding-inline: calc(4 * var(--t)); }
+	}
 	.dock-title { color: inherit; text-decoration: none; overflow: hidden; white-space: nowrap; text-overflow: clip; min-width: 0; }
 	.dock-title { grid-column: 1 / -1; }
 	.dock-sub { grid-column: 1; min-width: 0; }

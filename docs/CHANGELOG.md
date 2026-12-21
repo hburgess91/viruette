@@ -184,3 +184,14 @@ The owner liked the main keys gliding into place between pages and wanted the sa
 
 - Clicking a song's title on the Demos page plays it. Each song's own page is reached by the "#" mark on its row, or "About this song" in its opened versions.
 - "Front desk" now reads "Home" in every keys bar.
+
+## Released recordings, videos, timeline, mailing list, link previews
+
+- The issued recordings play on the site. Listening copies (192k MP3, metadata removed) are made privately from the masters by an intake script, each with a stream grant recording the owner's approval. They are rebuildable, so the encrypted backup leaves them out.
+- The player flips between a demo and its released recording at the same moment in the song ("Demo" / "Released" keys), from any demo or released track.
+- Listening links: albums link to Bandcamp (vinyl) and to Spotify; EPs and singles link only to Spotify and Apple Music.
+- Videos: music videos and live films, chosen from reels beside one screen. Nothing loads from YouTube until a visitor presses play (youtube-nocookie), and the site's player pauses.
+- Timeline: demos, records, shows, press and videos by date, a year at a time. Demos on it play in place.
+- Mailing list: one field on the home page and in the footer. The Worker keeps addresses in their own KV namespace, which deploys never touch; tools/preview-worker/subscribers.py writes them to a private CSV.
+- Next show: a ticket stub under the home keys while a show is announced. It hides itself once the day has passed.
+- Link previews: Open Graph tags on every page, with 1200x630 cards made at build time from the approved covers (never committed). Set SITE_ORIGIN when the site moves to its own domain.

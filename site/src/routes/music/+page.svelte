@@ -21,9 +21,10 @@
 				<h2 id="lead-title"><a href={lead.href} style:view-transition-name={vtName('rtitle', sl(lead.href))}>{lead.title}</a></h2>
 				<p class="spot-meta">{lead.issued} / {lead.tracks} {lead.tracks === 1 ? 'track' : 'tracks'}</p>
 				<div class="spot-keys">
-					{#each lead.listen as l}<p><a class="btn lamp" href={l.url} target="_blank" rel="noopener">Listen on {l.text}</a></p>{/each}
-					<p><a class="btn" href={lead.href}>Tracklist</a>
+					<p>{#if lead.run.length}<button type="button" class="btn lamp" onclick={() => player.playFrom(lead.run, 0)}><Icon /> Play {lead.kind === 'single' ? 'it' : `the ${lead.kind === 'ep' ? 'EP' : lead.kind}`}</button>{/if}
 					{#if lead.demos}<button type="button" class="btn" onclick={() => player.playFrom(lead.demos!.run, 0)}><Icon /> Play the demos</button>{/if}</p>
+					<p>{#each lead.listen as l}<a class="btn" href={l.url} target="_blank" rel="noopener">{l.text}</a>{/each}
+					<a class="btn" href={lead.href}>Tracklist</a></p>
 				</div>
 			</div>
 		</section>

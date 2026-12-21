@@ -6,6 +6,7 @@
 	import { keyName } from '#lib/keys.ts';
 	import Dock from '#lib/components/Dock.svelte';
 	import Elsewhere from '#lib/components/Elsewhere.svelte';
+	import MailingList from '#lib/components/MailingList.svelte';
 	import { player } from '#lib/player.svelte.ts';
 	import { ui } from '#lib/ui.svelte.ts';
 	let { data, children } = $props();
@@ -31,7 +32,20 @@
 		if (!document.startViewTransition || ui.still || nav.from?.url.pathname === nav.to?.url.pathname) return;
 		return new Promise((resolve) => { document.startViewTransition(async () => { resolve(); await nav.complete; }); });
 	});
+	// what a shared link shows: a page may give its own title, words and card in data.og
+	const og = $derived((page.data.og ?? {}) as { title?: string; description?: string; image?: string });
 </script>
+<svelte:head>
+	<meta property="og:site_name" content="Viruette" />
+	<meta property="og:type" content="website" />
+	<meta property="og:url" content="{data.origin}{page.url.pathname}" />
+	<meta property="og:title" content={og.title ?? 'Viruette'} />
+	<meta property="og:description" content={og.description ?? 'Viruette, Boston indie rock. Music, shows, demos, lyrics and videos.'} />
+	<meta property="og:image" content="{data.origin}{og.image ?? '/media/og/default.png'}" />
+	<meta property="og:image:width" content="1200" />
+	<meta property="og:image:height" content="630" />
+	<meta name="twitter:card" content="summary_large_image" />
+</svelte:head>
 
 <a class="skip" href="#main">Skip to the page</a>
 {#if data.meta.fixtures}<p class="study-note fit fit-notice">Development fixture preview{data.meta.asIfApproved ? ' / as if approved' : ''}</p>{/if}
@@ -49,6 +63,7 @@
 	<p class="foot-name">Viruette</p>
 	<ul class="foot-links">{#each data.rooms as r}<li><a class="link" href={r.href}>{r.name}</a></li>{/each}</ul>
 	<Elsewhere links={data.social} />
+	<MailingList compact />
 </footer>{/if}
 
 <Dock />
