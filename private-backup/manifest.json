@@ -1,0 +1,23 @@
+{
+ "contents_sha256": "46437082d8046a43214e46a1805fa6c05ebf531bf633d22592be10e50392d61a",
+ "parts": [
+  {
+   "file": "archive.tar.xz.enc.00",
+   "sha256": "ffb2116cf4371c730295ff9075f50a2a71833b83fc63e0490849d54368326006"
+  },
+  {
+   "file": "archive.tar.xz.enc.01",
+   "sha256": "f7fad07fab49884c79f3bdd0920bb7f013b1f46916ff9e14ea85fa3f1d902422"
+  }
+ ],
+ "kept": [
+  "archive.db",
+  "intake",
+  "private",
+  "receipts",
+  "demo-archive/meta",
+  "demo-archive/curation.json",
+  "demo-archive/tools",
+  "deploy/password.txt"
+ ]
+}

@@ -45,6 +45,8 @@ Screenshots of every review state:
     tools/study_shots.cjs   review screenshots
     tools/floor_shots.cjs   walks the cutting room in a browser and checks the listening promises
     tools/frame_preview.cjs packs a build for a private sandboxed viewer
+    tools/preview-worker/   the password-protected preview on Cloudflare
+    tools/private_backup.py encrypted backup of archive/data (kept in private-backup/)
     studies/reception/      the scene study
     docs/                   milestone notes, review screenshots, change log
 
@@ -54,3 +56,13 @@ Screenshots of every review state:
 - Every statement about the band is sourced or supplied by the band and approved before release.
 - Test material is synthetic and labelled DEVELOPMENT FIXTURE. A production build must fail if any fixture is present.
 - No DNS change, public upload, purchase or release without the owner's specific approval.
+
+## The private archive
+
+`archive/data/` is never committed in readable form. An encrypted copy lives in `private-backup/`; it opens only
+with the owner's backup key. After changing anything in the private archive, run
+`python3 tools/private_backup.py backup` and commit `private-backup/`. In a fresh checkout, put the key in
+`archive/data/backup-key.txt` (or `VIRUETTE_BACKUP_KEY`) and run `python3 tools/private_backup.py restore`. The demo
+recordings themselves are not in the backup: copy them again from the Dropbox archive into
+`archive/data/demo-archive/Web/`.
+
