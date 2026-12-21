@@ -12,6 +12,7 @@ const payload = await getPayload({ config })
 try {
   const r = await buildSnapshot(payload, { mode, outDir, asIfApproved: args.includes('--as-if-approved') })
   console.log(`${r.snapshotId} (${r.mode}): ${r.eligible} public records, ${r.rejected.length} held back, ${r.files} files, ${r.fixtures} fixtures`)
+  console.log(`demo archive: ${r.demos.recordings} recordings of ${r.demos.songs} songs public, ${r.demos.held} held back, ${r.demos.flags.length} points for review (listed in the receipt)`)
   console.log(`output ${r.outDir}\nhash   ${r.outputHash}`)
   process.exit(0)
 } catch (e) { console.error(String((e as Error).message)); process.exit(1) }

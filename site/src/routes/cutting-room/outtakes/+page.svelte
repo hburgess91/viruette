@@ -1,0 +1,20 @@
+<script lang="ts">
+	import SongRow from '#lib/components/SongRow.svelte';
+	let { data } = $props();
+	const all = $derived(data.shelves.flatMap((x) => x.songs));
+	const run = $derived(all.map((s) => s.lead.play));
+</script>
+<svelte:head><title>The Outtakes / The Cutting Room Floor / Viruette</title><meta name="description" content="Unreleased Viruette songs and session outtakes, by the period they were written." /></svelte:head>
+<div class="page room-floor">
+	<p class="crumb"><a href="/">Front desk</a> / <a href="/cutting-room">Cutting room floor</a> / The Outtakes</p>
+	<h1 class="title">The Outtakes</h1>
+	<p class="floor-count">Songs that never found a home.</p>
+	{#if data.shelves.length > 1}<nav class="tabs" aria-label="Eras">{#each data.shelves as x}<a href="#{x.era.key}">{x.era.label}</a>{/each}</nav>{/if}
+	{#each data.shelves as x (x.era.key)}
+		<section class="shelf outtakes" aria-labelledby="h-{x.era.key}" id={x.era.key}>
+			<h2 class="box-label" id="h-{x.era.key}"><span>{x.era.label}</span><small>{x.era.from === x.era.to ? x.era.from : `${x.era.from} to ${x.era.to}`} / {x.songs.length} song{x.songs.length === 1 ? '' : 's'}{#if x.era.provisional}{' / '}filed provisionally{/if}</small></h2>
+			<ul class="songs">{#each x.songs as s (s.slug)}<SongRow song={s} {run} at={all.findIndex((a) => a.slug === s.slug)} aside={s.takes.find((t) => t.tag)?.tag ?? null} />{/each}</ul>
+		</section>
+	{/each}
+	{#if !data.shelves.length}<p class="unavailable">Nothing on this shelf yet.</p>{/if}
+</div>

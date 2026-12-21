@@ -1,0 +1,12 @@
+{
+ "id": "floor/tapebox_0",
+ "endpoint": "generate-ui-v2",
+ "prompt": "The spine of a long flat cardboard box for a reel of magnetic tape, lying on its side: scuffed matt black card with pale worn edges and corners, and a wide blank cream paper label glued along nearly its whole length, the label slightly yellowed with one corner lifting. Hand-pixelled interface art for a 1990s point-and-click adventure game set in a shabby English council office in the 1970s. Seen perfectly flat from the front, no perspective. Flat colour clusters, one-pixel dark contours, restrained dithering, visible wear. Completely blank: no letters, no numbers, no symbols. It is tall and fills almost the whole height of the picture.",
+ "w": 256,
+ "h": 64,
+ "seed": 2300,
+ "palette": true,
+ "no_background": true,
+ "images": 2,
+ "seconds": 87
+}

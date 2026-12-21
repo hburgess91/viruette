@@ -32,3 +32,18 @@ setting, no bucket and no DNS record has been changed.
 - The band's own records, lyrics, credits and artwork are filed only in `archive/data/` (ignored by git), all held in
   review with permissions pending. None of it is in this repository or in the committed screenshots.
 - Not done, by design: no deployment, no domain, no real audio, nothing released.
+
+## The Cutting Room Floor
+
+- The Demos page is replaced by a room with three entrances: The Records, The Outtakes and Before Viruette. Songs
+  are grouped by composition, with versions behind an expandable row; near-identical exports sit behind a second one.
+- The publisher gained a demo-archive stage: it reads `Tracks.json` and an optional `curation.json` from the private
+  data folder, publishes only approved recordings, strips tags from the listening copies, names them by content hash,
+  and lists doubtful filings in the private receipt. Seven tests cover it.
+- The player shows song, version and date, with previous, next and a seek strip; a shelf or a song plays through.
+  Search and filters by era and release; every song and version has its own address.
+- New drawn pieces: tape-box rows for the outtakes, a header picture for the room, a foxed card.
+- The header no longer overflows between 760 and 1600 px; its link reads "Cutting room".
+- The band's demo recordings, their titles and the curation file are only in `archive/data/` (ignored by git).
+  None is approved for release. The committed screenshots and tests use invented fixtures and test tones.
+- Not done, by design: no deployment, no public recording. Hosting recommendation is in `docs/cutting-room.md`.

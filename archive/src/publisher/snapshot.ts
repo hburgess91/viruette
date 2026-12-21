@@ -10,15 +10,18 @@ import fs from 'fs'
 import os from 'os'
 import path from 'path'
 import type { Field, Payload } from 'payload'
+import { fileURLToPath } from 'url'
 import { displayCopy } from '../media/derive'
+import { buildCuttingRoom, privateStrings, type Source } from './cuttingRoom'
 import { PRIVATE_DIR } from '../schema/entities'
 import { FIXTURE_LABEL } from '../schema/shared'
 
 type Doc = Record<string, any>
+const here = path.dirname(fileURLToPath(import.meta.url))
 export type Mode = 'preview' | 'production'
-export interface Options { mode: Mode; outDir: string; now?: Date; asIfApproved?: boolean; lockDir?: string }
+export interface Options { mode: Mode; outDir: string; now?: Date; asIfApproved?: boolean; lockDir?: string; /** The demo archive: Tracks.json, curation.json and the Web folder. */ demoDir?: string }
 export interface Rejection { kind: string; uid: string; reason: string }
-export interface Result { snapshotId: string; mode: Mode; eligible: number; rejected: Rejection[]; outputHash: string; outDir: string; files: number; fixtures: number }
+export interface Result { snapshotId: string; mode: Mode; eligible: number; rejected: Rejection[]; outputHash: string; outDir: string; files: number; fixtures: number; demos: { recordings: number; songs: number; held: number; flags: { id: string; song: string; what: string }[] } }
 
 const ALWAYS = new Set(['roles']) // plain vocabulary
 const NEVER = new Set(['claims', 'grants', 'assets', 'renditions', 'release-log', 'import-batches', 'users'])
@@ -221,6 +224,17 @@ async function run(payload: Payload, o: Options, now: Date): Promise<Result> {
     throw new Error(`Refusing to release: ${fixtures} record(s) marked ${FIXTURE_LABEL} are public (${list}). Nothing was written.`)
   }
 
+  // ---- 5b. the demo archive: its own source of truth, the same boundary ---------------------------
+  const demoSources: Source[] = [
+    { dir: o.demoDir ?? process.env.DEMO_ARCHIVE_DIR ?? path.resolve(PRIVATE_DIR, '..', 'demo-archive'), fixture: false },
+    { dir: path.resolve(here, '../fixtures/demo-archive'), fixture: true }
+  ]
+  const room = buildCuttingRoom({
+    sources: demoSources, mode: o.mode, asIfApproved: o.asIfApproved, shown: records, cacheDir: path.resolve(PRIVATE_DIR, '..', 'demo-cache'),
+    known: { releases: byKind['releases'] ?? [], tracks: byKind['tracks'] ?? [], works: byKind['works'] ?? [], recordings: byKind['recordings'] ?? [] }
+  })
+  fixtures += room.fixtures
+
   // ---- 6. write to a new folder, check it, then swap it into place -------------------------------
   const eligible = Object.values(records).reduce((n, a) => n + a.length, 0)
   const snapshotId = `snap_${now.toISOString().replace(/[-:.TZ]/g, '').slice(0, 14)}`
@@ -238,6 +252,13 @@ async function run(payload: Payload, o: Options, now: Date): Promise<Result> {
   }
   const meta = { snapshotId, mode: o.mode, builtAt: now.toISOString(), fixtures, label: fixtures ? FIXTURE_LABEL : null, asIfApproved: !!o.asIfApproved && o.mode === 'preview' }
   fs.writeFileSync(path.join(tmp, 'data', 'archive.json'), JSON.stringify({ meta, desk, records }, null, 1))
+  const roomText = JSON.stringify(room.json ?? { meta: { recordings: 0, songs: 0, fixture: false }, releases: [], eras: [], songs: [] })
+  fs.writeFileSync(path.join(tmp, 'data', 'cutting-room.json'), roomText)
+  for (const m of room.media) {
+    if (!roomText.includes(m.to)) continue
+    fs.mkdirSync(path.dirname(path.join(tmp, m.to)), { recursive: true })
+    fs.copyFileSync(m.from, path.join(tmp, m.to))
+  }
 
   // ---- 7. look for anything that should not be there ---------------------------------------------
   const text = fs.readFileSync(path.join(tmp, 'data', 'archive.json'), 'utf8')
@@ -250,6 +271,9 @@ async function run(payload: Payload, o: Options, now: Date): Promise<Result> {
       if (f.custom?.private && typeof d[f.name] === 'string' && d[f.name].length >= 6 && text.includes(JSON.stringify(d[f.name]).slice(1, -1))) leaks.push(`${d.uid}.${f.name}`)
   }
   if (o.mode === 'production' && text.includes(FIXTURE_LABEL)) leaks.push(FIXTURE_LABEL)
+  for (const s of privateStrings(demoSources)) if (roomText.includes(JSON.stringify(s).slice(1, -1))) leaks.push(`demo file name ${s.slice(0, 12)}…`)
+  for (const h of room.held) if (new RegExp(`"id":"${h.id}"`).test(roomText)) leaks.push(`${h.id} (held back, but present)`)
+  if (/\.flac|Masters\/|lufs|truePeak/i.test(roomText)) leaks.push('demo archive working data')
   if (leaks.length) { fs.rmSync(tmp, { recursive: true, force: true }); throw new Error(`Refusing to publish: private material found in the output: ${leaks.slice(0, 10).join('; ')}`) }
 
   const hash = createHash('sha256')
@@ -260,7 +284,7 @@ async function run(payload: Payload, o: Options, now: Date): Promise<Result> {
   fs.rmSync(o.outDir, { recursive: true, force: true })
   fs.renameSync(tmp, o.outDir)
 
-  const result: Result = { snapshotId, mode: o.mode, eligible, rejected, outputHash, outDir: o.outDir, files: files.length, fixtures }
+  const result: Result = { snapshotId, mode: o.mode, eligible, rejected, outputHash, outDir: o.outDir, files: files.length, fixtures, demos: { recordings: room.json?.meta.recordings ?? 0, songs: room.json?.meta.songs ?? 0, held: room.held.length, flags: room.flags } }
   // the receipt names what was held back, so it stays on the private side
   const receipts = path.resolve(PRIVATE_DIR, '..', 'receipts')
   fs.mkdirSync(receipts, { recursive: true })

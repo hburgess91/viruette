@@ -87,7 +87,7 @@
 		<a class="spot px" href="/epk" style="--x:62;--y:86;--w:78;--h:58" {...point('Ask at hatch')}><span class="tag fit fit-plate">Press / booking</span></a>
 		<a class="spot px" href="/shows" style="--x:156;--y:97;--w:64;--h:50" {...point('Read noticeboard')}><span class="tag fit fit-plate">Shows</span></a>
 		<a class="spot px" href="/directory" style="--x:226;--y:94;--w:54;--h:108" {...point('Call lift')}><span class="tag fit fit-plate">Directory</span></a>
-		<a class="spot px" href="/demos" style="--x:294;--y:86;--w:60;--h:114" {...point('Take stairs down')}><span class="tag fit fit-plate">Basement</span></a>
+		<a class="spot px" href="/cutting-room" style="--x:294;--y:86;--w:60;--h:114" {...point('Take stairs down')}><span class="tag fit fit-plate">Basement</span></a>
 	</div>
 </div>
 <p class="sentence fit fit-plate" role="status" aria-live="polite">{say}</p>

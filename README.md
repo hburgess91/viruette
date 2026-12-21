@@ -13,6 +13,9 @@ Milestone B: a private editor, a publication boundary and one complete public jo
 Nothing here is released and nothing is deployed. See `docs/milestone-b.md` (and `docs/milestone-a.md` for the audit,
 palette and first scene study).
 
+The demo archive is a room of the site, The Cutting Room Floor. How it is fed, approved and hosted is in
+`docs/cutting-room.md`.
+
     archive/    private editor and record store. Its data folder is ignored by git.
     snapshot/   the publisher's output, the only thing the public site reads (ignored by git)
     site/       the public site
@@ -40,6 +43,8 @@ Screenshots of every review state:
     tools/build_chrome.py   cuts the page fittings (signboard, plates, keys, drawers, wallpaper)
     tools/build_textures.py aged index card and rubber stamp
     tools/study_shots.cjs   review screenshots
+    tools/floor_shots.cjs   walks the cutting room in a browser and checks the listening promises
+    tools/frame_preview.cjs packs a build for a private sandboxed viewer
     studies/reception/      the scene study
     docs/                   milestone notes, review screenshots, change log
 

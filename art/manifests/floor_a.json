@@ -1,0 +1,81 @@
+{
+ "assets": [
+  {
+   "id": "floor/tapebox_0",
+   "endpoint": "generate-ui-v2",
+   "prompt": "The spine of a long flat cardboard box for a reel of magnetic tape, lying on its side: scuffed matt black card with pale worn edges and corners, and a wide blank cream paper label glued along nearly its whole length, the label slightly yellowed with one corner lifting. Hand-pixelled interface art for a 1990s point-and-click adventure game set in a shabby English council office in the 1970s. Seen perfectly flat from the front, no perspective. Flat colour clusters, one-pixel dark contours, restrained dithering, visible wear. Completely blank: no letters, no numbers, no symbols. It is tall and fills almost the whole height of the picture.",
+   "w": 256,
+   "h": 64,
+   "seed": 2300,
+   "palette": true,
+   "no_background": true
+  },
+  {
+   "id": "floor/tapebox_1",
+   "endpoint": "generate-ui-v2",
+   "prompt": "The spine of a long flat cardboard box for a reel of magnetic tape, lying on its side: scuffed matt black card with pale worn edges and corners, and a wide blank cream paper label glued along nearly its whole length, the label slightly yellowed with one corner lifting. Hand-pixelled interface art for a 1990s point-and-click adventure game set in a shabby English council office in the 1970s. Seen perfectly flat from the front, no perspective. Flat colour clusters, one-pixel dark contours, restrained dithering, visible wear. Completely blank: no letters, no numbers, no symbols. It is tall and fills almost the whole height of the picture.",
+   "w": 256,
+   "h": 64,
+   "seed": 2301,
+   "palette": true,
+   "no_background": true
+  },
+  {
+   "id": "floor/tapebox_2",
+   "endpoint": "generate-ui-v2",
+   "prompt": "The spine of a long flat cardboard box for a reel of magnetic tape, lying on its side: scuffed matt black card with pale worn edges and corners, and a wide blank cream paper label glued along nearly its whole length, the label slightly yellowed with one corner lifting. Hand-pixelled interface art for a 1990s point-and-click adventure game set in a shabby English council office in the 1970s. Seen perfectly flat from the front, no perspective. Flat colour clusters, one-pixel dark contours, restrained dithering, visible wear. Completely blank: no letters, no numbers, no symbols. It is tall and fills almost the whole height of the picture.",
+   "w": 256,
+   "h": 64,
+   "seed": 2302,
+   "palette": true,
+   "no_background": true
+  },
+  {
+   "id": "floor/tapeboxg_0",
+   "endpoint": "generate-ui-v2",
+   "prompt": "The spine of a long flat cardboard tape box lying on its side: faded petrol-green card, corners rubbed down to grey board, a wide blank off-white typed-label strip stuck along nearly its whole length and a short piece of yellowed masking tape across one end. Hand-pixelled interface art for a 1990s point-and-click adventure game set in a shabby English council office in the 1970s. Seen perfectly flat from the front, no perspective. Flat colour clusters, one-pixel dark contours, restrained dithering, visible wear. Completely blank: no letters, no numbers, no symbols. It is tall and fills almost the whole height of the picture.",
+   "w": 256,
+   "h": 64,
+   "seed": 2310,
+   "palette": true,
+   "no_background": true
+  },
+  {
+   "id": "floor/tapeboxg_1",
+   "endpoint": "generate-ui-v2",
+   "prompt": "The spine of a long flat cardboard tape box lying on its side: faded petrol-green card, corners rubbed down to grey board, a wide blank off-white typed-label strip stuck along nearly its whole length and a short piece of yellowed masking tape across one end. Hand-pixelled interface art for a 1990s point-and-click adventure game set in a shabby English council office in the 1970s. Seen perfectly flat from the front, no perspective. Flat colour clusters, one-pixel dark contours, restrained dithering, visible wear. Completely blank: no letters, no numbers, no symbols. It is tall and fills almost the whole height of the picture.",
+   "w": 256,
+   "h": 64,
+   "seed": 2311,
+   "palette": true,
+   "no_background": true
+  },
+  {
+   "id": "floor/bench_0",
+   "endpoint": "generate-image-v2",
+   "prompt": "Wide low view of a tape cutting room in the basement of a 1970s English council building at night, seen square-on, flat one-point perspective. A long workbench against a painted brick wall: a reel-to-reel tape machine, a metal splicing block, a razor blade, a white chinagraph pencil, a green-shaded lamp throwing one pool of amber light. To the right a trim bin on legs with strips of brown magnetic tape hanging from a row of pegs. Shelves of flat tape boxes on the left. Curls and offcuts of brown tape scattered all over the grey lino floor. A bare bulb. Background painting for a 1990s point-and-click adventure game, VGA era, pixelled by hand. Flat clusters of colour, one-pixel dark outlines, restrained dithering, no gradients, no text or lettering anywhere. Deep petrol-green shadows and warm amber light. Deserted, slightly dilapidated, quietly strange, still welcoming.",
+   "w": 480,
+   "h": 160,
+   "seed": 2400,
+   "palette": true
+  },
+  {
+   "id": "floor/bench_1",
+   "endpoint": "generate-image-v2",
+   "prompt": "Wide low view of a tape cutting room in the basement of a 1970s English council building at night, seen square-on, flat one-point perspective. A long workbench against a painted brick wall: a reel-to-reel tape machine, a metal splicing block, a razor blade, a white chinagraph pencil, a green-shaded lamp throwing one pool of amber light. To the right a trim bin on legs with strips of brown magnetic tape hanging from a row of pegs. Shelves of flat tape boxes on the left. Curls and offcuts of brown tape scattered all over the grey lino floor. A bare bulb. Background painting for a 1990s point-and-click adventure game, VGA era, pixelled by hand. Flat clusters of colour, one-pixel dark outlines, restrained dithering, no gradients, no text or lettering anywhere. Deep petrol-green shadows and warm amber light. Deserted, slightly dilapidated, quietly strange, still welcoming.",
+   "w": 480,
+   "h": 160,
+   "seed": 2401,
+   "palette": true
+  },
+  {
+   "id": "floor/bench_2",
+   "endpoint": "generate-image-v2",
+   "prompt": "Wide low view of a tape cutting room in the basement of a 1970s English council building at night, seen square-on, flat one-point perspective. A long workbench against a painted brick wall: a reel-to-reel tape machine, a metal splicing block, a razor blade, a white chinagraph pencil, a green-shaded lamp throwing one pool of amber light. To the right a trim bin on legs with strips of brown magnetic tape hanging from a row of pegs. Shelves of flat tape boxes on the left. Curls and offcuts of brown tape scattered all over the grey lino floor. A bare bulb. Background painting for a 1990s point-and-click adventure game, VGA era, pixelled by hand. Flat clusters of colour, one-pixel dark outlines, restrained dithering, no gradients, no text or lettering anywhere. Deep petrol-green shadows and warm amber light. Deserted, slightly dilapidated, quietly strange, still welcoming.",
+   "w": 480,
+   "h": 160,
+   "seed": 2402,
+   "palette": true
+  }
+ ]
+}

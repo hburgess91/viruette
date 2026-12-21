@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Fittings for the page frame (signboard, plates, keys, drawer fronts, wallpaper), cut from PixelLab output in
-art/raw/chrome and art/raw/tex (prompts in art/manifests/chrome_a.json and chrome_b.json).
+art/raw/chrome, art/raw/tex and art/raw/floor (prompts in art/manifests/chrome_a.json, chrome_b.json and floor_a.json).
 
 Each piece is trimmed to its drawn pixels and locked to art/palette.json, then written to site/static/art/ui/.
 The page uses them as CSS border images, so the slice widths in site/src/app.css go with the sizes printed here.
@@ -72,5 +72,12 @@ if __name__ == "__main__":
     drawer = piece("chrome/drawer_0.3.png"); P["drawer"] = save(drawer, "drawer.png")
     wall = Image.new("RGBA", (128, 128), (46, 26, 20, 255)); wall.alpha_composite(lock(Image.open(os.path.join(RAW, "tex/wallpaper_0.png"))))
     P["wallpaper"] = save(mirror_tile(wall.convert("RGB")), "wallpaper.png")
+    # the cutting room floor (prompts in art/manifests/floor_a.json)
+    P["tapebox"] = save(piece("floor/tapebox_2.png"), "tapebox.png")  # one outtake: a tape box, spine on, with a paper label
+    bench = lock(Image.open(os.path.join(RAW, "floor/bench_1.png"))).convert("RGB")
+    bench.save(os.path.join(OUT, "..", "floor.png"), optimize=True); P["floor"] = {"file": "../floor.png", "w": bench.width, "h": bench.height}
+    card = Image.open(os.path.join(OUT, "..", "card.png")).convert("RGBA")  # the index card, foxed, for the oldest shelf
+    old = Image.new("RGBA", card.size); old.putdata([(int(r * .90), int(g * .83), int(b * .66), a_) for r, g, b, a_ in card.getdata()])
+    old.save(os.path.join(OUT, "..", "card_old.png"), optimize=True); P["card_old"] = {"file": "../card_old.png", "w": old.width, "h": old.height}
     json.dump(P, open(os.path.join(OUT, "pieces.json"), "w"), indent=1)
     print(json.dumps(P, indent=1))

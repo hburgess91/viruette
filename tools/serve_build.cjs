@@ -1,7 +1,7 @@
 // Serves the built site exactly as a static host would.  node tools/serve_build.cjs [dir] [port]
 const http = require('http'), fs = require('fs'), path = require('path');
 const root = path.resolve(process.argv[2] || 'site/build'), port = +(process.argv[3] || 4173);
-const TYPES = { html: 'text/html; charset=utf-8', js: 'text/javascript', css: 'text/css', json: 'application/json', png: 'image/png', jpg: 'image/jpeg', webp: 'image/webp', svg: 'image/svg+xml', woff2: 'font/woff2', mp3: 'audio/mpeg', ico: 'image/x-icon', txt: 'text/plain', xml: 'application/xml' };
+const TYPES = { html: 'text/html; charset=utf-8', js: 'text/javascript', css: 'text/css', json: 'application/json', png: 'image/png', jpg: 'image/jpeg', webp: 'image/webp', svg: 'image/svg+xml', woff2: 'font/woff2', mp3: 'audio/mpeg', m4a: 'audio/mp4', ico: 'image/x-icon', txt: 'text/plain', xml: 'application/xml' };
 http.createServer((req, res) => {
 	const url = decodeURIComponent(req.url.split('?')[0]), base = path.join(root, path.normalize(url).replace(/^(\.\.[/\\])+/, ''));
 	const file = [base, base + '.html', path.join(base, 'index.html')].find((f) => f.startsWith(root) && fs.existsSync(f) && fs.statSync(f).isFile());

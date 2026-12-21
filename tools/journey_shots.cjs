@@ -4,7 +4,7 @@ const out = process.argv[2], base = process.argv[3] || 'http://localhost:4173';
 const PAGES = [
 	['1-front-desk', '/'], ['2-music', '/music'], ['3-release', '/releases/fixture-release'],
 	['4-recording', '/recordings/rec_1maatf0x3k7rdy9s'], ['4c-recording-notes', '/recordings/rec_1maatf0wk1e13tx8'], ['5-object', '/objects/fixture-setlist-sheet'], ['6-press-kit', '/epk'],
-	['7-song', '/songs/fixture-song-one'], ['7b-lyrics', '/lyrics'], ['8-shows', '/shows'], ['9-show', '/shows/shw_1maatf1g0g6r40r5'], ['10-demos', '/demos'], ['11-directory', '/directory']
+	['7-song', '/songs/fixture-song-one'], ['7b-lyrics', '/lyrics'], ['8-shows', '/shows'], ['9-show', '/shows/shw_1maatf1g0g6r40r5'], ['10-cutting-room', '/cutting-room'], ['10b-records', '/cutting-room/records'], ['10c-outtakes', '/cutting-room/outtakes'], ['10d-before', '/cutting-room/before-viruette'], ['10e-song', '/cutting-room/fixture-song-one'], ['11-directory', '/directory']
 ];
 const SIZES = [['phone', { viewport: { width: 390, height: 844 }, deviceScaleFactor: 3, isMobile: true, hasTouch: true }], ['desktop', { viewport: { width: 1440, height: 900 }, deviceScaleFactor: 1 }]];
 (async () => {

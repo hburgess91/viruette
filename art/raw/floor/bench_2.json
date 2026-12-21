@@ -1,0 +1,11 @@
+{
+ "id": "floor/bench_2",
+ "endpoint": "generate-image-v2",
+ "prompt": "Wide low view of a tape cutting room in the basement of a 1970s English council building at night, seen square-on, flat one-point perspective. A long workbench against a painted brick wall: a reel-to-reel tape machine, a metal splicing block, a razor blade, a white chinagraph pencil, a green-shaded lamp throwing one pool of amber light. To the right a trim bin on legs with strips of brown magnetic tape hanging from a row of pegs. Shelves of flat tape boxes on the left. Curls and offcuts of brown tape scattered all over the grey lino floor. A bare bulb. Background painting for a 1990s point-and-click adventure game, VGA era, pixelled by hand. Flat clusters of colour, one-pixel dark outlines, restrained dithering, no gradients, no text or lettering anywhere. Deep petrol-green shadows and warm amber light. Deserted, slightly dilapidated, quietly strange, still welcoming.",
+ "w": 480,
+ "h": 160,
+ "seed": 2402,
+ "palette": true,
+ "images": 1,
+ "seconds": 105
+}

@@ -5,6 +5,7 @@ import os from 'os'
 import path from 'path'
 import type { Payload } from 'payload'
 import { afterAll, beforeAll, describe, expect, it } from 'vitest'
+import { execFileSync } from 'node:child_process'
 
 type Doc = Record<string, any>
 const root = fs.mkdtempSync(path.join(os.tmpdir(), 'archive-test-'))
@@ -116,7 +117,7 @@ describe('the publication boundary', () => {
     const pictures = files.filter((f) => f.startsWith('media/img/'))
     expect(pictures.filter((f) => !f.includes('-'))).toHaveLength(4)
     expect(pictures.filter((f) => f.endsWith('-480.jpg'))).toHaveLength(4)   // one small copy of each, for cards
-    for (const f of files) expect(f).toMatch(/^media\/(audio|img)\/[0-9a-f]{20}(-480)?\.(mp3|jpg)$/)
+    for (const f of files) expect(f).toMatch(/^media\/(audio|img|demos)\/[0-9a-f]{20}(-480)?\.(mp3|jpg|m4a)$/)
     const mp3 = fs.readFileSync(path.join(out, files.find((f) => f.endsWith('.mp3'))!))
     expect(mp3.subarray(0, 3).toString('latin1')).not.toBe('ID3') // no tags travel with the audio
   })
@@ -136,6 +137,98 @@ describe('the publication boundary', () => {
     fs.writeFileSync(path.join(root, 'publish.lock'), 'held')
     await expect(buildSnapshot(payload, { mode: 'preview', outDir: out, lockDir: root })).rejects.toThrow(/Another publication is running/)
     fs.rmSync(path.join(root, 'publish.lock'))
+  })
+})
+
+describe('the cutting room floor', () => {
+  type Room = { meta: Doc; releases: Doc[]; eras: Doc[]; songs: Doc[] }
+  const room = () => JSON.parse(fs.readFileSync(path.join(out, 'data', 'cutting-room.json'), 'utf8')) as Room
+  const roomText = () => fs.readFileSync(path.join(out, 'data', 'cutting-room.json'), 'utf8')
+  const takes = (r: Room) => r.songs.flatMap((s) => s.versions as Doc[])
+  const tone = (file: string, hz: number) => { fs.mkdirSync(path.dirname(file), { recursive: true }); execFileSync('ffmpeg', ['-v', 'error', '-y', '-f', 'lavfi', '-i', `sine=frequency=${hz}:duration=3`, '-metadata', 'title=ORIGINAL TAG', '-c:a', 'aac', file]) }
+  const track = (id: string, title: string, song: string, more: Doc = {}) => ({ id, title, song, category: 'Unreleased candidates', release: '', session: 'Test sessions', date: '2010-05-06', dateSource: 'File modified', kind: 'Demo', suggested: true, closeMatch: '', review: false, seconds: 3, web: `Web/${id} - ${title}.m4a`, master: `Masters/${id} - ${title}.flac`, lufs: -14, truePeak: -1, ...more })
+  const demoDir = path.join(root, 'demo-source')
+  const source = (approved: unknown) => {
+    const tracks = [track('R001', 'Invented Tune (V2)', 'INVENTED TUNE'), track('R002', 'Invented Tune Rough Mix', 'INVENTED TUNE'), track('R003', 'Other Invented Tune', 'Other Invented Tune')]
+    fs.mkdirSync(demoDir, { recursive: true })
+    fs.writeFileSync(path.join(demoDir, 'Tracks.json'), JSON.stringify(tracks))
+    fs.writeFileSync(path.join(demoDir, 'curation.json'), JSON.stringify({ approved, eras: [{ key: 'test', label: 'Test sessions', sessions: ['Test sessions'] }] }))
+    tracks.forEach((t, i) => { const f = path.join(demoDir, t.web); if (!fs.existsSync(f)) tone(f, 300 + i * 60) })
+  }
+
+  it('groups recordings by song and keeps near-identical exports out of the main list', async () => {
+    await publish()
+    const r = room()
+    expect(r.meta).toMatchObject({ fixture: true, recordings: 15 })
+    const one = r.songs.find((s) => s.title === 'Fixture Song One')!
+    expect(one.shelf).toBe('records')
+    expect(one.versions).toHaveLength(7)
+    expect(one.versions[0].id).toBe('F001') // the order file puts this one first
+    expect(one.versions.filter((v: Doc) => v.kind === 'export').map((v: Doc) => v.id).sort()).toEqual(['F003', 'F004'])
+    expect(one.versions.filter((v: Doc) => v.kind === 'export').every((v: Doc) => v.primary === false)).toBe(true)
+    expect(one.versions.find((v: Doc) => v.id === 'F005').kind).toBe('section')
+    expect(one.versions.find((v: Doc) => v.id === 'F006').kind).toBe('remix')
+    expect(one.versions.find((v: Doc) => v.id === 'F007').provisional).toBe(true) // an uncertain identification stays provisional
+    expect(new Set(r.songs.map((s) => s.slug)).size).toBe(r.songs.length)
+  })
+  it('files recordings on three shelves: the records, the outtakes, and before the band', () => {
+    const r = room()
+    expect(r.songs.find((s) => s.title === 'Tone Ladder')!.shelf).toBe('outtakes')
+    expect(r.songs.find((s) => s.title === 'Line Check')!.shelf).toBe('before')
+    expect(takes(r).find((v) => v.id === 'F008')!.before).toBe(true)
+    expect(r.songs.filter((s) => s.shelf === 'outtakes').every((s) => r.eras.some((e) => e.key === s.era))).toBe(true)
+  })
+  it('shows a date taken from a file only to the month', () => {
+    const v = takes(room()).find((x) => x.id === 'F001')!
+    expect(v.dateText).toBe('February 2001')
+    expect(v.date).toBe('2001-02')
+  })
+  it('holds back a withheld recording and never copies a source name, a master or a loudness figure', () => {
+    const text = roomText()
+    expect(text).not.toContain('F016')
+    expect(text).not.toContain('Held Back Take')
+    expect(text).not.toMatch(/Masters\/|\.flac|Web\/|lufs|truePeak|"master"|"web"/)
+    const files = everyFile(path.join(out, 'media', 'demos'))
+    expect(files).toHaveLength(15)
+    for (const v of takes(room())) expect(fs.existsSync(path.join(out, v.url))).toBe(true)
+  })
+  it('publishes nothing from a real source until its recordings are approved by name', async () => {
+    source([])
+    await publish({ demoDir })
+    expect(room().meta.fixture).toBe(true) // nothing real is approved, so the preview still shows only fixtures
+    expect(roomText()).not.toContain('Invented')
+    source(['R001'])
+    await publish({ demoDir })
+    const r = room()
+    expect(r.meta).toMatchObject({ fixture: false, recordings: 1, songs: 1 })
+    expect(takes(r).map((v) => v.id)).toEqual(['R001'])
+    expect(r.songs[0].title).toBe('INVENTED TUNE') // a song's own capitals are left as filed
+    expect(takes(r)[0].label).toBe('Version 2')
+    expect(roomText()).not.toMatch(/R002|R003|Rough Mix|Other Invented|Fixture/)
+    const files = everyFile(path.join(out, 'media', 'demos'))
+    expect(files).toHaveLength(1)
+    expect(path.basename(files[0])).toMatch(/^[0-9a-f]{20}\.m4a$/)
+    expect(fs.readFileSync(files[0]).includes('ORIGINAL TAG')).toBe(false) // the listening copy carries no tags
+  })
+  it('refuses a production release that would carry an unapproved recording', async () => {
+    source('all')
+    const prod = path.join(root, 'prod-room')
+    await expect(buildSnapshot(payload, { mode: 'production', outDir: prod, lockDir: root, demoDir })).rejects.toThrow(/DEVELOPMENT FIXTURE/)
+    expect(fs.existsSync(prod)).toBe(false)
+  })
+  it('tidies working titles for display without changing what they say', async () => {
+    const { versionLabel, tidy, kindOf, matchKey } = await import('../src/publisher/cuttingRoom')
+    const t = (title: string, song: string, more: Doc = {}) => track('X', title, song, more) as never
+    const vocab = { v2: 'Version 2', '24b': '24-bit export' }
+    expect(tidy('Oscillator In June')).toBe('Oscillator in June')
+    expect(matchKey('Tone  Ladder!')).toBe(matchKey('TONE LADDER'))
+    expect(versionLabel(t('Tone Ladder', 'Tone Ladder'), 'Tone Ladder', vocab, 'demo')).toBe('Demo')
+    expect(versionLabel(t('Tone Ladder (V2)', 'TONE LADDER'), 'Tone Ladder', vocab, 'demo')).toBe('Version 2')
+    expect(versionLabel(t('Something Else', 'Tone Ladder'), 'Tone Ladder', vocab, 'demo')).toBe('“Something Else”')
+    expect(kindOf(t('a', 'a', { suggested: false }))).toBe('export')
+    expect(kindOf(t('a', 'a', { seconds: 20 }))).toBe('sketch')
+    expect(kindOf(t('a', 'a', { seconds: 200 }))).toBe('demo')
+    expect(kindOf(t('a', 'a', { kind: 'Two-stem remix' }))).toBe('remix')
   })
 })
 

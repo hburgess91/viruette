@@ -1,0 +1,42 @@
+{
+ "approved": "all",
+ "withheld": [
+  "F016"
+ ],
+ "bandStart": "2000-01",
+ "eras": [
+  {
+   "key": "fixture",
+   "label": "Fixture sessions",
+   "sessions": [
+    "Fixture sessions"
+   ]
+  },
+  {
+   "key": "later",
+   "label": "Later fixture demos",
+   "sessions": [
+    "Later fixture demos"
+   ]
+  }
+ ],
+ "sessionTags": {
+  "Shed tapes": {
+   "label": "Shed tapes",
+   "provisional": true
+  }
+ },
+ "songs": {
+  "FIXTURE SONG ONE": {
+   "order": [
+    "F001"
+   ]
+  }
+ },
+ "recordings": {
+  "F007": {
+   "note": "DEVELOPMENT FIXTURE. A take whose label does not match its song."
+  }
+ },
+ "vocabulary": {}
+}

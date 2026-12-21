@@ -1,7 +1,7 @@
 // Keyboard, no-script, reduced-motion and target-size checks on the built site.  node tools/access_checks.cjs [base url]
 const { chromium } = require('playwright');
 const base = process.argv[2] || 'http://localhost:4173';
-const PAGES = ['/', '/music', '/releases/fixture-release', '/recordings/rec_1maatf0x3k7rdy9s', '/objects/fixture-setlist-sheet', '/epk', '/lyrics', '/songs/fixture-song-one', '/shows', '/demos', '/directory'];
+const PAGES = ['/', '/music', '/releases/fixture-release', '/recordings/rec_1maatf0x3k7rdy9s', '/objects/fixture-setlist-sheet', '/epk', '/lyrics', '/songs/fixture-song-one', '/shows', '/cutting-room', '/cutting-room/records', '/cutting-room/outtakes', '/cutting-room/before-viruette', '/cutting-room/fixture-song-one', '/directory'];
 (async () => {
 	const b = await chromium.launch(); const out = [];
 	// 1. without scripts every page still has its heading, its links and its content

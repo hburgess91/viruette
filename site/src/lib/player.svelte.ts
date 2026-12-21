@@ -1,5 +1,5 @@
 // One sound source for the whole site. It lives in the root layout, so moving between pages never interrupts it.
-export interface Item { uid: string; title: string; url: string; durationS: number; href: string; fixture?: boolean; art?: string | null }
+export interface Item { uid: string; title: string; url: string; durationS: number; href: string; fixture?: boolean; art?: string | null; /** second line: which version, and when */ sub?: string; /** outline of the sound, 0 to 100 */ peaks?: number[] }
 
 class Player {
 	current = $state<Item | null>(null);
@@ -37,13 +37,15 @@ class Player {
 		if (at > 0 && at < (item.durationS || Infinity)) { try { el.currentTime = at; } catch { el.addEventListener('loadedmetadata', () => { if (token === this.#token) el.currentTime = at; }, { once: true }); } }
 		const p = el.play();
 		p?.catch(() => { if (token === this.#token) { this.playing = false; this.notice = 'Press play again.'; } }); // a newer request simply wins
-		if ('mediaSession' in navigator) navigator.mediaSession.metadata = new MediaMetadata({ title: item.title, artist: 'Viruette' });
+		if ('mediaSession' in navigator) navigator.mediaSession.metadata = new MediaMetadata({ title: item.title, artist: 'Viruette', album: item.sub ?? '' });
 	}
 	playNow(item: Item, at = 0) {
 		const i = this.queue.findIndex((q) => q.uid === item.uid);
 		if (i >= 0) this.index = i; else { this.queue.splice(this.index + 1, 0, item); this.index += 1; }
 		this.#start(item, at);
 	}
+	/** Play one of a run of recordings and line the rest up, so a shelf or a song carries on by itself. */
+	playFrom(list: Item[], i: number) { if (!list[i]) return; this.queue = [...list]; this.index = i; this.#start(list[i]); }
 	playNext(item: Item) { if (!this.queue.some((q) => q.uid === item.uid)) this.queue.splice(this.index + 1, 0, item); }
 	add(item: Item) { if (!this.queue.some((q) => q.uid === item.uid)) this.queue.push(item); }
 	toggle() { const el = this.#el; if (!el || !this.current) return; if (el.paused) this.#start(this.current, el.ended ? 0 : el.currentTime); else el.pause(); }

@@ -2,6 +2,8 @@
 	import { clock } from '#lib/format.ts';
 	import { player } from '#lib/player.svelte.ts';
 	import Icon from './Icon.svelte';
+	const total = $derived(player.duration || player.current?.durationS || 0);
+	const done = $derived(total ? Math.min(1, player.time / total) : 0);
 </script>
 {#if player.current}
 	<div class="dock fit fit-deck" role="region" aria-label="Player">
@@ -9,8 +11,8 @@
 		{#if player.current.art}<img class="dock-art" src={player.current.art} alt="" width="68" height="68" />{/if}
 		<div class="dock-text">
 			<a class="dock-title" href={player.current.href}>{player.current.title}</a>
-			<span class="dock-time" aria-label="Elapsed">{clock(player.time)}</span>
-			<span class="dock-sub">{player.notice || (player.current.fixture ? 'Development fixture' : 'Viruette')}</span>
+			<span class="dock-sub">{player.notice || player.current.sub || (player.current.fixture ? 'Development fixture' : 'Viruette')}</span>
+			<span class="dock-time"><span class="vh">Elapsed </span>{clock(player.time)}{#if total}<span class="dock-total">{' / '}{clock(total)}</span>{/if}</span>
 		</div>
 		{#if player.queue.length > 1}
 			<div class="dock-skip">
@@ -18,16 +20,34 @@
 				<button type="button" class="dock-step fit fit-plate" aria-label="Next" disabled={player.index >= player.queue.length - 1} onclick={() => player.next()}>&gt;</button>
 			</div>
 		{/if}
-		<div class="dock-bar" aria-hidden="true"><i style:width="{player.duration ? (player.time / player.duration) * 100 : 0}%"></i></div>
+		<div class="dock-seek">
+			{#if player.current.peaks?.length}
+				<div class="dock-wave" aria-hidden="true">{#each player.current.peaks as p, i}<i class={{ done: (i + 0.5) / player.current.peaks.length <= done }} style:height="{Math.max(12, p)}%"></i>{/each}</div>
+			{:else}<div class="dock-bar" aria-hidden="true"><i style:width="{done * 100}%"></i></div>{/if}
+			<input type="range" min="0" max={Math.max(1, Math.round(total))} step="1" value={Math.round(player.time)} aria-label="Position" aria-valuetext="{clock(player.time)} of {clock(total)}" oninput={(e) => player.seek(+e.currentTarget.value)} />
+		</div>
 	</div>
 {/if}
-<p class="vh" role="status" aria-live="polite">{player.playing && player.current ? `Playing: ${player.current.title}` : ''}</p>
+<p class="vh" role="status" aria-live="polite">{player.playing && player.current ? `Playing: ${player.current.title}${player.current.sub ? ', ' + player.current.sub : ''}` : ''}</p>
 <style>
 	.dock { grid-template-columns: auto auto 1fr auto; }
 	.dock-art { width: calc(34 * var(--t)); height: calc(34 * var(--t)); min-width: 44px; min-height: 44px; object-fit: cover; image-rendering: auto; box-shadow: 0 0 0 var(--t) #000; }
 	.dock:not(:has(.dock-art)) { grid-template-columns: auto 1fr auto; }
 	.dock-title { color: inherit; text-decoration: none; overflow: hidden; white-space: nowrap; text-overflow: clip; min-width: 0; }
+	.dock-title { grid-column: 1 / -1; }
+	.dock-sub { grid-column: 1; min-width: 0; }
+	.dock-time { grid-column: 2; grid-row: 2; white-space: nowrap; line-height: calc(13 * var(--t)); }
+	.dock-total { color: var(--rain); }
+	@media (max-width: 759px) { .dock-total { display: none; } }
 	.dock-skip { display: flex; gap: calc(3 * var(--t)); }
 	.dock-step { width: 44px; height: 44px; padding: 0; color: var(--page); font-family: var(--typed); cursor: pointer; --cl: 6; --cr: 6; }
 	.dock-step:disabled { color: var(--petrol-3); cursor: default; }
+	/* the seek strip sits along the top edge of the deck: the outline of the sound, with a real slider over it */
+	.dock-seek { position: absolute; left: calc(-12 * var(--t)); right: calc(-12 * var(--t)); bottom: 100%; height: calc(12 * var(--t)); margin-bottom: calc(2 * var(--t)); background: var(--night); box-shadow: 0 0 0 var(--t) #000; }
+	.dock-seek .dock-bar { position: absolute; inset: auto 0 0 0; top: auto; left: 0; right: 0; height: calc(2 * var(--t)); }
+	.dock-wave { position: absolute; inset: var(--t); display: flex; align-items: flex-end; gap: 1px; }
+	.dock-wave i { flex: 1 1 0; min-width: 0; background: var(--petrol-3); }
+	.dock-wave i.done { background: var(--lamp); }
+	.dock-seek input { position: absolute; inset: -8px 0; width: 100%; height: calc(100% + 16px); margin: 0; opacity: 0; cursor: pointer; }
+	.dock-seek:has(input:focus-visible) { outline: calc(2 * var(--t)) solid var(--lamp); outline-offset: var(--t); }
 </style>

@@ -64,5 +64,21 @@
   "w": 256,
   "h": 256,
   "bytes": 15318
+ },
+ "tapebox": {
+  "file": "tapebox.png",
+  "w": 248,
+  "h": 43,
+  "bytes": 2326
+ },
+ "floor": {
+  "file": "../floor.png",
+  "w": 480,
+  "h": 160
+ },
+ "card_old": {
+  "file": "../card_old.png",
+  "w": 208,
+  "h": 208
  }
 }

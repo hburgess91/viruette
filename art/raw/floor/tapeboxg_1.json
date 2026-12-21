@@ -1,0 +1,12 @@
+{
+ "id": "floor/tapeboxg_1",
+ "endpoint": "generate-ui-v2",
+ "prompt": "The spine of a long flat cardboard tape box lying on its side: faded petrol-green card, corners rubbed down to grey board, a wide blank off-white typed-label strip stuck along nearly its whole length and a short piece of yellowed masking tape across one end. Hand-pixelled interface art for a 1990s point-and-click adventure game set in a shabby English council office in the 1970s. Seen perfectly flat from the front, no perspective. Flat colour clusters, one-pixel dark contours, restrained dithering, visible wear. Completely blank: no letters, no numbers, no symbols. It is tall and fills almost the whole height of the picture.",
+ "w": 256,
+ "h": 64,
+ "seed": 2311,
+ "palette": true,
+ "no_background": true,
+ "images": 2,
+ "seconds": 93
+}

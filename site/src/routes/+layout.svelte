@@ -30,7 +30,7 @@
 	<nav class="nav" aria-label="Main">
 		<a class="nav-wide fit fit-plate" href="/music">Music</a>
 		<a class="nav-shows fit fit-plate" href="/shows">Shows</a>
-		<a class="nav-wide fit fit-plate" href="/demos">Demos</a>
+		<a class="nav-wide nav-floor fit fit-plate" href="/cutting-room">Cutting room</a>
 		<a class="nav-wide fit fit-plate" href="/epk">Press / booking</a>
 		<button type="button" class="fit fit-holder" aria-haspopup="dialog" onclick={() => menu.showModal()}>Menu</button>
 	</nav>
