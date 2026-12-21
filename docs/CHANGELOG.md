@@ -3,6 +3,11 @@
 Every entry is confined to `viruette-site/`. No other file in this repository, no other repository, no hosting
 setting, no bucket and no DNS record has been changed.
 
+## Album lyrics re-split (21 December 2026)
+
+- Fixed: the supplied album lyrics file was first split only on headings in capitals, so five songs whose titles are in ordinary case were merged into the end of the song before them. The file is now split on every track title; the five get their own words (with the publishing permission the other seven already had) and the other five pages lose the extra verses.
+- Checked every song's words on the site for another song's title on a line of its own: none.
+
 ## Mailing list through Substack (21 December 2026)
 
 - The sign-up form now posts to the band's Substack (viruette.substack.com), the way Substack's own embedded form does; Substack's confirmation page opens in a new tab so playback carries on.
