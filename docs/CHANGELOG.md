@@ -132,3 +132,5 @@ setting, no bucket and no DNS record has been changed.
   Each show's sources are stored as sources with a claim on its date.
 - Press kit: coverage now sits full width under the two columns, grouped by year, newest first, opening in a new tab.
 - Shows: past shows list newest first (the page already did this); every show page checked at 390 px.
+- The owner confirmed every show and press item (21 December 2026). They, and the venues, other acts and bill rows
+  made with them, are now public (`archive/data/intake/press_shows_approve.ts`).
