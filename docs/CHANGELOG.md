@@ -170,3 +170,11 @@ The owner wanted less scrolling, but not the page-turning layout. Each page keep
   - shelf headings: cover (linking to the record as released), title, one quiet line and a Play all key
   - the picker shows titles only, under "Records" and "Unreleased"
   - the page heading keeps the count and one Shuffle key
+
+## Moving between things
+
+The owner liked the main keys gliding into place between pages and wanted the same feel everywhere (view transitions; browsers without them just change).
+- Between pages: the page title and the trail above it drop away as the new words rise into place; the footer and the player stay put; a record's cover glides from Music (or a Demos shelf, or a song) to the record's page and its title with it; a song's title glides from its Demos row into its own page; a venue glides from Shows into the show's page.
+- Within a page (`site/src/lib/vt.ts`): choosing a record or era on Demos slides the old shelf out and the new one in; the year keys on Shows and Press do the same for their lists; opening a song's versions parts the rows below to make room, and closing them draws the rows back.
+- Small things: keys and buttons press in, a song's number shrinks away as its play key grows in, list rows ease sideways when pointed at, sleeves lift.
+- The playback check now waits for a song to finish opening.

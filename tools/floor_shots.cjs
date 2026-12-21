@@ -30,6 +30,8 @@ const check = (ok, what) => { (ok ? notes : problems).push(`${ok ? 'ok  ' : 'FAI
 		const title = (await many.locator('.song-name a').innerText()).trim();
 		check((await p.locator('button button, a button, button a').count()) === 0, `${name} records: no control inside another`);
 		await many.locator('button.song-more').click();
+		// opening is animated: the row changes a frame after the click, once the page has been pictured
+		await many.locator('button.song-more[aria-expanded="true"]').waitFor({ timeout: 2000 }).catch(() => {});
 		check((await many.locator('button.song-more').getAttribute('aria-expanded')) === 'true', `${name} records: opener reports open`);
 		const takes = await many.locator('.take').count(); check(takes > 1, `${name} records: "${title}" opens to ${takes} recordings`);
 		await many.locator('.take-play').first().click();

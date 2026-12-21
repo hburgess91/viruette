@@ -3,6 +3,7 @@
 	import type { SongView, TakeView } from '#lib/server/cuttingRoom.ts';
 	import { player } from '#lib/player.svelte.ts';
 	import Icon from './Icon.svelte';
+	import { within } from '#lib/vt.ts';
 	let { song, full = false, marked = null }: { song: SongView; full?: boolean; marked?: string | null } = $props();
 	const main = $derived(song.takes.filter((t) => t.primary)), extra = $derived(song.takes.filter((t) => !t.primary));
 	let showExtra = $state(false);
@@ -28,7 +29,7 @@
 	{#each main as t (t.id)}{@render row(t)}{/each}
 </ol>
 {#if extra.length}
-	<button type="button" class="takes-extra" aria-expanded={showExtra} onclick={() => (showExtra = !showExtra)}>{showExtra ? '-' : '+'} {extra.length} near-identical export{extra.length === 1 ? '' : 's'}</button>
+	<button type="button" class="takes-extra" aria-expanded={showExtra} onclick={() => within(() => (showExtra = !showExtra))}>{showExtra ? '-' : '+'} {extra.length} near-identical export{extra.length === 1 ? '' : 's'}</button>
 	{#if showExtra}<ol class={["takes extras", { full }]}>{#each extra as t (t.id)}{@render row(t)}{/each}</ol>{/if}
 {/if}
 {#if !full && (song.finished || song.words)}

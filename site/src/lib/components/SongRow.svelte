@@ -7,6 +7,7 @@
 	import { player } from '#lib/player.svelte.ts';
 	import Icon from './Icon.svelte';
 	import TakeList from './TakeList.svelte';
+	import { vtName, within } from '#lib/vt.ts';
 	let { song, run = [], at = -1, numbered = false, n = 0, open = $bindable(false), aside = null }: { song: SongView; run?: Item[]; at?: number; numbered?: boolean; n?: number; open?: boolean; aside?: string | null } = $props();
 	const many = $derived(song.takes.length > 1);
 	const mine = $derived(song.takes.some((t) => player.is(t.play.uid)));
@@ -17,17 +18,17 @@
 		if (at >= 0 && run[at]) player.playFrom(run, at); else player.playFrom([song.lead.play], 0);
 	}
 </script>
-<li class={["song", { playing: mine, open: open && many }]} id="song-{song.slug}">
+<li class={["song", { playing: mine, open: open && many }]} id="song-{song.slug}" style:--vt-row={vtName('row', song.slug)}>
 	<div class="song-line">
 		<button type="button" class="song-play" aria-label="{leadOn && player.playing ? 'Pause' : 'Play'} {song.title}, {song.lead.label}" onclick={play}>
 			<span class="song-no" aria-hidden="true">{no}</span><Icon playing={leadOn && player.playing} />
 		</button>
 		<div class="song-name">
-			<a href={song.href}>{song.title}</a>{#if aside}<span class="song-aside">{aside}</span>{/if}{#if song.provisional}<span class="pencil" title="Filed under this song provisionally">?</span>{/if}{#if song.fixture}<span class="song-aside">Development fixture</span>{/if}
+			<a href={song.href} style:view-transition-name={vtName('song', song.slug)}>{song.title}</a>{#if aside}<span class="song-aside">{aside}</span>{/if}{#if song.provisional}<span class="pencil" title="Filed under this song provisionally">?</span>{/if}{#if song.fixture}<span class="song-aside">Development fixture</span>{/if}
 		</div>
 		<span class="song-len">{song.lead.length}</span>
 		{#if many}
-			<button type="button" class="song-more" aria-expanded={open} aria-controls="takes-{song.slug}" onclick={() => (open = !open)}>
+			<button type="button" class="song-more" aria-expanded={open} aria-controls="takes-{song.slug}" onclick={() => within(() => (open = !open))}>
 				{song.takes.length}<span class="more-word">&nbsp;versions</span><span class="song-sign" aria-hidden="true"></span><span class="vh">: {open ? 'hide' : 'show'} the versions of {song.title}</span>
 			</button>
 		{:else}<span class="song-more none" aria-hidden="true"></span>{/if}

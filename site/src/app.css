@@ -801,3 +801,56 @@ h3.label.sub { margin: calc(6 * var(--t)) 0 calc(2 * var(--t)); font: 400 var(--
 .shelf .record-head h2 { overflow-wrap: break-word; }
 @media (max-width: 759px) { .shelf .record-head h2 { font-size: calc(1.5 * var(--f)); line-height: calc(18 * var(--t)); } }
 @media (max-width: 759px) { .floor-title { min-width: 0; } .floor-actions button { white-space: normal; text-align: left; } }
+
+/* ---------- moving between pages: more things carry over and glide, as the keys do ---------- */
+h1.title { view-transition-name: vt-title; }
+.crumb { view-transition-name: vt-crumb; }
+.foot { view-transition-name: vt-foot; }
+.dock { view-transition-name: vt-dock; }
+::view-transition-old(root) { animation: .2s cubic-bezier(.4, 0, 1, 1) both vt-out; }
+::view-transition-new(root) { animation: .38s .08s cubic-bezier(.2, .8, .2, 1) both vt-in; }
+@keyframes vt-out { to { opacity: 0; transform: translateY(calc(-4 * var(--t))); } }
+@keyframes vt-in { from { opacity: 0; transform: translateY(calc(8 * var(--t))); } }
+/* a heading that changes its words: the old ones drop away as the new ones rise into the same place */
+::view-transition-old(vt-title), ::view-transition-old(vt-crumb) { animation: .2s ease-in both vt-word-out; }
+::view-transition-new(vt-title), ::view-transition-new(vt-crumb) { animation: .34s .06s cubic-bezier(.2, .8, .2, 1) both vt-word-in; }
+@keyframes vt-word-out { to { opacity: 0; transform: translateY(calc(5 * var(--t))); } }
+@keyframes vt-word-in { from { opacity: 0; transform: translateY(calc(-6 * var(--t))); } }
+::view-transition-group(vt-foot), ::view-transition-group(vt-dock) { animation-duration: .3s; }
+
+/* ---------- changes within a page: a new shelf or year slides in, rows move aside for an opened song ---------- */
+html.vt-micro .shelf:not([hidden]) { view-transition-name: vt-shelf; }
+html.vt-micro .year-list { view-transition-name: vt-years; }
+html.vt-micro .song { view-transition-name: var(--vt-row); view-transition-class: vt-row; }
+html.vt-micro::view-transition-group(*) { animation-duration: .3s; }
+html.vt-micro::view-transition-old(root) { animation: .14s ease-in both vt-fade-out; }
+html.vt-micro::view-transition-new(root) { animation: .2s ease-out both vt-fade-in; }
+@keyframes vt-fade-out { to { opacity: 0; } }
+@keyframes vt-fade-in { from { opacity: 0; } }
+::view-transition-old(vt-shelf), ::view-transition-old(vt-years) { animation: .18s cubic-bezier(.4, 0, 1, 1) both vt-slide-out; height: auto; }
+::view-transition-new(vt-shelf), ::view-transition-new(vt-years) { animation: .34s .06s cubic-bezier(.2, .8, .2, 1) both vt-slide-in; height: auto; }
+::view-transition-group(vt-shelf), ::view-transition-group(vt-years) { overflow: clip; }
+@keyframes vt-slide-out { to { opacity: 0; transform: translateX(calc(-14 * var(--t))); } }
+@keyframes vt-slide-in { from { opacity: 0; transform: translateX(calc(14 * var(--t))); } }
+/* an opening row grows downwards; its versions fade in as the rows below move out of the way */
+::view-transition-group(*.vt-row) { overflow: clip; }
+::view-transition-old(*.vt-row), ::view-transition-new(*.vt-row) { height: auto; object-fit: none; object-position: top; }
+::view-transition-old(*.vt-row) { animation: .16s ease-in both vt-fade-out; }
+::view-transition-new(*.vt-row) { animation: .26s .04s ease-out both vt-fade-in; }
+
+/* ---------- small things ---------- */
+.plate, .btn, .head-play, .floor-actions button, .song-more, .sleeve-pick, .elsewhere a, .year-tabs .plate { transition: transform .12s cubic-bezier(.2, .8, .2, 1), filter .15s, color .15s, border-color .15s, background-color .15s, box-shadow .15s; }
+.head-play:active, .floor-actions button:active, .song-play:active, .take-play:active, .song-more:active { transform: translateY(var(--t)); }
+.song-play .ico { transform: scale(.6); transition: opacity .12s, transform .16s cubic-bezier(.2, .8, .2, 1); }
+.song-line:hover .song-play .ico, .song-play:focus-visible .ico, .song.playing .song-play .ico { transform: scale(1); }
+.song-play .song-no { transition: opacity .12s, transform .16s; }
+.song-line:hover .song-play .song-no { transform: scale(.6); }
+@media (hover: none) { .song-play .ico { transform: none; } }
+.song-line, .take { transition: background-color .15s; }
+.takes { animation: vt-fade-in .2s ease-out; }
+.sleeve-pick:not(.on):hover { transform: translateY(calc(-1 * var(--t))); }
+.floor-side .sleeve-pick:not(.on):hover { transform: translateX(calc(2 * var(--t))); }
+.crate .record img, .spotlight .record img { transition: transform .25s cubic-bezier(.2, .8, .2, 1); }
+.crate .record:hover img { transform: translateY(calc(-2 * var(--t))); }
+.ledger a.line { transition: background-color .15s, padding-left .2s cubic-bezier(.2, .8, .2, 1); }
+.ledger a.line:hover { background-color: rgba(120, 153, 152, .08); padding-left: calc(8 * var(--t)); }

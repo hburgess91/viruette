@@ -1,6 +1,8 @@
 <script lang="ts">
 	import Icon from '#lib/components/Icon.svelte';
 	import { player } from '#lib/player.svelte.ts';
+	import { vtName } from '#lib/vt.ts';
+	const sl = (h: string) => h.split('/').pop()!;
 	let { data } = $props();
 	const lead = $derived(data.lead);
 </script>
@@ -12,11 +14,11 @@
 		<section class="spotlight" aria-labelledby="lead-title">
 			<a class="record" href={lead.href} aria-label="{lead.title}, tracklist">
 				<span class="disc"></span>
-				{#if lead.art}<img src={lead.art.url} alt="" width="480" height="480" />{/if}
+				{#if lead.art}<img src={lead.art.url} alt="" width="480" height="480" style:view-transition-name={vtName('cover', sl(lead.href))} />{/if}
 			</a>
 			<div class="spot-text">
 				<p class="spot-kind">Latest {lead.kind}{#if lead.fixture} <i class="stamp">Fixture</i>{/if}</p>
-				<h2 id="lead-title"><a href={lead.href}>{lead.title}</a></h2>
+				<h2 id="lead-title"><a href={lead.href} style:view-transition-name={vtName('rtitle', sl(lead.href))}>{lead.title}</a></h2>
 				<p class="spot-meta">{lead.issued} / {lead.tracks} {lead.tracks === 1 ? 'track' : 'tracks'}</p>
 				<div class="spot-keys">
 					{#each lead.listen as l}<p><a class="btn lamp" href={l.url} target="_blank" rel="noopener">Listen on {l.text}</a></p>{/each}
@@ -33,9 +35,9 @@
 				<li>
 					<a class="record small" href={r.href} aria-label="{r.title}, {r.kind}, {r.year}">
 						<span class="disc"></span>
-						{#if r.art}<img src={r.art.thumb} alt="" width="480" height="480" loading="lazy" />{/if}
+						{#if r.art}<img src={r.art.thumb} alt="" width="480" height="480" loading="lazy" style:view-transition-name={vtName('cover', sl(r.href))} />{/if}
 					</a>
-					<a class="crate-title" href={r.href}>{r.title}</a>
+					<a class="crate-title" href={r.href} style:view-transition-name={vtName('rtitle', sl(r.href))}>{r.title}</a>
 					<span class="crate-sub">{r.kind} / {r.year}{#if r.fixture} <i class="stamp">Fixture</i>{/if}</span>
 				</li>
 			{/each}

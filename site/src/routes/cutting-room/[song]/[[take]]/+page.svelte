@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { vtName } from '#lib/vt.ts';
 	import TakeList from '#lib/components/TakeList.svelte';
 	let { data } = $props();
 	const s = $derived(data.song);
@@ -11,8 +12,8 @@
 <div class="page room-floor">
 	<p class="crumb"><a href="/">Front desk</a> / <a href="/cutting-room">Cutting room floor</a> / <a href={data.shelf.href}>{data.shelf.name}</a></p>
 	<div class="song-head">
-		{#if data.release?.art}<img src={data.release.art} alt="" width="480" height="480" />{/if}
-		<h1 class="title">{s.title}</h1>
+		{#if data.release?.art}<img src={data.release.art} alt="" width="480" height="480" style:view-transition-name={data.release.href ? vtName('cover', data.release.href.split('/').pop()!) : undefined} />{/if}
+		<h1 class="title" style:view-transition-name={vtName('song', s.slug)}>{s.title}</h1>
 		<p class="floor-count">
 			{#if s.fixture}Development fixture{' / '}{/if}
 			{#if data.release}{data.release.single ? 'Single' : `On ${data.release.title}`}{#if data.release.year}, {data.release.year}{/if}{#if s.no && !data.release.single}{' / '}track {s.no}{/if}

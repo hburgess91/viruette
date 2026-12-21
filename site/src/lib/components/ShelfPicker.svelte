@@ -7,6 +7,7 @@
 	// script every shelf stays on the page and the links jump to it; with a script only the chosen shelf is shown.
 	// `resolve` turns any other address fragment (a song's slug, say) into the shelf that holds it.
 	import { onMount } from 'svelte';
+	import { within } from '#lib/vt.ts';
 	let { groups, label, current = $bindable(null), resolve = () => null }: { groups: PickGroup[]; label: string; current?: string | null; resolve?: (hash: string) => string | null } = $props();
 	const all = $derived(groups.flatMap((g) => g.picks));
 	const fromHash = () => { const h = decodeURIComponent(location.hash.slice(1)); return all.some((p) => p.key === h) ? h : (h && resolve(h)) || all[0]?.key || null; };
@@ -19,7 +20,7 @@
 	function choose(e: MouseEvent, key: string) {
 		if (e.metaKey || e.ctrlKey || e.shiftKey || e.button !== 0) return;
 		e.preventDefault();
-		current = key;
+		within(() => (current = key));
 		history.replaceState(history.state, '', '#' + key);
 		requestAnimationFrame(() => { const el = document.getElementById(key); if (el && el.getBoundingClientRect().top < 0) el.scrollIntoView({ block: 'start' }); });
 	}
