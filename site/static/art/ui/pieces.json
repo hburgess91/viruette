@@ -71,6 +71,18 @@
   "h": 43,
   "bytes": 2326
  },
+ "tapecloth": {
+  "file": "tapecloth.png",
+  "w": 216,
+  "h": 216,
+  "bytes": 15484
+ },
+ "tapecard": {
+  "file": "tapecard.png",
+  "w": 216,
+  "h": 216,
+  "bytes": 9114
+ },
  "floor": {
   "file": "../floor.png",
   "w": 480,

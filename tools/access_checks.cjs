@@ -17,16 +17,17 @@ const PAGES = ['/', '/music', '/releases/fixture-release', '/recordings/rec_1maa
 		const imgs = await p.locator('main img:not([alt])').count(); if (imgs) out.push(`${u}: ${imgs} images without alt`);
 	}
 	await ctx.close();
-	// 3. keyboard: skip link first, play with Enter, menu opens and Escape returns focus
+	// 3. keyboard: skip link first, play with Enter, then the header's links in order
 	ctx = await b.newContext({ viewport: { width: 1440, height: 900 } }); p = await ctx.newPage();
 	await p.goto(base + '/recordings/rec_1maatf0x3k7rdy9s', { waitUntil: 'networkidle' });
 	await p.keyboard.press('Tab'); const first = await p.evaluate(() => document.activeElement.className); if (!/skip/.test(first)) out.push(`keyboard: first stop is "${first}", not the skip link`);
 	await p.locator('.deck button').first().focus(); await p.keyboard.press('Enter'); await p.waitForTimeout(900);
 	if (await p.evaluate(() => document.querySelector('audio').paused)) out.push('keyboard: Enter on the play key did not start playback');
 	await p.keyboard.press('Enter'); await p.waitForTimeout(200); if (!(await p.evaluate(() => document.querySelector('audio').paused))) out.push('keyboard: Enter did not pause');
-	const menu = p.locator('header button', { hasText: 'Menu' }); await menu.focus(); await p.keyboard.press('Enter');
-	if (!(await p.evaluate(() => document.querySelector('dialog.menu').open))) out.push('keyboard: menu did not open');
-	await p.keyboard.press('Escape'); if (await p.evaluate(() => document.querySelector('dialog.menu').open || !/Menu/i.test(document.activeElement.innerText))) out.push('keyboard: Escape did not close the menu and return focus');
+	const nav = await p.evaluate(() => [...document.querySelectorAll('header nav a')].map((a) => a.innerText.trim()));
+	if (nav.length < 3 || nav.length > 6) out.push(`header: ${nav.length} links (${nav.join(', ')})`);
+	await p.locator('header .brand').focus(); await p.keyboard.press('Tab');
+	if ((await p.evaluate(() => document.activeElement.innerText.trim())) !== nav[0]) out.push('keyboard: Tab from the name does not reach the first header link');
 	// a shared moment opens paused at that moment
 	await p.goto(base + '/recordings/rec_1maatf0x3k7rdy9s#t=12', { waitUntil: 'networkidle' }); await p.waitForTimeout(400);
 	const cue = await p.evaluate(() => ({ paused: document.querySelector('audio').paused, label: document.querySelector('.deck').innerText })); if (!cue.paused || !/0:12/.test(cue.label)) out.push(`cue link: paused=${cue.paused}`);

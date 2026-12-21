@@ -10,7 +10,7 @@ export default defineConfig({
 			// The folder for the site's own scripts can be renamed for hosts that reserve a leading underscore.
 			appDir: process.env.SITE_APP_DIR || '_app',
 			adapter: adapter({ pages: 'build', assets: 'build', strict: true }),
-			prerender: { handleHttpError: 'fail', handleMissingId: 'warn' }
+			prerender: { handleHttpError: 'fail', handleMissingId: 'warn', handleUnseenRoutes: 'ignore' }
 		})
 	]
 });

@@ -73,7 +73,11 @@ if __name__ == "__main__":
     wall = Image.new("RGBA", (128, 128), (46, 26, 20, 255)); wall.alpha_composite(lock(Image.open(os.path.join(RAW, "tex/wallpaper_0.png"))))
     P["wallpaper"] = save(mirror_tile(wall.convert("RGB")), "wallpaper.png")
     # the cutting room floor (prompts in art/manifests/floor_a.json)
-    P["tapebox"] = save(piece("floor/tapebox_2.png"), "tapebox.png")  # one outtake: a tape box, spine on, with a paper label
+    P["tapebox"] = save(piece("floor/tapebox_2.png"), "tapebox.png")
+    # the outtakes' tape-box lid and the player's body: worn leatherette and box board (prompts in art/manifests/tex_b.json)
+    for name, src in (("tapecloth", "tex/tapecloth_1.png"), ("tapecard", "tex/tapecard_2.png")):
+        sw = lock(Image.open(os.path.join(RAW, src))).convert("RGB").crop((10, 10, 118, 118))  # inside the drawn edge
+        P[name] = save(mirror_tile(sw), name + ".png")  # one outtake: a tape box, spine on, with a paper label
     bench = lock(Image.open(os.path.join(RAW, "floor/bench_1.png"))).convert("RGB")
     bench.save(os.path.join(OUT, "..", "floor.png"), optimize=True); P["floor"] = {"file": "../floor.png", "w": bench.width, "h": bench.height}
     card = Image.open(os.path.join(OUT, "..", "card.png")).convert("RGBA")  # the index card, foxed, for the oldest shelf

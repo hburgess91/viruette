@@ -1,7 +1,11 @@
 // A private preview of the built site, served by a Cloudflare Worker from Workers KV, behind a password.
 // Every request, pages and sound alike, passes the gate. The password is the Worker secret PREVIEW_PASSWORD;
 // without it nothing is served. A correct password sets a signed cookie for 90 days, which changes with the password.
-// Files are stored under their path in the KV namespace bound as FILES (see deploy.py beside this file).
+// Pages, scripts, styles and art come inside the Worker (site.bin, indexed by site.txt); media/ is stored under its
+// path in the KV namespace bound as FILES (see deploy.py beside this file).
+import SITE from './site.bin';
+import INDEX_TEXT from './site.txt';
+const INDEX = JSON.parse(INDEX_TEXT);
 const COOKIE = 'viruette_preview';
 const enc = new TextEncoder();
 const TYPES = { html: 'text/html; charset=utf-8', json: 'application/json', js: 'text/javascript', css: 'text/css', png: 'image/png', jpg: 'image/jpeg',
@@ -45,9 +49,10 @@ async function serve(request, env) {
 		const ext = key.split('.').pop().toLowerCase(), type = TYPES[ext] || 'application/octet-stream';
 		const hashed = /^(_app\/immutable|media)\//.test(key);
 		const base = { 'Content-Type': type, 'Accept-Ranges': 'bytes', 'Cache-Control': hashed ? 'private, max-age=31536000, immutable' : 'private, no-cache', ...quiet };
-		const range = request.headers.get('Range');
+		const range = request.headers.get('Range'), inner = INDEX[key];
+		if (inner && !range) return new Response(request.method === 'HEAD' ? null : SITE.slice(inner[0], inner[0] + inner[1]), { status: 200, headers: base });
 		if (range) {
-			const body = await env.FILES.get(key, { type: 'arrayBuffer' });
+			const body = inner ? SITE.slice(inner[0], inner[0] + inner[1]) : await env.FILES.get(key, { type: 'arrayBuffer' });
 			if (body === null) continue;
 			const size = body.byteLength, m = /^bytes=(\d*)-(\d*)$/.exec(range.trim());
 			let start = m && m[1] !== '' ? Number(m[1]) : null, end = m && m[2] !== '' ? Number(m[2]) : null;
@@ -61,8 +66,8 @@ async function serve(request, env) {
 		if (body === null) continue;
 		return new Response(request.method === 'HEAD' ? null : body, { status: 200, headers: base });
 	}
-	const missing = await env.FILES.get('404.html', { type: 'stream' });
-	return new Response(missing ?? 'Not found', { status: 404, headers: { 'Content-Type': TYPES.html, 'Cache-Control': 'no-store', ...quiet } });
+	const nf = INDEX['404.html'];
+	return new Response(nf ? SITE.slice(nf[0], nf[0] + nf[1]) : 'Not found', { status: 404, headers: { 'Content-Type': TYPES.html, 'Cache-Control': 'no-store', ...quiet } });
 }
 
 export default {

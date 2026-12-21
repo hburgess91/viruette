@@ -47,3 +47,17 @@ setting, no bucket and no DNS record has been changed.
 - The band's demo recordings, their titles and the curation file are only in `archive/data/` (ignored by git).
   None is approved for release. The committed screenshots and tests use invented fixtures and test tones.
 - Not done, by design: no deployment, no public recording. Hosting recommendation is in `docs/cutting-room.md`.
+
+## Simpler site (December 2026)
+
+- Header: five plain words on every page and screen size (Music, Shows, Demos, Lyrics, Press), the current section
+  underlined; the Menu dialog and its themed room names are gone; the footer lists every section.
+- Home: the hall is now a picture only (no hotspots, bell or status line; the reels turn while anything plays), followed
+  by the latest release with its listening links, upcoming shows, the three demo collections and the other records.
+- The Outtakes: one tape-box lid per era with a masking-tape label and a numbered log of songs, a PixelLab leatherette
+  texture (art/manifests/tex_b.json), plain play buttons, Play all and Shuffle; the versions opener is lighter everywhere.
+- The player bar shares the leatherette texture.
+- Owner preview (`npm run publish:owner`) carries no development fixtures.
+- Private preview deploy packs pages and art into the Worker; only media is stored in KV.
+- Fixture-only screenshots: docs/review/simplify/.
+

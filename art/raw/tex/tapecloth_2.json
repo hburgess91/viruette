@@ -1,0 +1,11 @@
+{
+ "id": "tex/tapecloth_2",
+ "prompt": "A flat square swatch of the dark petrol-green leatherette book-cloth covering an old 1970s reel-to-reel tape box: fine crosshatched woven grain, slightly worn and scuffed, faint pale scratches and rubbed patches. Very low contrast, dark. Even lighting, fills the whole picture edge to edge, seamless repeating texture. Pixel art, flat colour clusters, restrained ordered dithering, no text.",
+ "w": 128,
+ "h": 128,
+ "seed": 1202,
+ "palette": true,
+ "endpoint": "generate-image-v2",
+ "images": 4,
+ "seconds": 75
+}

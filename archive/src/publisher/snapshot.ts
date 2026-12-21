@@ -19,7 +19,7 @@ import { FIXTURE_LABEL } from '../schema/shared'
 type Doc = Record<string, any>
 const here = path.dirname(fileURLToPath(import.meta.url))
 export type Mode = 'preview' | 'production'
-export interface Options { mode: Mode; outDir: string; now?: Date; asIfApproved?: boolean; lockDir?: string; /** The demo archive: Tracks.json, curation.json and the Web folder. */ demoDir?: string }
+export interface Options { mode: Mode; outDir: string; now?: Date; asIfApproved?: boolean; /** Preview only: leave every development fixture out, to see the real material alone. */ realOnly?: boolean; lockDir?: string; /** The demo archive: Tracks.json, curation.json and the Web folder. */ demoDir?: string }
 export interface Rejection { kind: string; uid: string; reason: string }
 export interface Result { snapshotId: string; mode: Mode; eligible: number; rejected: Rejection[]; outputHash: string; outDir: string; files: number; fixtures: number; demos: { recordings: number; songs: number; held: number; flags: { id: string; song: string; what: string }[] } }
 
@@ -68,7 +68,9 @@ async function run(payload: Payload, o: Options, now: Date): Promise<Result> {
   const reject = (kind: string, d: Doc, reason: string) => { rejected.push({ kind, uid: d.uid, reason }) }
 
   // ---- 1. visibility, from each record's own state --------------------------------------------
+  const noFixtures = o.mode === 'production' || !!o.realOnly
   const live = (d: Doc) => {
+    if (o.realOnly && d.fixture) return false
     const up = d.state === 'public' || (d.state === 'scheduled' && d.publishAt && new Date(d.publishAt) <= now) || (o.asIfApproved && o.mode === 'preview' && ['review', 'cleared'].includes(d.state))
     return !!up && !(d.hideAt && new Date(d.hideAt) <= now)
   }
@@ -78,7 +80,7 @@ async function run(payload: Payload, o: Options, now: Date): Promise<Result> {
     if (vis.has(k)) return vis.get(k)!
     const d = all.get(k), kind = k.slice(0, k.indexOf(':'))
     let v = false
-    if (d && !NEVER.has(kind)) {
+    if (d && !NEVER.has(kind) && !(o.realOnly && d.fixture)) {
       const follows = cfg(kind).custom?.follows as string | undefined
       if (ALWAYS.has(kind)) v = true
       else if (follows && follows !== '-') {
@@ -92,7 +94,7 @@ async function run(payload: Payload, o: Options, now: Date): Promise<Result> {
   }
 
   // ---- 2. grants: default is no ----------------------------------------------------------------
-  const grants = (byKind['grants'] ?? []).filter((g) => !(o.mode === 'production' && g.fixture))
+  const grants = (byKind['grants'] ?? []).filter((g) => !(noFixtures && g.fixture))
   const permitted = (kind: string, d: Doc, use: string, fileRevision?: number): boolean => {
     const mine = grants.filter((g) => refOf(g.subject) === key(kind, d.id) && g.use === use && (!g.startsAt || new Date(g.startsAt) <= now))
     const at = (g: Doc) => new Date(g.reviewDate ?? g.updatedAt).getTime()
@@ -109,7 +111,7 @@ async function run(payload: Payload, o: Options, now: Date): Promise<Result> {
   const copyOf = (renditionId: unknown, purpose: string, folder: string): Doc | null => {
     const r = all.get(key('renditions', typeof renditionId === 'object' ? (renditionId as Doc)?.id : renditionId))
     if (!r || r.purpose !== purpose || r.approvalState !== 'approved' || !r.metadataStripped || !r.filename || !r.sha256) return null
-    if (o.mode === 'production' && r.fixture) return null
+    if (noFixtures && r.fixture) return null
     const ext = EXT[r.sniffedMime]
     if (!ext) return null
     const to = `media/${folder}/${r.sha256.slice(0, 20)}.${ext}`
@@ -211,7 +213,7 @@ async function run(payload: Payload, o: Options, now: Date): Promise<Result> {
   // ---- the front desk: published only when ticked, and only what is itself public ----------------
   const fd = (await payload.findGlobal({ slug: 'front-desk' as never, depth: 0, overrideAccess: true })) as Doc
   let desk: Doc | null = null
-  if (fd?.approved || (o.asIfApproved && o.mode === 'preview')) {
+  if ((fd?.approved || (o.asIfApproved && o.mode === 'preview')) && !(o.realOnly && fd?.fixture)) {
     const featured = link(refOf(fd.featuredRecording, 'recordings'))
     desk = { featuredRecording: featured && playableUid(featured.uid) ? featured : null, homeAct: link(refOf(fd.homeAct, 'acts')), bookingContact: fd.bookingContact ?? null, pressContact: fd.pressContact ?? null, mailingListUrl: fd.mailingListUrl ?? null,
       bioShort: fd.bioShort ?? null, bioLong: fd.bioLong ?? null, liveClip: link(refOf(fd.liveClip, 'films')), links: (fd.links ?? []).map((l: Doc) => ({ label: l.label, url: l.url })), fixture: !!fd.fixture }
@@ -227,7 +229,7 @@ async function run(payload: Payload, o: Options, now: Date): Promise<Result> {
   // ---- 5b. the demo archive: its own source of truth, the same boundary ---------------------------
   const demoSources: Source[] = [
     { dir: o.demoDir ?? process.env.DEMO_ARCHIVE_DIR ?? path.resolve(PRIVATE_DIR, '..', 'demo-archive'), fixture: false },
-    { dir: path.resolve(here, '../fixtures/demo-archive'), fixture: true }
+    ...(o.realOnly ? [] : [{ dir: path.resolve(here, '../fixtures/demo-archive'), fixture: true }])
   ]
   const room = buildCuttingRoom({
     sources: demoSources, mode: o.mode, asIfApproved: o.asIfApproved, shown: records, cacheDir: path.resolve(PRIVATE_DIR, '..', 'demo-cache'),

@@ -1,0 +1,52 @@
+{
+ "assets": [
+  {
+   "id": "tex/tapecloth_0",
+   "prompt": "A flat square swatch of the dark petrol-green leatherette book-cloth covering an old 1970s reel-to-reel tape box: fine crosshatched woven grain, slightly worn and scuffed, faint pale scratches and rubbed patches. Very low contrast, dark. Even lighting, fills the whole picture edge to edge, seamless repeating texture. Pixel art, flat colour clusters, restrained ordered dithering, no text.",
+   "w": 128,
+   "h": 128,
+   "seed": 1200,
+   "palette": true
+  },
+  {
+   "id": "tex/tapecloth_1",
+   "prompt": "A flat square swatch of the dark petrol-green leatherette book-cloth covering an old 1970s reel-to-reel tape box: fine crosshatched woven grain, slightly worn and scuffed, faint pale scratches and rubbed patches. Very low contrast, dark. Even lighting, fills the whole picture edge to edge, seamless repeating texture. Pixel art, flat colour clusters, restrained ordered dithering, no text.",
+   "w": 128,
+   "h": 128,
+   "seed": 1201,
+   "palette": true
+  },
+  {
+   "id": "tex/tapecloth_2",
+   "prompt": "A flat square swatch of the dark petrol-green leatherette book-cloth covering an old 1970s reel-to-reel tape box: fine crosshatched woven grain, slightly worn and scuffed, faint pale scratches and rubbed patches. Very low contrast, dark. Even lighting, fills the whole picture edge to edge, seamless repeating texture. Pixel art, flat colour clusters, restrained ordered dithering, no text.",
+   "w": 128,
+   "h": 128,
+   "seed": 1202,
+   "palette": true
+  },
+  {
+   "id": "tex/tapecard_0",
+   "prompt": "A flat square swatch of the dark grey-green cardboard of an old reel-to-reel tape box, fibrous board with faint mottling, rubbed and scuffed, a few small dents. Very low contrast, dark. Even lighting, fills the whole picture edge to edge, seamless repeating texture. Pixel art, flat colour clusters, restrained ordered dithering, no text.",
+   "w": 128,
+   "h": 128,
+   "seed": 1200,
+   "palette": true
+  },
+  {
+   "id": "tex/tapecard_1",
+   "prompt": "A flat square swatch of the dark grey-green cardboard of an old reel-to-reel tape box, fibrous board with faint mottling, rubbed and scuffed, a few small dents. Very low contrast, dark. Even lighting, fills the whole picture edge to edge, seamless repeating texture. Pixel art, flat colour clusters, restrained ordered dithering, no text.",
+   "w": 128,
+   "h": 128,
+   "seed": 1201,
+   "palette": true
+  },
+  {
+   "id": "tex/tapecard_2",
+   "prompt": "A flat square swatch of the dark grey-green cardboard of an old reel-to-reel tape box, fibrous board with faint mottling, rubbed and scuffed, a few small dents. Very low contrast, dark. Even lighting, fills the whole picture edge to edge, seamless repeating texture. Pixel art, flat colour clusters, restrained ordered dithering, no text.",
+   "w": 128,
+   "h": 128,
+   "seed": 1202,
+   "palette": true
+  }
+ ]
+}

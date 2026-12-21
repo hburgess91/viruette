@@ -12,5 +12,13 @@ export const load = () => {
 		{ name: 'Objects', room: 'Stores', href: '/objects', n: all('objects').length },
 		{ name: 'Press kit / booking', room: 'Enquiries', href: '/epk', n: 1 }
 	].filter((r) => r.n > 0);
-	return { meta: { fixtures: meta.fixtures as number, asIfApproved: !!meta.asIfApproved, mode: meta.mode as string }, rooms, featured: featured() };
+	// the header: five plain words, the same on every page and every screen
+	const nav = [
+		{ text: 'Music', href: '/music', show: true },
+		{ text: 'Shows', href: '/shows', show: true },
+		{ text: 'Demos', href: '/cutting-room', show: floor.recordings > 0 },
+		{ text: 'Lyrics', href: '/lyrics', show: rooms.some((r) => r.href === '/lyrics') },
+		{ text: 'Press', href: '/epk', show: true }
+	].filter((n) => n.show).map(({ text, href }) => ({ text, href }));
+	return { nav, meta: { fixtures: meta.fixtures as number, asIfApproved: !!meta.asIfApproved, mode: meta.mode as string }, rooms, featured: featured() };
 };

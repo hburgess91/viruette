@@ -116,16 +116,18 @@ limited, and are not built for range requests from many listeners.
 
 ## Private preview on Cloudflare
 
-The owner's preview runs as a Cloudflare Worker that serves the built site from Workers KV, behind a password
+The owner's preview runs as a Cloudflare Worker behind a password
 (`tools/preview-worker/`). Every request, sound included, passes the password gate; the page asks search engines
 not to index it and `robots.txt` disallows everything. The password is stored only as the Worker's secret.
 
-    (in archive/)  npm run publish:asif          # private data, as if approved: never for release
+    (in archive/)  npm run publish:owner         # real material only, as if approved: never for release
     (in site/)     npm run build
     python3 tools/preview-worker/deploy.py <copy of site/build> <password file>
 
-The deploy writes only files whose contents changed (the free plan allows 1,000 KV writes a day) and deletes files
-no longer in the build. It needs a Cloudflare token with Workers Scripts: Edit, Workers KV Storage: Edit and
+Pages, scripts, styles, fonts and interface art (everything outside `media/`, about 4 MB) are packed into the Worker
+itself, so a redesign costs no storage writes. Only `media/` (recordings, covers) lives in Workers KV, and only files
+whose contents changed are written: the free plan allows 1,000 KV writes a day, which one full-site deploy used to
+exhaust. Deletes and the media list are best-effort and are retried on the next deploy. It needs a Cloudflare token with Workers Scripts: Edit, Workers KV Storage: Edit and
 Account Settings: Read. Cloudflare Pages is not used for the preview because its upload step needs its own key in
 the same header as the API token, which this workspace's network proxy fills in.
 

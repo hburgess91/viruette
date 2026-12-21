@@ -25,7 +25,7 @@
 		</div>
 		{#if many}
 			<button type="button" class="song-more" aria-expanded={open} aria-controls="takes-{song.slug}" onclick={() => (open = !open)}>
-				<span>{song.count > 1 ? `${song.count} versions` : `${song.extras} export${song.extras === 1 ? '' : 's'}`}</span><span class="song-sign" aria-hidden="true">{open ? '-' : '+'}</span><span class="vh">{open ? 'Hide' : 'Show'} the versions of {song.title}</span>
+				<span>{song.takes.length}<span class="more-word">&nbsp;versions</span></span><span class="song-sign" aria-hidden="true">{open ? '-' : '+'}</span><span class="vh">{open ? 'Hide' : 'Show'} the versions of {song.title}</span>
 			</button>
 		{/if}
 	</div>
