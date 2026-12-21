@@ -49,7 +49,7 @@ const check = (ok, what) => { (ok ? notes : problems).push(`${ok ? 'ok  ' : 'FAI
 		await p.waitForFunction((old) => { const a = document.querySelector('audio'); return a.currentSrc.split('/').pop() !== old && !a.paused && a.currentTime > 0.2; }, s2.src, { timeout: 15000 }).catch(() => {});
 		const s3 = await state(); check(s3.src !== s2.src && !s3.paused, `${name} next: the next version plays and the first has stopped`);
 		check((await p.evaluate(() => document.querySelectorAll('audio').length)) === 1, `${name} one sound source on the page`);
-		await p.locator('.dock-step[aria-label="Previous"]').click(); await p.waitForTimeout(300);
+		const prev = p.locator('.dock-step[aria-label="Previous"]'); if (await prev.isVisible()) { await prev.click(); await p.waitForTimeout(300); } // hidden on phones
 		// browse elsewhere while it plays
 		await p.locator('.keys a[href="/lyrics"]').click(); await p.waitForURL('**/lyrics'); await p.waitForTimeout(700);
 		const s4 = await state(); check(!s4.paused && s4.t > 0, `${name} browsing: sound carries on across pages`);
