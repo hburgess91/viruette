@@ -4,9 +4,15 @@
 	import Icon from './Icon.svelte';
 	const total = $derived(player.duration || player.current?.durationS || 0);
 	const done = $derived(total ? Math.min(1, player.time / total) : 0);
+	// the dock's height, so a page that fills the screen can leave room for it
+	function room(el: HTMLElement) {
+		const root = document.documentElement, set = () => root.style.setProperty('--dock-h', `${Math.ceil(innerHeight - Math.min(...[el, ...el.querySelectorAll('.dock-seek, .dock-wave, .dock-bar')].map((c) => c.getBoundingClientRect().top)))}px`);
+		const seen = new ResizeObserver(set); seen.observe(el); set(); addEventListener('resize', set);
+		return () => { removeEventListener('resize', set); seen.disconnect(); root.style.setProperty('--dock-h', '0px'); };
+	}
 </script>
 {#if player.current}
-	<div class="dock fit fit-deck" role="region" aria-label="Player">
+	<div class="dock fit fit-deck" role="region" aria-label="Player" {@attach room}>
 		<button type="button" class="dock-play fit fit-key" aria-label={player.playing ? 'Pause' : 'Play'} onclick={() => player.toggle()}><Icon playing={player.playing} /></button>
 		{#if player.current.art}<img class="dock-art" src={player.current.art} alt="" width="68" height="68" />{/if}
 		<div class="dock-text">

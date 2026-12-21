@@ -1,0 +1,12 @@
+{
+ "id": "btn2/arcade_1",
+ "endpoint": "generate-ui-v2",
+ "prompt": "A chunky rectangular 16-bit game menu button: thick dark teal frame with a bright bevel highlight on the top and left edges and a deep shadow on the bottom and right edges, an inset darker face, heavy pixel outline. Hand-pixelled interface art for a 1990s point-and-click adventure game. Seen perfectly flat from the front, no perspective. Flat colour clusters, one-pixel dark contours, restrained dithering, visible wear. Completely blank: no letters, no numbers, no symbols.",
+ "w": 192,
+ "h": 48,
+ "seed": 1671,
+ "palette": true,
+ "no_background": true,
+ "images": 2,
+ "seconds": 32
+}

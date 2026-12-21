@@ -513,3 +513,60 @@ html.still .logo-wave { animation: none; }
   .poster .plate { min-height: calc(40 * var(--t)); }
 }
 .brand-logo { display: block; width: calc(76 * var(--t)); height: calc(44 * var(--t)); image-rendering: pixelated; }
+
+/* ---------- shelf picker: a row of sleeves above The Records and The Outtakes ---------- */
+.shelf[hidden] { display: none; }
+.picker ul { list-style: none; margin: 0; padding: calc(3 * var(--t)) 0 calc(5 * var(--t)); display: grid; grid-auto-flow: column; grid-auto-columns: calc(84 * var(--t)); gap: calc(6 * var(--t)); overflow-x: auto; scroll-snap-type: x proximity; scrollbar-width: thin; }
+.picker li { scroll-snap-align: start; min-width: 0; display: grid; }
+.sleeve-pick { display: grid; grid-template-rows: auto 1fr auto; align-content: start; gap: calc(3 * var(--t)); min-width: 0; padding: calc(4 * var(--t)); color: var(--page); text-decoration: none; background: rgba(14, 27, 29, .45); border: var(--t) solid var(--petrol); transition: transform .12s, border-color .12s; }
+.sleeve-pick:hover { border-color: var(--rain); }
+.sleeve-pick.on { border-color: var(--lamp); background: rgba(14, 27, 29, .8); transform: translateY(calc(-2 * var(--t))); box-shadow: 0 calc(3 * var(--t)) 0 var(--lamp); }
+.sleeve-pick:focus-visible { outline: calc(2 * var(--t)) solid var(--lamp); outline-offset: calc(2 * var(--t)); }
+.sleeve-pick > img, .sleeve-pick .mosaic { width: 100%; height: auto; aspect-ratio: 1; box-shadow: 0 0 0 var(--t) var(--night), calc(2 * var(--t)) calc(2 * var(--t)) 0 var(--night); }
+.sleeve-pick img { object-fit: cover; image-rendering: auto; display: block; }
+.sleeve-pick .mosaic { display: grid; grid-template-columns: 1fr 1fr; }
+.sleeve-pick .mosaic img { width: 100%; height: 100%; min-width: 0; }
+.pick-title { font: 400 var(--f) / calc(14 * var(--t)) var(--sign); text-transform: uppercase; letter-spacing: var(--t); overflow-wrap: anywhere; }
+.pick-sub { font: var(--f) / calc(13 * var(--t)) var(--typed); text-transform: uppercase; color: var(--rain); }
+.sleeve-pick.on .pick-sub { color: var(--lamp); }
+/* eras have no cover: the era's name on a strip of masking tape across the tape-box cloth */
+.sleeve-pick.tape { grid-template-rows: 1fr auto; }
+.tape-pick { display: grid; align-items: center; min-height: calc(56 * var(--t)); padding: calc(8 * var(--t)) calc(4 * var(--t)); background: linear-gradient(rgba(25, 47, 48, .45), rgba(25, 47, 48, .45)), var(--petrol) url("/art/ui/tapecloth.png") 0 0 / calc(216 * var(--t)); image-rendering: pixelated; box-shadow: 0 0 0 var(--t) var(--night); }
+.picker.wide ul { grid-auto-columns: calc(118 * var(--t)); }
+.tape-pick .pick-title { overflow-wrap: normal; hyphens: none; justify-self: start; padding: calc(3 * var(--t)) calc(5 * var(--t)) calc(1 * var(--t)); background: #E9DDB0; color: var(--ink); transform: rotate(-1.5deg); box-shadow: calc(2 * var(--t)) calc(2 * var(--t)) 0 rgba(14, 27, 29, .55); letter-spacing: 0; }
+.sleeve-pick.on .tape-pick .pick-title { background: var(--lamp); }
+.link-btn { background: none; border: 0; padding: 0; min-height: 24px; color: var(--mist); font: inherit; text-transform: inherit; text-decoration: underline; text-underline-offset: calc(3 * var(--t)); cursor: pointer; }
+.link-btn:hover { color: var(--page); }
+@media (min-width: 760px) {
+  .picker ul { grid-auto-flow: row; grid-template-columns: repeat(auto-fill, calc(104 * var(--t))); overflow: visible; }
+  .picker.wide ul { grid-template-columns: repeat(auto-fill, calc(132 * var(--t))); }
+}
+
+/* ---------- home: one screen, no bar, no scrolling ---------- */
+html.on-home, html.on-home body { height: 100%; overflow: hidden; }
+.home-screen { position: fixed; inset: 0 0 var(--dock-h, 0px) 0; background: radial-gradient(ellipse 60% 55% at 50% 50%, rgba(14, 27, 29, .92), rgba(14, 27, 29, .55) 70%, rgba(14, 27, 29, .25)); display: grid; grid-template-rows: auto minmax(0, 1fr) auto; justify-items: center; align-items: center; gap: calc(8 * var(--t)); padding: calc(14 * var(--t)) var(--pad) calc(16 * var(--t)); text-align: center; }
+.home-name { margin: 0; line-height: 0; }
+.home-name .logo-wave { width: min(80vw, calc(190 * var(--t))); }
+.home-picture { width: 100%; height: 100%; min-width: 0; min-height: 0; display: grid; place-items: center; }
+.home-plates { display: flex; flex-wrap: wrap; justify-content: center; gap: calc(6 * var(--t)); width: min(100%, calc(420 * var(--t))); }
+.home-plates .plate { flex: 0 1 calc(31% - 4 * var(--t)); padding-left: 0; padding-right: 0; letter-spacing: 0; }
+.home-still { position: absolute; right: var(--pad); top: calc(4 * var(--t)); background: none; border: 0; padding: 0; min-height: 24px; color: var(--petrol-3); font: var(--f) / 1 var(--typed); text-transform: uppercase; text-decoration: underline; text-underline-offset: calc(3 * var(--t)); cursor: pointer; }
+.home-still:hover { color: var(--page); }
+html.on-home .fit-notice { position: fixed; top: 0; left: 0; right: 0; z-index: 30; }
+@media (min-width: 760px) and (min-aspect-ratio: 1/1) {
+  .home-screen { grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr) minmax(0, 1fr); grid-template-rows: minmax(0, 1fr); column-gap: calc(14 * var(--t)); padding: calc(20 * var(--t)) calc(20 * var(--t)); }
+  .home-name { justify-self: end; }
+  .home-name .logo-wave { width: min(26vw, calc(260 * var(--t))); }
+  .home-plates { justify-self: start; flex-direction: column; flex-wrap: nowrap; width: min(100%, calc(150 * var(--t))); }
+  .home-plates .plate { flex: none; min-height: calc(36 * var(--t)); }
+}
+.picker { min-width: 0; max-width: 100%; }
+
+/* ---------- tape-deck keys: cream at rest, lit amber when pointed at or current, pressed down when clicked ---------- */
+.plate { --piece: url("/art/hero/key.png"); --ct: 9; --cr: 18; --cb: 11; --cl: 18; padding: calc(1 * var(--t)) calc(2 * var(--t)) 0; min-height: calc(36 * var(--t));
+  color: var(--wood-0); text-shadow: 0 var(--t) 0 rgba(251, 247, 236, .8); letter-spacing: var(--t); transition: transform .06s; }
+.plate:hover, .plate:focus-visible, .plate[aria-current="page"] { --piece: url("/art/hero/key_lit.png"); filter: drop-shadow(calc(2 * var(--t)) calc(2 * var(--t)) 0 rgba(0, 0, 0, .6)) drop-shadow(0 0 calc(6 * var(--t)) rgba(241, 201, 103, .35)); }
+.plate:focus-visible { outline: none; }
+.plate:active { transform: translateY(calc(2 * var(--t))); filter: drop-shadow(0 0 0 transparent); }
+.home-plates .plate { padding-left: 0; padding-right: 0; flex: 0 1 calc(46% - 3 * var(--t)); }
+@media (min-width: 760px) and (min-aspect-ratio: 1/1) { .home-plates .plate { flex: none; min-height: calc(38 * var(--t)); } .home-plates { width: min(100%, calc(160 * var(--t))); } }

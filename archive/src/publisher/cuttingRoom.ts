@@ -30,7 +30,7 @@ export interface Curation {
   /** Sessions that are shown as a small tag on the row; `provisional` marks an uncertain filing. */
   sessionTags?: Record<string, { label: string; provisional?: boolean }>
   /** Per song, keyed by the `song` value in Tracks.json. */
-  songs?: Record<string, { title?: string; release?: string; tracks?: number[]; era?: string; provisional?: boolean; order?: string[]; sameAs?: string; /** the take a shelf plays for this song */ lead?: string }>
+  songs?: Record<string, { title?: string; release?: string; /** false: a different song that shares a title with one in the archive, so no lyrics link */ work?: false; tracks?: number[]; era?: string; provisional?: boolean; order?: string[]; sameAs?: string; /** the take a shelf plays for this song */ lead?: string }>
   /** Per recording, keyed by ID. */
   recordings?: Record<string, { label?: string; kind?: Kind; provisional?: boolean; primary?: boolean; note?: string; /** file this recording under another song value */ song?: string }>
   /** Words in brackets or after the song name, and what to print instead. Keys are lower case. */
@@ -223,7 +223,7 @@ export function buildCuttingRoom(o: BuildOptions): CuttingRoom {
       if (!official.length) official = tl.filter((t) => { const tk = matchKey(t.displayTitle ?? ''); return tk.startsWith(k) && /^(i{1,3}|iv|v|\d)$/.test(tk.slice(k.length)) })
       if (!official.length) flags.push({ id: list[0].id, song: key, what: `is filed under "${release.title}" but no track of that name is on its track list` })
     }
-    const work = o.known.works.find((w) => !!w.fixture === src.fixture && matchKey(w.title ?? '') === matchKey(c.title ?? key))
+    const work = c.work === false ? undefined : o.known.works.find((w) => !!w.fixture === src.fixture && matchKey(w.title ?? '') === matchKey(c.title ?? key))
     const title = c.title ?? (official.length === 1 ? String(official[0].displayTitle).replace(/\s*\((ft|feat)\.?[^)]*\)/i, '') : work?.title ?? tidy(key.replace(/\s*\([^)]*\)\s*$/, '')))
     const printed = curly(title)
     let slug = slugOf(title); for (let n = 2; usedSlugs.has(slug); n++) slug = `${slugOf(title)}-${n}`

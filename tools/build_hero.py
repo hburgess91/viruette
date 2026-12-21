@@ -79,4 +79,14 @@ if __name__ == "__main__":
     for name, src in (("button", "hero/button_1.png"), ("button_red", "hero/buttonred_0.png")):
         b = lock(Image.open(os.path.join(RAW, src))); b = b.crop(b.getbbox()); b.save(os.path.join(OUT, name + ".png"), optimize=True)
         print(name, b.size)
+    # tape-deck keys (art/manifests/buttons_b.json): cream at rest, the same key with an amber face when lit
+    k = lock(Image.open(os.path.join(RAW, "btn2/key_0.png"))); k = k.crop(k.getbbox()); k.save(os.path.join(OUT, "key.png"), optimize=True)
+    AMBER = {(244, 233, 197): (241, 201, 103), (251, 247, 236): (251, 231, 164), (217, 199, 154): (185, 138, 62)}
+    lit = k.copy(); px = lit.load()
+    for yy in range(lit.height):
+        for xx in range(lit.width):
+            r, g, b_, a = px[xx, yy]
+            if (r, g, b_) in AMBER: px[xx, yy] = AMBER[(r, g, b_)] + (a,)
+    lit.save(os.path.join(OUT, "key_lit.png"), optimize=True)
+    print("key", k.size)
     print("bust", bust.size)

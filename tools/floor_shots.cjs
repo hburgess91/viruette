@@ -16,7 +16,7 @@ const check = (ok, what) => { (ok ? notes : problems).push(`${ok ? 'ok  ' : 'FAI
 		p.on('console', (m) => { if (m.type() === 'error') problems.push(`FAIL ${name} console: ${m.text().slice(0, 140)}`); });
 		p.on('requestfailed', (r) => { if (!/\/media\//.test(r.url())) problems.push(`FAIL ${name} request failed: ${r.url()}`); });
 		const shot = (n, full = true) => p.screenshot({ path: path.join(out, `${n}-${name}.png`), fullPage: full });
-		const overflow = async (where) => check(await p.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth + 1), `${name} ${where}: no sideways scrolling`);
+		const overflow = async (where) => check(await p.evaluate((w) => document.documentElement.scrollWidth <= window.innerWidth + 1 && window.innerWidth === w, opts.viewport.width), `${name} ${where}: no sideways scrolling or zooming out`);
 		const state = () => p.evaluate(() => { const a = document.querySelector('audio'); return { paused: a.paused, t: a.currentTime, src: a.currentSrc.split('/').pop() }; });
 
 		await p.goto(base + '/cutting-room', { waitUntil: 'networkidle' }); await overflow('entrance'); await shot('01-entrance');

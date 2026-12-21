@@ -7,6 +7,7 @@
 	import { ui } from '#lib/ui.svelte.ts';
 	let { data, children } = $props();
 	let audio: HTMLAudioElement;
+	const home = $derived(page.url.pathname === '/');
 	const here = (href: string) => page.url.pathname === href || page.url.pathname.startsWith(href + '/');
 
 	onMount(() => {
@@ -22,25 +23,26 @@
 		return () => window.removeEventListener('resize', grid);
 	});
 	$effect(() => { document.documentElement.classList.toggle('still', ui.still); });
+	$effect(() => { document.documentElement.classList.toggle('on-home', home); });
 </script>
 
 <a class="skip" href="#main">Skip to the page</a>
 {#if data.meta.fixtures}<p class="study-note fit fit-notice">Development fixture preview{data.meta.asIfApproved ? ' / as if approved' : ''}</p>{/if}
 
-<header class="bar fit fit-sign">
+{#if !home}<header class="bar fit fit-sign">
 	<a class="brand" href="/" aria-label="Viruette, home"><img class="brand-logo" src="/art/logo/logo_small.png" alt="" width="76" height="44" /><span class="brand-tag">Boston indie rock</span></a>
 	<nav class="nav" aria-label="Main">
 		{#each data.nav as n}<a href={n.href} aria-current={here(n.href) ? 'page' : undefined}>{n.text}</a>{/each}
 	</nav>
-</header>
+</header>{/if}
 
 <main id="main" tabindex="-1">{@render children()}</main>
 
-<footer class="foot">
+{#if !home}<footer class="foot">
 	<p class="foot-name">Viruette</p>
 	<ul class="foot-links">{#each data.rooms as r}<li><a class="link" href={r.href}>{r.name}</a></li>{/each}</ul>
 	<button type="button" class="link" aria-pressed={ui.still} onclick={() => (ui.still = !ui.still)}>{ui.still ? 'Resume rain and clock' : 'Pause rain and clock'}</button>
-</footer>
+</footer>{/if}
 
 <Dock />
 <audio bind:this={audio} preload="none"></audio>

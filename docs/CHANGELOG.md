@@ -73,3 +73,15 @@ setting, no bucket and no DNS record has been changed.
   The Records, The Outtakes and Before Viruette.
 - New PixelLab art (`art/manifests/hero_a.json`), assembled by `tools/build_hero.py` into `site/static/art/hero/`.
 - Review screenshots from a fixture-only build: `docs/review/central/`.
+
+## One-screen home page and demo pickers (December 2026)
+
+- Home page: one screen that never scrolls, with no header bar. The lettering, the bust and five keys (Music, Shows,
+  Demos, Lyrics, Press) are all there is. The latest-release, shows and more-music blocks moved off the home page;
+  those pages already carry them. "Pause rain" sits in the top corner. The player bar, when open, takes its own room.
+- Keys: new PixelLab tape-deck keys (`art/manifests/buttons_b.json`), cream at rest and lit amber (the same key,
+  recoloured on the palette) when pointed at, focused or current; they press down when clicked.
+- The Records: a row of record sleeves at the top. Choosing one shows that record's demos only, with a "Play the
+  demos in order" link; the address carries the choice (`#your-lacuna`). Without a script every record stays listed.
+- The Outtakes: the same picker by era, with "All eras" first.
+- Fixed: on phones the sleeve row widened the page and the browser zoomed out. The playback check now fails on that.

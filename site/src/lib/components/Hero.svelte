@@ -5,12 +5,15 @@
 	// Both stop for anyone who asked for less movement, and while the tab is hidden.
 	import { onMount } from 'svelte';
 	import { ui } from '#lib/ui.svelte.ts';
-	let { src, alt, w, h, flash = null, rain = null, fill = 0.56 }: { src: string; alt: string; w: number; h: number; flash?: string | null; rain?: string | null; fill?: number } = $props();
+	let { src, alt, w, h, flash = null, rain = null, fill = 0.56, cell = false }: { src: string; alt: string; w: number; h: number; flash?: string | null; rain?: string | null; fill?: number; cell?: boolean } = $props();
 	let box: HTMLDivElement, flashEl: HTMLImageElement | undefined = $state(), canvas: HTMLCanvasElement | undefined = $state();
 
 	onMount(() => {
 		function fit() {
 			const dpr = window.devicePixelRatio || 1, across = box.parentElement!.clientWidth - 16;
+			// in a cell: as large as the cell allows, both ways (the home screen never scrolls)
+			// whole device pixels per art pixel where that leaves it large; below three, quarter steps, so a small screen is not left with a stamp
+			if (cell) { const c = box.parentElement!, f = Math.min(c.clientWidth * dpr / w, c.clientHeight * dpr / h); box.style.setProperty('--k', `${Math.max(1, f >= 3 ? Math.floor(f) : Math.floor(f * 4) / 4) / dpr}px`); return; }
 			// in a poster row the picture shares the width with a column either side, each at least 220 lettering pixels
 			const wide = window.matchMedia('(min-width: 760px)').matches, t = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--t')) || 2;
 			const room = wide && box.parentElement!.classList.contains('poster') ? across - 2 * 110 * t : across;
@@ -18,6 +21,7 @@
 			box.style.setProperty('--k', `${k / dpr}px`);
 		}
 		fit(); window.addEventListener('resize', fit);
+		const seen = new ResizeObserver(fit); if (cell) seen.observe(box.parentElement!);
 		let raf = 0, timer = 0, last = 0;
 		const drops: { x: number; y: number; v: number; l: number }[] = [];
 		const mask = new Image();
@@ -43,7 +47,7 @@
 			};
 			timer = window.setTimeout(strike, 2500);
 		}
-		return () => { window.removeEventListener('resize', fit); cancelAnimationFrame(raf); clearTimeout(timer); };
+		return () => { seen.disconnect(); window.removeEventListener('resize', fit); cancelAnimationFrame(raf); clearTimeout(timer); };
 	});
 </script>
 

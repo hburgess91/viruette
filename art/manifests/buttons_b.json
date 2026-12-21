@@ -1,0 +1,84 @@
+{
+ "assets": [
+  {
+   "id": "btn2/jukebox_0",
+   "endpoint": "generate-ui-v2",
+   "prompt": "A wide jukebox title strip: a cream paper card in a chrome holder, with a red ruled line near the top and bottom edges, slightly yellowed, held by a polished chrome bezel with rounded ends, like the song cards on a 1950s jukebox selector. Hand-pixelled interface art for a 1990s point-and-click adventure game. Seen perfectly flat from the front, no perspective. Flat colour clusters, one-pixel dark contours, restrained dithering, visible wear. Completely blank: no letters, no numbers, no symbols.",
+   "w": 192,
+   "h": 48,
+   "seed": 1600,
+   "palette": true,
+   "no_background": true
+  },
+  {
+   "id": "btn2/jukebox_1",
+   "endpoint": "generate-ui-v2",
+   "prompt": "A wide jukebox title strip: a cream paper card in a chrome holder, with a red ruled line near the top and bottom edges, slightly yellowed, held by a polished chrome bezel with rounded ends, like the song cards on a 1950s jukebox selector. Hand-pixelled interface art for a 1990s point-and-click adventure game. Seen perfectly flat from the front, no perspective. Flat colour clusters, one-pixel dark contours, restrained dithering, visible wear. Completely blank: no letters, no numbers, no symbols.",
+   "w": 192,
+   "h": 48,
+   "seed": 1611,
+   "palette": true,
+   "no_background": true
+  },
+  {
+   "id": "btn2/dymo_0",
+   "endpoint": "generate-ui-v2",
+   "prompt": "A long strip of embossed plastic label-maker tape, glossy oxblood red, slightly curled at the ends, with a faint raised ridge along the edges and small scuffs, stuck flat onto a dark surface. Hand-pixelled interface art for a 1990s point-and-click adventure game. Seen perfectly flat from the front, no perspective. Flat colour clusters, one-pixel dark contours, restrained dithering, visible wear. Completely blank: no letters, no numbers, no symbols.",
+   "w": 192,
+   "h": 48,
+   "seed": 1620,
+   "palette": true,
+   "no_background": true
+  },
+  {
+   "id": "btn2/dymo_1",
+   "endpoint": "generate-ui-v2",
+   "prompt": "A long strip of embossed plastic label-maker tape, glossy oxblood red, slightly curled at the ends, with a faint raised ridge along the edges and small scuffs, stuck flat onto a dark surface. Hand-pixelled interface art for a 1990s point-and-click adventure game. Seen perfectly flat from the front, no perspective. Flat colour clusters, one-pixel dark contours, restrained dithering, visible wear. Completely blank: no letters, no numbers, no symbols.",
+   "w": 192,
+   "h": 48,
+   "seed": 1631,
+   "palette": true,
+   "no_background": true
+  },
+  {
+   "id": "btn2/key_0",
+   "endpoint": "generate-ui-v2",
+   "prompt": "A chunky rectangular push key from an old tape deck or jukebox selector: chrome bezel, a thick cream bakelite key cap with a bevelled top edge catching light and a dark shadow along the bottom edge, deep and tactile. Hand-pixelled interface art for a 1990s point-and-click adventure game. Seen perfectly flat from the front, no perspective. Flat colour clusters, one-pixel dark contours, restrained dithering, visible wear. Completely blank: no letters, no numbers, no symbols.",
+   "w": 192,
+   "h": 48,
+   "seed": 1640,
+   "palette": true,
+   "no_background": true
+  },
+  {
+   "id": "btn2/key_1",
+   "endpoint": "generate-ui-v2",
+   "prompt": "A chunky rectangular push key from an old tape deck or jukebox selector: chrome bezel, a thick cream bakelite key cap with a bevelled top edge catching light and a dark shadow along the bottom edge, deep and tactile. Hand-pixelled interface art for a 1990s point-and-click adventure game. Seen perfectly flat from the front, no perspective. Flat colour clusters, one-pixel dark contours, restrained dithering, visible wear. Completely blank: no letters, no numbers, no symbols.",
+   "w": 192,
+   "h": 48,
+   "seed": 1651,
+   "palette": true,
+   "no_background": true
+  },
+  {
+   "id": "btn2/arcade_0",
+   "endpoint": "generate-ui-v2",
+   "prompt": "A chunky rectangular 16-bit game menu button: thick dark teal frame with a bright bevel highlight on the top and left edges and a deep shadow on the bottom and right edges, an inset darker face, heavy pixel outline. Hand-pixelled interface art for a 1990s point-and-click adventure game. Seen perfectly flat from the front, no perspective. Flat colour clusters, one-pixel dark contours, restrained dithering, visible wear. Completely blank: no letters, no numbers, no symbols.",
+   "w": 192,
+   "h": 48,
+   "seed": 1660,
+   "palette": true,
+   "no_background": true
+  },
+  {
+   "id": "btn2/arcade_1",
+   "endpoint": "generate-ui-v2",
+   "prompt": "A chunky rectangular 16-bit game menu button: thick dark teal frame with a bright bevel highlight on the top and left edges and a deep shadow on the bottom and right edges, an inset darker face, heavy pixel outline. Hand-pixelled interface art for a 1990s point-and-click adventure game. Seen perfectly flat from the front, no perspective. Flat colour clusters, one-pixel dark contours, restrained dithering, visible wear. Completely blank: no letters, no numbers, no symbols.",
+   "w": 192,
+   "h": 48,
+   "seed": 1671,
+   "palette": true,
+   "no_background": true
+  }
+ ]
+}

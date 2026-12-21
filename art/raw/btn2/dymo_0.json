@@ -1,0 +1,12 @@
+{
+ "id": "btn2/dymo_0",
+ "endpoint": "generate-ui-v2",
+ "prompt": "A long strip of embossed plastic label-maker tape, glossy oxblood red, slightly curled at the ends, with a faint raised ridge along the edges and small scuffs, stuck flat onto a dark surface. Hand-pixelled interface art for a 1990s point-and-click adventure game. Seen perfectly flat from the front, no perspective. Flat colour clusters, one-pixel dark contours, restrained dithering, visible wear. Completely blank: no letters, no numbers, no symbols.",
+ "w": 192,
+ "h": 48,
+ "seed": 1620,
+ "palette": true,
+ "no_background": true,
+ "images": 2,
+ "seconds": 130
+}

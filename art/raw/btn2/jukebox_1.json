@@ -1,0 +1,12 @@
+{
+ "id": "btn2/jukebox_1",
+ "endpoint": "generate-ui-v2",
+ "prompt": "A wide jukebox title strip: a cream paper card in a chrome holder, with a red ruled line near the top and bottom edges, slightly yellowed, held by a polished chrome bezel with rounded ends, like the song cards on a 1950s jukebox selector. Hand-pixelled interface art for a 1990s point-and-click adventure game. Seen perfectly flat from the front, no perspective. Flat colour clusters, one-pixel dark contours, restrained dithering, visible wear. Completely blank: no letters, no numbers, no symbols.",
+ "w": 192,
+ "h": 48,
+ "seed": 1611,
+ "palette": true,
+ "no_background": true,
+ "images": 2,
+ "seconds": 155
+}

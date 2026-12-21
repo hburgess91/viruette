@@ -1,0 +1,12 @@
+{
+ "id": "btn2/key_0",
+ "endpoint": "generate-ui-v2",
+ "prompt": "A chunky rectangular push key from an old tape deck or jukebox selector: chrome bezel, a thick cream bakelite key cap with a bevelled top edge catching light and a dark shadow along the bottom edge, deep and tactile. Hand-pixelled interface art for a 1990s point-and-click adventure game. Seen perfectly flat from the front, no perspective. Flat colour clusters, one-pixel dark contours, restrained dithering, visible wear. Completely blank: no letters, no numbers, no symbols.",
+ "w": 192,
+ "h": 48,
+ "seed": 1640,
+ "palette": true,
+ "no_background": true,
+ "images": 2,
+ "seconds": 148
+}
