@@ -273,3 +273,4 @@ was inferred from the folder they came in are marked provisional in the grant ev
 - Music: a compact header (cover beside the title on phones), one Play key and a Demos key, then the latest record's whole tracklist, each row a tap to play from there, the playing row lit. Buy, stream and credits links follow as small keys.
 - The player on phones: the title has its own full line, and the demo/released pair becomes one small Version key.
 - One photo album was taken off the site at the owner's request (kept in the archive, hidden), and a photographer's credit was completed.
+- Narrow phones, and phones set to larger text: the keys, the Music header and the player scale their text to the screen width, and the player drops its Previous key, so nothing runs past the edge.

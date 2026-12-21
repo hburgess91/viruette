@@ -1057,3 +1057,15 @@ a.tl-title:hover b { text-decoration: underline; text-decoration-thickness: var(
   .spot-text h2 { font-size: calc(3 * var(--f)); }
   .spotlight > .record { margin-right: calc(60 * var(--t)); width: calc(100% - 60 * var(--t)); }
 }
+
+/* ---------- narrow phones (and phones with larger text): nothing may run past the edge ---------- */
+@media (max-width: 599px) {
+  .keys .plate.key-s { font-size: min(var(--f), 3.9vw); }
+  .spot-keys p { flex-wrap: wrap; }
+  .spot-keys .btn { font-size: min(var(--f), 3.8vw); padding-inline: calc(4 * var(--t)); }
+  .spot-text h2 { font-size: min(calc(1.9 * var(--f)), 7.6vw); }
+  .spot-kind, .spot-meta { font-size: min(var(--f), 3.6vw); }
+  .trk { font-size: min(var(--f), 4vw); }
+  .spot-links .btn { font-size: min(calc(var(--f) * .85), 3.4vw); }
+  html, body { overflow-x: clip; }
+}

@@ -64,7 +64,11 @@
 		.dock-text { grid-template-columns: minmax(0, 1fr) auto; }
 		.dock-title { grid-column: 1 / -1; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; letter-spacing: 0; }
 		.dock-sub { grid-column: 1; }
-		.dock-step { min-width: 36px; }
+		.dock-step { min-width: 40px; }
+		.dock-step[aria-label="Previous"] { display: none; }
+		.dock-title { font-size: min(var(--f), 4vw); }
+		.dock-sub, .dock-time { font-size: min(var(--f), 3.4vw); }
+		.dock-flip .flip-one { padding-inline: calc(3 * var(--t)); font-size: min(calc(7 * var(--t)), 3vw); }
 	}
 	.dock-title { color: inherit; text-decoration: none; overflow: hidden; white-space: nowrap; text-overflow: clip; min-width: 0; }
 	.dock-title { grid-column: 1 / -1; }
