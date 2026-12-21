@@ -2,9 +2,9 @@ import { all, get } from '#lib/server/archive.ts';
 import { item, songs } from '#lib/server/cuttingRoom.ts';
 import { when } from '#lib/format.ts';
 import type { Item } from '#lib/player.svelte.ts';
-// Everything with a date, in one run: demos, records, shows, press and films. Nothing here is new information;
+// Everything with a date, in one run: demos, records, shows, press, films and photo shoots. Nothing here is new information;
 // each line comes from its own section, dated as that section dates it.
-type Kind = 'demo' | 'record' | 'show' | 'press' | 'video';
+type Kind = 'demo' | 'record' | 'show' | 'press' | 'video' | 'photos';
 export interface Line { key: string; date: string; when: string; kind: Kind; title: string; sub: string; href: string | null; out: boolean; play: Item | null }
 const TYPE: Record<string, string> = { album: 'Album', ep: 'EP', single: 'Single' };
 export const load = () => {
@@ -21,6 +21,8 @@ export const load = () => {
 		lines.push({ key: p.uid, date: p.published.value, when: when(p.published), kind: 'press', title: p.outlet ?? p.title, sub: p.title, href: p.url ?? null, out: !!p.url, play: null });
 	for (const f of all('films')) if (f.embedOk && f.premiered?.value)
 		lines.push({ key: f.uid, date: f.premiered.value, when: when(f.premiered), kind: 'video', title: f.title, sub: f.type === 'music-video' ? 'Music video' : f.type === 'live' ? 'Live film' : 'Session', href: '/videos', out: false, play: null });
+	for (const s of all('shoots')) if (s.dated?.value)
+		lines.push({ key: s.uid, date: s.dated.value, when: when(s.dated), kind: 'photos', title: s.title, sub: get(s.photographer?.uid)?.publicName ?? '', href: `/photos/${s.slug}`, out: false, play: null });
 	lines.sort((a, b) => a.date.localeCompare(b.date) || a.kind.localeCompare(b.kind));
 	const years = [...new Set(lines.map((l) => l.date.slice(0, 4)))].sort().reverse();
 	return { years: years.map((y) => ({ year: y, lines: lines.filter((l) => l.date.startsWith(y)) })) };

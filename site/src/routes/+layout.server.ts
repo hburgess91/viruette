@@ -13,14 +13,16 @@ export const load = () => {
 		{ name: 'Objects', room: 'Stores', href: '/objects', n: all('objects').length },
 		{ name: 'Press', room: 'Enquiries', href: '/epk', n: all('press').length },
 		{ name: 'Videos', room: 'Screening room', href: '/videos', n: all('films').filter((f) => f.embedOk).length },
+		{ name: 'Photos', room: 'Darkroom', href: '/photos', n: all('shoots').length },
 		{ name: 'Timeline', room: 'Ledger', href: '/timeline', n: all('releases').length }
 	].filter((r) => r.n > 0);
-	// the header: six plain words, the same on every page and every screen
+	// the header: a few plain words, the same on every page and every screen
 	const nav = [
 		{ text: 'Music', href: '/music', show: true },
 		{ text: 'Shows', href: '/shows', show: true },
 		{ text: 'Demos', href: '/cutting-room', show: floor.recordings > 0 },
 		{ text: 'Videos', href: '/videos', show: all('films').some((f) => f.embedOk) },
+		{ text: 'Photos', href: '/photos', show: all('shoots').length > 0 },
 		{ text: 'Lyrics', href: '/lyrics', show: rooms.some((r) => r.href === '/lyrics') },
 		{ text: 'Press', href: '/epk', show: true }
 	].filter((n) => n.show).map(({ text, href }) => ({ text, href }));

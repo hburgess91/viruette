@@ -5,7 +5,7 @@
 	let { data } = $props();
 	let year: string | null = $state(null);
 	const shown = (y: string) => year === null || year === 'all' || year === y;
-	const KIND = { demo: 'Demo', record: 'Record', show: 'Show', press: 'Press', video: 'Video' } as const;
+	const KIND = { demo: 'Demo', record: 'Record', show: 'Show', press: 'Press', video: 'Video', photos: 'Photos' } as const;
 	// a demo line plays that demo and lines up the rest of the year's demos after it
 	function play(lines: typeof data.years[number]['lines'], key: string) {
 		const run = lines.filter((l) => l.play).map((l) => l.play!), i = run.findIndex((p) => p.uid === lines.find((l) => l.key === key)!.play!.uid);

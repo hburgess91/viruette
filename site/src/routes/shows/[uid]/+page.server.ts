@@ -1,5 +1,5 @@
 import { error } from '@sveltejs/kit';
-import { all, billOf, get, objectsAbout, photo, setOf } from '#lib/server/archive.ts';
+import { all, billOf, get, objectsAbout, photo, photosOf, setOf } from '#lib/server/archive.ts';
 import { sentence, when } from '#lib/format.ts';
 
 const QUALITY: Record<string, string> = { complete: 'Complete set list', partial: 'Partial set list', reconstructed: 'Set list reconstructed afterwards', planned: 'The planned set; what was played may differ', unknown: '' };
@@ -9,7 +9,14 @@ export const load = ({ params }) => {
 	if (!s || s.kind !== 'shows') error(404, 'No such show');
 	const v = get(s.venue?.uid), money = (n?: number) => (n == null ? null : `${s.currency === 'USD' || !s.currency ? '$' : s.currency + ' '}${n}`);
 	const coming = s.status === 'announced' || s.status === 'postponed';
+	// photographs of the night: the first few frames of each shoot that points at this show
+	const shots = all('shoots').flatMap((sh) => {
+		const ps = photosOf(sh.uid), here = ps.filter((p) => (p.depicts ?? []).some((d: { uid: string }) => d.uid === s.uid));
+		return here.length ? [{ slug: sh.slug as string, title: sh.title as string, by: (get(sh.photographer?.uid)?.publicName ?? '') as string, count: here.length,
+			frames: here.slice(0, 6).map((p) => ({ ...photo({ uid: p.uid })!, n: ps.indexOf(p) + 1 })) }] : [];
+	});
 	return {
+		shots,
 		title: `${v?.name ?? s.title}, ${when(s.localDate)}`, fixture: !!s.fixture, date: when(s.localDate), iso: (s.localDate?.value ?? null) as string | null,
 		venue: v ? { name: v.name as string, room: (v.room ?? null) as string | null, place: [v.city, v.region].filter(Boolean).join(', ') } : null,
 		status: sentence(s.status), coming,

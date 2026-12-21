@@ -25,6 +25,13 @@
 					{/each}
 				</ol>
 			{/if}
+			{#each data.shots as sh}
+				<section class="show-shots" aria-label="Photographs">
+					<h2 class="label">Photographs{#if sh.by}<small>{sh.by}</small>{/if}</h2>
+					<ul class="show-strip">{#each sh.frames as f}<li><a href="/photos/{sh.slug}#{f.n}"><img src={f.thumb} alt={f.alt} loading="lazy" /></a></li>{/each}</ul>
+					<a class="link" href="/photos/{sh.slug}">All {sh.count} frames</a>
+				</section>
+			{/each}
 			{#if data.poster}<figure class="picture"><img src={data.poster.url} width={data.poster.width} height={data.poster.height} alt={data.poster.alt} />{#if data.poster.credit}<figcaption><small>{data.poster.credit}</small></figcaption>{/if}</figure>{/if}
 			{#each data.objects as o}
 				<a class="card" href={o.href}>

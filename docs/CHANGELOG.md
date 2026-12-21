@@ -226,3 +226,21 @@ The owner liked the main keys gliding into place between pages and wanted the sa
 - A cover single added with its official artwork and Spotify and Apple Music links; its live performances now point at the song.
 - The comic lyric book added to Objects, with its cartoonist credited.
 - Song pages with no words or notes now use the full width for recordings and performances.
+
+## Photos (21 December 2026)
+
+The owner asked for every band photo shoot found in the band's email and the photographers' shared folders to go on
+the site. Ten shoots, 2022 to 2026, are in the private archive, each frame with a metadata-free display copy, a plain
+description, the photographer's credit and a display grant that cites the request. Shoots whose credit, date or show
+was inferred from the folder they came in are marked provisional in the grant evidence for the owner to confirm.
+
+- New Photos section: every shoot as a contact-sheet card (cover, a strip of frames, date, photographer, frame count),
+  newest first; undated shoots last.
+- Each shoot is a numbered contact sheet. A frame opens a full-screen viewer: arrow keys, swipe on phones, Escape to
+  close with focus returned to the frame, and a link for each frame (#n). Neighbouring frames preload.
+- Live shoots point at their show; those show pages now carry a strip of the night's photographs.
+- Dated shoots appear on the Timeline.
+- Photos joins the header keys; on phones the seven keys wrap four and three.
+- The accessibility checks cover the Photos pages and the viewer's keyboard behaviour; the header check allows seven
+  keys.
+- Preview hosting moved to the paid Workers plan, so a deploy is no longer held to 1,000 media writes a day.
