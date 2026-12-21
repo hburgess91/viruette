@@ -276,3 +276,5 @@ was inferred from the folder they came in are marked provisional in the grant ev
 - Narrow phones, and phones set to larger text: the keys, the Music header and the player scale their text to the screen width, and the player drops its Previous key, so nothing runs past the edge.
 - Breadcrumbs: gone from the main pages (the lit key already says where you are), and on deeper pages they now use the key names (Music, Shows, Demos, Lyrics, Songs, Objects) instead of the old room names.
 - Plain http now redirects to https (in the Worker, and with Cloudflare's Always Use HTTPS), and the live domain sends Strict-Transport-Security so browsers stop trying http at all.
+- Home on real phones (dense screens, browser bars showing): smaller logo and contact line, keys three to a row, finer scaling steps for the bust, which roughly doubles in size on a common iPhone.
+- Keys make a small chiptune pop (made with ElevenLabs sound effects, trimmed and levelled). Each press is pitched a random number of quarter tones from the last, never the same twice running. Play controls stay silent; the music is their answer.

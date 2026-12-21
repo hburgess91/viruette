@@ -9,11 +9,13 @@
 	import MailingList from '#lib/components/MailingList.svelte';
 	import { player } from '#lib/player.svelte.ts';
 	import { ui } from '#lib/ui.svelte.ts';
+	import { keySounds } from '#lib/sfx.ts';
 	let { data, children } = $props();
 	let audio: HTMLAudioElement;
 	const home = $derived(page.url.pathname === '/');
 	const here = (href: string) => page.url.pathname === href || page.url.pathname.startsWith(href + '/');
 
+	onMount(keySounds);
 	onMount(() => {
 		player.attach(audio);
 		const root = document.documentElement;

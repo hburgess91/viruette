@@ -1069,3 +1069,13 @@ a.tl-title:hover b { text-decoration: underline; text-decoration-thickness: var(
   .spot-links .btn { font-size: min(calc(var(--f) * .85), 3.4vw); }
   html, body { overflow-x: clip; }
 }
+
+/* ---------- home on real phones (dense screens, browser bars taking height): three keys a row, small logo, the bust gets the rest ---------- */
+@media (max-width: 759px), (max-aspect-ratio: 1/1) {
+  .home-name .logo-wave { width: min(42vw, calc(100 * var(--t))); }
+  .home-brand .elsewhere :is(a, button) { padding: calc(1 * var(--t)); }
+  .home-brand .elsewhere { gap: calc(5 * var(--t)); }
+  .home-contact { font-size: min(calc(var(--f) * .85), 3.4vw); line-height: 1.25; }
+  .home-plates { width: 100%; max-width: calc(330 * var(--t)); }
+  .home-plates .plate { flex: 0 1 calc(33.3% - 4 * var(--t)); min-width: 0; min-height: max(44px, calc(24 * var(--t))); font-size: min(var(--f), 3.7vw); }
+}

@@ -17,7 +17,7 @@
 			const dpr = window.devicePixelRatio || 1, across = el.parentElement!.clientWidth - 16;
 			// in a cell: as large as the cell allows, both ways (the home screen never scrolls)
 			// whole device pixels per art pixel where that leaves it large; below three, quarter steps, so a small screen is not left with a stamp
-			if (cell) { const c = el.parentElement!, f = Math.min(c.clientWidth * dpr / w, c.clientHeight * dpr / h); el.style.setProperty('--k', `${Math.max(1, f >= 6 ? Math.floor(f) : Math.floor(f * 2) / 2) / dpr}px`); return; }
+			if (cell) { const c = el.parentElement!, f = Math.min(c.clientWidth * dpr / w, c.clientHeight * dpr / h); el.style.setProperty('--k', `${Math.max(1, f >= 6 ? Math.floor(f) : Math.floor(f * 4) / 4) / dpr}px`); return; }
 			// in a poster row the picture shares the width with a column either side, each at least 220 lettering pixels
 			const wide = window.matchMedia('(min-width: 760px)').matches, t = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--t')) || 2;
 			const room = wide && el.parentElement!.classList.contains('poster') ? across - 2 * 110 * t : across;
