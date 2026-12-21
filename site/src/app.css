@@ -1079,3 +1079,21 @@ a.tl-title:hover b { text-decoration: underline; text-decoration-thickness: var(
   .home-plates { width: 100%; max-width: calc(330 * var(--t)); }
   .home-plates .plate { flex: 0 1 calc(33.3% - 4 * var(--t)); min-width: 0; min-height: max(44px, calc(24 * var(--t))); font-size: min(var(--f), 3.7vw); }
 }
+
+/* ---------- a record's tracks: Album / Demos switch, two faces ---------- */
+.spotlight > .rt { grid-area: trk; }
+.rt { display: grid; gap: calc(5 * var(--t)); min-width: 0; }
+.rt-switch { display: flex; gap: calc(3 * var(--t)); }
+.rt-switch .plate { flex: 1 1 0; min-width: 0; cursor: pointer; }
+.rt-switch .plate small { font-size: .75em; opacity: .7; margin-left: .3em; }
+.rt-face { animation: rt-flip .32s cubic-bezier(.2, .8, .2, 1) both; transform-origin: 50% 0; }
+@keyframes rt-flip { from { opacity: 0; transform: perspective(600px) rotateX(-12deg) translateY(calc(-6 * var(--t))); } }
+.rt .tracks { grid-area: auto; }
+.trk { display: grid; grid-template-columns: minmax(0, 1fr) auto auto; align-items: center; padding: 0; cursor: default; }
+.trk-hit { display: grid; grid-template-columns: calc(16 * var(--t)) minmax(0, 1fr); align-items: center; column-gap: calc(5 * var(--t)); min-height: 44px; padding: 0 0 0 calc(5 * var(--t)); background: none; border: 0; color: inherit; font: inherit; text-align: left; cursor: pointer; min-width: 0; }
+.trk-hit:disabled { cursor: default; opacity: .55; }
+.trk-w { padding: 0 calc(5 * var(--t)); color: var(--rain); font-size: .8em; text-transform: uppercase; text-underline-offset: calc(2 * var(--t)); min-height: 44px; display: inline-flex; align-items: center; }
+.trk-w:hover { color: var(--lamp); }
+.trk .trk-d { padding-right: calc(5 * var(--t)); }
+.rt-demos { gap: 0; }
+.rt-demo-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: calc(4 * var(--t)); padding: 0 0 calc(4 * var(--t)); font-family: var(--typed); color: var(--mist); text-transform: uppercase; font-size: min(var(--f), 3.4vw); }

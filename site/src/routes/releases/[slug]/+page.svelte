@@ -2,6 +2,7 @@
 	import { vtName } from '#lib/vt.ts';
 	import Credits from '#lib/components/Credits.svelte';
 	import Icon from '#lib/components/Icon.svelte';
+	import RecordTracks from '#lib/components/RecordTracks.svelte';
 	import { player } from '#lib/player.svelte.ts';
 	let { data } = $props();
 	function playAll() { for (const q of data.queue) player.add(q); if (data.queue[0]) player.playNow(data.queue[0]); }
@@ -14,18 +15,7 @@
 	<div class="grid2">
 		<div style="display:grid;gap:calc(8 * var(--t))">
 			{#if data.queue.length}<div class="btns"><button type="button" class="btn lamp" onclick={playAll}><Icon /> Play all</button></div>{/if}
-			<ol class="ledger" aria-label="Tracks">
-				{#each data.tracks as t}
-					<li>
-						<div class={["line", { four: data.queue.length > 0 }]}>
-							<span class="n">{t.n}</span>
-							{#if t.play}<button type="button" class="btn lamp" aria-label="Play {t.title}" onclick={() => (player.is(t.play!.uid) ? player.toggle() : player.playNow(t.play!))}><Icon playing={player.is(t.play.uid) && player.playing} /></button>{:else if data.queue.length}<span class="n" aria-hidden="true">-</span>{/if}
-							{#if t.href}<a class="name" href={t.href} style="color:inherit;text-decoration:none">{t.title}</a>{:else}<span class="name">{t.title}</span>{/if}
-							<span class="aside">{#if t.song?.words && t.song.href}<a class="words" href="{t.song.href}#words">Words</a>{/if}<span>{t.length}</span></span>
-						</div>
-					</li>
-				{/each}
-			</ol>
+			<RecordTracks title={data.title} tracks={data.tracks.map((t) => ({ n: t.n, title: t.title, length: t.length, play: t.play, words: t.song?.words && t.song.href ? `${t.song.href}#words` : null }))} demos={data.demos} />
 			{#if data.links.length}<div class="btns">{#each data.links as l}<a class="btn" href={l.url} rel="noopener">{l.text}</a>{/each}</div>{/if}
 		</div>
 		<div style="display:grid;gap:calc(8 * var(--t))">

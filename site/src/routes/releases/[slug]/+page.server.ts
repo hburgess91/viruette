@@ -1,3 +1,4 @@
+import { recordShelf } from '#lib/server/cuttingRoom.ts';
 import { error } from '@sveltejs/kit';
 import { all, bySlug, creditGroup, get, href, listenLinks, lyricsOf, photo, playable, tracksOf, worksOf } from '#lib/server/archive.ts';
 import { clock, when } from '#lib/format.ts';
@@ -15,6 +16,6 @@ export const load = ({ params }) => {
 	const og = { title: `${r.title} / Viruette`, description: [r.releaseType === 'ep' ? 'EP' : r.releaseType === 'album' ? 'Album' : 'Single', when(r.issued)].filter(Boolean).join(', '), image: `/media/og/${r.slug}.png` };
 	return { og, slug: params.slug, title: r.title as string, kind: r.releaseType as string, issued: when(r.issued), label: r.label ?? null, by: r.act?.title ?? null, notes: r.notesPublic ?? null, fixture: !!r.fixture,
 		art: photo(r.artwork), tracks, queue: tracks.map((t) => t.play).filter((p) => p !== null), credits: creditGroup(r.uid),
-		links: listenLinks(r),
+		links: listenLinks(r), demos: recordShelf().find((x) => x.release.href === `/releases/${r.slug}`)?.songs ?? [],
 		press: all('press').filter((p) => p.about?.some((a: { uid: string }) => a.uid === r.uid)).map((p) => ({ title: p.title as string, outlet: p.outlet ?? '', url: p.url ?? null, summary: p.originalSummary ?? '' })) };
 };

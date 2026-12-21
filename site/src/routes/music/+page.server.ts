@@ -9,7 +9,7 @@ export const load = () => {
 			href, title: r.title as string, kind: r.releaseType as string, issued: when(r.issued), year: String(r.issued?.value ?? '').slice(0, 4), tracks: tracksOf(r.uid).length,
 			art: photo(r.artwork), fixture: !!r.fixture,
 			listen: listenLinks(r), run: recordRun(r),
-			demos: shelf?.songs.length ? { key: shelf.release.single ? 'singles' : shelf.release.key, run: shelf.songs.map((s) => s.lead.play) } : null
+			demos: shelf?.songs ?? []
 		};
 	});
 	const og = list[0] ? { title: 'Music / Viruette', description: `Latest: ${list[0].title}`, image: `/media/og/${list[0].href.split('/').pop()}.png` } : undefined;
