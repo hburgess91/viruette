@@ -1,6 +1,7 @@
 <script lang="ts">
 	import { onMount } from 'svelte';
 	import SongRow from '#lib/components/SongRow.svelte';
+	import Hero from '#lib/components/Hero.svelte';
 	let { data } = $props();
 	let q = $state(''), era = $state(''), rel = $state('');
 	const active = $derived(q.trim().length > 0 || era !== '' || rel !== '');
@@ -14,16 +15,18 @@
 </script>
 <svelte:head><title>The Cutting Room Floor / Viruette</title><meta name="description" content="Demos, outtakes and early recordings by Viruette." /></svelte:head>
 <div class="page room-floor">
-	<p class="crumb"><a href="/">Front desk</a> / Basement</p>
-	<h1 class="title">The Cutting Room Floor</h1>
-	<img class="floor-plate" src="/art/floor.png" alt="A basement cutting room: a tape machine and a splicing block on a bench under a lamp, a bin hung with strips of tape, offcuts on the floor." width="480" height="160" />
+	<div class="splash floor-splash poster">
+		<div class="poster-name"><h1 class="title">The Cutting Room Floor</h1>
+		{#if c.recordings}<p class="floor-count">{c.recordings} recordings of {c.songs} songs{#if data.fixture} / development fixtures{/if}</p>{/if}</div>
+		<Hero src="/art/hero/tape.png" w={240} h={284} fill={0.72}
+			alt="A reel-to-reel tape machine alone on a dark basement floor under a bare bulb, loose tape spilling from its reels in loops, scissors beside it." />
+		{#if c.recordings}<nav class="plates" aria-label="Collections">
+			<a class="plate" href="/cutting-room/records">The Records<small>{c.records} songs</small></a>
+			<a class="plate" href="/cutting-room/outtakes">The Outtakes<small>{c.outtakes} songs</small></a>
+			<a class="plate" href="/cutting-room/before-viruette">Before Viruette<small>{c.before} songs</small></a>
+		</nav>{/if}
+	</div>
 	{#if c.recordings}
-		<p class="floor-count">{c.recordings} recordings of {c.songs} songs{#if data.fixture} / development fixtures{/if}</p>
-		<nav class="doors" aria-label="Collections">
-			<a class="door fit fit-drawer" href="/cutting-room/records"><span class="row-label fit fit-holder">The Records</span><span class="door-line">Familiar songs in their earlier forms.</span><span class="door-n">{c.records} songs</span></a>
-			<a class="door fit fit-drawer" href="/cutting-room/outtakes"><span class="row-label fit fit-holder">The Outtakes</span><span class="door-line">Songs that never found a home.</span><span class="door-n">{c.outtakes} songs</span></a>
-			<a class="door fit fit-drawer" href="/cutting-room/before-viruette"><span class="row-label fit fit-holder">Before Viruette</span><span class="door-line">The recordings that preceded the band.</span><span class="door-n">{c.before} songs</span></a>
-		</nav>
 		<section class="find" aria-labelledby="h-find">
 			<h2 class="label" id="h-find">Find a recording</h2>
 			<div class="find-row">

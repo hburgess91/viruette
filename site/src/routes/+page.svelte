@@ -1,5 +1,5 @@
 <script lang="ts">
-	import Scene from '#lib/components/Scene.svelte';
+	import Hero from '#lib/components/Hero.svelte';
 	let { data } = $props();
 	const l = $derived(data.latest);
 </script>
@@ -8,8 +8,17 @@
 	<meta name="description" content="Viruette, Boston indie rock. Music, shows, demos, lyrics and press kit." />
 </svelte:head>
 
-<h1 class="vh">Viruette, Boston indie rock</h1>
-<Scene />
+<section class="splash home-splash poster" aria-labelledby="h-name">
+	<h1 id="h-name" class="splash-logo poster-name"><span class="vh">Viruette</span><span class="logo-wave" aria-hidden="true"></span></h1>
+	<Hero src="/art/hero/bust.png" flash="/art/hero/bust_flash.png" rain="/art/hero/bust_rain.png" w={212} h={308} fill={0.72}
+		alt="A white jewellery display bust, cut off above the nose, with a spike earring and a skull pendant, on a wooden plinth before an arched window. Rain runs down the glass; the city is lit behind it." />
+	<nav class="plates" aria-label="Start here">
+		{#if l}<a class="plate red" href={l.links[0]?.url ?? l.href} rel={l.links[0] ? 'noopener' : undefined}>Listen to {l.title}</a>{/if}
+		{#if data.floor}<a class="plate" href="/cutting-room">Demos</a>{/if}
+		<a class="plate" href="/shows">Shows</a>
+		<a class="plate" href="/lyrics">Lyrics</a>
+	</nav>
+</section>
 
 <div class="home">
 	{#if l}
@@ -35,17 +44,6 @@
 		{/if}
 	</section>
 
-	{#if data.floor}
-		<section class="home-block" aria-labelledby="h-demos">
-			<h2 id="h-demos"><a href="/cutting-room">Demos: The Cutting Room Floor</a></h2>
-			<p class="quiet-line">{data.floor.recordings} unreleased recordings.</p>
-			<ul class="plain-list">
-				<li><a href="/cutting-room/records"><span class="pl-when">The Records</span><span>Familiar songs in their earlier forms. {data.floor.records} songs</span></a></li>
-				<li><a href="/cutting-room/outtakes"><span class="pl-when">The Outtakes</span><span>Songs that never found a home. {data.floor.outtakes} songs</span></a></li>
-				<li><a href="/cutting-room/before-viruette"><span class="pl-when">Before Viruette</span><span>The recordings that preceded the band. {data.floor.before} songs</span></a></li>
-			</ul>
-		</section>
-	{/if}
 
 	{#if data.more.length}
 		<section class="home-block" aria-labelledby="h-more">

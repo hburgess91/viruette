@@ -1,0 +1,11 @@
+{
+ "id": "hero/tape_0",
+ "prompt": "A 1970s reel-to-reel tape recorder standing alone in the centre of a dark basement floor, under a single bare hanging light bulb. Loose brown magnetic tape spills from its reels onto the concrete floor in loops and tangles, with a few cut lengths of tape and a pair of scissors lying beside it. Symmetrical, centred composition, darkness all around. Hand-pixelled art for a 1990s point-and-click adventure game set in a shabby English council building at night. Petrol-green and dark brown palette with warm amber lamp light. Flat colour clusters, one-pixel dark contours, restrained dithering, no text, no letters.",
+ "w": 320,
+ "h": 320,
+ "seed": 1300,
+ "palette": true,
+ "endpoint": "generate-image-v2",
+ "images": 1,
+ "seconds": 74
+}

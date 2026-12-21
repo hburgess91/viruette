@@ -61,3 +61,15 @@ setting, no bucket and no DNS record has been changed.
 - Private preview deploy packs pages and art into the Worker; only media is stored in KV.
 - Fixture-only screenshots: docs/review/simplify/.
 
+
+## Central picture and buttons (December 2026)
+
+- Home page: one central picture, the mannequin bust in an arched window, with rain on the glass and a slow, rare
+  lightning glow (about once every 9 to 18 seconds, never a strobe; both stop under reduced motion or "pause
+  animation"). The "Viruette" lettering sits to its left and four push-button plates to its right; on phones they stack.
+- The "Viruette" lettering (still, small and rippling) is copied from Proofs of Concept's `art/final/ui/` with the
+  owner's permission. Proofs of Concept itself was read from a copy and not changed.
+- The Cutting Room Floor entrance uses the same layout: the tape machine in the centre, three button plates for
+  The Records, The Outtakes and Before Viruette.
+- New PixelLab art (`art/manifests/hero_a.json`), assembled by `tools/build_hero.py` into `site/static/art/hero/`.
+- Review screenshots from a fixture-only build: `docs/review/central/`.

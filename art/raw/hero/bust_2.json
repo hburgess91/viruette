@@ -1,0 +1,11 @@
+{
+ "id": "hero/bust_2",
+ "prompt": "A white matte plaster jewellery display bust: smooth mannequin form of head, long slender neck and armless shoulders; the head is sliced off flat just above the nose, so there are NO eyes, no forehead and no hair, only the nose, closed lips and chin. One ear with a long thin dark spike earring. A fine silver chain necklace with a tiny silver skull pendant. It stands dead centre on a small dark wooden plinth, seen from the front, turned slightly to the left, lit warm amber from below by an unseen lamp. Behind it, a tall arched window fills the background: dark stormy night sky, heavy rain streaking down the glass, distant city lights blurred. Symmetrical, centred composition with dark empty space around the bust. Hand-pixelled art for a 1990s point-and-click adventure game set in a shabby English council building at night. Petrol-green and dark brown palette with warm amber lamp light. Flat colour clusters, one-pixel dark contours, restrained dithering, no text, no letters.",
+ "w": 320,
+ "h": 320,
+ "seed": 1302,
+ "palette": true,
+ "endpoint": "generate-image-v2",
+ "images": 1,
+ "seconds": 137
+}

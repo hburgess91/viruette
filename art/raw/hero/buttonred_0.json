@@ -1,0 +1,12 @@
+{
+ "id": "hero/buttonred_0",
+ "endpoint": "generate-ui-v2",
+ "prompt": "A wide rectangular retro push-button plate: deep oxblood-red enamel face with a slightly domed centre, a worn brass rim and four tiny brass screws at the corners, chipped enamel at the edges. Hand-pixelled interface art for a 1990s point-and-click adventure game. Seen perfectly flat from the front, no perspective. Flat colour clusters, one-pixel dark contours, restrained dithering, visible wear. Completely blank: no letters, no numbers, no symbols.",
+ "w": 192,
+ "h": 48,
+ "seed": 1410,
+ "palette": true,
+ "no_background": true,
+ "images": 2,
+ "seconds": 148
+}

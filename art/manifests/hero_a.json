@@ -1,0 +1,136 @@
+{
+ "assets": [
+  {
+   "id": "hero/bust_0",
+   "prompt": "A white matte plaster jewellery display bust: smooth mannequin form of head, long slender neck and armless shoulders; the head is sliced off flat just above the nose, so there are NO eyes, no forehead and no hair, only the nose, closed lips and chin. One ear with a long thin dark spike earring. A fine silver chain necklace with a tiny silver skull pendant. It stands dead centre on a small dark wooden plinth, seen from the front, turned slightly to the left, lit warm amber from below by an unseen lamp. Behind it, a tall arched window fills the background: dark stormy night sky, heavy rain streaking down the glass, distant city lights blurred. Symmetrical, centred composition with dark empty space around the bust. Hand-pixelled art for a 1990s point-and-click adventure game set in a shabby English council building at night. Petrol-green and dark brown palette with warm amber lamp light. Flat colour clusters, one-pixel dark contours, restrained dithering, no text, no letters.",
+   "w": 320,
+   "h": 320,
+   "seed": 1300,
+   "palette": true
+  },
+  {
+   "id": "hero/bust_1",
+   "prompt": "A white matte plaster jewellery display bust: smooth mannequin form of head, long slender neck and armless shoulders; the head is sliced off flat just above the nose, so there are NO eyes, no forehead and no hair, only the nose, closed lips and chin. One ear with a long thin dark spike earring. A fine silver chain necklace with a tiny silver skull pendant. It stands dead centre on a small dark wooden plinth, seen from the front, turned slightly to the left, lit warm amber from below by an unseen lamp. Behind it, a tall arched window fills the background: dark stormy night sky, heavy rain streaking down the glass, distant city lights blurred. Symmetrical, centred composition with dark empty space around the bust. Hand-pixelled art for a 1990s point-and-click adventure game set in a shabby English council building at night. Petrol-green and dark brown palette with warm amber lamp light. Flat colour clusters, one-pixel dark contours, restrained dithering, no text, no letters.",
+   "w": 320,
+   "h": 320,
+   "seed": 1301,
+   "palette": true
+  },
+  {
+   "id": "hero/bust_2",
+   "prompt": "A white matte plaster jewellery display bust: smooth mannequin form of head, long slender neck and armless shoulders; the head is sliced off flat just above the nose, so there are NO eyes, no forehead and no hair, only the nose, closed lips and chin. One ear with a long thin dark spike earring. A fine silver chain necklace with a tiny silver skull pendant. It stands dead centre on a small dark wooden plinth, seen from the front, turned slightly to the left, lit warm amber from below by an unseen lamp. Behind it, a tall arched window fills the background: dark stormy night sky, heavy rain streaking down the glass, distant city lights blurred. Symmetrical, centred composition with dark empty space around the bust. Hand-pixelled art for a 1990s point-and-click adventure game set in a shabby English council building at night. Petrol-green and dark brown palette with warm amber lamp light. Flat colour clusters, one-pixel dark contours, restrained dithering, no text, no letters.",
+   "w": 320,
+   "h": 320,
+   "seed": 1302,
+   "palette": true
+  },
+  {
+   "id": "hero/bustb_0",
+   "prompt": "A white matte plaster jewellery display bust: smooth mannequin form of head, long slender neck and armless shoulders; the head is sliced off flat just above the nose, so there are NO eyes, no forehead and no hair, only the nose, closed lips and chin. One ear with a long thin dark spike earring. A fine silver chain necklace with a tiny silver skull pendant. Centred close-up of the bust from the chest up, facing the viewer three-quarter left, against a large dark rain-streaked window with a stormy night sky. Cold blue-green moonlight from the window on one side, warm amber lamp glow on the other. Centred, iconic, like an album cover. Hand-pixelled art for a 1990s point-and-click adventure game set in a shabby English council building at night. Petrol-green and dark brown palette with warm amber lamp light. Flat colour clusters, one-pixel dark contours, restrained dithering, no text, no letters.",
+   "w": 320,
+   "h": 320,
+   "seed": 1300,
+   "palette": true
+  },
+  {
+   "id": "hero/bustb_1",
+   "prompt": "A white matte plaster jewellery display bust: smooth mannequin form of head, long slender neck and armless shoulders; the head is sliced off flat just above the nose, so there are NO eyes, no forehead and no hair, only the nose, closed lips and chin. One ear with a long thin dark spike earring. A fine silver chain necklace with a tiny silver skull pendant. Centred close-up of the bust from the chest up, facing the viewer three-quarter left, against a large dark rain-streaked window with a stormy night sky. Cold blue-green moonlight from the window on one side, warm amber lamp glow on the other. Centred, iconic, like an album cover. Hand-pixelled art for a 1990s point-and-click adventure game set in a shabby English council building at night. Petrol-green and dark brown palette with warm amber lamp light. Flat colour clusters, one-pixel dark contours, restrained dithering, no text, no letters.",
+   "w": 320,
+   "h": 320,
+   "seed": 1301,
+   "palette": true
+  },
+  {
+   "id": "hero/bustb_2",
+   "prompt": "A white matte plaster jewellery display bust: smooth mannequin form of head, long slender neck and armless shoulders; the head is sliced off flat just above the nose, so there are NO eyes, no forehead and no hair, only the nose, closed lips and chin. One ear with a long thin dark spike earring. A fine silver chain necklace with a tiny silver skull pendant. Centred close-up of the bust from the chest up, facing the viewer three-quarter left, against a large dark rain-streaked window with a stormy night sky. Cold blue-green moonlight from the window on one side, warm amber lamp glow on the other. Centred, iconic, like an album cover. Hand-pixelled art for a 1990s point-and-click adventure game set in a shabby English council building at night. Petrol-green and dark brown palette with warm amber lamp light. Flat colour clusters, one-pixel dark contours, restrained dithering, no text, no letters.",
+   "w": 320,
+   "h": 320,
+   "seed": 1302,
+   "palette": true
+  },
+  {
+   "id": "hero/tape_0",
+   "prompt": "A 1970s reel-to-reel tape recorder standing alone in the centre of a dark basement floor, under a single bare hanging light bulb. Loose brown magnetic tape spills from its reels onto the concrete floor in loops and tangles, with a few cut lengths of tape and a pair of scissors lying beside it. Symmetrical, centred composition, darkness all around. Hand-pixelled art for a 1990s point-and-click adventure game set in a shabby English council building at night. Petrol-green and dark brown palette with warm amber lamp light. Flat colour clusters, one-pixel dark contours, restrained dithering, no text, no letters.",
+   "w": 320,
+   "h": 320,
+   "seed": 1300,
+   "palette": true
+  },
+  {
+   "id": "hero/tape_1",
+   "prompt": "A 1970s reel-to-reel tape recorder standing alone in the centre of a dark basement floor, under a single bare hanging light bulb. Loose brown magnetic tape spills from its reels onto the concrete floor in loops and tangles, with a few cut lengths of tape and a pair of scissors lying beside it. Symmetrical, centred composition, darkness all around. Hand-pixelled art for a 1990s point-and-click adventure game set in a shabby English council building at night. Petrol-green and dark brown palette with warm amber lamp light. Flat colour clusters, one-pixel dark contours, restrained dithering, no text, no letters.",
+   "w": 320,
+   "h": 320,
+   "seed": 1301,
+   "palette": true
+  },
+  {
+   "id": "hero/tape_2",
+   "prompt": "A 1970s reel-to-reel tape recorder standing alone in the centre of a dark basement floor, under a single bare hanging light bulb. Loose brown magnetic tape spills from its reels onto the concrete floor in loops and tangles, with a few cut lengths of tape and a pair of scissors lying beside it. Symmetrical, centred composition, darkness all around. Hand-pixelled art for a 1990s point-and-click adventure game set in a shabby English council building at night. Petrol-green and dark brown palette with warm amber lamp light. Flat colour clusters, one-pixel dark contours, restrained dithering, no text, no letters.",
+   "w": 320,
+   "h": 320,
+   "seed": 1302,
+   "palette": true
+  },
+  {
+   "id": "hero/button_0",
+   "endpoint": "generate-ui-v2",
+   "prompt": "A wide rectangular retro push-button plate: cream bakelite face with a slightly domed centre, a worn brass rim and four tiny brass screws at the corners, scuffed and yellowed with age. Hand-pixelled interface art for a 1990s point-and-click adventure game. Seen perfectly flat from the front, no perspective. Flat colour clusters, one-pixel dark contours, restrained dithering, visible wear. Completely blank: no letters, no numbers, no symbols.",
+   "w": 192,
+   "h": 48,
+   "seed": 1400,
+   "palette": true,
+   "no_background": true
+  },
+  {
+   "id": "hero/buttonred_0",
+   "endpoint": "generate-ui-v2",
+   "prompt": "A wide rectangular retro push-button plate: deep oxblood-red enamel face with a slightly domed centre, a worn brass rim and four tiny brass screws at the corners, chipped enamel at the edges. Hand-pixelled interface art for a 1990s point-and-click adventure game. Seen perfectly flat from the front, no perspective. Flat colour clusters, one-pixel dark contours, restrained dithering, visible wear. Completely blank: no letters, no numbers, no symbols.",
+   "w": 192,
+   "h": 48,
+   "seed": 1410,
+   "palette": true,
+   "no_background": true
+  },
+  {
+   "id": "hero/button_1",
+   "endpoint": "generate-ui-v2",
+   "prompt": "A wide rectangular retro push-button plate: cream bakelite face with a slightly domed centre, a worn brass rim and four tiny brass screws at the corners, scuffed and yellowed with age. Hand-pixelled interface art for a 1990s point-and-click adventure game. Seen perfectly flat from the front, no perspective. Flat colour clusters, one-pixel dark contours, restrained dithering, visible wear. Completely blank: no letters, no numbers, no symbols.",
+   "w": 192,
+   "h": 48,
+   "seed": 1401,
+   "palette": true,
+   "no_background": true
+  },
+  {
+   "id": "hero/buttonred_1",
+   "endpoint": "generate-ui-v2",
+   "prompt": "A wide rectangular retro push-button plate: deep oxblood-red enamel face with a slightly domed centre, a worn brass rim and four tiny brass screws at the corners, chipped enamel at the edges. Hand-pixelled interface art for a 1990s point-and-click adventure game. Seen perfectly flat from the front, no perspective. Flat colour clusters, one-pixel dark contours, restrained dithering, visible wear. Completely blank: no letters, no numbers, no symbols.",
+   "w": 192,
+   "h": 48,
+   "seed": 1411,
+   "palette": true,
+   "no_background": true
+  },
+  {
+   "id": "hero/button_2",
+   "endpoint": "generate-ui-v2",
+   "prompt": "A wide rectangular retro push-button plate: cream bakelite face with a slightly domed centre, a worn brass rim and four tiny brass screws at the corners, scuffed and yellowed with age. Hand-pixelled interface art for a 1990s point-and-click adventure game. Seen perfectly flat from the front, no perspective. Flat colour clusters, one-pixel dark contours, restrained dithering, visible wear. Completely blank: no letters, no numbers, no symbols.",
+   "w": 192,
+   "h": 48,
+   "seed": 1402,
+   "palette": true,
+   "no_background": true
+  },
+  {
+   "id": "hero/buttonred_2",
+   "endpoint": "generate-ui-v2",
+   "prompt": "A wide rectangular retro push-button plate: deep oxblood-red enamel face with a slightly domed centre, a worn brass rim and four tiny brass screws at the corners, chipped enamel at the edges. Hand-pixelled interface art for a 1990s point-and-click adventure game. Seen perfectly flat from the front, no perspective. Flat colour clusters, one-pixel dark contours, restrained dithering, visible wear. Completely blank: no letters, no numbers, no symbols.",
+   "w": 192,
+   "h": 48,
+   "seed": 1412,
+   "palette": true,
+   "no_background": true
+  }
+ ]
+}

@@ -20,7 +20,7 @@ const check = (ok, what) => { (ok ? notes : problems).push(`${ok ? 'ok  ' : 'FAI
 		const state = () => p.evaluate(() => { const a = document.querySelector('audio'); return { paused: a.paused, t: a.currentTime, src: a.currentSrc.split('/').pop() }; });
 
 		await p.goto(base + '/cutting-room', { waitUntil: 'networkidle' }); await overflow('entrance'); await shot('01-entrance');
-		check((await p.locator('.door').count()) === 3, `${name} entrance: three doors`);
+		check((await p.locator('.plates .plate').count()) === 3, `${name} entrance: three collections`);
 		check(audio.length === 0, `${name} entrance: no audio fetched before a tap`);
 		await p.fill('.find input', 'version 2'); await p.waitForTimeout(150);
 		const n = await p.locator('.find .song').count(); check(n > 0 && n < 40, `${name} search: "version 2" finds ${n} songs`);
@@ -35,7 +35,7 @@ const check = (ok, what) => { (ok ? notes : problems).push(`${ok ? 'ok  ' : 'FAI
 		await many.locator('.song-more').click();
 		check((await many.locator('.song-more').getAttribute('aria-expanded')) === 'true', `${name} records: opener reports open`);
 		const takes = await many.locator('.take').count(); check(takes > 1, `${name} records: "${title}" opens to ${takes} recordings`);
-		await many.locator('.take-play').nth(1).click();
+		await many.locator('.take-play').first().click();
 		await p.waitForFunction(() => { const a = document.querySelector('audio'); return !a.paused && a.currentTime > 0.4; }, null, { timeout: 15000 }).catch(() => {});
 		const s1 = await state(); check(!s1.paused && s1.t > 0, `${name} play: a version plays (${s1.t.toFixed(1)} s)`);
 		check(audio.length === 1, `${name} play: one audio file fetched (${audio.length})`);
@@ -54,7 +54,7 @@ const check = (ok, what) => { (ok ? notes : problems).push(`${ok ? 'ok  ' : 'FAI
 		// browse elsewhere while it plays
 		await p.locator('.crumb a').nth(1).click(); await p.waitForURL('**/cutting-room'); await p.waitForTimeout(700);
 		const s4 = await state(); check(!s4.paused && s4.t > 0, `${name} browsing: sound carries on across pages`);
-		await p.locator('.door').nth(1).click(); await p.waitForURL('**/outtakes'); await p.waitForTimeout(300); await overflow('outtakes');
+		await p.locator('.plates .plate').nth(1).click(); await p.waitForURL('**/outtakes'); await p.waitForTimeout(300); await overflow('outtakes');
 		check(!(await state()).paused, `${name} browsing: still playing on the outtakes shelf`);
 		await shot('04-outtakes');
 		// a song with one recording plays at once, and a shelf carries on to the next song

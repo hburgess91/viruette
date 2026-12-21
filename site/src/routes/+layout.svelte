@@ -28,7 +28,7 @@
 {#if data.meta.fixtures}<p class="study-note fit fit-notice">Development fixture preview{data.meta.asIfApproved ? ' / as if approved' : ''}</p>{/if}
 
 <header class="bar fit fit-sign">
-	<a class="brand" href="/" aria-label="Viruette, home"><span class="brand-name">Viruette</span><span class="brand-tag">Boston indie rock</span></a>
+	<a class="brand" href="/" aria-label="Viruette, home"><img class="brand-logo" src="/art/logo/logo_small.png" alt="" width="76" height="44" /><span class="brand-tag">Boston indie rock</span></a>
 	<nav class="nav" aria-label="Main">
 		{#each data.nav as n}<a href={n.href} aria-current={here(n.href) ? 'page' : undefined}>{n.text}</a>{/each}
 	</nav>
