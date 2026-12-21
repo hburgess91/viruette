@@ -114,7 +114,25 @@ Recommended: the listening copies are served by the site's own host.
 Not recommended: Dropbox shared links as the player's source. They expose the account's folder structure, are rate
 limited, and are not built for range requests from many listeners.
 
+## Private preview on Cloudflare
+
+The owner's preview runs as a Cloudflare Worker that serves the built site from Workers KV, behind a password
+(`tools/preview-worker/`). Every request, sound included, passes the password gate; the page asks search engines
+not to index it and `robots.txt` disallows everything. The password is stored only as the Worker's secret.
+
+    (in archive/)  npm run publish:asif          # private data, as if approved: never for release
+    (in site/)     npm run build
+    python3 tools/preview-worker/deploy.py <copy of site/build> <password file>
+
+The deploy writes only files whose contents changed (the free plan allows 1,000 KV writes a day) and deletes files
+no longer in the build. It needs a Cloudflare token with Workers Scripts: Edit, Workers KV Storage: Edit and
+Account Settings: Read. Cloudflare Pages is not used for the preview because its upload step needs its own key in
+the same header as the API token, which this workspace's network proxy fills in.
+
+`tools/floor_shots.cjs` can walk the live preview: set `PREVIEW_PASSWORD` and give the preview's address.
+
 ## Private preview inside a sandboxed viewer
+
 
 `tools/frame_preview.cjs` packs a build for a viewer that serves the site from an unknown folder in a sandboxed
 frame. Build with `SITE_APP_DIR=kit npm run build`, then `node tools/frame_preview.cjs <out dir>`. The real site

@@ -1,0 +1,104 @@
+"""Deploy a built site as a private, password-protected preview on Cloudflare Workers + KV.
+
+    python3 tools/preview-worker/deploy.py <build dir> <password file> [worker name]
+
+Needs a Cloudflare API token with Workers Scripts: Edit, Workers KV Storage: Edit and Account Settings: Read.
+Here it is added to requests by the session's network proxy; elsewhere put it in CLOUDFLARE_API_TOKEN.
+
+Files go into a KV namespace under their path. Only files whose contents changed since the last deploy are
+written (the free plan allows 1,000 KV writes a day), and files no longer in the build are deleted.
+The password is sent only as a Worker secret and is never written to the repository.
+"""
+import hashlib, json, os, subprocess, sys, tempfile
+
+API = 'https://api.cloudflare.com/client/v4'
+build, password_file = os.path.abspath(sys.argv[1]), sys.argv[2]
+name = sys.argv[3] if len(sys.argv) > 3 else 'viruette-preview'
+here = os.path.dirname(os.path.abspath(__file__))
+token = os.environ.get('CLOUDFLARE_API_TOKEN', 'proxy-injected')
+work = tempfile.mkdtemp(prefix='deploy-', dir=os.path.dirname(os.path.abspath(password_file)))
+os.chmod(work, 0o700)
+
+
+def call(method, path, body=None, form=None, raw=False):
+    cmd = ['curl', '-sS', '--fail-with-body', '-m', '600', '-X', method, API + path, '-H', f'Authorization: Bearer {token}']
+    if body is not None:
+        f = os.path.join(work, 'body')
+        with open(f, 'wb') as h:
+            h.write(body if isinstance(body, bytes) else json.dumps(body).encode())
+        cmd += ['-H', 'Content-Type: application/json', '--data-binary', '@' + f]
+    for k, v in (form or []):
+        cmd += ['-F', f'{k}={v}']
+    r = subprocess.run(cmd, capture_output=True)
+    if raw:
+        return r.returncode, r.stdout
+    try:
+        d = json.loads(r.stdout or b'{}')
+    except ValueError:
+        sys.exit(f'{method} {path.split("?")[0]}: unreadable answer ({r.returncode})')
+    if not d.get('success', False):
+        sys.exit(f'{method} {path.split("?")[0]}: {d.get("errors")}')
+    return d.get('result')
+
+
+account = call('GET', '/accounts')[0]['id']
+A = f'/accounts/{account}'
+
+# ---- the namespace ----
+title = f'{name}-files'
+spaces = call('GET', f'{A}/storage/kv/namespaces?per_page=100')
+ns = next((s['id'] for s in spaces if s['title'] == title), None) or call('POST', f'{A}/storage/kv/namespaces', {'title': title})['id']
+K = f'{A}/storage/kv/namespaces/{ns}'
+
+# ---- what changed ----
+code, was = call('GET', f'{K}/values/__manifest', raw=True)
+before = json.loads(was) if code == 0 else {}
+now = {}
+for d, _, fs in os.walk(build):
+    for f in fs:
+        p = os.path.join(d, f)
+        now[os.path.relpath(p, build).replace(os.sep, '/')] = hashlib.sha256(open(p, 'rb').read()).hexdigest()
+changed = sorted(k for k in now if before.get(k) != now[k])
+gone = sorted(k for k in before if k not in now)
+print(f'{len(now)} files: {len(changed)} to write, {len(gone)} to delete, {len(now) - len(changed)} unchanged')
+
+import base64
+batch, size = [], 0
+def flush():
+    global batch, size
+    if batch:
+        call('PUT', f'{K}/bulk', [{'key': k, 'value': base64.b64encode(open(os.path.join(build, k), 'rb').read()).decode(), 'base64': True} for k in batch])
+        print(f'  wrote {len(batch)}')
+    batch, size = [], 0
+for k in changed:
+    n = os.path.getsize(os.path.join(build, k))
+    if n > 25 * 1024 * 1024:
+        sys.exit(f'{k} is over the 25 MiB a KV value may hold')
+    if size + n > 60 * 1024 * 1024 or len(batch) >= 5000:
+        flush()
+    batch.append(k); size += n
+flush()
+for i in range(0, len(gone), 5000):
+    call('POST', f'{K}/bulk/delete', gone[i:i + 5000])
+call('PUT', f'{K}/values/__manifest', json.dumps(now).encode())
+
+# ---- the Worker, with its password as a secret ----
+meta = os.path.join(work, 'metadata.json')
+with open(os.open(meta, os.O_WRONLY | os.O_CREAT, 0o600), 'w') as h:
+    json.dump({'main_module': 'worker.js', 'compatibility_date': '2026-12-01',
+               'bindings': [{'type': 'kv_namespace', 'name': 'FILES', 'namespace_id': ns},
+                            {'type': 'secret_text', 'name': 'PREVIEW_PASSWORD', 'text': open(password_file).read().strip()}]}, h)
+try:
+    call('PUT', f'{A}/workers/scripts/{name}', form=[('metadata', f'@{meta};type=application/json'),
+                                                    ('worker.js', f'@{os.path.join(here, "worker.js")};type=application/javascript+module')])
+finally:
+    os.remove(meta)
+
+sub = call('GET', f'{A}/workers/subdomain').get('subdomain')
+if not sub:
+    sys.exit('This account has no workers.dev subdomain yet: choose one in the dashboard (Workers & Pages), then run again.')
+call('POST', f'{A}/workers/scripts/{name}/subdomain', {'enabled': True, 'previews_enabled': False})
+print(f'https://{name}.{sub}.workers.dev')
+for f in os.listdir(work):
+    os.remove(os.path.join(work, f))
+os.rmdir(work)

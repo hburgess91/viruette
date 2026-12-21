@@ -1,5 +1,6 @@
 // Walks the cutting room floor in a real browser, checks the listening promises, and takes pictures.
 //   node tools/floor_shots.cjs <out dir> [base url]
+// For a preview behind the password gate, put the password in PREVIEW_PASSWORD.
 const { chromium } = require('playwright');
 const fs = require('fs'), path = require('path');
 const out = path.resolve(process.argv[2] || 'floor-shots'), base = process.argv[3] || 'http://localhost:4173';
@@ -10,6 +11,7 @@ const check = (ok, what) => { (ok ? notes : problems).push(`${ok ? 'ok  ' : 'FAI
 	const b = await chromium.launch();
 	for (const [name, opts] of [['desktop', { viewport: { width: 1440, height: 900 }, deviceScaleFactor: 1 }], ['phone', { viewport: { width: 390, height: 844 }, deviceScaleFactor: 2, isMobile: true, hasTouch: true }]]) {
 		const ctx = await b.newContext(opts), p = await ctx.newPage();
+		if (process.env.PREVIEW_PASSWORD) { await p.goto(base + '/'); await p.fill('#pw', process.env.PREVIEW_PASSWORD); await Promise.all([p.waitForNavigation(), p.click('button[type=submit]')]); }
 		const audio = []; p.on('request', (r) => { if (/\/media\/(demos|audio)\//.test(r.url())) audio.push(r.url()); });
 		p.on('console', (m) => { if (m.type() === 'error') problems.push(`FAIL ${name} console: ${m.text().slice(0, 140)}`); });
 		p.on('requestfailed', (r) => { if (!/\/media\//.test(r.url())) problems.push(`FAIL ${name} request failed: ${r.url()}`); });
@@ -61,7 +63,8 @@ const check = (ok, what) => { (ok ? notes : problems).push(`${ok ? 'ok  ' : 'FAI
 		await p.waitForFunction((old) => { const a = document.querySelector('audio'); return a.currentSrc.split('/').pop() !== old && !a.paused; }, s4.src, { timeout: 15000 }).catch(() => {});
 		const s5 = await state(); check(s5.src !== s4.src && !s5.paused, `${name} single recording: plays straight away`);
 		const queued = await p.locator('.dock-step[aria-label="Next"]').isEnabled(); check(queued, `${name} shelf: more songs are lined up after it`);
-		await p.evaluate(() => { const a = document.querySelector('audio'); a.currentTime = Math.max(0, a.duration - 0.6); });
+		await p.waitForFunction(() => Number.isFinite(document.querySelector('audio').duration), null, { timeout: 15000 }).catch(() => {});
+		await p.evaluate(() => { const a = document.querySelector('audio'); if (Number.isFinite(a.duration)) a.currentTime = Math.max(0, a.duration - 0.6); });
 		await p.waitForFunction((old) => { const a = document.querySelector('audio'); return a.currentSrc.split('/').pop() !== old && !a.paused; }, s5.src, { timeout: 15000 }).catch(() => {});
 		check((await state()).src !== s5.src, `${name} shelf: carries on to the next song by itself`);
 		await p.locator('.dock-play').click(); await p.waitForTimeout(200); check((await state()).paused, `${name} pause works`);
