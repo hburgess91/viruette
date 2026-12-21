@@ -266,3 +266,10 @@ was inferred from the folder they came in are marked provisional in the grant ev
 - With the owner's approval, the site moved to its own domain. The domain's DNS moved to Cloudflare (the registration stays with its registrar); the earlier hosted site's records were replaced by the site's Worker on the bare domain and www. Other existing records were carried across unchanged.
 - The Worker takes a PUBLIC_HOST setting: every other address it answers on (www, the test subdomain, the workers.dev preview) redirects permanently to the bare domain, and only the bare domain is open to search engines. robots.txt now allows indexing and points to a sitemap written at deploy time.
 - Page and media responses are now cacheable publicly; link previews use the real domain.
+
+## Phones: a bigger bust, and the latest record's tracks on Music (21 December 2026)
+
+- Home on a phone held upright: a smaller logo, tighter links and the seven keys in three columns, so the bust takes the freed room (about twice its former size on a common phone).
+- Music: a compact header (cover beside the title on phones), one Play key and a Demos key, then the latest record's whole tracklist, each row a tap to play from there, the playing row lit. Buy, stream and credits links follow as small keys.
+- The player on phones: the title has its own full line, and the demo/released pair becomes one small Version key.
+- One photo album was taken off the site at the owner's request (kept in the archive, hidden), and a photographer's credit was completed.

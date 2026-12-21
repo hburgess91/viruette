@@ -31,6 +31,7 @@
 			<div class="dock-flip" role="group" aria-label="Version">
 				<button type="button" class="plate key-s" aria-pressed={demo} onclick={() => demo || player.flip()}>Demo</button>
 				<button type="button" class="plate key-s" aria-pressed={!demo} onclick={() => demo && player.flip()}>Released</button>
+				<button type="button" class="plate key-s flip-one" aria-label="Version: {demo ? 'demo' : 'released'}. Switch" onclick={() => player.flip()}><small>Version</small>{demo ? 'Demo' : 'Album'}</button>
 			</div>
 		{/if}
 		<div class="dock-seek">
@@ -51,13 +52,19 @@
 	.dock:has(.dock-flip):not(:has(.dock-skip)) { grid-template-columns: auto auto 1fr auto; }
 	.dock:has(.dock-flip):not(:has(.dock-skip)):not(:has(.dock-art)) { grid-template-columns: auto 1fr auto; }
 	.dock-flip { display: flex; gap: var(--t); }
+	.flip-one { display: none; }
 	.dock-flip button { min-height: 44px; padding-inline: calc(6 * var(--t)); font-size: calc(7 * var(--t)); }
 	@media (max-width: 759px) {
 		.dock:has(.dock-flip) .dock-art { display: none; }
 		.dock:has(.dock-flip) { grid-template-columns: auto 1fr auto auto; }
 		.dock:has(.dock-flip):not(:has(.dock-skip)) { grid-template-columns: auto 1fr auto; }
-		.dock-flip { flex-direction: column; }
-		.dock-flip button { min-height: 30px; padding-inline: calc(4 * var(--t)); }
+		.dock-flip button[aria-pressed] { display: none; }
+		.dock-flip .flip-one { display: grid; justify-items: center; line-height: 1; min-height: 44px; padding-inline: calc(5 * var(--t)); }
+		.dock-flip .flip-one small { font-size: .7em; opacity: .7; }
+		.dock-text { grid-template-columns: minmax(0, 1fr) auto; }
+		.dock-title { grid-column: 1 / -1; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; letter-spacing: 0; }
+		.dock-sub { grid-column: 1; }
+		.dock-step { min-width: 36px; }
 	}
 	.dock-title { color: inherit; text-decoration: none; overflow: hidden; white-space: nowrap; text-overflow: clip; min-width: 0; }
 	.dock-title { grid-column: 1 / -1; }

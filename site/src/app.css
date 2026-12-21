@@ -1018,3 +1018,42 @@ a.tl-title:hover b { text-decoration: underline; text-decoration-thickness: var(
 /* seven keys do not fit one phone row: four and three */
 @media (max-width: 599px) { .keys .plate.key-s { flex: 1 1 calc(25% - 3 * var(--t)); } }
 .k-photos .tl-kind { background: #7a5a2e; }
+
+/* ---------- home on a phone held upright: the bust gets the room; logo, links and keys tighten round it ---------- */
+@media (max-width: 759px), (max-aspect-ratio: 1/1) {
+  .home-screen { gap: calc(5 * var(--t)); padding-top: calc(10 * var(--t)); padding-bottom: calc(10 * var(--t)); }
+  .home-brand { gap: calc(5 * var(--t)); }
+  .home-name .logo-wave { width: min(52vw, calc(120 * var(--t))); }
+  .home-brand .elsewhere :is(a, button) { padding: calc(2 * var(--t)); }
+  .home-contact { font-size: calc(var(--f) * .9); line-height: calc(12 * var(--t)); }
+  .home-plates { gap: calc(4 * var(--t)); width: min(100%, calc(330 * var(--t))); }
+  .home-plates .plate { flex: 0 1 calc(33.3% - 3 * var(--t)); min-height: calc(30 * var(--t)); font-size: calc(var(--f) * .95); }
+}
+
+/* ---------- Music: the latest record with its tracks right there, each one a tap to play ---------- */
+.spotlight { grid-template-columns: minmax(0, 42%) minmax(0, 1fr); grid-template-areas: "rec text" "trk trk" "lnk lnk"; column-gap: calc(10 * var(--t)); row-gap: calc(8 * var(--t)); align-items: center; justify-items: stretch; }
+.spotlight > .record { grid-area: rec; width: 100%; margin-right: 0; align-self: start; }
+.spotlight .record .disc { transform: translateX(16%); }
+.spotlight .record:hover .disc { transform: translateX(20%) rotate(40deg); }
+.spotlight > .spot-text { grid-area: text; min-width: 0; }
+.spot-text h2 { font-size: calc(1.9 * var(--f)); overflow-wrap: normal; word-break: break-word; }
+.spot-keys p { flex-wrap: nowrap; }
+.spot-keys .btn { padding-inline: calc(5 * var(--t)); }
+.tracks { grid-area: trk; list-style: none; margin: 0; padding: calc(3 * var(--t)); background: rgba(14, 27, 29, .82); box-shadow: 0 0 0 var(--t) var(--night), inset 0 0 0 var(--t) var(--petrol-2), calc(3 * var(--t)) calc(3 * var(--t)) 0 rgba(0, 0, 0, .45); }
+.tracks li + li { border-top: 1px dashed rgba(120, 153, 152, .25); }
+.trk { display: grid; grid-template-columns: calc(16 * var(--t)) minmax(0, 1fr) auto; align-items: center; column-gap: calc(5 * var(--t)); width: 100%; min-height: 44px; padding: 0 calc(5 * var(--t)); background: none; border: 0; color: var(--page); font: var(--f) / 1.2 var(--typed); text-align: left; cursor: pointer; }
+.trk:hover, .trk:focus-visible { background: rgba(241, 201, 103, .09); color: var(--lamp); }
+.trk.on { background: rgba(241, 201, 103, .14); color: var(--lamp); }
+.trk-n { color: var(--rain); text-align: right; font-size: .9em; display: grid; justify-items: end; }
+.trk.on .trk-n { color: var(--lamp); }
+.trk-n .ico { width: calc(9 * var(--t)); height: calc(9 * var(--t)); }
+.trk-t { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; text-transform: uppercase; letter-spacing: .03em; }
+.trk-d { color: var(--rain); font-size: .9em; }
+.spot-links { grid-area: lnk; margin: 0; display: flex; flex-wrap: wrap; gap: calc(4 * var(--t)); }
+.spot-links .btn { min-height: 36px; padding: 0 calc(5 * var(--t)); font-size: calc(var(--f) * .85); }
+@media (min-width: 760px) {
+  .spotlight { grid-template-columns: calc(250 * var(--t)) minmax(0, 1fr); grid-template-areas: "rec text" "rec trk" "rec lnk"; column-gap: calc(16 * var(--t)); align-items: start; }
+  .spotlight .record .disc { transform: translateX(42%); }
+  .spot-text h2 { font-size: calc(3 * var(--f)); }
+  .spotlight > .record { margin-right: calc(60 * var(--t)); width: calc(100% - 60 * var(--t)); }
+}
