@@ -249,3 +249,9 @@ was inferred from the folder they came in are marked provisional in the grant ev
 
 - The preview no longer asks for a password, at the owner's request. With no password file the deploy binds `OPEN=1` and the Worker serves every page directly. It still sends `X-Robots-Tag: noindex, nofollow` and robots.txt disallows everything, so search engines stay out until launch.
 - With the account on Workers Paid, the three demos held back for the daily storage limit were released and deployed straight away instead of by the scheduled run.
+
+## More photos (21 December 2026)
+
+- Six more shoots, found through the band's Google Drive: a May 2026 rooftop press shoot, the 93 Feet East show in London (July 2026), an April 2025 living-room set, phone photos from the Warehouse XI release show, and two Deep Cuts sets from 2024. 316 frames in all, each with a description, a credit and a display grant; live sets link to their show.
+- A folder that also held another band's set contributes only Viruette's frames.
+- Three shoots get a whole-band stage frame as their cover.
