@@ -48,11 +48,12 @@
 				<h2 class="label">Announced shows</h2>
 				<ul class="ledger">{#each data.shows as s}<li><a class="line two" href={s.href}><span class="name">{s.when}</span><span class="aside">{s.where}</span></a></li>{/each}</ul>
 			{/if}
-			{#if data.coverage.length}
-				<h2 class="label">Coverage</h2>
-				<ul class="ledger">{#each data.coverage as c}<li>{#if c.url}<a class="line two" href={c.url} rel="noopener"><span class="name">{c.title}</span><span class="aside">{c.outlet}<br />{c.date}</span></a>{:else}<div class="line two"><span class="name">{c.title}</span><span class="aside">{c.outlet}<br />{c.date}</span></div>{/if}</li>{/each}</ul>
-			{/if}
 			{#if data.links.length}<div class="btns">{#each data.links as l}<a class="btn" href={l.url} rel="noopener">{l.label}</a>{/each}</div>{/if}
 		</div>
 	</div>
+	{#if data.coverage.length}<section class="coverage">
+			<h2 class="label">Coverage<small>Newest first</small></h2>
+			{#each data.coverage as g}<h3 class="label sub">{g.year}</h3>
+			<ul class="ledger">{#each g.items as c}<li>{#if c.url}<a class="line two" href={c.url} target="_blank" rel="noopener"><span class="name">{c.title}</span><span class="aside">{c.outlet}<br />{c.date}</span></a>{:else}<div class="line two"><span class="name">{c.title}</span><span class="aside">{c.outlet}<br />{c.date}</span></div>{/if}</li>{/each}</ul>{/each}
+	</section>{/if}
 </div>

@@ -629,3 +629,5 @@ body::before { content: ""; position: fixed; inset: 0; z-index: -1; pointer-even
   .home-side .home-plates { width: 100%; }
 }
 .paper.urls a { overflow-wrap: anywhere; }
+h3.label.sub { margin: calc(6 * var(--t)) 0 calc(2 * var(--t)); font: 400 var(--f) / calc(16 * var(--t)) var(--sign); letter-spacing: var(--t); color: var(--lamp); }
+.coverage { margin-top: calc(10 * var(--t)); } .coverage .ledger .name { flex: 1 1 auto; }

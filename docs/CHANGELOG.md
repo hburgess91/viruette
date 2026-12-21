@@ -122,3 +122,13 @@ setting, no bucket and no DNS record has been changed.
 - The press kit lists the same four as plain addresses under "Elsewhere".
 - Checked: every page at 390 px with no sideways scroll, home page on a 360 x 640 phone with no scroll, playback
   checks locally and on the preview, access checks and private-name scan on the fixture build.
+
+## Press coverage and shows
+
+- A web search at the owner's request found 41 pieces of press coverage (2022 to 2026) and 28 shows (August 2022
+  to July 2026). The private lists, with every source address, are in `archive/data/intake/press/` and
+  `archive/data/intake/live/`; the import scripts are `press_import.ts` and `shows_import.ts`.
+- Everything went in for review: it shows on the owner preview and stays out of a production build until approved.
+  Each show's sources are stored as sources with a claim on its date.
+- Press kit: coverage now sits full width under the two columns, grouped by year, newest first, opening in a new tab.
+- Shows: past shows list newest first (the page already did this); every show page checked at 390 px.
