@@ -1122,3 +1122,25 @@ a.tl-title:hover b { text-decoration: underline; text-decoration-thickness: var(
 .hero-weather.wob2 { animation: bust-wob2 .42s steps(6) both; }
 @keyframes bust-wob { 0% { transform: none; } 20% { transform: rotate(-1.6deg) translateY(calc(-2 * var(--k))); } 45% { transform: rotate(1.2deg); } 70% { transform: rotate(-.6deg); } 100% { transform: none; } }
 @keyframes bust-wob2 { 0% { transform: none; } 20% { transform: rotate(1.6deg) translateY(calc(-2 * var(--k))); } 45% { transform: rotate(-1.2deg); } 70% { transform: rotate(.6deg); } 100% { transform: none; } }
+
+/* ---------- Music: every record on one shelf, the visitor chooses ---------- */
+.shelf-covers { list-style: none; margin: calc(4 * var(--t)) 0 0; padding: 0; display: grid; gap: calc(12 * var(--t)) calc(8 * var(--t)); grid-template-columns: repeat(2, minmax(0, 1fr)); }
+@media (min-width: 760px) { .shelf-covers { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: calc(14 * var(--t)) calc(12 * var(--t)); } }
+.cover-box { position: relative; }
+.shelf-covers li { position: relative; display: grid; gap: calc(2 * var(--t)); align-content: start; min-width: 0; }
+.shelf-covers .record { position: relative; display: block; aspect-ratio: 1; margin-right: 8%; }
+.shelf-covers .record img { position: relative; z-index: 1; width: 100%; height: 100%; object-fit: cover; display: block; border: var(--t) solid var(--night); box-shadow: calc(2 * var(--t)) calc(2 * var(--t)) 0 var(--night); transition: transform .25s cubic-bezier(.2, .8, .2, 1); }
+.shelf-covers .record .disc { position: absolute; top: 4%; bottom: 4%; right: -8%; aspect-ratio: 1; border-radius: 50%; background: radial-gradient(circle, var(--lamp) 0 9%, #0d0d0d 10% 13%, #1a1a1a 14% 30%, #0d0d0d 31% 32%, #1a1a1a 33% 50%, #0d0d0d 51% 52%, #161616 53% 70%); transition: right .3s cubic-bezier(.2, .8, .2, 1), transform .6s; }
+.shelf-covers .record:hover .disc, .shelf-covers .record:focus-visible .disc, .shelf-covers .playing .disc { right: -18%; }
+.shelf-covers .playing .disc { animation: disc-spin 2.4s linear infinite; }
+@keyframes disc-spin { to { transform: rotate(360deg); } }
+.shelf-covers .record:hover img { transform: translate(calc(-1 * var(--t)), calc(-1 * var(--t))); }
+.new-tag { position: absolute; z-index: 2; top: calc(-4 * var(--t)); left: calc(-3 * var(--t)); padding: calc(1 * var(--t)) calc(4 * var(--t)); background: var(--lamp); color: var(--ink); font: min(calc(.8 * var(--f)), 3.2vw) / 1.3 var(--typed); text-transform: uppercase; letter-spacing: .08em; transform: rotate(-5deg); box-shadow: 0 0 0 var(--t) var(--night), calc(1 * var(--t)) calc(1 * var(--t)) 0 var(--night); }
+.shelf-covers .cover-play { display: grid; place-items: center; position: absolute; z-index: 2; left: auto; right: calc(8% + 3 * var(--t)); bottom: calc(3 * var(--t)); width: max(44px, calc(20 * var(--t))); height: max(44px, calc(20 * var(--t))); transform: translateY(0);
+  background: var(--paper); color: var(--ink); border: var(--t) solid var(--night); box-shadow: calc(2 * var(--t)) calc(2 * var(--t)) 0 var(--night); cursor: pointer; }
+.shelf-covers .cover-play:hover { background: var(--lamp); }
+.shelf-covers .cover-play:active { transform: translate(var(--t), var(--t)); box-shadow: var(--t) var(--t) 0 var(--night); }
+.cover-title { margin-top: calc(4 * var(--t)); color: var(--page); text-decoration: none; font: 400 min(calc(1.1 * var(--f)), 4.4vw) / 1.15 var(--sign); text-transform: uppercase; overflow-wrap: anywhere; width: fit-content; }
+.cover-title:hover { color: var(--lamp); }
+.cover-sub { font: min(calc(.85 * var(--f)), 3.4vw) / 1.3 var(--typed); color: var(--mist); text-transform: uppercase; }
+.shelf-covers .playing .cover-title { color: var(--lamp); }

@@ -13,5 +13,5 @@ export const load = () => {
 		};
 	});
 	const og = list[0] ? { title: 'Music / Viruette', description: `Latest: ${list[0].title}`, image: `/media/og/${list[0].href.split('/').pop()}.png` } : undefined;
-	return { og, lead: list[0] ?? null, rest: list.slice(1) };
+	return { og, list };
 };
