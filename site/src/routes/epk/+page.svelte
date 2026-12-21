@@ -18,6 +18,9 @@
 					{#if data.press}<p>Press: <a href="mailto:{data.press}">{data.press}</a></p>{/if}
 				</div>
 			{/if}
+			{#if data.elsewhere.length}
+				<div class="paper urls"><span class="ref">Elsewhere</span>{#each data.elsewhere as l}<p>{l.text}: <a href={l.url} target="_blank" rel="noopener">{l.url.replace(/^https:\/\/(www\.)?/, '').replace(/\/$/, '')}</a></p>{/each}</div>
+			{/if}
 			{#if data.short}
 				<div class="paper"><span class="ref">Short biography</span><p>{data.short}</p>
 					<div class="btns"><button type="button" class="btn" onclick={() => copy(data.short!, 'Short biography')}>Copy</button></div></div>

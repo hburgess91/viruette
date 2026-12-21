@@ -1,4 +1,4 @@
-import { all, featured, meta } from '#lib/server/archive.ts';
+import { all, bandLinks, featured, meta } from '#lib/server/archive.ts';
 import { meta as floor } from '#lib/server/cuttingRoom.ts';
 
 export const load = () => {
@@ -20,5 +20,5 @@ export const load = () => {
 		{ text: 'Lyrics', href: '/lyrics', show: rooms.some((r) => r.href === '/lyrics') },
 		{ text: 'Press', href: '/epk', show: true }
 	].filter((n) => n.show).map(({ text, href }) => ({ text, href }));
-	return { nav, meta: { fixtures: meta.fixtures as number, asIfApproved: !!meta.asIfApproved, mode: meta.mode as string }, rooms, featured: featured() };
+	return { nav, meta: { fixtures: meta.fixtures as number, asIfApproved: !!meta.asIfApproved, mode: meta.mode as string }, rooms, featured: featured(), social: bandLinks() };
 };

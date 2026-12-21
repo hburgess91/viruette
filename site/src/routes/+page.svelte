@@ -1,5 +1,6 @@
 <script lang="ts">
 	import Hero from '#lib/components/Hero.svelte';
+	import Elsewhere from '#lib/components/Elsewhere.svelte';
 	import { keyName } from '#lib/keys.ts';
 	let { data } = $props();
 </script>
@@ -14,7 +15,10 @@
 		<Hero cell weather src="/art/hero/bust.png" flash="/art/hero/bust_flash.png" rain="/art/hero/bust_rain.png" w={212} h={308}
 			alt="A white jewellery display bust, cut off above the nose, with a spike earring and a skull pendant, on a wooden plinth before an arched window. Rain runs down the glass; the city is lit behind it." />
 	</div>
-	<nav class="plates home-plates" aria-label="Main">
-		{#each data.nav as n}<a class="plate" href={n.href} style:view-transition-name={keyName(n.href)}>{n.text}</a>{/each}
-	</nav>
+	<div class="home-side">
+		<nav class="plates home-plates" aria-label="Main">
+			{#each data.nav as n}<a class="plate" href={n.href} style:view-transition-name={keyName(n.href)}>{n.text}</a>{/each}
+		</nav>
+		<Elsewhere links={data.social} />
+	</div>
 </section>

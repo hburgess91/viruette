@@ -614,3 +614,18 @@ body::before { content: ""; position: fixed; inset: 0; z-index: -1; pointer-even
 .hero-weather { display: block; padding: 0; border: 0; background: none; cursor: pointer; font: inherit; }
 .hero-weather:focus-visible { outline: calc(2 * var(--t)) solid var(--lamp); outline-offset: calc(2 * var(--t)); }
 .hero-weather:active .hero-base { transform: translateY(var(--t)); }
+
+/* ---------- the band elsewhere: small pixel marks under the home keys and in the footer ---------- */
+.home-side { display: grid; justify-items: center; gap: calc(8 * var(--t)); width: 100%; min-width: 0; }
+.elsewhere { list-style: none; margin: 0; padding: 0; display: flex; justify-content: center; gap: calc(4 * var(--t)); }
+.elsewhere a { display: grid; place-items: center; width: 44px; height: 44px; opacity: .7; transition: opacity .15s; }
+.elsewhere img { grid-area: 1 / 1; width: calc(15 * var(--t)); height: calc(16 * var(--t)); image-rendering: pixelated; }
+.elsewhere .lit { opacity: 0; transition: opacity .15s; }
+.elsewhere a:hover, .elsewhere a:focus-visible, .elsewhere a:hover .lit, .elsewhere a:focus-visible .lit { opacity: 1; }
+.elsewhere a:active img { transform: translateY(var(--t)); }
+.foot .elsewhere { justify-content: flex-start; margin: 0 0 calc(6 * var(--t)) calc((15 * var(--t) - 44px) / 2); }
+@media (min-width: 760px) and (min-aspect-ratio: 1/1) {
+  .home-side { justify-self: start; width: min(100%, calc(160 * var(--t))); }
+  .home-side .home-plates { width: 100%; }
+}
+.paper.urls a { overflow-wrap: anywhere; }

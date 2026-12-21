@@ -111,3 +111,14 @@ setting, no bucket and no DNS record has been changed.
 - Phone portrait: smaller lettering on the home page, and the picture scales in half steps so it fills its space.
 - Checked: playback checks locally and on the preview, access checks and private-name scan on the fixture build,
   every inner page at 390 px wide with no sideways scroll. Screenshots: `docs/review/central/weather_*.png`.
+
+## The band elsewhere
+
+- Bandcamp, Spotify, YouTube and Instagram, as supplied by the owner (21 December 2026), are stored as outside links on
+  the band's act record in the archive (`archive/data/intake/band_links.ts`), so they can be changed there.
+- Four pixel marks drawn to each service's shape in the site's cream, lit amber on hover (`tools/build_social.py`).
+  They sit under the keys on the home page and in the footer of every other page, and open in a new tab so playback
+  carries on. Bandcamp comes first.
+- The press kit lists the same four as plain addresses under "Elsewhere".
+- Checked: every page at 390 px with no sideways scroll, home page on a 360 x 640 phone with no scroll, playback
+  checks locally and on the preview, access checks and private-name scan on the fixture build.

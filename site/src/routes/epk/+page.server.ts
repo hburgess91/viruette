@@ -1,4 +1,4 @@
-import { all, desk, featured, get, photo, releases, upcomingShows } from '#lib/server/archive.ts';
+import { all, bandLinks, desk, featured, get, photo, releases, upcomingShows } from '#lib/server/archive.ts';
 import { when } from '#lib/format.ts';
 
 export const load = () => {
@@ -8,6 +8,7 @@ export const load = () => {
 		short: (desk?.bioShort ?? null) as string | null, long: (desk?.bioLong ?? null) as string | null,
 		booking: (desk?.bookingContact ?? null) as string | null, press: (desk?.pressContact ?? null) as string | null,
 		links: ((desk?.links ?? []) as { label: string; url: string }[]),
+		elsewhere: bandLinks(),
 		featured: featured(),
 		latest: latest ? { href: `/releases/${latest.slug}`, title: latest.title as string, issued: when(latest.issued) } : null,
 		// only frames cleared for press reuse are offered here

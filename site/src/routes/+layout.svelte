@@ -5,6 +5,7 @@
 	import { onNavigate } from '$app/navigation';
 	import { keyName } from '#lib/keys.ts';
 	import Dock from '#lib/components/Dock.svelte';
+	import Elsewhere from '#lib/components/Elsewhere.svelte';
 	import { player } from '#lib/player.svelte.ts';
 	import { ui } from '#lib/ui.svelte.ts';
 	let { data, children } = $props();
@@ -47,6 +48,7 @@
 {#if !home}<footer class="foot">
 	<p class="foot-name">Viruette</p>
 	<ul class="foot-links">{#each data.rooms as r}<li><a class="link" href={r.href}>{r.name}</a></li>{/each}</ul>
+	<Elsewhere links={data.social} />
 </footer>{/if}
 
 <Dock />

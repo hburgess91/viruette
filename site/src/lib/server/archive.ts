@@ -59,6 +59,10 @@ export function creditLines(uid: string): CreditLine[] {
 export const creditGroup = (uid: string, title: string | null = null, link: string | null = null): CreditGroup[] => { const lines = creditLines(uid); return lines.length ? [{ title, href: link, lines }] : []; };
 export const notesOf = (uid: string) => all('notes').filter((n) => n.subject?.uid === uid);
 export const linksOf = (uid: string) => all('connections').filter((c) => c.entity?.uid === uid);
+// the band's own pages elsewhere (Bandcamp first: it pays the band best), linked from every page
+const SERVICES = ['bandcamp', 'spotify', 'youtube', 'instagram'];
+export const bandLinks = () => linksOf(desk?.homeAct?.uid ?? 'act_viruette').filter((c) => c.linkStatus !== 'dead' && SERVICES.includes(c.service))
+	.sort((a, b) => SERVICES.indexOf(a.service) - SERVICES.indexOf(b.service)).map((c) => ({ service: c.service as string, text: c.linkText as string, url: c.canonicalUrl as string }));
 export const lyricsOf = (work: string) => all('lyric-versions').filter((l) => l.work?.uid === work);
 export const cuePairsOf = (recording: string) => all('cue-pairs').filter((c) => c.recordingA?.uid === recording || c.recordingB?.uid === recording);
 export const setOf = (show: string) => all('set-items').filter((i) => i.show?.uid === show).sort((a, b) => (a.setNo ?? 1) - (b.setNo ?? 1) || pos(a, b));
