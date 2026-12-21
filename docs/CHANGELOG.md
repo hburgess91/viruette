@@ -255,3 +255,4 @@ was inferred from the folder they came in are marked provisional in the grant ev
 - Six more shoots, found through the band's Google Drive: a May 2026 rooftop press shoot, the 93 Feet East show in London (July 2026), an April 2025 living-room set, phone photos from the Warehouse XI release show, and two Deep Cuts sets from 2024. 316 frames in all, each with a description, a credit and a display grant; live sets link to their show.
 - A folder that also held another band's set contributes only Viruette's frames.
 - Three shoots get a whole-band stage frame as their cover.
+- A UK tour set (July 2026): gig, venue and poster frames from a band member's tour folder, 82 frames.
