@@ -5,7 +5,7 @@
 </script>
 <svelte:head><title>{data.title} / Viruette</title><meta name="description" content="{data.title}. {data.facts.join(', ')}." /></svelte:head>
 <div class="page">
-	<p class="crumb"><a href="/">Front desk</a> / <a href="/objects">Stores</a> / Object</p>
+	<p class="crumb"><a href="/">Home</a> / <a href="/objects">Stores</a> / Object</p>
 	<h1 class="title">{data.title}</h1>
 	<p class="facts">{#each data.facts as f}<span>{f}</span>{/each}{#if data.fixture}<span class="fx">Development fixture</span>{/if}</p>
 	<div class="grid2">

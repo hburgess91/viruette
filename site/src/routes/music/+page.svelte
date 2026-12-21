@@ -8,7 +8,7 @@
 </script>
 <svelte:head><title>Music / Viruette</title><meta name="description" content="Releases by Viruette." /></svelte:head>
 <div class="page music-page">
-	<p class="crumb"><a href="/">Front desk</a> / Records</p>
+	<p class="crumb"><a href="/">Home</a> / Records</p>
 	<h1 class="vh">Music</h1>
 	{#if lead}
 		<section class="spotlight" aria-labelledby="lead-title">

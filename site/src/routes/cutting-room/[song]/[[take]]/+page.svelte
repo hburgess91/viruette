@@ -10,7 +10,7 @@
 	<meta name="description" content="{s.title}: {s.count} demo recording{s.count === 1 ? '' : 's'} by Viruette." />
 </svelte:head>
 <div class="page room-floor">
-	<p class="crumb"><a href="/">Front desk</a> / <a href="/cutting-room">Cutting room floor</a> / <a href={data.shelf.href}>{data.shelf.name}</a></p>
+	<p class="crumb"><a href="/">Home</a> / <a href="/cutting-room">Cutting room floor</a> / <a href={data.shelf.href}>{data.shelf.name}</a></p>
 	<div class="song-head">
 		{#if data.release?.art}<img src={data.release.art} alt="" width="480" height="480" style:view-transition-name={data.release.href ? vtName('cover', data.release.href.split('/').pop()!) : undefined} />{/if}
 		<h1 class="title" style:view-transition-name={vtName('song', s.slug)}>{s.title}</h1>

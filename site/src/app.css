@@ -661,15 +661,15 @@ h3.label.sub { margin: calc(6 * var(--t)) 0 calc(2 * var(--t)); font: 400 var(--
 }
 @media (min-width: 1100px) {
   /* Demos: the title and the picker stay put on the left; the chosen shelf scrolls on the right */
-  .page.room-floor { max-width: 1240px; grid-template-columns: calc(160 * var(--t)) minmax(0, 1fr); column-gap: calc(14 * var(--t)); align-items: start; }
+  .page.floor-index { max-width: 1240px; grid-template-columns: calc(160 * var(--t)) minmax(0, 1fr); column-gap: calc(14 * var(--t)); align-items: start; }
   .floor-side { position: sticky; top: calc(6 * var(--t)); max-height: calc(100vh - var(--dock-h, 0px) - 12 * var(--t)); overflow-y: auto; scrollbar-width: thin; display: grid; gap: calc(6 * var(--t)); align-content: start; padding: 0 calc(3 * var(--t)) calc(4 * var(--t)) 0; }
   .floor-main { display: grid; gap: calc(8 * var(--t)); min-width: 0; }
-  .room-floor > .floor-head { grid-column: 1 / -1; grid-template-columns: calc(56 * var(--t)) auto auto; justify-content: start; align-items: center; column-gap: calc(10 * var(--t)); }
-  .room-floor > .floor-head .floor-art { width: 100%; }
-  .room-floor > .floor-head .floor-title { grid-column: 2 / 4; grid-template-columns: auto auto; grid-template-areas: "title title" "count actions"; align-items: center; column-gap: calc(12 * var(--t)); padding-bottom: 0; }
-  .room-floor > .floor-head .title { grid-area: title; }
-  .room-floor > .floor-head .floor-count { grid-area: count; }
-  .room-floor > .floor-head .floor-actions { grid-area: actions; }
+  .floor-index > .floor-head { grid-column: 1 / -1; grid-template-columns: calc(56 * var(--t)) auto auto; justify-content: start; align-items: center; column-gap: calc(10 * var(--t)); }
+  .floor-index > .floor-head .floor-art { width: 100%; }
+  .floor-index > .floor-head .floor-title { grid-column: 2 / 4; grid-template-columns: auto auto; grid-template-areas: "title title" "count actions"; align-items: center; column-gap: calc(12 * var(--t)); padding-bottom: 0; }
+  .floor-index > .floor-head .title { grid-area: title; }
+  .floor-index > .floor-head .floor-count { grid-area: count; }
+  .floor-index > .floor-head .floor-actions { grid-area: actions; }
   .floor-side .picker ul { grid-template-columns: 1fr; gap: calc(3 * var(--t)); padding: calc(2 * var(--t)) 0; }
   .floor-side .picker.wide ul { grid-template-columns: 1fr; }
   .floor-side .sleeve-pick { grid-template-columns: calc(22 * var(--t)) minmax(0, 1fr); grid-template-rows: auto auto; column-gap: calc(5 * var(--t)); row-gap: 0; padding: calc(3 * var(--t)); align-items: center; }
@@ -854,3 +854,10 @@ html.vt-micro::view-transition-new(root) { animation: .2s ease-out both vt-fade-
 .crate .record:hover img { transform: translateY(calc(-2 * var(--t))); }
 .ledger a.line { transition: background-color .15s, padding-left .2s cubic-bezier(.2, .8, .2, 1); }
 .ledger a.line:hover { background-color: rgba(120, 153, 152, .08); padding-left: calc(8 * var(--t)); }
+/* the title plays the song too (the play key beside it is the one keyboards and screen readers use) */
+.song-title { padding: 0; margin: 0; background: none; border: 0; text-align: left; cursor: pointer; font: var(--f) / calc(16 * var(--t)) var(--text); color: var(--row-ink); min-height: 32px; }
+.song-title:hover { color: var(--row-hot); }
+.song.playing .song-title { color: var(--row-hot); }
+.song-line:hover .song-title { text-decoration: underline; text-decoration-color: var(--row-dim); text-underline-offset: calc(3 * var(--t)); }
+.shelf a.song-more.none { display: inline-flex; justify-content: flex-end; align-items: center; color: var(--row-dim); opacity: .55; text-decoration: underline; text-underline-offset: calc(3 * var(--t)); }
+.shelf a.song-more.none:hover { opacity: 1; color: var(--row-hot); }

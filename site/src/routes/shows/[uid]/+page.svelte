@@ -3,7 +3,7 @@
 	import { page } from '$app/state';let { data } = $props();</script>
 <svelte:head><title>{data.title} / Viruette</title><meta name="description" content="Viruette at {data.title}." /></svelte:head>
 <div class="page">
-	<p class="crumb"><a href="/">Front desk</a> / <a href="/shows">Transport</a> / Show</p>
+	<p class="crumb"><a href="/">Home</a> / <a href="/shows">Transport</a> / Show</p>
 	<h1 class="title" style:view-transition-name={vtName('show', page.params.uid ?? '')}>{data.venue?.name ?? data.title}</h1>
 	<p class="facts"><span>{#if data.iso}<time datetime={data.iso}>{data.date}</time>{:else}{data.date}{/if}</span>{#if data.venue?.room}<span>{data.venue.room}</span>{/if}{#if data.venue?.place}<span>{data.venue.place}</span>{/if}<span>{data.status}</span>{#if data.fixture}<span class="fx">Development fixture</span>{/if}</p>
 	<div class="grid2">

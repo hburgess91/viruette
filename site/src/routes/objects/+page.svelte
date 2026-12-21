@@ -1,7 +1,7 @@
 <script lang="ts">let { data } = $props();</script>
 <svelte:head><title>Objects / Viruette</title><meta name="description" content="Setlists, posters, sleeves and other objects kept by Viruette." /></svelte:head>
 <div class="page">
-	<p class="crumb"><a href="/">Front desk</a> / Stores</p>
+	<p class="crumb"><a href="/">Home</a> / Stores</p>
 	<h1 class="title">Objects</h1>
 	<div class="thumbs">
 		{#each data.objects as o}

@@ -24,7 +24,7 @@
 	});
 </script>
 <svelte:head><title>Demos / The Cutting Room Floor / Viruette</title><meta name="description" content="Demos, outtakes and early recordings by Viruette, record by record and era by era." /></svelte:head>
-<div class="page room-floor">
+<div class="page room-floor floor-index">
 	<header class="floor-head">
 		<img class="floor-art" src="/art/hero/tape.png" alt="" width="240" height="284" />
 		<div class="floor-title">
@@ -49,7 +49,7 @@
 					<div class="head-text"><h2 id="h-{x.key}">{x.title}</h2><p>{x.sub}</p></div>
 					{#if x.songs.length > 1}<button type="button" class="head-play" onclick={() => player.playFrom(run, at(x.songs[0].slug))}><Icon /> Play all</button>{/if}
 				</header>
-				<ul class="songs">{#each x.songs as s, i (s.slug)}<SongRow song={s} numbered={x.kind === 'record' && x.key !== 'singles'} n={i + 1} {run} at={at(s.slug)} aside={s.aside} bind:open={() => opened === s.slug, (v) => (opened = v ? s.slug : opened === s.slug ? null : opened)} />{/each}</ul>
+				<ul class="songs">{#each x.songs as s, i (s.slug)}<SongRow song={s} numbered={x.kind === 'record' && x.key !== 'singles'} n={i + 1} {run} at={at(s.slug)} aside={x.kind === 'before' ? null : s.aside} bind:open={() => opened === s.slug, (v) => (opened = v ? s.slug : opened === s.slug ? null : opened)} />{/each}</ul>
 			</section>
 		{/each}
 		</div>

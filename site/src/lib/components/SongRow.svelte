@@ -24,14 +24,14 @@
 			<span class="song-no" aria-hidden="true">{no}</span><Icon playing={leadOn && player.playing} />
 		</button>
 		<div class="song-name">
-			<a href={song.href} style:view-transition-name={vtName('song', song.slug)}>{song.title}</a>{#if aside}<span class="song-aside">{aside}</span>{/if}{#if song.provisional}<span class="pencil" title="Filed under this song provisionally">?</span>{/if}{#if song.fixture}<span class="song-aside">Development fixture</span>{/if}
+			<button type="button" class="song-title" aria-hidden="true" tabindex="-1" onclick={play} style:view-transition-name={vtName('song', song.slug)}>{song.title}</button>{#if aside}<span class="song-aside">{aside}</span>{/if}{#if song.provisional}<span class="pencil" title="Filed under this song provisionally">?</span>{/if}{#if song.fixture}<span class="song-aside">Development fixture</span>{/if}
 		</div>
 		<span class="song-len">{song.lead.length}</span>
 		{#if many}
 			<button type="button" class="song-more" aria-expanded={open} aria-controls="takes-{song.slug}" onclick={() => within(() => (open = !open))}>
 				{song.takes.length}<span class="more-word">&nbsp;versions</span><span class="song-sign" aria-hidden="true"></span><span class="vh">: {open ? 'hide' : 'show'} the versions of {song.title}</span>
 			</button>
-		{:else}<span class="song-more none" aria-hidden="true"></span>{/if}
+		{:else}<a class="song-more none" href={song.href} aria-label="Link to {song.title}" title="Link to this song">#</a>{/if}
 	</div>
 	{#if many && open}<div id="takes-{song.slug}"><TakeList {song} /></div>{/if}
 </li>

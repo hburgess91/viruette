@@ -9,7 +9,7 @@
 </script>
 <svelte:head><title>Shows / Viruette</title><meta name="description" content="Viruette live dates, announced and past." /></svelte:head>
 <div class="page">
-	<p class="crumb"><a href="/">Front desk</a> / Transport</p>
+	<p class="crumb"><a href="/">Home</a> / Transport</p>
 	<h1 class="title">Shows</h1>
 	<h2 class="label">Announced</h2>
 	{#if data.coming.length}

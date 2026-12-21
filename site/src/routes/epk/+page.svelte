@@ -6,7 +6,7 @@
 </script>
 <svelte:head><title>Press / Viruette</title><meta name="description" content="Writing about Viruette: reviews, interviews and features, newest first." /></svelte:head>
 <div class="page">
-	<p class="crumb"><a href="/">Front desk</a> / Cuttings</p>
+	<p class="crumb"><a href="/">Home</a> / Cuttings</p>
 	<h1 class="title">Press</h1>
 	{#if data.coverage.length}<section class="coverage">
 						<YearTabs years={data.coverage.map((g) => g.year)} label="Coverage by year" bind:current={year} />

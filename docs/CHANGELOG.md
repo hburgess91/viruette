@@ -178,3 +178,4 @@ The owner liked the main keys gliding into place between pages and wanted the sa
 - Within a page (`site/src/lib/vt.ts`): choosing a record or era on Demos slides the old shelf out and the new one in; the year keys on Shows and Press do the same for their lists; opening a song's versions parts the rows below to make room, and closing them draws the rows back.
 - Small things: keys and buttons press in, a song's number shrinks away as its play key grows in, list rows ease sideways when pointed at, sleeves lift.
 - The playback check now waits for a song to finish opening.
+- Fix: a song's own page had picked up the Demos index's two-column layout on wide screens, squeezing its versions into a narrow column. The side column now belongs to the index alone. A song from before the band says so once, in its heading, not on every version and every row.
