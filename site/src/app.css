@@ -952,6 +952,7 @@ a.tl-title:hover b { text-decoration: underline; text-decoration-thickness: var(
 .list-card .list { width: 100%; }
 .list-card .list label { color: var(--ink); text-align: center; font-size: calc(7 * var(--t)); }
 .list-card .list-note { color: var(--ink); text-align: center; }
+.list-note a { color: inherit; text-underline-offset: calc(2 * var(--t)); }
 .list-close { position: absolute; top: calc(-2 * var(--t)); right: calc(-2 * var(--t)); width: 44px; height: 44px; border: 0; background: none; color: var(--ink); font: calc(12 * var(--t)) / 1 var(--typed); cursor: pointer; }
 .list-close:hover, .list-close:focus-visible { color: var(--stamp); }
 /* the next show, as a tag tied to the Shows key */

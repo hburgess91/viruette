@@ -4,7 +4,6 @@
 	import MailingList from '#lib/components/MailingList.svelte';
 	import { keyName } from '#lib/keys.ts';
 	import { onMount } from 'svelte';
-	import { page } from '$app/state';
 	let { data } = $props();
 	// built pages are static: a show whose day has gone stops showing without waiting for the next build
 	let today = $state('');
@@ -12,9 +11,7 @@
 	const next = $derived(data.next && (!today || data.next.date >= today) ? data.next : null);
 	const MON = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
 	const nextShort = $derived(next && /^\d{4}-\d{2}-\d{2}$/.test(next.date) ? `${+next.date.slice(8)} ${MON[+next.date.slice(5, 7) - 1]}` : '');
-	let card: HTMLElement | undefined = $state();
-	// without a script the form posts and comes back with ?list=…: open the card again so its answer shows
-	onMount(() => { if (page.url.searchParams.has('list')) card?.showPopover?.(); });
+
 </script>
 <svelte:head>
 	<title>Viruette / Boston indie rock</title>
@@ -37,7 +34,7 @@
 		</nav>
 	</div>
 </section>
-<div id="list-card" class="list-card card" popover bind:this={card}>
+<div id="list-card" class="list-card card" popover>
 	<MailingList />
 	<button type="button" class="list-close" popovertarget="list-card" popovertargetaction="hide"><span class="vh">Close</span><span aria-hidden="true">×</span></button>
 </div>

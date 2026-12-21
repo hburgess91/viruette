@@ -51,9 +51,6 @@ title = f'{name}-files'
 spaces = call('GET', f'{A}/storage/kv/namespaces?per_page=100')
 ns = next((s['id'] for s in spaces if s['title'] == title), None) or call('POST', f'{A}/storage/kv/namespaces', {'title': title})['id']
 K = f'{A}/storage/kv/namespaces/{ns}'
-# the mailing list lives in a namespace of its own, never touched by a deploy
-list_title = f'{name}-list'
-list_ns = next((s['id'] for s in spaces if s['title'] == list_title), None) or call('POST', f'{A}/storage/kv/namespaces', {'title': list_title})['id']
 
 # ---- what changed ----
 code, was = call('GET', f'{K}/values/__manifest', raw=True)
@@ -108,7 +105,7 @@ print(f'  {at / 1024 / 1024:.1f} MB of pages and art in the Worker')
 meta = os.path.join(work, 'metadata.json')
 with open(os.open(meta, os.O_WRONLY | os.O_CREAT, 0o600), 'w') as h:
     json.dump({'main_module': 'worker.js', 'compatibility_date': '2026-12-01',
-               'bindings': [{'type': 'kv_namespace', 'name': 'FILES', 'namespace_id': ns}, {'type': 'kv_namespace', 'name': 'LIST', 'namespace_id': list_ns},
+               'bindings': [{'type': 'kv_namespace', 'name': 'FILES', 'namespace_id': ns},
                             {'type': 'secret_text', 'name': 'PREVIEW_PASSWORD', 'text': open(password_file).read().strip()}]}, h)
 try:
     call('PUT', f'{A}/workers/scripts/{name}', form=[('metadata', f'@{meta};type=application/json'),

@@ -3,6 +3,11 @@
 Every entry is confined to `viruette-site/`. No other file in this repository, no other repository, no hosting
 setting, no bucket and no DNS record has been changed.
 
+## Mailing list through Substack (21 December 2026)
+
+- The sign-up form now posts to the band's Substack (viruette.substack.com), the way Substack's own embedded form does; Substack's confirmation page opens in a new tab so playback carries on.
+- The preview's own address store is removed (the Worker's /__subscribe handler, its KV namespace and subscribers.py): the site keeps no addresses.
+
 ## Quieter home page (21 December 2026)
 
 - The mailing-list form moves off the home page into a paper card, opened by an envelope beside the band's links (Esc or a tap outside closes it; without a script the form still posts and the card reopens with its answer).
