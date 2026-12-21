@@ -1,5 +1,4 @@
 <script lang="ts">
-	import { deck } from '#lib/deck.svelte.ts';
 	import { onMount } from 'svelte';
 	import SongRow from '#lib/components/SongRow.svelte';
 	import ShelfPicker, { type PickGroup } from '#lib/components/ShelfPicker.svelte';
@@ -18,7 +17,7 @@
 	onMount(() => {
 		// arriving at a song's own fragment: open its shelf, then bring the song into view
 		const h = decodeURIComponent(location.hash.slice(1));
-		if (h && !shelves.some((x) => x.key === h)) requestAnimationFrame(() => deck.reveal(document.getElementById('song-' + h.replace(/^song-/, ''))));
+		if (h && !shelves.some((x) => x.key === h)) requestAnimationFrame(() => document.getElementById('song-' + h.replace(/^song-/, ''))?.scrollIntoView({ block: 'center' }));
 	});
 </script>
 <svelte:head><title>Demos / The Cutting Room Floor / Viruette</title><meta name="description" content="Demos, outtakes and early recordings by Viruette, record by record and era by era." /></svelte:head>

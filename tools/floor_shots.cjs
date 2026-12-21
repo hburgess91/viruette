@@ -16,7 +16,6 @@ const check = (ok, what) => { (ok ? notes : problems).push(`${ok ? 'ok  ' : 'FAI
 		p.on('console', (m) => { if (m.type() === 'error') problems.push(`FAIL ${name} console: ${m.text().slice(0, 140)}`); });
 		p.on('requestfailed', (r) => { if (!/\/media\//.test(r.url())) problems.push(`FAIL ${name} request failed: ${r.url()}`); });
 		const shot = (n, full = true) => p.screenshot({ path: path.join(out, `${n}-${name}.png`), fullPage: full });
-		const tap = async (loc) => { await loc.focus(); await p.waitForTimeout(450); await loc.click(); };   // focus turns the spread to the control's page
 		const overflow = async (where) => check(await p.evaluate((w) => document.documentElement.scrollWidth <= window.innerWidth + 1 && window.innerWidth === w, opts.viewport.width), `${name} ${where}: no sideways scrolling or zooming out`);
 		const state = () => p.evaluate(() => { const a = document.querySelector('audio'); return { paused: a.paused, t: a.currentTime, src: a.currentSrc.split('/').pop() }; });
 
@@ -30,10 +29,10 @@ const check = (ok, what) => { (ok ? notes : problems).push(`${ok ? 'ok  ' : 'FAI
 		const many = p.locator('section.shelf:not([hidden]) .song:has(.song-more)').first();
 		const title = (await many.locator('.song-name a').innerText()).trim();
 		check((await p.locator('button button, a button, button a').count()) === 0, `${name} records: no control inside another`);
-		await tap(many.locator('.song-more'));
+		await many.locator('.song-more').click();
 		check((await many.locator('.song-more').getAttribute('aria-expanded')) === 'true', `${name} records: opener reports open`);
 		const takes = await many.locator('.take').count(); check(takes > 1, `${name} records: "${title}" opens to ${takes} recordings`);
-		await tap(many.locator('.take-play').first());
+		await many.locator('.take-play').first().click();
 		await p.waitForFunction(() => { const a = document.querySelector('audio'); return !a.paused && a.currentTime > 0.4; }, null, { timeout: 15000 }).catch(() => {});
 		const s1 = await state(); check(!s1.paused && s1.t > 0, `${name} play: a version plays (${s1.t.toFixed(1)} s)`);
 		check(audio.length === 1, `${name} play: one audio file fetched (${audio.length})`);
@@ -53,13 +52,13 @@ const check = (ok, what) => { (ok ? notes : problems).push(`${ok ? 'ok  ' : 'FAI
 		await p.locator('.keys a[href="/lyrics"]').click(); await p.waitForURL('**/lyrics'); await p.waitForTimeout(700);
 		const s4 = await state(); check(!s4.paused && s4.t > 0, `${name} browsing: sound carries on across pages`);
 		await p.locator('.keys a[href="/cutting-room"]').click(); await p.waitForURL('**/cutting-room**'); await p.waitForTimeout(500);
-		await tap(p.locator('.pick-group').nth(1).locator('.sleeve-pick').first()); await p.waitForTimeout(300); await overflow('outtakes');
+		await p.locator('.pick-group').nth(1).locator('.sleeve-pick').first().click(); await p.waitForTimeout(300); await overflow('outtakes');
 		check((await p.locator('section.shelf.outtakes:not([hidden])').count()) === 1 && /#unreleased-/.test(p.url()), `${name} picker: an era opens on its own, and the address follows`);
 		check(!(await state()).paused, `${name} browsing: still playing on the outtakes shelf`);
 		await shot('04-outtakes');
 		// a song with one recording plays at once, and a shelf carries on to the next song
 		const single = p.locator('section.shelf:not([hidden]) .song:not(:has(.song-more))').first();
-		await tap(single.locator('.btn.lamp'));
+		await single.locator('.btn.lamp').click();
 		await p.waitForFunction((old) => { const a = document.querySelector('audio'); return a.currentSrc.split('/').pop() !== old && !a.paused; }, s4.src, { timeout: 15000 }).catch(() => {});
 		const s5 = await state(); check(s5.src !== s4.src && !s5.paused, `${name} single recording: plays straight away`);
 		const queued = await p.locator('.dock-step[aria-label="Next"]').isEnabled(); check(queued, `${name} shelf: more songs are lined up after it`);

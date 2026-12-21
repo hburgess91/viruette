@@ -146,3 +146,4 @@ setting, no bucket and no DNS record has been changed.
 - The demo playback checks focus a control before clicking it (focus turns the spread to its page).
 - Added the Pom Poko show at Warehouse XI, 23 January 2025, confirmed by the owner. The show import now matches on
   date and venue (`shows_import.ts`); five duplicates it made by matching on title were removed (`shows_dedupe.ts`).
+- The owner tried the page-turning layout and it doesn't work for them: removed. Computers scroll as before.
