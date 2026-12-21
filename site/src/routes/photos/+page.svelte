@@ -5,7 +5,6 @@
 <svelte:head><title>Photos / Viruette</title><meta name="description" content="Photographs of Viruette: shoots, shows and sessions." /></svelte:head>
 
 <div class="page photos-page">
-	<nav class="crumb" aria-label="Breadcrumb"><a href="/">Home</a> / Photos</nav>
 	<h1 class="title">Photos</h1>
 	<ul class="sheets">
 		{#each data.shoots as s (s.slug)}

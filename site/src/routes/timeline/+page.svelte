@@ -15,7 +15,6 @@
 </script>
 <svelte:head><title>Timeline / Viruette</title><meta name="description" content="Viruette by date: demos, records, shows, press and videos." /></svelte:head>
 <div class="page timeline">
-	<p class="crumb"><a href="/">Home</a> / Timeline</p>
 	<h1 class="title">Timeline</h1>
 	<YearTabs years={data.years.map((y) => y.year)} label="Years" bind:current={year} />
 	<div class="year-list">

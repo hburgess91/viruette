@@ -6,7 +6,6 @@
 </script>
 <svelte:head><title>Press / Viruette</title><meta name="description" content="Writing about Viruette: reviews, interviews and features, newest first." /></svelte:head>
 <div class="page">
-	<p class="crumb"><a href="/">Home</a> / Cuttings</p>
 	<h1 class="title">Press</h1>
 	{#if data.awards.length}<section class="awards" aria-labelledby="h-awards">
 		<h2 id="h-awards" class="label">Nominations</h2>

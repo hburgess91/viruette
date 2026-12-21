@@ -16,7 +16,6 @@
 <svelte:head><title>Videos / Viruette</title><meta name="description" content="Music videos and live films by Viruette." /></svelte:head>
 
 <div class="page videos-page">
-	<nav class="crumb" aria-label="Breadcrumb"><a href="/">Home</a> / Videos</nav>
 	<h1 class="title">Videos</h1>
 	{#if film}
 		<div class="tv-wrap">

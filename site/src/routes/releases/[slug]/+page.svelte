@@ -8,7 +8,7 @@
 </script>
 <svelte:head><title>{data.title} / Viruette</title><meta name="description" content="{data.title}, {data.kind}, {data.issued}." /></svelte:head>
 <div class="page">
-	<p class="crumb"><a href="/">Home</a> / <a href="/music">Records</a> / {data.kind}</p>
+	<p class="crumb"><a href="/">Home</a> / <a href="/music">Music</a></p>
 	<h1 class="title" style:view-transition-name={vtName('rtitle', data.slug)}>{data.title}</h1>
 	<p class="facts"><span>{data.kind}</span><span>{data.issued}</span>{#if data.by}<span>{data.by}</span>{/if}{#if data.label}<span>{data.label}</span>{/if}{#if data.fixture}<span class="fx">Development fixture</span>{/if}</p>
 	<div class="grid2">

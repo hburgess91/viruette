@@ -6,7 +6,7 @@
 </script>
 <svelte:head><title>{data.title} / Viruette</title><meta name="description" content="{data.title}, a song by Viruette." /></svelte:head>
 <div class="page">
-	<p class="crumb"><a href="/">Home</a> / {#if data.hasWords}<a href="/lyrics">Reading room</a>{:else}<a href="/songs">Card index</a>{/if} / Song</p>
+	<p class="crumb"><a href="/">Home</a> / {#if data.hasWords}<a href="/lyrics">Lyrics</a>{:else}<a href="/songs">Songs</a>{/if}</p>
 	<h1 class="title">{data.title}</h1>
 	<p class="facts">{#each data.facts as f}<span>{f}</span>{/each}{#if data.fixture}<span class="fx">Development fixture</span>{/if}</p>
 	<div class={["grid2", { solo: !data.words.length && !data.summary && !data.story }]}>

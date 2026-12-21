@@ -3,7 +3,6 @@
 </script>
 <svelte:head><title>Lyrics / Viruette</title><meta name="description" content="Viruette lyrics, album by album, as approved by the band." /></svelte:head>
 <div class="page">
-	<p class="crumb"><a href="/">Home</a> / Reading room</p>
 	<h1 class="title">Lyrics</h1>
 	{#if data.total}
 		<div class="lyric-shelves">
