@@ -9,14 +9,14 @@
 	<p class="crumb"><a href="/">Home</a> / {#if data.hasWords}<a href="/lyrics">Reading room</a>{:else}<a href="/songs">Card index</a>{/if} / Song</p>
 	<h1 class="title">{data.title}</h1>
 	<p class="facts">{#each data.facts as f}<span>{f}</span>{/each}{#if data.fixture}<span class="fx">Development fixture</span>{/if}</p>
-	<div class="grid2">
-		<div style="display:grid;gap:calc(8 * var(--t))" id="words">
+	<div class="grid2" class:solo={!data.words.length && !data.summary && !data.story}>
+		{#if data.words.length || data.summary || data.story}<div style="display:grid;gap:calc(8 * var(--t))" id="words">
 			{#each data.words as v}
 				<div class="paper sheet" lang={v.lang}><span class="ref">Words / {v.label}{v.dated ? ` / ${v.dated}` : ''}</span><p class="lyrics">{v.body}</p></div>
 			{/each}
 			{#if data.summary}<div class="paper"><p>{data.summary}</p></div>{/if}
 			{#if data.story}<div class="paper"><p>{data.story}</p></div>{/if}
-		</div>
+		</div>{/if}
 		<div style="display:grid;gap:calc(8 * var(--t))">
 			{#if data.takes.length}
 				<h2 class="label">Recordings</h2>

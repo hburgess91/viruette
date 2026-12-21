@@ -220,3 +220,9 @@ The owner liked the main keys gliding into place between pages and wanted the sa
 - Mailing list: one field on the home page and in the footer. The Worker keeps addresses in their own KV namespace, which deploys never touch; tools/preview-worker/subscribers.py writes them to a private CSV.
 - Next show: a ticket stub under the home keys while a show is announced. It hides itself once the day has passed.
 - Link previews: Open Graph tags on every page, with 1200x630 cards made at build time from the approved covers (never committed). Set SITE_ORIGIN when the site moves to its own domain.
+
+## Owner answers on the live ledger (21 December 2026)
+- Three support acts confirmed as having played; one song in a set marked as a cover.
+- A cover single added with its official artwork and Spotify and Apple Music links; its live performances now point at the song.
+- The comic lyric book added to Objects, with its cartoonist credited.
+- Song pages with no words or notes now use the full width for recordings and performances.

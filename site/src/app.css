@@ -962,3 +962,4 @@ a.tl-title:hover b { text-decoration: underline; text-decoration-thickness: var(
   box-shadow: 0 0 0 var(--t) var(--night), calc(1 * var(--t)) calc(1 * var(--t)) 0 var(--night); pointer-events: none; }
 /* the Press page: award nominations above the coverage */
 .awards { display: grid; gap: calc(4 * var(--t)); margin-bottom: calc(10 * var(--t)); }
+@media (min-width: 900px) { .grid2.solo { grid-template-columns: minmax(0, 46rem); } }
