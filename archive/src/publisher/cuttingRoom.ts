@@ -240,7 +240,7 @@ export function buildCuttingRoom(o: BuildOptions): CuttingRoom {
       media.push({ from: copy.file, to })
       const tag = cur.sessionTags?.[t.session] ?? null
       if (t.review) flags.push({ id: t.id, song: key, what: `“${t.title}” is linked to this song on the strength of its title only` })
-      if (/status/i.test(t.kind)) flags.push({ id: t.id, song: key, what: 'release status still to be checked' })
+      if (/status/i.test(t.kind) && !c.release) flags.push({ id: t.id, song: key, what: 'release status still to be checked' })
       return {
         id: t.id, slug: t.id.toLowerCase(), label: curly(rc.label ?? versionLabel(t, title, vocab, kind)), kind, before,
         date: d.value, dateText: d.text, basis: d.basis, dateNote: d.note, sort: d.sort, durationS: Math.round(t.seconds * 100) / 100, url: to, peaks: copy.peaks,
