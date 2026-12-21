@@ -116,7 +116,7 @@ setting, no bucket and no DNS record has been changed.
 
 - Bandcamp, Spotify, YouTube and Instagram, as supplied by the owner (21 December 2026), are stored as outside links on
   the band's act record in the archive (`archive/data/intake/band_links.ts`), so they can be changed there.
-- Four pixel marks drawn to each service's shape in the site's cream, lit amber on hover (`tools/build_social.py`).
+- Four pixel marks drawn to each service's shape in its own colours, at the owner's request (`tools/build_social.py`).
   They sit under the keys on the home page and in the footer of every other page, and open in a new tab so playback
   carries on. Bandcamp comes first.
 - The press kit lists the same four as plain addresses under "Elsewhere".
