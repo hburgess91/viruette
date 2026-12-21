@@ -11,7 +11,7 @@ const COOKIE = 'viruette_preview';
 const enc = new TextEncoder();
 const TYPES = { html: 'text/html; charset=utf-8', json: 'application/json', js: 'text/javascript', css: 'text/css', png: 'image/png', jpg: 'image/jpeg',
 	webp: 'image/webp', svg: 'image/svg+xml', woff2: 'font/woff2', mp3: 'audio/mpeg', m4a: 'audio/mp4', txt: 'text/plain; charset=utf-8', xml: 'application/xml', ico: 'image/x-icon' };
-const open = { 'Referrer-Policy': 'strict-origin-when-cross-origin', 'X-Content-Type-Options': 'nosniff' };
+const open = { 'Strict-Transport-Security': 'max-age=31536000', 'Referrer-Policy': 'strict-origin-when-cross-origin', 'X-Content-Type-Options': 'nosniff' };
 const hidden = { 'X-Robots-Tag': 'noindex, nofollow', 'Referrer-Policy': 'no-referrer', 'X-Content-Type-Options': 'nosniff' };
 const quiet = hidden;
 
@@ -48,7 +48,7 @@ function candidates(pathname) {
 async function serve(request, env) {
 	const url = new URL(request.url);
 	const pub = env.PUBLIC_HOST;
-	if (pub && url.hostname !== pub) { url.hostname = pub; url.protocol = 'https:'; url.port = ''; return Response.redirect(url.toString(), 301); }
+	if (pub && (url.hostname !== pub || url.protocol !== 'https:')) { url.hostname = pub; url.protocol = 'https:'; url.port = ''; return Response.redirect(url.toString(), 301); }
 	const quiet = pub ? open : hidden;
 	if (request.method !== 'GET' && request.method !== 'HEAD') return new Response('Method not allowed', { status: 405, headers: quiet });
 	for (const key of candidates(url.pathname)) {

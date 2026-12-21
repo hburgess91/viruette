@@ -275,3 +275,4 @@ was inferred from the folder they came in are marked provisional in the grant ev
 - One photo album was taken off the site at the owner's request (kept in the archive, hidden), and a photographer's credit was completed.
 - Narrow phones, and phones set to larger text: the keys, the Music header and the player scale their text to the screen width, and the player drops its Previous key, so nothing runs past the edge.
 - Breadcrumbs: gone from the main pages (the lit key already says where you are), and on deeper pages they now use the key names (Music, Shows, Demos, Lyrics, Songs, Objects) instead of the old room names.
+- Plain http now redirects to https (in the Worker, and with Cloudflare's Always Use HTTPS), and the live domain sends Strict-Transport-Security so browsers stop trying http at all.
