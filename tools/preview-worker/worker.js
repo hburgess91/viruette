@@ -1,6 +1,6 @@
-// A private preview of the built site, served by a Cloudflare Worker from Workers KV, behind a password.
-// Every request, pages and sound alike, passes the gate. The password is the Worker secret PREVIEW_PASSWORD;
-// without it nothing is served. A correct password sets a signed cookie for 90 days, which changes with the password.
+// A preview of the built site, served by a Cloudflare Worker from Workers KV, normally behind a password.
+// Every request, pages and sound alike, passes the gate. The password is the Worker secret PREVIEW_PASSWORD.
+// With the plain variable OPEN set to "1" (the owner's choice) there is no gate; with neither, nothing is served. A correct password sets a signed cookie for 90 days, which changes with the password.
 // Pages, scripts, styles and art come inside the Worker (site.bin, indexed by site.txt); media/ is stored under its
 // path in the KV namespace bound as FILES (see deploy.py beside this file).
 import SITE from './site.bin';
@@ -72,6 +72,7 @@ async function serve(request, env) {
 
 export default {
 	async fetch(request, env) {
+		if (env.OPEN === '1') return serve(request, env);
 		const password = env.PREVIEW_PASSWORD;
 		if (!password) return new Response('This preview is not configured.', { status: 503, headers: quiet });
 		const url = new URL(request.url), token = await sign(password, 'viruette-preview-v1');

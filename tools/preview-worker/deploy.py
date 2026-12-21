@@ -106,7 +106,11 @@ meta = os.path.join(work, 'metadata.json')
 with open(os.open(meta, os.O_WRONLY | os.O_CREAT, 0o600), 'w') as h:
     json.dump({'main_module': 'worker.js', 'compatibility_date': '2026-12-01',
                'bindings': [{'type': 'kv_namespace', 'name': 'FILES', 'namespace_id': ns},
+                            # no password file: the preview is open to anyone with the address (the owner asked for this
+                            # on 21 December 2026); put a password file back to close it again
+                            {'type': 'plain_text', 'name': 'OPEN', 'text': '1'} if not os.path.exists(password_file) else
                             {'type': 'secret_text', 'name': 'PREVIEW_PASSWORD', 'text': open(password_file).read().strip()}]}, h)
+print('  open: no password' if not os.path.exists(password_file) else '  behind the password')
 try:
     call('PUT', f'{A}/workers/scripts/{name}', form=[('metadata', f'@{meta};type=application/json'),
                                                     ('worker.js', f'@{os.path.join(here, "worker.js")};type=application/javascript+module'),
