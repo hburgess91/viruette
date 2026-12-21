@@ -256,3 +256,7 @@ was inferred from the folder they came in are marked provisional in the grant ev
 - A folder that also held another band's set contributes only Viruette's frames.
 - Three shoots get a whole-band stage frame as their cover.
 - A UK tour set (July 2026): gig, venue and poster frames from a band member's tour folder, 82 frames.
+
+## Most played (21 December 2026)
+
+- Shows gains a Most played page: every song in a known setlist, ranked by how many shows it was played at, against every show with a setlist in date order. A lit square links to that show; hovering names the venue and date. Covers carry the original artist.

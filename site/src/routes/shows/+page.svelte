@@ -24,7 +24,7 @@
 		</ul>
 	{:else}<p class="unavailable">None announced.</p>{/if}
 	{#if data.past.length}
-		<h2 class="label">Past</h2>
+		<h2 class="label">Past <a class="btn" href="/shows/played" style="margin-left:1em;font-size:.8em">Most played</a></h2>
 		<YearTabs {years} label="Past shows by year" bind:current={year} />
 		<div class="year-list">
 		{#each groups as { year: y, rows } (y)}
