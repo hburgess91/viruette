@@ -631,3 +631,37 @@ body::before { content: ""; position: fixed; inset: 0; z-index: -1; pointer-even
 .paper.urls a { overflow-wrap: anywhere; }
 h3.label.sub { margin: calc(6 * var(--t)) 0 calc(2 * var(--t)); font: 400 var(--f) / calc(16 * var(--t)) var(--sign); letter-spacing: var(--t); color: var(--lamp); }
 .coverage { margin-top: calc(10 * var(--t)); } .coverage .ledger .name { flex: 1 1 auto; }
+
+/* ---------- the spread: on a computer, inner pages turn sideways instead of scrolling down ---------- */
+html.spread, html.spread body { height: 100%; overflow: hidden; }
+html.spread main { --edge: max(var(--pad), calc((100vw - 1100px) / 2 + var(--pad))); position: fixed; left: var(--edge); right: var(--edge);
+  top: var(--bar-h, 70px); bottom: calc(var(--dock-h, 0px) + 34 * var(--t)); overflow: clip; }
+html.spread .sheet { height: 100%; column-width: calc(160 * var(--t)); column-gap: calc(20 * var(--t)); column-fill: auto;
+  transform: translateX(calc(var(--turn, 0) * -1 * (100% + 20 * var(--t)))); transition: transform .4s cubic-bezier(.2, .7, .2, 1); }
+html.spread .page { display: block; max-width: none; margin: 0; padding: calc(4 * var(--t)) 0 0; }
+html.spread .page > *, html.spread .grid2 > * { margin: 0 0 calc(8 * var(--t)); }
+html.spread .grid2 { display: block; }
+html.spread .sheet :is(li, .card, figure, .line, .record-head, .sleeve-pick, .song-row, h3) { break-inside: avoid; }
+html.spread .sheet :is(h1, h2, h3, .crumb, .label) { break-after: avoid; }
+html.spread .foot { margin: calc(10 * var(--t)) 0 0; padding: 0; break-inside: avoid; }
+.pager { position: fixed; left: 0; right: 0; bottom: var(--dock-h, 0px); height: calc(34 * var(--t)); display: flex; align-items: center; justify-content: center; gap: calc(8 * var(--t)); z-index: 5; }
+.pager-key { min-width: calc(34 * var(--t)); min-height: calc(22 * var(--t)); padding: 0; font-size: var(--f); }
+.pager-key:disabled { opacity: .4; pointer-events: none; }
+.pager-count { min-width: calc(40 * var(--t)); text-align: center; font: 400 var(--f) / 1 var(--sign); letter-spacing: var(--t); color: var(--page); }
+/* in a column, two-part rows stack: the name, then the outlet or place and date */
+html.spread .ledger .line.two { grid-template-columns: 1fr; row-gap: var(--t); }
+html.spread .ledger .line.two .aside { text-align: left; }
+/* Music: two sleeves to a row, down the columns */
+html.spread .racks, html.spread .racks.six { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+/* Demos: the tape machine beside the title, the sleeves in rows of three */
+html.spread .floor-head { grid-template-columns: calc(56 * var(--t)) minmax(0, 1fr); align-items: center; }
+html.spread .floor-art { width: 100%; }
+html.spread .picker ul, html.spread .picker.wide ul { grid-auto-flow: row; grid-template-columns: repeat(3, minmax(0, 1fr)); grid-auto-columns: auto; overflow: visible; }
+/* the Demos and Music spreads use two wider columns: song rows and sleeves need the room */
+html.spread .sheet:has(.shelf, .racks) { column-width: calc(240 * var(--t)); }
+html.spread .racks, html.spread .racks.six { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+html.spread .sleeve-card strong { font-size: var(--f); line-height: calc(16 * var(--t)); }
+html.spread .picker ul { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+html.spread .pick-group { break-inside: avoid; }
+html.spread .picker.wide ul { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+html.spread .pick-group:has(.tape) ul { grid-template-columns: repeat(3, minmax(0, 1fr)); }

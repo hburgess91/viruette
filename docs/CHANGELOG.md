@@ -134,3 +134,15 @@ setting, no bucket and no DNS record has been changed.
 - Shows: past shows list newest first (the page already did this); every show page checked at 390 px.
 - The owner confirmed every show and press item (21 December 2026). They, and the venues, other acts and bill rows
   made with them, are now public (`archive/data/intake/press_shows_approve.ts`).
+
+## Experiment: pages that turn instead of scroll (computer only)
+
+- On screens at least 1100 x 600, inner pages no longer scroll down. Content flows into columns across a fixed spread
+  under the keys, and the spread turns sideways a page at a time: the ◀ / ▶ keys and page count at the bottom, the
+  mouse wheel or trackpad, the arrow and Page Up/Down keys, Home and End. Keyboard focus turns to the page it lands on;
+  a link to a song turns to that song. The spread shortens when the player is open. Phones and small windows scroll
+  as before. Code: `site/src/lib/deck.svelte.ts`, the layout, and the "spread" rules at the end of `app.css`.
+- Demos and Music use two wider columns; two-part rows (shows, coverage) stack inside a column.
+- The demo playback checks focus a control before clicking it (focus turns the spread to its page).
+- Added the Pom Poko show at Warehouse XI, 23 January 2025, confirmed by the owner. The show import now matches on
+  date and venue (`shows_import.ts`); five duplicates it made by matching on title were removed (`shows_dedupe.ts`).
