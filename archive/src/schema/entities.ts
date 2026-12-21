@@ -192,7 +192,7 @@ export const entities: CollectionConfig[] = [
   // ---------------------------------------------------------------- press and pictures
   entity({ slug: 'press', prefix: 'prs', singular: 'Press item', plural: 'Press', group: G.print, title: 'title',
     fields: [
-      row(text('title', { required: true }), pick('kind', ['review', 'interview', 'feature', 'premiere', 'listing', 'radio', 'other'], { defaultValue: 'feature' })),
+      row(text('title', { required: true }), pick('kind', ['review', 'interview', 'feature', 'premiere', 'listing', 'radio', 'award', 'other'], { defaultValue: 'feature' })),
       row(text('outlet'), text('author'), when('published', 'Published')),
       row(text('url'), text('archiveUrl'), { name: 'checkedAt', type: 'date' }),
       long('originalSummary', { admin: { description: 'Our own words. Never a paraphrase passed off as a quote.' } }),

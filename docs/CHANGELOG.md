@@ -3,6 +3,15 @@
 Every entry is confined to `viruette-site/`. No other file in this repository, no other repository, no hosting
 setting, no bucket and no DNS record has been changed.
 
+## The band's live ledger (21 December 2026)
+
+- Shows now follow the band's own live ledger (the owner's workbook, revised 9 September 2026): 15 shows added (13 played, 2 cancelled; a private booking left out), one festival date made exact, and bills rewritten to who actually played. Acts the ledger says dropped off a bill are kept as "did not appear"; acts it does not mention are kept and listed for the owner.
+- Set lists for 25 shows, each marked complete, reconstructed afterwards, or planned, as the ledger says; covers name the original artist, medleys and segues are marked. New set-list quality value: reconstructed.
+- On a show page the set list sits beside the bill on wide screens, in the compact list style, with notes on the song's own line.
+- Videos show who directed them.
+- Press items gain an "award" type; the Press page lists award nominations above the coverage, and they appear on the Timeline.
+- Not brought in: fees, room capacities, listener counts, the ledger's private remarks, or anything from the growth workbook (streams, earnings, submissions, ad spend).
+
 ## Album lyrics re-split (21 December 2026)
 
 - Fixed: the supplied album lyrics file was first split only on headings in capitals, so five songs whose titles are in ordinary case were merged into the end of the song before them. The file is now split on every track title; the five get their own words (with the publishing permission the other seven already had) and the other five pages lose the extra verses.

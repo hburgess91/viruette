@@ -960,3 +960,5 @@ a.tl-title:hover b { text-decoration: underline; text-decoration-thickness: var(
 .plate-tag { position: absolute; top: calc(-4 * var(--t)); right: calc(-3 * var(--t)); padding: calc(1 * var(--t)) calc(3 * var(--t)); background: var(--lamp); color: var(--ink);
   font: calc(6 * var(--t)) / 1.2 var(--typed); letter-spacing: .06em; text-transform: uppercase; white-space: nowrap; transform: rotate(4deg);
   box-shadow: 0 0 0 var(--t) var(--night), calc(1 * var(--t)) calc(1 * var(--t)) 0 var(--night); pointer-events: none; }
+/* the Press page: award nominations above the coverage */
+.awards { display: grid; gap: calc(4 * var(--t)); margin-bottom: calc(10 * var(--t)); }

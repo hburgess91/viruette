@@ -1925,7 +1925,7 @@ export interface Show {
   currency?: string | null;
   ticketsUrl?: string | null;
   promoterPublic?: string | null;
-  setQuality?: ('unknown' | 'planned' | 'partial' | 'complete' | 'disputed') | null;
+  setQuality?: ('unknown' | 'planned' | 'partial' | 'reconstructed' | 'complete' | 'disputed') | null;
   poster?: (number | null) | Photo;
   notesPublic?: string | null;
   bill?: {
@@ -2117,7 +2117,7 @@ export interface Press {
   slug?: string | null;
   state: 'draft' | 'review' | 'cleared' | 'scheduled' | 'public' | 'hidden' | 'withdrawn';
   title: string;
-  kind?: ('review' | 'interview' | 'feature' | 'premiere' | 'listing' | 'radio' | 'other') | null;
+  kind?: ('review' | 'interview' | 'feature' | 'premiere' | 'listing' | 'radio' | 'award' | 'other') | null;
   outlet?: string | null;
   author?: string | null;
   published?: {

@@ -14,18 +14,17 @@
 				<h2 class="label">Bill</h2>
 				<ul class="ledger">{#each data.bill as b}<li><div class="line two"><span class="name">{b.act}</span><span class="aside">{b.note}</span></div></li>{/each}</ul>
 			{/if}
+			{#if data.notes}<div class="paper"><p>{data.notes}</p></div>{/if}
+		</div>
+		<div style="display:grid;gap:calc(8 * var(--t));align-content:start">
 			{#if data.set.length}
 				<h2 class="label">Set{#if data.setQuality}<small>{data.setQuality}</small>{/if}</h2>
-				<ol class="ledger">
+				<ol class="ledger tight">
 					{#each data.set as i}
-						<li><div class="line"><span class="n">{i.n}</span>{#if i.href}<a class="name" href={i.href} style="color:inherit;text-decoration:none">{i.title}</a>{:else}<span class="name">{i.title}</span>{/if}<span class="aside">{i.aside}</span></div>
-						{#if i.note}<p class="unavailable">{i.note}</p>{/if}</li>
+						<li><div class="line"><span class="n">{i.n}</span>{#if i.href}<a class="name" href={i.href} style="color:inherit;text-decoration:none">{i.title}</a>{:else}<span class="name">{i.title}</span>{/if}<span class="aside">{i.aside}</span></div></li>
 					{/each}
 				</ol>
 			{/if}
-			{#if data.notes}<div class="paper"><p>{data.notes}</p></div>{/if}
-		</div>
-		<div style="display:grid;gap:calc(8 * var(--t))">
 			{#if data.poster}<figure class="picture"><img src={data.poster.url} width={data.poster.width} height={data.poster.height} alt={data.poster.alt} />{#if data.poster.credit}<figcaption><small>{data.poster.credit}</small></figcaption>{/if}</figure>{/if}
 			{#each data.objects as o}
 				<a class="card" href={o.href}>

@@ -31,7 +31,7 @@
 						</button>
 					{/if}
 				</div>
-				<p class="tv-caption"><b>{film.title}</b><span>{film.when}{#if film.song?.href}{' / '}<a href={film.song.href}>the song</a>{/if}{' / '}<a href={film.url} target="_blank" rel="noopener">YouTube</a></span></p>
+				<p class="tv-caption"><b>{film.title}</b><span>{film.when}{#if film.director}{' / '}Directed by {film.director}{/if}{#if film.song?.href}{' / '}<a href={film.song.href}>the song</a>{/if}{' / '}<a href={film.url} target="_blank" rel="noopener">YouTube</a></span></p>
 			</section>
 			<p class="tv-note">Plays from YouTube when you press play.</p>
 		</div>

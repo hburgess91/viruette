@@ -8,6 +8,10 @@
 <div class="page">
 	<p class="crumb"><a href="/">Home</a> / Cuttings</p>
 	<h1 class="title">Press</h1>
+	{#if data.awards.length}<section class="awards" aria-labelledby="h-awards">
+		<h2 id="h-awards" class="label">Nominations</h2>
+		<ul class="ledger tight">{#each data.awards as a}<li><div class="line two"><span class="name">{a.title}</span><span class="aside">{a.outlet}{a.year ? `, ${a.year}` : ''}</span></div></li>{/each}</ul>
+	</section>{/if}
 	{#if data.coverage.length}<section class="coverage">
 						<YearTabs years={data.coverage.map((g) => g.year)} label="Coverage by year" bind:current={year} />
 			<div class="year-list">{#each data.coverage as g (g.year)}<div class="year-group" hidden={!shown(g.year)}>
