@@ -179,3 +179,8 @@ The owner liked the main keys gliding into place between pages and wanted the sa
 - Small things: keys and buttons press in, a song's number shrinks away as its play key grows in, list rows ease sideways when pointed at, sleeves lift.
 - The playback check now waits for a song to finish opening.
 - Fix: a song's own page had picked up the Demos index's two-column layout on wide screens, squeezing its versions into a narrow column. The side column now belongs to the index alone. A song from before the band says so once, in its heading, not on every version and every row.
+
+## Playable titles, and "Home"
+
+- Clicking a song's title on the Demos page plays it. Each song's own page is reached by the "#" mark on its row, or "About this song" in its opened versions.
+- "Front desk" now reads "Home" in every keys bar.

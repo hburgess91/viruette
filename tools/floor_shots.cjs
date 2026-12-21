@@ -27,7 +27,7 @@ const check = (ok, what) => { (ok ? notes : problems).push(`${ok ? 'ok  ' : 'FAI
 
 		check(audio.length === 0, `${name} records: no audio fetched before a tap`);
 		const many = p.locator('section.shelf:not([hidden]) .song:has(button.song-more)').first();
-		const title = (await many.locator('.song-name a').innerText()).trim();
+		const title = (await many.locator('.song-title').innerText()).trim();
 		check((await p.locator('button button, a button, button a').count()) === 0, `${name} records: no control inside another`);
 		await many.locator('button.song-more').click();
 		// opening is animated: the row changes a frame after the click, once the page has been pictured
@@ -74,7 +74,10 @@ const check = (ok, what) => { (ok ? notes : problems).push(`${ok ? 'ok  ' : 'FAI
 		check((await p.locator('section#before-the-band:not([hidden])').count()) === 1, `${name} address: #before-the-band opens that shelf`);
 		await p.goto(base + '/cutting-room/records', { waitUntil: 'networkidle' }); await p.waitForURL('**/cutting-room'); check(true, `${name} old shelf address leads to the one page`);
 		await p.waitForTimeout(300);
-		const link = await p.locator('section.shelf:not([hidden]) .song:has(button.song-more) .song-name a').first().getAttribute('href');
+		const link = '/cutting-room/' + (await p.locator('section.shelf:not([hidden]) .song:has(button.song-more)').first().getAttribute('id')).replace(/^song-/, '');
+		// a song's title plays it
+		await p.locator('section.shelf:not([hidden]) .song-title').nth(2).click(); await p.waitForTimeout(400);
+		check(await p.locator('section.shelf:not([hidden]) .song.playing').count() === 1, `${name} records: clicking a title plays that song`);
 		await p.goto(base + link, { waitUntil: 'networkidle' }); await overflow('song'); await shot('06-song');
 		const takeLink = await p.locator('.take-no').nth(1).getAttribute('href');
 		await p.goto(base + takeLink, { waitUntil: 'networkidle' });
