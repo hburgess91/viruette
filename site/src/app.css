@@ -1097,3 +1097,20 @@ a.tl-title:hover b { text-decoration: underline; text-decoration-thickness: var(
 .trk .trk-d { padding-right: calc(5 * var(--t)); }
 .rt-demos { gap: 0; }
 .rt-demo-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: calc(4 * var(--t)); padding: 0 0 calc(4 * var(--t)); font-family: var(--typed); color: var(--mist); text-transform: uppercase; font-size: min(var(--f), 3.4vw); }
+
+/* Press: nominations as a strip of small rosettes, not a table */
+.awards { margin-bottom: calc(8 * var(--t)); }
+.rosettes { list-style: none; margin: 0; padding: 0; display: grid; gap: calc(4 * var(--t)); grid-template-columns: repeat(auto-fill, minmax(min(46%, calc(120 * var(--t))), 1fr)); }
+.rosette { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: calc(4 * var(--t)); padding: calc(3 * var(--t)) calc(4 * var(--t)) calc(3 * var(--t)) calc(3 * var(--t));
+  background: var(--paper); color: var(--ink); border: var(--t) solid var(--night); box-shadow: calc(2 * var(--t)) calc(2 * var(--t)) 0 var(--night); }
+.ros-badge { position: relative; display: grid; place-items: center; width: calc(22 * var(--t)); height: calc(22 * var(--t)); margin-bottom: calc(5 * var(--t));
+  background: var(--lamp); color: var(--ink); font: 400 calc(9 * var(--t)) / 1 var(--sign);
+  clip-path: polygon(50% 0, 61% 12%, 76% 5%, 80% 21%, 95% 24%, 88% 39%, 100% 50%, 88% 61%, 95% 76%, 80% 79%, 76% 95%, 61% 88%, 50% 100%, 39% 88%, 24% 95%, 20% 79%, 5% 76%, 12% 61%, 0 50%, 12% 39%, 5% 24%, 20% 21%, 24% 5%, 39% 12%); }
+.ros-badge::after { content: ""; position: absolute; top: 88%; left: 50%; width: calc(12 * var(--t)); height: calc(8 * var(--t)); transform: translateX(-50%); background: var(--stamp);
+  clip-path: polygon(0 0, 100% 0, 100% 100%, 75% 70%, 50% 100%, 25% 70%, 0 100%); z-index: -1; }
+.rosette:nth-child(even) .ros-badge::after { background: var(--petrol-2); }
+.ros-text { display: grid; gap: calc(1 * var(--t)); min-width: 0; }
+.ros-text b { font: 400 min(calc(var(--f) * .92), 3.6vw) / 1.15 var(--typed); text-transform: uppercase; letter-spacing: .02em; }
+.ros-text small { font: min(calc(var(--f) * .8), 3.1vw) / 1.2 var(--typed); color: var(--petrol-2); text-transform: uppercase; overflow-wrap: anywhere; }
+.awards > .label { font-size: min(var(--f), 3.5vw); }
+@media (max-width: 759px) { .year-tabs .plate.key-s { flex: 1 1 calc(25% - 4 * var(--t)); min-width: 0; padding-inline: calc(2 * var(--t)); font-size: min(var(--f), 3.8vw); } }
