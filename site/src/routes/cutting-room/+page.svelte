@@ -33,7 +33,12 @@
 	</header>
 	{#if !data.recordings}<p class="unavailable">Nothing has been brought up from the basement yet.</p>
 	{:else}
+	<aside class="floor-side">
 		<ShelfPicker {groups} label="Records and eras" bind:current {resolve} />
+	</aside>
+	{/if}
+	{#if data.recordings}
+		<div class="floor-main">
 		{#each shelves as x (x.key)}
 			<section class={['shelf', x.kind === 'record' ? 'records' : x.kind === 'era' ? 'outtakes' : 'before']} aria-labelledby="h-{x.key}" id={x.key} hidden={!shown(x.key)}>
 				<header class="record-head plain">
@@ -44,5 +49,6 @@
 				<ul class="songs">{#each x.songs as s (s.slug)}<SongRow song={s} numbered={x.kind === 'record' && x.key !== 'singles'} {run} at={at(s.slug)} aside={s.aside} />{/each}</ul>
 			</section>
 		{/each}
+		</div>
 	{/if}
 </div>

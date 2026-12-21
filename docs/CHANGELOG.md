@@ -147,3 +147,13 @@ setting, no bucket and no DNS record has been changed.
 - Added the Pom Poko show at Warehouse XI, 23 January 2025, confirmed by the owner. The show import now matches on
   date and venue (`shows_import.ts`); five duplicates it made by matching on title were removed (`shows_dedupe.ts`).
 - The owner tried the page-turning layout and it doesn't work for them: removed. Computers scroll as before.
+- Demos (21 December 2026, at the owner's word): one recording withdrawn and two refiled as earlier versions of released songs. The details are in the private archive.
+
+## Less scrolling
+
+The owner wanted less scrolling, but not the page-turning layout. Each page keeps scrolling normally and is shorter instead:
+- Shows and press coverage sit behind a row of year keys (newest year first, plus All), in two columns on a computer.
+- Lyrics: the records stand side by side (three across on a computer, two on a tablet).
+- Music: four sleeves across on a computer.
+- Demos: on a computer the record and era picker stays put in a column on the left while the chosen shelf scrolls on the right, so another record is always one click away. The title row runs across the top.
+- Shorter rows in lists, with touch targets still at least 44 pixels.

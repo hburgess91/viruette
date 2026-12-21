@@ -5,7 +5,7 @@
 <div class="page">
 	<p class="crumb"><a href="/">Front desk</a> / Records</p>
 	<h1 class="title">Music</h1>
-	<div class="racks">
+	<div class="racks music-racks">
 		{#each data.releases as r}
 			<a class="card sleeve-card" href={r.href}>
 				{#if r.art}<img class="cover" src={r.art.thumb} alt={r.art.alt} width="480" height="480" loading="lazy" />{/if}

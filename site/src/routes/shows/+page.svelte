@@ -1,4 +1,11 @@
-<script lang="ts">let { data } = $props();</script>
+<script lang="ts">
+	import YearTabs from '#lib/components/YearTabs.svelte';
+	let { data } = $props();
+	const years = $derived([...new Set(data.past.map((s) => s.year))]);
+	const groups = $derived(years.map((y) => ({ year: y, rows: data.past.filter((s) => s.year === y) })));
+	let year: string | null = $state(null);
+	const shown = (y: string) => year === null || year === 'all' || year === y;
+</script>
 <svelte:head><title>Shows / Viruette</title><meta name="description" content="Viruette live dates, announced and past." /></svelte:head>
 <div class="page">
 	<p class="crumb"><a href="/">Front desk</a> / Transport</p>
@@ -17,8 +24,14 @@
 	{:else}<p class="unavailable">None announced.</p>{/if}
 	{#if data.past.length}
 		<h2 class="label">Past</h2>
-		<ul class="ledger">
-			{#each data.past as s}<li><a class="line two" href={s.href}><span class="name">{s.when}<br /><small>{s.venue}{s.place ? `, ${s.place}` : ''}</small></span><span class="aside">{s.status}</span></a></li>{/each}
-		</ul>
+		<YearTabs {years} label="Past shows by year" bind:current={year} />
+		{#each groups as { year: y, rows } (y)}
+			<section class="year-group" hidden={!shown(y)} aria-label={y}>
+				{#if year === null || year === 'all'}<h3 class="label sub">{y}</h3>{/if}
+				<ul class="ledger tight split" style="--rows:{Math.ceil(rows.length / 2)}">
+					{#each rows as s, i}<li class={{ left: i < Math.ceil(rows.length / 2) }}><a class="line show" href={s.href}><span class="when">{s.when}</span><span class="name">{s.venue}{s.place ? `, ${s.place}` : ''}</span>{#if s.status}<span class="aside">{s.status}</span>{/if}</a></li>{/each}
+				</ul>
+			</section>
+		{/each}
 	{/if}
 </div>

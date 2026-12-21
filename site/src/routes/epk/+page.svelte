@@ -1,6 +1,9 @@
 <script lang="ts">
 	import PlayKey from '#lib/components/PlayKey.svelte';
 	let { data } = $props();
+	import YearTabs from '#lib/components/YearTabs.svelte';
+	let year: string | null = $state(null);
+	const shown = (y: string) => year === null || year === 'all' || year === y;
 	let copied = $state('');
 	async function copy(text: string, what: string) { try { await navigator.clipboard.writeText(text); copied = `${what} copied.`; } catch { copied = ''; } }
 </script>
@@ -52,8 +55,10 @@
 		</div>
 	</div>
 	{#if data.coverage.length}<section class="coverage">
-			<h2 class="label">Coverage<small>Newest first</small></h2>
-			{#each data.coverage as g}<h3 class="label sub">{g.year}</h3>
-			<ul class="ledger">{#each g.items as c}<li>{#if c.url}<a class="line two" href={c.url} target="_blank" rel="noopener"><span class="name">{c.title}</span><span class="aside">{c.outlet}<br />{c.date}</span></a>{:else}<div class="line two"><span class="name">{c.title}</span><span class="aside">{c.outlet}<br />{c.date}</span></div>{/if}</li>{/each}</ul>{/each}
+			<h2 class="label">Coverage</h2>
+			<YearTabs years={data.coverage.map((g) => g.year)} label="Coverage by year" bind:current={year} />
+			{#each data.coverage as g (g.year)}<div class="year-group" hidden={!shown(g.year)}>
+			{#if year === null || year === 'all'}<h3 class="label sub">{g.year}</h3>{/if}
+			<ul class="ledger tight split" style="--rows:{Math.ceil(g.items.length / 2)}">{#each g.items as c, i}<li class={{ left: i < Math.ceil(g.items.length / 2) }}>{#if c.url}<a class="line two stack" href={c.url} target="_blank" rel="noopener"><span class="name">{c.title}</span><span class="aside">{c.outlet} / {c.date}</span></a>{:else}<div class="line two stack"><span class="name">{c.title}</span><span class="aside">{c.outlet} / {c.date}</span></div>{/if}</li>{/each}</ul></div>{/each}
 	</section>{/if}
 </div>

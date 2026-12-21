@@ -21,6 +21,7 @@
 		e.preventDefault();
 		current = key;
 		history.replaceState(history.state, '', '#' + key);
+		requestAnimationFrame(() => { const el = document.getElementById(key); if (el && el.getBoundingClientRect().top < 0) el.scrollIntoView({ block: 'start' }); });
 	}
 </script>
 <nav class="picker" aria-label={label}>
