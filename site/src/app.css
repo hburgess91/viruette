@@ -620,11 +620,11 @@ body::before { content: ""; position: fixed; inset: 0; z-index: -1; pointer-even
 /* ---------- the band elsewhere: small pixel marks under the home keys and in the footer ---------- */
 .home-side { display: grid; justify-items: center; gap: calc(8 * var(--t)); width: 100%; min-width: 0; }
 .elsewhere { list-style: none; margin: 0; padding: 0; display: flex; justify-content: center; gap: calc(4 * var(--t)); }
-.elsewhere a { display: grid; place-items: center; width: 44px; height: 44px; opacity: .88; transition: opacity .15s; }
+.elsewhere :is(a, button) { display: grid; border: 0; background: none; padding: 0; cursor: pointer; place-items: center; width: 44px; height: 44px; opacity: .88; transition: opacity .15s; }
 .elsewhere img { width: calc(15 * var(--t)); height: calc(16 * var(--t)); image-rendering: pixelated; transition: transform .15s; }
-.elsewhere a:hover, .elsewhere a:focus-visible { opacity: 1; }
-.elsewhere a:hover img, .elsewhere a:focus-visible img { transform: translateY(calc(-1 * var(--t))); }
-.elsewhere a:active img { transform: translateY(var(--t)); }
+.elsewhere :is(a, button):hover, .elsewhere :is(a, button):focus-visible { opacity: 1; }
+.elsewhere :is(a, button):hover img, .elsewhere :is(a, button):focus-visible img { transform: translateY(calc(-1 * var(--t))); }
+.elsewhere :is(a, button):active img { transform: translateY(var(--t)); }
 .foot .elsewhere { justify-content: flex-start; margin: 0 0 calc(6 * var(--t)) calc((15 * var(--t) - 44px) / 2); }
 @media (min-width: 760px) and (min-aspect-ratio: 1/1) {
   .home-side { justify-self: start; width: min(100%, calc(160 * var(--t))); }
@@ -738,8 +738,8 @@ h3.label.sub { margin: calc(6 * var(--t)) 0 calc(2 * var(--t)); font: 400 var(--
 .home-brand { display: grid; justify-items: center; align-content: center; gap: calc(8 * var(--t)); min-width: 0; }
 .home-brand .home-name { justify-self: center; }
 .home-brand .elsewhere { gap: calc(8 * var(--t)); }
-.home-brand .elsewhere a { padding: calc(3 * var(--t)); background: rgba(14, 27, 29, .7); box-shadow: 0 0 0 var(--t) var(--night), inset 0 0 0 var(--t) var(--petrol), calc(2 * var(--t)) calc(2 * var(--t)) 0 rgba(0, 0, 0, .55); }
-.home-brand .elsewhere a:hover, .home-brand .elsewhere a:focus-visible { box-shadow: 0 0 0 var(--t) var(--night), inset 0 0 0 var(--t) var(--lamp), calc(2 * var(--t)) calc(2 * var(--t)) 0 rgba(0, 0, 0, .55), 0 0 calc(6 * var(--t)) rgba(241, 201, 103, .3); }
+.home-brand .elsewhere :is(a, button) { padding: calc(3 * var(--t)); background: rgba(14, 27, 29, .7); box-shadow: 0 0 0 var(--t) var(--night), inset 0 0 0 var(--t) var(--petrol), calc(2 * var(--t)) calc(2 * var(--t)) 0 rgba(0, 0, 0, .55); }
+.home-brand .elsewhere :is(a, button):hover, .home-brand .elsewhere :is(a, button):focus-visible { box-shadow: 0 0 0 var(--t) var(--night), inset 0 0 0 var(--t) var(--lamp), calc(2 * var(--t)) calc(2 * var(--t)) 0 rgba(0, 0, 0, .55), 0 0 calc(6 * var(--t)) rgba(241, 201, 103, .3); }
 .home-contact { margin: 0; display: grid; justify-items: center; gap: calc(1 * var(--t)); font: var(--f) / calc(14 * var(--t)) var(--typed); }
 .home-contact span { text-transform: uppercase; color: var(--lamp); letter-spacing: var(--t); }
 .home-contact a { color: var(--page); text-underline-offset: calc(3 * var(--t)); min-height: 24px; display: inline-flex; align-items: center; }
@@ -841,7 +841,7 @@ html.vt-micro::view-transition-new(root) { animation: .2s ease-out both vt-fade-
 ::view-transition-new(*.vt-row) { animation: .26s .04s ease-out both vt-fade-in; }
 
 /* ---------- small things ---------- */
-.plate, .btn, .head-play, .floor-actions button, .song-more, .sleeve-pick, .elsewhere a, .year-tabs .plate { transition: transform .12s cubic-bezier(.2, .8, .2, 1), filter .15s, color .15s, border-color .15s, background-color .15s, box-shadow .15s; }
+.plate, .btn, .head-play, .floor-actions button, .song-more, .sleeve-pick, .elsewhere :is(a, button), .year-tabs .plate { transition: transform .12s cubic-bezier(.2, .8, .2, 1), filter .15s, color .15s, border-color .15s, background-color .15s, box-shadow .15s; }
 .head-play:active, .floor-actions button:active, .song-play:active, .take-play:active, .song-more:active { transform: translateY(var(--t)); }
 .song-play .ico { transform: scale(.6); transition: opacity .12s, transform .16s cubic-bezier(.2, .8, .2, 1); }
 .song-line:hover .song-play .ico, .song-play:focus-visible .ico, .song.playing .song-play .ico { transform: scale(1); }
@@ -864,16 +864,6 @@ html.vt-micro::view-transition-new(root) { animation: .2s ease-out both vt-fade-
 .shelf a.song-more.none { display: inline-flex; justify-content: flex-end; align-items: center; color: var(--row-dim); opacity: .55; text-decoration: underline; text-underline-offset: calc(3 * var(--t)); }
 .shelf a.song-more.none:hover { opacity: 1; color: var(--row-hot); }
 
-/* ---- the next show: a torn ticket stub under the home keys, only while one is booked ---- */
-.stub { position: relative; display: grid; grid-template-columns: 1fr auto; column-gap: calc(8 * var(--t)); width: min(100%, calc(200 * var(--t))); padding: calc(5 * var(--t)) calc(10 * var(--t)); color: var(--night); text-decoration: none; background: var(--lamp-light); box-shadow: 0 0 0 var(--t) #000, calc(3 * var(--t)) calc(3 * var(--t)) 0 rgba(0, 0, 0, .45);
-  -webkit-mask: radial-gradient(calc(4 * var(--t)) at 0 50%, #0000 98%, #000) left / 51% 100% no-repeat, radial-gradient(calc(4 * var(--t)) at 100% 50%, #0000 98%, #000) right / 51% 100% no-repeat;
-          mask: radial-gradient(calc(4 * var(--t)) at 0 50%, #0000 98%, #000) left / 51% 100% no-repeat, radial-gradient(calc(4 * var(--t)) at 100% 50%, #0000 98%, #000) right / 51% 100% no-repeat;
-  transition: transform .15s steps(3); }
-.stub:hover { transform: translate(calc(-1 * var(--t)), calc(-1 * var(--t))); }
-.stub-head { grid-column: 1 / -1; font-family: var(--typed); font-size: calc(6 * var(--t)); letter-spacing: .14em; text-transform: uppercase; border-bottom: var(--t) dashed rgba(14, 27, 29, .55); padding-bottom: calc(2 * var(--t)); margin-bottom: calc(3 * var(--t)); }
-.stub-when { font-family: var(--sign); font-size: calc(10 * var(--t)); line-height: 1.1; }
-.stub-where { grid-column: 1; font-size: calc(7 * var(--t)); line-height: 1.3; }
-.stub-go { grid-column: 2; grid-row: 2 / 4; align-self: center; padding-left: calc(8 * var(--t)); border-left: var(--t) dashed rgba(14, 27, 29, .55); font-family: var(--typed); font-size: calc(7 * var(--t)); text-transform: uppercase; }
 
 /* ---- Videos: one set on the deck, the reels beside it ---- */
 .videos-page { display: grid; gap: calc(10 * var(--t)); }
@@ -952,3 +942,20 @@ a.tl-title:hover b { text-decoration: underline; text-decoration-thickness: var(
 .home-brand .list { justify-items: stretch; }
 .home-brand .list label { text-align: center; }
 .foot .list { justify-self: start; }
+
+/* the mailing list, opened from the envelope beside the band's links */
+.list-card { position: fixed; inset: 0; margin: auto; width: min(calc(100vw - 32px), calc(210 * var(--t))); height: fit-content; padding: calc(8 * var(--t)) calc(10 * var(--t)) calc(6 * var(--t)); color: var(--ink);
+  opacity: 0; transform: translateY(calc(6 * var(--t))) scale(.96); transition: opacity .18s, transform .22s cubic-bezier(.2, .8, .2, 1), overlay .22s allow-discrete, display .22s allow-discrete; }
+.list-card:popover-open { opacity: 1; transform: none; }
+@starting-style { .list-card:popover-open { opacity: 0; transform: translateY(calc(6 * var(--t))) scale(.96); } }
+.list-card::backdrop { background: rgba(14, 27, 29, .55); }
+.list-card .list { width: 100%; }
+.list-card .list label { color: var(--ink); text-align: center; font-size: calc(7 * var(--t)); }
+.list-card .list-note { color: var(--ink); text-align: center; }
+.list-close { position: absolute; top: calc(-2 * var(--t)); right: calc(-2 * var(--t)); width: 44px; height: 44px; border: 0; background: none; color: var(--ink); font: calc(12 * var(--t)) / 1 var(--typed); cursor: pointer; }
+.list-close:hover, .list-close:focus-visible { color: var(--stamp); }
+/* the next show, as a tag tied to the Shows key */
+.home-plates .plate { position: relative; }
+.plate-tag { position: absolute; top: calc(-4 * var(--t)); right: calc(-3 * var(--t)); padding: calc(1 * var(--t)) calc(3 * var(--t)); background: var(--lamp); color: var(--ink);
+  font: calc(6 * var(--t)) / 1.2 var(--typed); letter-spacing: .06em; text-transform: uppercase; white-space: nowrap; transform: rotate(4deg);
+  box-shadow: 0 0 0 var(--t) var(--night), calc(1 * var(--t)) calc(1 * var(--t)) 0 var(--night); pointer-events: none; }

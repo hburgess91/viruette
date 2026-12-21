@@ -3,6 +3,12 @@
 Every entry is confined to `viruette-site/`. No other file in this repository, no other repository, no hosting
 setting, no bucket and no DNS record has been changed.
 
+## Quieter home page (21 December 2026)
+
+- The mailing-list form moves off the home page into a paper card, opened by an envelope beside the band's links (Esc or a tap outside closes it; without a script the form still posts and the card reopens with its answer).
+- The next show becomes a small date tag on the Shows key, in place of the ticket under the keys.
+- An album's Apple Music link added; a single's release date corrected from Apple Music and the owner.
+
 ## Milestone A
 
 - Read the brief in full. Read Proofs of Concept from a read-only copy outside this repository; changed nothing in it.
