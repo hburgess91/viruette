@@ -341,3 +341,6 @@ was inferred from the folder they came in are marked provisional in the grant ev
 - Search data: MusicGroup on the home page, MusicEvent on each dated show.
 - Devices set to reduce motion get no page transitions, no falling rain or lightning.
 - Daily news check: the Worker reads the band's Songkick calendar and Apple Music catalogue once a day (cron) and serves /live.json. Shows, Home and Listen show any date or record the archive lacks, linked to where it was listed.
+
+## 22 December 2026: press kit removed
+- The owner asked for the press kit to come off the Press page; Press is back to nominations and coverage.
