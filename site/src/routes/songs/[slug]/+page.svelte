@@ -4,7 +4,7 @@
 	import { player } from '#lib/player.svelte.ts';
 	let { data } = $props();
 </script>
-<svelte:head><title>{data.title} / Viruette</title><meta name="description" content="{data.title}, a song by Viruette." /></svelte:head>
+<svelte:head><title>{data.title} / Songs / Viruette</title><meta name="description" content="{data.title}, a song by Viruette." /></svelte:head>
 <div class="page">
 	<p class="crumb"><a href="/">Home</a> / {#if data.hasWords}<a href="/lyrics">Lyrics</a>{:else}<a href="/songs">Songs</a>{/if}</p>
 	<h1 class="title">{data.title}</h1>

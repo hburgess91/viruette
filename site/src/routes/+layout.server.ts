@@ -1,4 +1,5 @@
-import { all, bandLinks, desk, featured, get, meta, upcomingShows } from '#lib/server/archive.ts';
+import { all, bandLinks, desk, featured, get, meta, releases, upcomingShows } from '#lib/server/archive.ts';
+import { titleKey } from '#lib/format.ts';
 import { when } from '#lib/format.ts';
 import { meta as floor } from '#lib/server/cuttingRoom.ts';
 
@@ -30,5 +31,8 @@ export const load = () => {
 	const next = n ? { date: (n.localDate?.value ?? '') as string, when: when(n.localDate), venue: (v?.name ?? n.venue?.title ?? n.title) as string, place: (v?.city ?? '') as string, href: `/shows/${n.uid}`, tickets: (n.status === 'announced' && n.ticketsUrl) || null } : null;
 	// where the site lives, for link previews (absolute addresses); set SITE_ORIGIN when it moves to its own domain
 	const origin = (process.env.SITE_ORIGIN ?? 'https://viruette-preview.viruetteband.workers.dev').replace(/\/$/, '');
-	return { nav, next, origin, meta: { fixtures: meta.fixtures as number, asIfApproved: !!meta.asIfApproved, mode: meta.mode as string }, rooms, featured: featured(), social: bandLinks(), contact: (desk?.bookingContact ?? desk?.pressContact ?? null) as string | null };
+	// what the archive already has, so the daily news check (/live.json) shows only what it does not
+	const known = { showDates: all('shows').map((s) => (s.localDate?.value ?? '') as string).filter(Boolean), titles: all('releases').map((r) => titleKey(r.title as string)),
+		newest: ((releases()[0]?.issued?.value ?? '') as string).slice(0, 10) };
+	return { known, nav, next, origin, meta: { fixtures: meta.fixtures as number, asIfApproved: !!meta.asIfApproved, mode: meta.mode as string }, rooms, featured: featured(), social: bandLinks(), contact: (desk?.bookingContact ?? desk?.pressContact ?? null) as string | null };
 };

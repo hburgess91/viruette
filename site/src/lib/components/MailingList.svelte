@@ -10,6 +10,7 @@
 </script>
 <form class={['list', { compact }]} method="post" action="{SUBSTACK}/api/v1/free?nojs=true" target="_blank" onsubmit={() => (sent = true)}>
 	<label for={id}>Mailing list</label>
+	<p class="list-why">First to hear about new shows, releases and demos.</p>
 	<div class="list-row">
 		<input id={id} name="email" type="email" inputmode="email" autocomplete="email" placeholder="your@email" required maxlength="254" />
 		<button type="submit" class="plate key-s">Sign up</button>

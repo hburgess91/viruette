@@ -3,7 +3,7 @@
 	import Credits from '#lib/components/Credits.svelte';
 	import Icon from '#lib/components/Icon.svelte';
 	import PlayKey from '#lib/components/PlayKey.svelte';
-	import { clock } from '#lib/format.ts';
+	import { clock, srcsetOf } from '#lib/format.ts';
 	import { player } from '#lib/player.svelte.ts';
 	let { data } = $props();
 	let cue = $state(0), shared = $state('');
@@ -28,7 +28,7 @@
 		try { await navigator.clipboard.writeText(url); shared = `Link to ${clock(at)} copied.`; } catch { shared = url; }
 	}
 </script>
-<svelte:head><title>{data.title} / Viruette</title><meta name="description" content="{data.title}. {data.facts.join(', ')}." /></svelte:head>
+<svelte:head><title>{data.title}, recording / Viruette</title><meta name="description" content="{data.title}. {data.facts.join(', ')}." /></svelte:head>
 <div class="page">
 	<p class="crumb"><a href="/">Home</a> / {#if data.issued}<a href="/music">Music</a>{:else}<a href="/cutting-room">Demos</a>{/if}</p>
 	<h1 class="title">{data.title}</h1>
@@ -84,7 +84,7 @@
 		</div>
 
 		<div style="display:grid;gap:calc(8 * var(--t))">
-			{#if data.art}<figure class="picture sleeve"><img src={data.art.url} width={data.art.width} height={data.art.height} alt={data.art.alt} />{#if data.art.credit}<figcaption><small>{data.art.credit}</small></figcaption>{/if}</figure>{/if}
+			{#if data.art}<figure class="picture sleeve"><img src={data.art.thumb} srcset={srcsetOf(data.art)} sizes="(max-width: 759px) 90vw, 480px" width={data.art.width} height={data.art.height} alt={data.art.alt} />{#if data.art.credit}<figcaption><small>{data.art.credit}</small></figcaption>{/if}</figure>{/if}
 			{#if data.songs.length || data.releases.length}
 				<ul class="ledger">
 					{#each data.songs as s}<li><a class="line two" href={s.href}><span class="name">{s.title}</span><span class="aside">Song</span></a></li>{/each}

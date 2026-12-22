@@ -329,3 +329,15 @@ was inferred from the folder they came in are marked provisional in the grant ev
 - Demos: an era renamed at the owner's request.
 - Watch: a TV button in the player opens the song's picture full screen (back gesture or × closes it). Every recording was read once (tools/analyse_songs.py: tempo, beats, sections, loudness, attacks) and is given two of eight looks (tools/viz_index.py), one for verses and one for choruses, tearing across like tape when the chorus comes in: a vector phosphor tube, teletext, a demoscene plasma, a screensaver, a VHS tape, a camcorder viewfinder, a photocopied two-ink zine, 16mm film. They use the sleeve's colours and photographs of the band from around then, move with the beat and the loudness, and go through a CRT pass. Built in site/src/lib/viz; the engine loads only when someone presses Watch. Nothing flashes faster than the bar line.
 - Home: Demos before Shows.
+
+## 22 December 2026: usability audit fixes, daily news check
+- Covers load a 480px copy on phones (srcset); the record page's cover is fetched first. Favicon and home-screen icon from the bust.
+- No text under 12px on phones; darker cover credit for contrast; taller record titles on Listen.
+- Press: a press kit at the top (booking address, three songs to play, the newest live film, logo and cover downloads; press photos appear once the band clears any).
+- Home: a labelled Mailing list key with a reason to join, a Merch key (the Bandcamp merch page), and TBA on Shows when nothing is booked. Shows offers the sign-up when nothing is announced.
+- Record pages: Vinyl on Bandcamp, Spotify and Apple Music sit under Play and Watch.
+- Most played: screen-reader roles fixed; on phones the song name is the tap target.
+- /directory removed. The sitemap leaves out redirects and empty pages. Song, recording and record pages have distinct titles.
+- Search data: MusicGroup on the home page, MusicEvent on each dated show.
+- Devices set to reduce motion get no page transitions, no falling rain or lightning.
+- Daily news check: the Worker reads the band's Songkick calendar and Apple Music catalogue once a day (cron) and serves /live.json. Shows, Home and Listen show any date or record the archive lacks, linked to where it was listed.

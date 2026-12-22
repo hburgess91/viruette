@@ -1,4 +1,6 @@
 <script lang="ts">
+	import { merchUrl, ldJson } from '#lib/format.ts';
+	import { live } from '#lib/live.svelte.ts';
 	import Icon from '#lib/components/Icon.svelte';
 	import Hero from '#lib/components/Hero.svelte';
 	import Elsewhere from '#lib/components/Elsewhere.svelte';
@@ -11,12 +13,16 @@
 	onMount(() => { const d = new Date(); today = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`; });
 	const next = $derived(data.next && (!today || data.next.date >= today) ? data.next : null);
 	const MON = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
-	const nextShort = $derived(next && /^\d{4}-\d{2}-\d{2}$/.test(next.date) ? `${+next.date.slice(8)} ${MON[+next.date.slice(5, 7) - 1]}` : '');
+	const merch = $derived(merchUrl(data.social));
+	const nextDate = $derived(next?.date ?? live.shows[0]?.date ?? '');
+	const nextShort = $derived(/^\d{4}-\d{2}-\d{2}$/.test(nextDate) ? `${+nextDate.slice(8)} ${MON[+nextDate.slice(5, 7) - 1]}` : '');
 
 </script>
 <svelte:head>
 	<title>Viruette / Boston indie rock</title>
 	<meta name="description" content="Viruette, Boston indie rock. Music, shows, demos, lyrics and press kit." />
+	{@html ldJson({ '@context': 'https://schema.org', '@type': 'MusicGroup', name: 'Viruette', url: data.origin + '/', logo: data.origin + '/art/logo/logo.png',
+		...(data.contact ? { email: data.contact } : {}), sameAs: data.social.map((l) => l.url) })}
 </svelte:head>
 
 <section class="home-screen" aria-labelledby="h-name">
@@ -24,7 +30,8 @@
 		<h1 id="h-name" class="home-name"><span class="vh">Viruette</span><span class="logo-wave" aria-hidden="true" style:view-transition-name="vt-logo"></span></h1>
 		{#each data.nav.filter((n) => n.lead) as n}<a class="plate plate-lead home-listen" href={n.href} style:view-transition-name={keyName(n.href)}><Icon />{n.text}</a>{/each}
 		{#each data.nav.filter((n) => n.second) as n}<a class="plate home-demos" href={n.href} style:view-transition-name={keyName(n.href)}>{n.long}</a>{/each}
-		<Elsewhere links={data.social} list="list-card" />
+		<Elsewhere links={data.social} />
+		<p class="home-extras"><button type="button" class="btn" popovertarget="list-card"><img src="/art/social/list.png" alt="" width="15" height="16" /> Mailing list</button>{#if merch}<a class="btn" href={merch} target="_blank" rel="noopener">Merch</a>{/if}</p>
 		{#if data.contact}<p class="home-contact"><span>Press and booking</span><a href="mailto:{data.contact}">{data.contact}</a></p>{/if}
 	</div>
 	<div class="home-picture">
@@ -33,7 +40,7 @@
 	</div>
 	<div class="home-side">
 		<nav class="plates home-plates" aria-label="Main">
-			{#each data.nav.filter((n) => !n.lead && !n.second) as n}<a class="plate" href={n.href} style:view-transition-name={keyName(n.href)}>{n.text}{#if n.href === '/shows' && nextShort}<span class="plate-tag"><span class="vh">, next show </span>{nextShort}</span>{/if}</a>{/each}
+			{#each data.nav.filter((n) => !n.lead && !n.second) as n}<a class="plate" href={n.href} style:view-transition-name={keyName(n.href)}>{n.text}{#if n.href === '/shows'}{#if nextShort}<span class="plate-tag"><span class="vh">, next show </span>{nextShort}</span>{:else}<span class="plate-tag quiet"><span class="vh">, next show </span>TBA</span>{/if}{/if}</a>{/each}
 		</nav>
 	</div>
 </section>

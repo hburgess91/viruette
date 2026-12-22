@@ -122,6 +122,9 @@ try:
 finally:
     os.remove(meta)
 
+# once a day, at an odd minute, the Worker reads the band's public listings for new dates and records (worker.js, lookOut)
+call('PUT', f'{A}/workers/scripts/{name}/schedules', [{'cron': '23 14 * * *'}])
+print('  daily check for new shows and releases: 14:23 UTC')
 sub = call('GET', f'{A}/workers/subdomain').get('subdomain')
 if not sub:
     sys.exit('This account has no workers.dev subdomain yet: choose one in the dashboard (Workers & Pages), then run again.')

@@ -76,8 +76,60 @@ async function serve(request, env) {
 	return new Response(nf ? SITE.slice(nf[0], nf[0] + nf[1]) : 'Not found', { status: 404, headers: { 'Content-Type': TYPES.html, 'Cache-Control': 'no-store', ...quiet } });
 }
 
+// ---- the daily look-out for news ----
+// Once a day (the Worker's cron) the band's public listings are read: upcoming dates from their Songkick calendar, and
+// their releases from Apple Music's catalogue. What is found is kept in FILES as live/feed.json and served at /live.json;
+// the pages read it and show any date or record the archive does not have yet, linked to where it was found, until the
+// archive catches up. Nothing is invented here: every entry is one a public listing gives.
+const SONGKICK = 'https://www.songkick.com/artists/10250496-viruette/calendar';
+const APPLE = 'https://itunes.apple.com/lookup?id=1637923755&entity=album&limit=200&country=us';
+const UA = { 'User-Agent': 'viruette.com news check (once a day)', Accept: 'text/html,application/json' };
+const day = (s) => (/^\d{4}-\d{2}-\d{2}/.test(s || '') ? s.slice(0, 10) : null);
+
+async function upcomingShows(today) {
+	const r = await fetch(SONGKICK, { headers: UA, cf: { cacheTtl: 0 } });
+	if (!r.ok) throw new Error(`Songkick answered ${r.status}`);
+	const html = await r.text(), out = [];
+	for (const m of html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)) {
+		let d; try { d = JSON.parse(m[1]); } catch { continue; }
+		for (const e of [].concat(d)) {
+			if (!e || e['@type'] !== 'MusicEvent' || !day(e.startDate) || day(e.startDate) < today) continue;
+			if (/cancel|postpon/i.test(String(e.eventStatus || ''))) continue;
+			const loc = e.location || {}, addr = loc.address || {};
+			out.push({ date: day(e.startDate), time: /T(\d\d:\d\d)/.exec(e.startDate)?.[1] ?? null, venue: String(loc.name || '').slice(0, 120),
+				place: [addr.addressLocality, addr.addressRegion && addr.addressCountry === 'US' ? addr.addressRegion : addr.addressCountry].filter(Boolean).join(', ').slice(0, 80),
+				url: String(e.url || SONGKICK).split('?')[0] });
+		}
+	}
+	const seen = new Set();
+	return out.filter((x) => !seen.has(x.date + x.venue) && seen.add(x.date + x.venue)).sort((a, b) => a.date.localeCompare(b.date));
+}
+async function releases() {
+	const r = await fetch(APPLE, { headers: UA, cf: { cacheTtl: 0 } });
+	if (!r.ok) throw new Error(`Apple Music answered ${r.status}`);
+	return (await r.json()).results.filter((x) => x.wrapperType === 'collection' && x.artistId === 1637923755).map((x) => ({
+		title: String(x.collectionName).replace(/ - (Single|EP)$/, ''), kind: / - Single$/.test(x.collectionName) ? 'single' : / - EP$/.test(x.collectionName) ? 'ep' : 'album',
+		date: day(x.releaseDate), url: String(x.collectionViewUrl).split('?')[0], art: String(x.artworkUrl100 || '').replace(/100x100bb/, '600x600bb') || null }))
+		.sort((a, b) => (b.date || '').localeCompare(a.date || ''));
+}
+async function lookOut(env) {
+	const today = new Date().toISOString().slice(0, 10);
+	const old = (await env.FILES.get('live/feed.json', { type: 'json' })) || {};
+	// a listing that cannot be read keeps what it gave last time
+	const shows = await upcomingShows(today).catch((e) => (console.log(String(e)), (old.shows || []).filter((x) => x.date >= today)));
+	const recs = await releases().catch((e) => (console.log(String(e)), old.releases || []));
+	const next = { shows, releases: recs };
+	if (JSON.stringify(next) !== JSON.stringify({ shows: old.shows, releases: old.releases })) await env.FILES.put('live/feed.json', JSON.stringify({ ...next, checked: today }));
+	return next;
+}
+
 export default {
+	async scheduled(event, env, ctx) { ctx.waitUntil(lookOut(env)); },
 	async fetch(request, env) {
+		if (new URL(request.url).pathname === '/live.json' && (env.OPEN === '1')) {
+			const body = await env.FILES.get('live/feed.json');
+			return new Response(body || '{"shows":[],"releases":[]}', { headers: { 'Content-Type': TYPES.json, 'Cache-Control': 'public, max-age=900', ...(env.PUBLIC_HOST ? open : hidden) } });
+		}
 		if (env.OPEN === '1') return serve(request, env);
 		const password = env.PREVIEW_PASSWORD;
 		if (!password) return new Response('This preview is not configured.', { status: 503, headers: quiet });

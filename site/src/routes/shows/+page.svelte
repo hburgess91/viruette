@@ -1,6 +1,9 @@
 <script lang="ts">
+	import MailingList from '#lib/components/MailingList.svelte';
 	import YearTabs from '#lib/components/YearTabs.svelte';
 	import { vtName } from '#lib/vt.ts';
+	import { live } from '#lib/live.svelte.ts';
+	import { when } from '#lib/format.ts';
 	let { data } = $props();
 	const years = $derived([...new Set(data.past.map((s) => s.year))]);
 	const groups = $derived(years.map((y) => ({ year: y, rows: data.past.filter((s) => s.year === y) })));
@@ -11,7 +14,7 @@
 <div class="page">
 	<h1 class="title">Shows</h1>
 	<h2 class="label">Announced</h2>
-	{#if data.coming.length}
+	{#if data.coming.length || live.shows.length}
 		<ul class="ledger">
 			{#each data.coming as s}
 				<li><div class="line">
@@ -20,8 +23,15 @@
 					{#if s.tickets}<a class="btn lamp" href={s.tickets} rel="noopener">Tickets</a>{/if}
 				</div></li>
 			{/each}
+			{#each live.shows as s (s.date + s.venue)}
+				<li><div class="line">
+					<a class="name" href={s.url} target="_blank" rel="noopener" style="color:inherit;text-decoration:none">{when({ value: s.date, precision: 'exact' })}<br /><small>{s.venue}{s.place ? `, ${s.place}` : ''}</small></a>
+					<span class="aside">Listed on Songkick</span>
+					<a class="btn lamp" href={s.url} target="_blank" rel="noopener">Details</a>
+				</div></li>
+			{/each}
 		</ul>
-	{:else}<p class="unavailable">None announced.</p>{/if}
+	{:else}<div class="none-yet"><p class="unavailable">None announced.</p><MailingList compact /></div>{/if}
 	{#if data.past.length}
 		<h2 class="label">Past <a class="btn" href="/shows/played" style="margin-left:1em;font-size:.8em">Most played</a></h2>
 		<YearTabs {years} label="Past shows by year" bind:current={year} />

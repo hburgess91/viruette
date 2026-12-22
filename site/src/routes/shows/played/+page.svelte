@@ -23,9 +23,9 @@
 				<span class="count" role="cell" aria-label="{r.on.length} shows">{r.on.length}</span>
 				{#each data.cols as c, i}
 					{#if r.on.includes(i)}
-						<a class="hole on" role="cell" href={c.href} aria-label="{r.title}, {c.venue}, {c.when}"
+						<span class="cell" role="cell"><a class="hole on" href={c.href} aria-label="{r.title}, {c.venue}, {c.when}"
 							onpointerenter={(e) => show(e, `${c.venue}, ${c.when}`)} onpointerleave={() => (tip = null)}
-							onfocus={(e) => show(e, `${c.venue}, ${c.when}`)} onblur={() => (tip = null)}></a>
+							onfocus={(e) => show(e, `${c.venue}, ${c.when}`)} onblur={() => (tip = null)}></a></span>
 					{:else}<span class="hole" role="cell" aria-hidden="true"></span>{/if}
 				{/each}
 			</div>
@@ -39,6 +39,7 @@
 	.prow { display: grid; grid-template-columns: 13em 2.4em repeat(var(--n), 16px); gap: 2px; align-items: center; }
 	.prow:not(.years):hover { background: rgba(241, 201, 103, .07); }
 	.years { margin-bottom: 4px; }
+	.cell { display: contents; }
 	.yr .short { display: none; }
 	.yr { font-family: var(--typed); font-size: .72rem; color: var(--rain); border-left: 2px solid var(--petrol-3); padding-left: 3px; white-space: nowrap; overflow: hidden; }
 	.song { line-height: 1.15; font-family: var(--typed); font-size: .86rem; color: var(--paper); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; padding-right: 6px; }
@@ -53,10 +54,14 @@
 	@media (max-width: 640px) {
 		.punch { padding: 4px; gap: 1px; width: auto; }
 		.prow { grid-template-columns: 8.6em 1.6em repeat(var(--n), minmax(0, 1fr)); gap: 1px; }
-		.song, .count { font-size: .74rem; }
+		/* on a phone the squares are a picture to read, too small to aim at: the song name takes the tap, a full row tall */
+		.song, .count { font-size: .8rem; }
+		.prow:not(.years) { min-height: 28px; }
+		.song a { display: flex; align-items: center; min-height: 28px; }
+		.hole.on { pointer-events: none; }
 		.song small { display: none; }
-		.yr { font-size: .6rem; }
+		.yr { font-size: .75rem; }
 		.yr .long { display: none; } .yr .short { display: inline; }
-		.hole { height: 11px; }
+		.hole { height: 14px; }
 	}
 </style>

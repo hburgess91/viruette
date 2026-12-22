@@ -21,3 +21,16 @@ export function when(w?: When | null): string {
 }
 export const clock = (s: number) => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, '0')}`;
 export const sentence = (s: string) => s.replace(/[-_]/g, ' ').replace(/^./, (c) => c.toUpperCase());
+
+/** Both sizes of a picture for `srcset`, so a phone takes the small copy and a large screen the full one. */
+export const srcsetOf = (a: { url: string; thumb?: string; width?: number } | null | undefined) =>
+	a ? (a.thumb && a.thumb !== a.url ? `${a.thumb} 480w, ${a.url} ${a.width ?? 1600}w` : undefined) : undefined;
+
+/** The band's merch: the Bandcamp shop's merch page, from their Bandcamp link (null without one). */
+export const merchUrl = (links: { service: string; url: string }[]) => { const b = links.find((l) => l.service === 'bandcamp'); return b ? b.url.replace(/\/+$/, '') + '/merch' : null; };
+
+/** Structured data for search engines, as a script tag, with `<` escaped so nothing in it can close the tag. */
+export const ldJson = (o: object) => `<script type="application/ld+json">${JSON.stringify(o).replace(/</g, '\\u003c')}</script>`;
+
+/** A record's title reduced for matching across services: no featured artists, edition words, case or punctuation. */
+export const titleKey = (t: string) => t.toLowerCase().replace(/\s*[([](feat|with|ft)\.?[^)\]]*[)\]]/g, '').replace(/ - (single|ep)$/, '').replace(/[^a-z0-9]+/g, '');

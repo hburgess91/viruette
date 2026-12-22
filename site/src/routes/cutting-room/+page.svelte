@@ -47,7 +47,7 @@
 		<img class="floor-art" src="/art/hero/tape.png" alt="" width="240" height="284" />
 		<div class="floor-title">
 			<h1 class="title">The Cutting Room Floor</h1>
-			{#if data.recordings}<p class="floor-count">{data.recordings} recordings of {data.songs} songs{#if data.fixture} / development fixtures{/if}</p>
+			{#if data.recordings}<p class="floor-count">{data.recordings} demo recordings of {data.songs} songs{#if data.fixture} / development fixtures{/if}</p>
 			<div class="floor-actions"><button type="button" onclick={shuffle}><Icon /> Shuffle<span class="wide-only"> everything</span></button><button type="button" aria-pressed={byDate} onclick={() => within(() => (byDate = !byDate))}>{byDate ? 'By record' : 'By date'}</button></div>
 			{/if}
 		</div>

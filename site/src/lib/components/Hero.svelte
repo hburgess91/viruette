@@ -5,6 +5,7 @@
 	// With `weather`, the picture is a button: each press changes the weather (rain, storm, snow, a clear night).
 	// Nothing runs while the tab is hidden.
 	import { onMount } from 'svelte';
+	import { ui } from '#lib/ui.svelte.ts';
 	import { playFile, preload } from '#lib/sfx.ts';
 	let { src, alt, w, h, flash = null, rain = null, fill = 0.56, cell = false, weather = false, scenes = {}, stormFlash = null, heads = [] }: { src: string; alt: string; w: number; h: number; flash?: string | null; rain?: string | null; fill?: number; cell?: boolean; weather?: boolean; scenes?: Partial<Record<string, string>>; stormFlash?: string | null; heads?: string[] } = $props();
 	const SKIES = ['rain', 'storm', 'snow', 'clear', 'dawn'] as const;
@@ -75,7 +76,7 @@
 		const strike = () => flashEl?.animate([{ opacity: 0 }, { opacity: 0.85, offset: 0.1 }, { opacity: 0.2, offset: 0.3 }, { opacity: 0.6, offset: 0.45 }, { opacity: 0 }], { duration: 1600, easing: 'ease-out' });
 		const plan = () => {
 			clearTimeout(timer);
-			if (!flash || (sky !== 'rain' && sky !== 'storm')) return;
+			if (!flash || ui.still || (sky !== 'rain' && sky !== 'storm')) return;
 			timer = window.setTimeout(() => { if (!document.hidden) strike(); plan(); }, sky === 'storm' ? 2500 + r() * 3500 : 9000 + r() * 9000);
 		};
 		if (rain && canvas) {
@@ -85,6 +86,7 @@
 			const step = (t: number) => {
 				raf = requestAnimationFrame(step);
 				if (document.hidden || t - last < 40) return;
+				if (ui.still) { if (!last) { last = t; draw(true); } return; }
 				last = t; draw(true);
 			};
 			raf = requestAnimationFrame(step);
@@ -96,7 +98,7 @@
 		const dissolve = (from: HTMLImageElement, head: HTMLImageElement | null) => {
 			const sc = swap?.getContext('2d'); if (!sc || !swap) return;
 			cancelAnimationFrame(dissolving); sc.globalCompositeOperation = 'source-over'; sc.clearRect(0, 0, w, h); sc.drawImage(from, 0, 0); if (head?.complete) sc.drawImage(head, 0, 0);
-			const t0 = performance.now(), D = 520, B = 4; let done = 0;
+			const t0 = performance.now(), D = ui.still ? 1 : 520, B = 4; let done = 0;
 			const go = (t: number) => {
 				const upto = Math.min(order.length, Math.floor(order.length * Math.min(1, (t - t0) / D)));
 				for (; done < upto; done++) { const c = order[done]; sc.clearRect((c % 1000) * B, Math.floor(c / 1000) * B, B, B); }
@@ -112,7 +114,7 @@
 			if (heads.length) face = nextFace();
 			sky = SKIES[(SKIES.indexOf(sky) + 1) % SKIES.length];
 			try { localStorage.setItem('viruette-weather', sky); } catch { /* private mode */ }
-			seed(); draw(false); plan();
+			seed(); draw(false); if (ui.still) last = 0; plan();
 			playFile(`/sfx/sky_${sky}.mp3`, 0.55);
 			preload(SKIES.map((k) => `/sfx/sky_${k}.mp3`));
 			wobble++;

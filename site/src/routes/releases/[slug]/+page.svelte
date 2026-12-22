@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { srcsetOf } from '#lib/format.ts';
 	import { vtName } from '#lib/vt.ts';
 	import Credits from '#lib/components/Credits.svelte';
 	import Icon from '#lib/components/Icon.svelte';
@@ -12,7 +13,7 @@
 	function watchIt() { if (!data.queue.some((q) => player.is(q.uid))) playAll(); try { localStorage.setItem('watched', '1'); } catch {} watch.show(); }
 	function playAll() { for (const q of data.queue) player.add(q); if (data.queue[0]) player.playNow(data.queue[0]); }
 </script>
-<svelte:head><title>{data.title} / Viruette</title><meta name="description" content="{data.title}, {data.kind}, {data.issued}." /></svelte:head>
+<svelte:head><title>{data.title}, {KIND[data.kind] ?? 'record'} / Viruette</title><meta name="description" content="{data.title}, {data.kind}, {data.issued}." /></svelte:head>
 <div class="page music-page">
 	<nav class="rstrip" aria-label="Records" style:--n={data.crate.length + 1}>
 		<a class="btn rstrip-all" href="/music"><span aria-hidden="true">◂</span> All<span class="rstrip-word"> records</span></a>
@@ -21,7 +22,7 @@
 	<section class="spotlight" aria-labelledby="rec-title">
 		<div class="record">
 			<span class={["disc", { spin: data.queue.some((q) => player.is(q.uid)) }]}></span>
-			{#if data.art}<img src={data.art.url} alt={data.art.alt} width="480" height="480" style:view-transition-name={vtName('cover', data.slug)} />{/if}
+			{#if data.art}<img src={data.art.thumb} srcset={srcsetOf(data.art)} sizes="(max-width: 759px) 45vw, 480px" fetchpriority="high" alt={data.art.alt} width="480" height="480" style:view-transition-name={vtName('cover', data.slug)} />{/if}
 		</div>
 		<div class="spot-text">
 			<p class="spot-kind">{KIND[data.kind] ?? data.kind}{#if data.fixture} <i class="stamp">Fixture</i>{/if}</p>
@@ -29,8 +30,8 @@
 			<p class="spot-meta">{data.issued}{#if data.by && data.by !== 'Viruette'} / {data.by}{/if}{#if data.label} / {data.label}{/if} / {data.tracks.length} {data.tracks.length === 1 ? 'track' : 'tracks'}</p>
 			{#if data.queue.length}<div class="spot-keys"><p><button type="button" class="btn lamp" onclick={playAll}><Icon /> Play</button> <button type="button" class="btn lamp rec-watch" onclick={watchIt}><TvIcon /> Watch</button></p></div>{/if}
 		</div>
-		<RecordTracks title={data.title} kind={KIND[data.kind] ?? 'Album'} tracks={data.tracks.map((t) => ({ n: t.n, title: t.title, length: t.length, play: t.play, words: t.song?.words && t.song.href ? `${t.song.href}#words` : null }))} demos={data.demos} />
 		{#if data.links.length}<p class="spot-links">{#each data.links as l}<a class="btn" href={l.url} target="_blank" rel="noopener">{l.text}</a>{/each}</p>{/if}
+		<RecordTracks title={data.title} kind={KIND[data.kind] ?? 'Album'} tracks={data.tracks.map((t) => ({ n: t.n, title: t.title, length: t.length, play: t.play, words: t.song?.words && t.song.href ? `${t.song.href}#words` : null }))} demos={data.demos} />
 	</section>
 	{#if data.notes || data.credits.length || data.press.length || data.art?.credit}
 		<div class="rec-more">

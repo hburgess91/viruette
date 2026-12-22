@@ -11,6 +11,7 @@
 	import MailingList from '#lib/components/MailingList.svelte';
 	import { player } from '#lib/player.svelte.ts';
 	import { ui } from '#lib/ui.svelte.ts';
+	import { live } from '#lib/live.svelte.ts';
 	import { keySounds } from '#lib/sfx.ts';
 	let { data, children } = $props();
 	let audio: HTMLAudioElement;
@@ -28,6 +29,9 @@
 		document.addEventListener('visibilitychange', () => root.classList.toggle('away', document.hidden));
 		return () => window.removeEventListener('resize', grid);
 	});
+	// a visitor whose device asks for less motion gets a still site: no page transitions, no falling rain or lightning
+	$effect(() => { live.load(data.known); });
+	$effect(() => { const mq = window.matchMedia('(prefers-reduced-motion: reduce)'); const set = () => (ui.still = mq.matches); set(); mq.addEventListener('change', set); return () => mq.removeEventListener('change', set); });
 	$effect(() => { document.documentElement.classList.toggle('still', ui.still); });
 	$effect(() => { document.documentElement.classList.toggle('on-home', home); });
 	// between pages the keys slide and resize into their new places (the same key keeps the same name on every page);

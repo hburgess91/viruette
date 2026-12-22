@@ -1,7 +1,17 @@
 <script lang="ts">
 	import { vtName } from '#lib/vt.ts';
-	import { page } from '$app/state';let { data } = $props();</script>
-<svelte:head><title>{data.title} / Viruette</title><meta name="description" content="Viruette at {data.title}." /></svelte:head>
+	import { page } from '$app/state';
+	import { ldJson } from '#lib/format.ts';
+	let { data } = $props();
+	// the gig for search engines: an exact date and a venue are needed for a listing, so a show without either has none
+	const ld = $derived(data.iso && /^\d{4}-\d{2}-\d{2}$/.test(data.iso) && data.venue ? ldJson({ '@context': 'https://schema.org', '@type': 'MusicEvent',
+		name: `Viruette at ${data.venue.name}`, startDate: data.iso, url: data.origin + page.url.pathname,
+		eventStatus: 'https://schema.org/EventScheduled', eventAttendanceMode: 'https://schema.org/OfflineEventAttendanceMode',
+		location: { '@type': 'Place', name: data.venue.name, address: data.venue.place || data.venue.name },
+		performer: { '@type': 'MusicGroup', name: 'Viruette', url: data.origin + '/' },
+		...(data.tickets ? { offers: { '@type': 'Offer', url: data.tickets } } : {}) }) : '');
+</script>
+<svelte:head><title>{data.title} / Viruette</title><meta name="description" content="Viruette at {data.title}." />{@html ld}</svelte:head>
 <div class="page">
 	<p class="crumb"><a href="/">Home</a> / <a href="/shows">Shows</a></p>
 	<h1 class="title" style:view-transition-name={vtName('show', page.params.uid ?? '')}>{data.venue?.name ?? data.title}</h1>
