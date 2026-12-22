@@ -21,6 +21,8 @@ setting, no bucket and no DNS record has been changed.
 - The footer's list of pages is gone (the keys at the top already do that job); the footer keeps the social links and the mailing list. The comic lyric book is linked from Lyrics, and the timeline from Press.
 - Record pages open with a strip of every record's sleeve (the one you're on lit) and an All records key, so the other releases are one tap away.
 - Two year-end lists from a Boston blog are now dated 2023 and 2024.
+- Timeline: newest first all the way through, inside each year as well as across years.
+- A new live set of photographs from a July 2026 show.
 - Watch on phones: a song's world that fails to load no longer leaves the screen on TUNING; the old world's canvases and the picture's graphics memory are handed back when a song changes or Watch closes (phones cap both).
 - The words on a song page are headed just "Words": the notes saying where the words came from are gone, from the page and its data.
 - Generated art for the worlds is kept under `art/raw/worlds/` with its prompts; prepared images under `site/static/art/worlds/`.

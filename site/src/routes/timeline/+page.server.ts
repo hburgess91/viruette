@@ -23,7 +23,8 @@ export const load = () => {
 		lines.push({ key: f.uid, date: f.premiered.value, when: when(f.premiered), kind: 'video', title: f.title, sub: f.type === 'music-video' ? 'Music video' : f.type === 'live' ? 'Live film' : 'Session', href: '/videos', out: false, play: null });
 	for (const s of all('shoots')) if (s.dated?.value)
 		lines.push({ key: s.uid, date: s.dated.value, when: when(s.dated), kind: 'photos', title: s.title, sub: get(s.photographer?.uid)?.publicName ?? '', href: `/photos/${s.slug}`, out: false, play: null });
-	lines.sort((a, b) => a.date.localeCompare(b.date) || a.kind.localeCompare(b.kind));
+	// newest first throughout, as the years run
+	lines.sort((a, b) => b.date.localeCompare(a.date) || a.kind.localeCompare(b.kind));
 	const years = [...new Set(lines.map((l) => l.date.slice(0, 4)))].sort().reverse();
 	return { years: years.map((y) => ({ year: y, lines: lines.filter((l) => l.date.startsWith(y)) })) };
 };
