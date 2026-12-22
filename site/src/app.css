@@ -705,7 +705,7 @@ h3.label.sub { margin: calc(6 * var(--t)) 0 calc(2 * var(--t)); font: 400 var(--
 .spotlight > .record { width: min(70%, calc(180 * var(--t))); margin-right: 30%; }
 .spot-text { display: grid; gap: calc(4 * var(--t)); align-content: center; }
 .spot-kind { margin: 0; font: var(--f) / calc(14 * var(--t)) var(--typed); text-transform: uppercase; color: var(--lamp); }
-.spot-text h2 { margin: 0; font: 400 calc(3 * var(--f)) / 1.05 var(--sign); letter-spacing: var(--t); overflow-wrap: anywhere; }
+.spot-text :is(h1, h2) { margin: 0; font: 400 calc(3 * var(--f)) / 1.05 var(--sign); letter-spacing: var(--t); overflow-wrap: anywhere; }
 .spot-text h2 a { color: var(--page); text-decoration: none; }
 .spot-text h2 a:hover { color: var(--lamp); }
 .spot-meta { margin: 0; font-family: var(--typed); color: var(--rain); }
@@ -1037,7 +1037,7 @@ a.tl-title:hover b { text-decoration: underline; text-decoration-thickness: var(
 .spotlight .record .disc { transform: translateX(16%); }
 .spotlight .record:hover .disc { transform: translateX(20%) rotate(40deg); }
 .spotlight > .spot-text { grid-area: text; min-width: 0; }
-.spot-text h2 { font-size: calc(1.9 * var(--f)); overflow-wrap: normal; word-break: break-word; }
+.spot-text :is(h1, h2) { font-size: calc(1.9 * var(--f)); overflow-wrap: normal; word-break: break-word; }
 .spot-keys p { flex-wrap: nowrap; }
 .spot-keys .btn { padding-inline: calc(5 * var(--t)); }
 .tracks { grid-area: trk; list-style: none; margin: 0; padding: calc(3 * var(--t)); background: rgba(14, 27, 29, .82); box-shadow: 0 0 0 var(--t) var(--night), inset 0 0 0 var(--t) var(--petrol-2), calc(3 * var(--t)) calc(3 * var(--t)) 0 rgba(0, 0, 0, .45); }
@@ -1055,7 +1055,7 @@ a.tl-title:hover b { text-decoration: underline; text-decoration-thickness: var(
 @media (min-width: 760px) {
   .spotlight { grid-template-columns: calc(250 * var(--t)) minmax(0, 1fr); grid-template-areas: "rec text" "rec trk" "rec lnk"; column-gap: calc(16 * var(--t)); align-items: start; }
   .spotlight .record .disc { transform: translateX(42%); }
-  .spot-text h2 { font-size: calc(3 * var(--f)); }
+  .spot-text :is(h1, h2) { font-size: calc(3 * var(--f)); }
   .spotlight > .record { margin-right: calc(60 * var(--t)); width: calc(100% - 60 * var(--t)); }
 }
 
@@ -1064,7 +1064,7 @@ a.tl-title:hover b { text-decoration: underline; text-decoration-thickness: var(
   .keys .plate.key-s { font-size: min(var(--f), 3.9vw); }
   .spot-keys p { flex-wrap: wrap; }
   .spot-keys .btn { font-size: min(var(--f), 3.8vw); padding-inline: calc(4 * var(--t)); }
-  .spot-text h2 { font-size: min(calc(1.9 * var(--f)), 7.6vw); }
+  .spot-text :is(h1, h2) { font-size: min(calc(1.9 * var(--f)), 7.6vw); }
   .spot-kind, .spot-meta { font-size: min(var(--f), 3.6vw); }
   .trk { font-size: min(var(--f), 4vw); }
   .spot-links .btn { font-size: min(calc(var(--f) * .85), 3.4vw); }
@@ -1144,3 +1144,13 @@ a.tl-title:hover b { text-decoration: underline; text-decoration-thickness: var(
 .cover-title:hover { color: var(--lamp); }
 .cover-sub { font: min(calc(.85 * var(--f)), 3.4vw) / 1.3 var(--typed); color: var(--mist); text-transform: uppercase; }
 .shelf-covers .playing .cover-title { color: var(--lamp); }
+
+/* a record's own page: the same cover-and-title layout, then credits and press below */
+.rec-h { color: var(--page); }
+.spotlight .record .disc.spin { animation: disc-spin 2.4s linear infinite; }
+.rec-more { display: grid; gap: calc(8 * var(--t)); margin-top: calc(14 * var(--t)); max-width: 46rem; }
+.rec-artcredit { margin: 0; color: var(--mist); }
+@media (max-width: 759px) {
+  .spot-text { container-type: inline-size; }
+  .spot-text :is(h1, h2) { font-size: min(calc(1.9 * var(--f)), 7.6vw, 12cqi); overflow-wrap: normal; word-break: normal; hyphens: none; }
+}

@@ -7,7 +7,7 @@
 	import Icon from './Icon.svelte';
 	import SongRow from './SongRow.svelte';
 	export interface Track { n: number; title: string; length: string; play: Item | null; words?: string | null }
-	let { title, tracks, demos = [] }: { title: string; tracks: Track[]; demos?: SongView[] } = $props();
+	let { title, tracks, demos = [], kind = 'Album' }: { title: string; tracks: Track[]; demos?: SongView[]; kind?: string } = $props();
 	let mode: 'album' | 'demos' = $state('album');
 	let opened: string | null = $state(null);
 	const queue = $derived(tracks.map((t) => t.play).filter((p): p is Item => p !== null));
@@ -22,7 +22,7 @@
 <div class="rt">
 	{#if demos.length}
 		<div class="rt-switch" role="group" aria-label="{title}: which recordings">
-			<button type="button" class="plate key-s" aria-pressed={mode === 'album'} onclick={() => (mode = 'album')}>Album</button>
+			<button type="button" class="plate key-s" aria-pressed={mode === 'album'} onclick={() => (mode = 'album')}>{kind}</button>
 			<button type="button" class="plate key-s" aria-pressed={mode === 'demos'} onclick={() => (mode = 'demos')}>Demos <small>{versions}</small></button>
 		</div>
 	{/if}
