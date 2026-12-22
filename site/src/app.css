@@ -174,7 +174,7 @@ button { font: inherit; color: inherit; border-radius: 0; }
 .dock-play { width: calc(34 * var(--t)); height: calc(34 * var(--t)); min-width: 44px; min-height: 44px; display: grid; place-items: center; padding: 0; color: var(--ink); cursor: pointer; --cl: 6; --cr: 6; }
 .dock-play[aria-label="Pause"] { --piece: url("/art/ui/key_down.png"); --ct: 6; }
 .dock-play .ico { width: calc(12 * var(--t)); height: calc(12 * var(--t)); }
-.dock-text { display: grid; grid-template-columns: 1fr auto; min-width: 0; padding: calc(3 * var(--t)) calc(6 * var(--t)) calc(2 * var(--t)); background: var(--night); box-shadow: inset 0 calc(2 * var(--t)) 0 #000, inset 0 calc(-1 * var(--t)) 0 var(--petrol-3), 0 0 0 var(--t) #000; }
+.dock-text { display: grid; grid-template-columns: 1fr auto auto; min-width: 0; padding: calc(3 * var(--t)) calc(6 * var(--t)) calc(2 * var(--t)); background: var(--night); box-shadow: inset 0 calc(2 * var(--t)) 0 #000, inset 0 calc(-1 * var(--t)) 0 var(--petrol-3), 0 0 0 var(--t) #000; }
 .dock-sub { grid-column: 1 / -1; }
 .dock-title { min-width: 0; font-family: var(--sign); text-transform: uppercase; letter-spacing: var(--t); line-height: calc(14 * var(--t)); }
 .dock-sub { font-family: var(--typed); text-transform: uppercase; color: var(--rain); line-height: calc(13 * var(--t)); white-space: nowrap; overflow: hidden; }
@@ -1203,3 +1203,20 @@ a.tl-title:hover b { text-decoration: underline; text-decoration-thickness: var(
     background: none; border: var(--t) solid color-mix(in srgb, var(--rain) 55%, transparent); color: var(--rain); font: inherit; text-transform: uppercase; letter-spacing: .08em; cursor: pointer; }
   .floor-index.chosen .shelf-back:hover { color: var(--page); border-color: var(--page); }
 }
+/* ---------- the song's picture, full screen (lib/viz) ---------- */
+.watch { position: fixed; inset: 0; z-index: 100; background: #000; }
+.watch canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+.watch.calm { cursor: none; }
+.watch-close, .watch-bar { transition: opacity .4s; }
+.watch.calm .watch-close, .watch.calm .watch-bar { opacity: 0; }
+.watch-close { position: absolute; top: max(10px, env(safe-area-inset-top)); right: 10px; width: 44px; height: 44px; display: grid; place-items: center;
+  background: rgba(0,0,0,.55); border: var(--t) solid rgba(169,191,185,.6); color: #f4f0e4; font: 28px/1 var(--typed); cursor: pointer; }
+.watch-bar { position: absolute; left: 50%; bottom: max(12px, env(safe-area-inset-bottom)); transform: translateX(-50%); display: flex; align-items: center; gap: 10px;
+  width: min(560px, calc(100% - 20px)); padding: 6px; background: rgba(0,0,0,.6); border: var(--t) solid rgba(169,191,185,.45); color: #f4f0e4; }
+.watch-key { flex: none; width: 44px; height: 44px; display: grid; place-items: center; background: none; border: var(--t) solid rgba(169,191,185,.6); color: inherit; font: 20px/1 var(--typed); cursor: pointer; }
+.watch-key:disabled { opacity: .35; }
+.watch-title { flex: 1; min-width: 0; margin: 0; display: grid; font-family: var(--typed); text-transform: uppercase; letter-spacing: .05em; }
+.watch-title b, .watch-title span { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.watch-title span { font-size: .8em; color: #a9bfb9; }
+html.watching { overflow: hidden; }
+html.watching .dock { visibility: hidden; }

@@ -1,6 +1,9 @@
 #!/bin/sh
 # Build the public site for viruette.com and deploy it to the Worker. Run from the project root.
 set -e
+# what the song pictures move to: new recordings are read once, then every song's looks and palette are written
+python3 tools/analyse_songs.py site/static/media/audio site/static/media/demos || echo 'analysis skipped (librosa missing?)'
+python3 -I tools/viz_index.py
 (cd site && SITE_ORIGIN=https://viruette.com npm run build)
 D=archive/data/deploy
 rm -rf "$D/site" && cp -r site/build "$D/site"

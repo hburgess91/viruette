@@ -3,3 +3,4 @@
 /snapshot.building/
 node_modules/
 __pycache__/
+site/static/viz/

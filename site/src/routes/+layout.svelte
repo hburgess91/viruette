@@ -6,6 +6,7 @@
 	import { onNavigate } from '$app/navigation';
 	import { keyName } from '#lib/keys.ts';
 	import Dock from '#lib/components/Dock.svelte';
+	import Watch from '#lib/components/Watch.svelte';
 	import Elsewhere from '#lib/components/Elsewhere.svelte';
 	import MailingList from '#lib/components/MailingList.svelte';
 	import { player } from '#lib/player.svelte.ts';
@@ -70,6 +71,7 @@
 </footer>{/if}
 
 <Dock />
+<Watch />
 <audio bind:this={audio} preload="none"></audio>
 
 <style>

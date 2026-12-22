@@ -64,5 +64,7 @@ class Player {
 	}
 	pauseForVideo() { this.#el?.pause(); }
 	is(uid: string) { return this.current?.uid === uid; }
+	/** The exact moment in the recording, for pictures that move with it. */
+	now() { const el = this.#el; return { t: el && this.current ? el.currentTime : 0, playing: !!el && !el.paused }; }
 }
 export const player = new Player();

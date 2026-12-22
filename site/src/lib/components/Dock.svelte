@@ -2,6 +2,7 @@
 	import { clock } from '#lib/format.ts';
 	import { player } from '#lib/player.svelte.ts';
 	import Icon from './Icon.svelte';
+	import { watch } from '#lib/watch.svelte.ts';
 	const total = $derived(player.duration || player.current?.durationS || 0);
 	const demo = $derived(!!player.current?.uid.startsWith('take:'));
 	const done = $derived(total ? Math.min(1, player.time / total) : 0);
@@ -20,6 +21,7 @@
 			<a class="dock-title" href={player.current.href}>{player.current.title}</a>
 			<span class="dock-sub">{player.notice || player.current.sub || (player.current.fixture ? 'Development fixture' : 'Viruette')}</span>
 			<span class="dock-time"><span class="vh">Elapsed </span>{clock(player.time)}{#if total}<span class="dock-total">{' / '}{clock(total)}</span>{/if}</span>
+			<button type="button" class="dock-watch" onclick={() => watch.show()} aria-label="Watch: the song's picture, full screen"><span class="wtv" aria-hidden="true"></span>Watch</button>
 		</div>
 		{#if player.queue.length > 1}
 			<div class="dock-skip">
@@ -61,7 +63,7 @@
 		.dock-flip button[aria-pressed] { display: none; }
 		.dock-flip .flip-one { display: grid; justify-items: center; line-height: 1; min-height: 44px; padding-inline: calc(5 * var(--t)); }
 		.dock-flip .flip-one small { font-size: .7em; opacity: .7; }
-		.dock-text { grid-template-columns: minmax(0, 1fr) auto; }
+		.dock-text { grid-template-columns: minmax(0, 1fr) auto auto; }
 		.dock-title { grid-column: 1 / -1; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; letter-spacing: 0; }
 		.dock-sub { grid-column: 1; }
 		.dock-step { min-width: 40px; }
@@ -73,6 +75,12 @@
 	.dock-title { color: inherit; text-decoration: none; overflow: hidden; white-space: nowrap; text-overflow: clip; min-width: 0; }
 	.dock-title { grid-column: 1 / -1; }
 	.dock-sub { grid-column: 1; min-width: 0; }
+	.dock-watch { grid-column: 3; grid-row: 2; align-self: center; display: inline-flex; align-items: center; gap: .35em; margin-left: .6em; padding: .15em .4em; min-height: 0;
+		background: none; border: 1px solid color-mix(in srgb, var(--rain) 60%, transparent); color: var(--rain); font-family: var(--typed); font-size: min(var(--f), 3.4vw); text-transform: uppercase; letter-spacing: .06em; cursor: pointer; line-height: 1; }
+	.dock-watch:hover { color: var(--page); border-color: var(--page); }
+	.wtv { flex: none; width: .95em; height: .7em; border: 1.5px solid currentColor; border-radius: 2px; position: relative; margin-bottom: .15em; }
+	.wtv::after { content: ''; position: absolute; left: 25%; right: 25%; bottom: -.3em; height: 1.5px; background: currentColor; }
+	@media (max-width: 759px) { .dock-watch { font-size: 0; gap: 0; padding: .3em .35em; position: relative; } .dock-watch .wtv { font-size: min(var(--f), 3.8vw); } .dock-watch::before { content: ''; position: absolute; inset: -10px -6px; } }
 	.dock-time { grid-column: 2; grid-row: 2; white-space: nowrap; line-height: calc(13 * var(--t)); }
 	.dock-total { color: var(--rain); }
 	@media (max-width: 759px) { .dock-total { display: none; } }
