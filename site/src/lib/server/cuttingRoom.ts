@@ -76,12 +76,12 @@ const plural = (n: number, w: string) => `${n} ${w}${n === 1 ? '' : 's'}`;
 const takes = (list: SongView[]) => list.reduce((n, s) => n + s.count, 0);
 export function floorShelves(): { label: string; shelves: FloorShelf[] }[] {
 	const recs = recordShelf().filter((x) => x.songs.length), albums = recs.filter((x) => !x.release.single), singles = recs.filter((x) => x.release.single);
-	const records: FloorShelf[] = albums.map((x) => ({ key: x.release.key, kind: 'record', title: x.release.title, sub: [x.release.year, plural(x.songs.length, 'song')].filter(Boolean).join(' / '),
+	const records: FloorShelf[] = albums.map((x) => ({ key: x.release.key, kind: 'record', title: x.release.title, sub: ['Demos', x.release.year, plural(x.songs.length, 'song')].filter(Boolean).join(' / '),
 		arts: x.release.art ? ['/' + x.release.art.url] : [], meta: [x.release.year, `${plural(x.songs.length, 'song')}, ${plural(takes(x.songs), 'recording')}`].filter(Boolean).join(' / '), href: x.release.href,
 		songs: x.songs.map((s) => ({ ...s, aside: s.takes.every((t) => t.before) ? 'before Viruette' : null })) }));
 	if (singles.length) {
 		const list = singles.flatMap((x) => x.songs.map((s) => ({ ...s, aside: [x.release.year ? `single, ${x.release.year}` : 'single', s.takes.every((t) => t.before) ? 'before Viruette' : null].filter(Boolean).join(' / ') })));
-		records.push({ key: 'singles', kind: 'record', title: 'Singles', sub: plural(list.length, 'song'), arts: singles.flatMap((x) => (x.release.art ? ['/' + x.release.art.url] : [])), meta: `${plural(list.length, 'song')}, ${plural(takes(list), 'recording')}`, href: null, songs: list });
+		records.push({ key: 'singles', kind: 'record', title: 'Singles', sub: `Demos / ${plural(list.length, 'song')}`, arts: singles.flatMap((x) => (x.release.art ? ['/' + x.release.art.url] : [])), meta: `${plural(list.length, 'song')}, ${plural(takes(list), 'recording')}`, href: null, songs: list });
 	}
 	const years = (e: Era) => (e.from === e.to ? e.from ?? '' : [e.from, e.to].filter(Boolean).join('–'));
 	const unreleased: FloorShelf[] = eras.map((e) => {
@@ -93,7 +93,7 @@ export function floorShelves(): { label: string; shelves: FloorShelf[] }[] {
 		const ys = old.map((s) => s.lead.when.match(/\d{4}/)?.[0]).filter(Boolean) as string[], span = ys.length ? (ys[0] === ys[ys.length - 1] ? ys[0] : `${ys[0]}–${ys[ys.length - 1]}`) : '';
 		unreleased.push({ key: 'before-the-band', kind: 'before', title: 'Before the band', sub: [span, plural(old.length, 'song')].filter(Boolean).join(' / '), arts: ['/art/eras/before.png'], meta: [span, plural(old.length, 'song')].filter(Boolean).join(' / '), href: null, songs: old });
 	}
-	return [{ label: 'Records', shelves: records }, { label: 'Unreleased', shelves: unreleased }];
+	return [{ label: 'Record demos', shelves: records }, { label: 'Unreleased', shelves: unreleased }];
 }
 /** The shelf a song sits on, for links back from its own page. */
 export function floorShelfOf(slug: string) {

@@ -13,7 +13,7 @@
 	const dated = $derived(data.byDate.flatMap((g) => g.songs));
 	const dRun = $derived(dated.map((s) => s.lead.play));
 	const shelves = $derived(data.groups.flatMap((g) => g.shelves));
-	const groups: PickGroup[] = $derived(data.groups.map((g) => ({ label: g.label, picks: g.shelves.map((x) => ({ key: x.key, title: x.title, sub: x.sub, arts: x.arts })) })));
+	const groups: PickGroup[] = $derived(data.groups.map((g) => ({ label: g.label, picks: g.shelves.map((x) => ({ key: x.key, title: x.title, sub: x.sub, arts: x.arts, demo: x.kind === 'record' })) })));
 	// one run through everything, in the order the shelves are shown
 	const all = $derived(shelves.flatMap((x) => x.songs));
 	const run = $derived(all.map((s) => s.lead.play));

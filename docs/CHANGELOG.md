@@ -22,6 +22,7 @@ setting, no bucket and no DNS record has been changed.
 - Record pages open with a strip of every record's sleeve (the one you're on lit) and an All records key, so the other releases are one tap away.
 - Two year-end lists from a Boston blog are now dated 2023 and 2024.
 - Timeline: newest first all the way through, inside each year as well as across years.
+- Demos: each record's sleeve is shown as a home-dubbed copy (photocopied black and white, with a taped DEMOS label), the group is called Record demos, and each record's line starts "Demos", so the demos never read as the released records.
 - Home: "The demo archive" is a key of its own under Listen; the inner pages' keys still say Demos.
 - Watch, every world rebuilt: each record's world is now a run of 12 to 20 places of its own, cut on the bar lines (every 1 to 2 bars in a chorus, 2 to 4 in a verse), never holding one place long and never going dark mid-song, with a real opening and ending. No dancing figures anywhere; the music shows through the places themselves (lights, machines, weather, steam, water, faces). Each song walks its places in its own order, with its own colouring.
 - Watch: a scene that works out a size below zero draws nothing instead of failing, and a fault in one frame never blanks the picture.

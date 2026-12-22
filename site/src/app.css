@@ -519,6 +519,13 @@ html.still .logo-wave { animation: none; }
 .picker li { scroll-snap-align: start; min-width: 0; display: grid; }
 .sleeve-pick { display: grid; grid-template-rows: auto 1fr auto; align-content: start; gap: calc(3 * var(--t)); min-width: 0; padding: calc(4 * var(--t)); color: var(--page); text-decoration: none; background: rgba(14, 27, 29, .45); border: var(--t) solid var(--petrol); transition: transform .12s, border-color .12s; }
 .sleeve-pick:hover { border-color: var(--rain); }
+/* a record's demos: its sleeve as a home-dubbed copy, photocopied and taped with a hand label, so it never reads as the record itself */
+.sleeve-pick.dubbed { position: relative; }
+.sleeve-pick.dubbed img, .shelf.records .record-head .head-art img { filter: grayscale(1) sepia(.4) contrast(1.5) brightness(1.04); }
+.dub-tape { position: absolute; z-index: 1; top: calc(1 * var(--t)); left: calc(-2 * var(--t)); padding: calc(1 * var(--t)) calc(6 * var(--t)); transform: rotate(-7deg);
+  background: rgba(228, 214, 170, .94); color: #2b1c10; font: 400 calc(6 * var(--t)) / 1.3 var(--typed); text-transform: uppercase; letter-spacing: .14em;
+  box-shadow: calc(1 * var(--t)) calc(1 * var(--t)) 0 rgba(0, 0, 0, .45); clip-path: polygon(2% 0, 98% 6%, 100% 100%, 0 94%); pointer-events: none; }
+.sleeve-pick.dubbed.on .dub-tape { background: var(--lamp); }
 .sleeve-pick.on { border-color: var(--lamp); background: rgba(14, 27, 29, .8); transform: translateY(calc(-2 * var(--t))); box-shadow: 0 calc(3 * var(--t)) 0 var(--lamp); }
 .sleeve-pick:focus-visible { outline: calc(2 * var(--t)) solid var(--lamp); outline-offset: calc(2 * var(--t)); }
 .sleeve-pick > img, .sleeve-pick .mosaic { width: 100%; height: auto; aspect-ratio: 1; box-shadow: 0 0 0 var(--t) var(--night), calc(2 * var(--t)) calc(2 * var(--t)) 0 var(--night); }
@@ -679,6 +686,7 @@ h3.label.sub { margin: calc(6 * var(--t)) 0 calc(2 * var(--t)); font: 400 var(--
   .floor-side .sleeve-pick > img, .floor-side .sleeve-pick .mosaic { grid-row: 1 / 3; width: calc(22 * var(--t)); box-shadow: 0 0 0 var(--t) var(--night); }
   .floor-side .sleeve-pick.on { transform: translateX(calc(3 * var(--t))); box-shadow: calc(-3 * var(--t)) 0 0 var(--lamp); }
   .floor-side .sleeve-pick.tape { grid-template-columns: 1fr; }
+  .floor-side .dub-tape { top: auto; bottom: calc(3 * var(--t)); left: calc(1 * var(--t)); width: calc(26 * var(--t)); padding: 0; text-align: center; font-size: calc(4 * var(--t)); letter-spacing: .08em; transform: rotate(-8deg); }
   .floor-side .tape-pick { min-height: 0; padding: calc(2 * var(--t)) calc(3 * var(--t)); }
   .floor-side .sleeve-pick.tape { row-gap: calc(1 * var(--t)); padding-block: calc(2 * var(--t)); }
   .floor-side .pick-group + .pick-group { margin-top: calc(4 * var(--t)); }
@@ -803,6 +811,8 @@ h3.label.sub { margin: calc(6 * var(--t)) 0 calc(2 * var(--t)); font: 400 var(--
 /* the shelf's own heading: cover, title, one quiet line, one key */
 .shelf .record-head { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; column-gap: calc(8 * var(--t)); align-items: center; }
 .shelf .record-head .head-art, .shelf .record-head .head-art img { display: block; width: calc(40 * var(--t)); height: calc(40 * var(--t)); grid-row: auto; }
+.shelf.records .record-head .head-art { position: relative; }
+.shelf.records .record-head .head-art::after { content: "Demos"; position: absolute; left: calc(-2 * var(--t)); bottom: calc(2 * var(--t)); padding: 0 calc(3 * var(--t)); transform: rotate(-7deg); background: rgba(228, 214, 170, .94); color: #2b1c10; font: 400 calc(5 * var(--t)) / 1.4 var(--typed); text-transform: uppercase; letter-spacing: .12em; }
 .shelf .record-head .head-art img { box-shadow: 0 0 0 var(--t) var(--night), calc(2 * var(--t)) calc(2 * var(--t)) 0 rgba(0, 0, 0, .5); }
 .shelf .record-head:not(:has(.head-art)) { grid-template-columns: minmax(0, 1fr) auto; }
 .head-text { display: grid; gap: calc(1 * var(--t)); min-width: 0; }

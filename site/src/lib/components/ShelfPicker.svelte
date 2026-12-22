@@ -1,5 +1,5 @@
 <script lang="ts" module>
-	export interface Pick { key: string; title: string; sub: string; arts: string[] }
+	export interface Pick { key: string; title: string; sub: string; arts: string[]; demo?: boolean }
 	export interface PickGroup { label: string; picks: Pick[] }
 </script>
 <script lang="ts">
@@ -37,9 +37,10 @@
 				<ul>
 					{#each g.picks as p (p.key)}
 						<li>
-							<a class={['sleeve-pick', { on: current === p.key, tape: !p.arts.length }]} href="#{p.key}" aria-current={current === p.key ? 'true' : undefined} onclick={(e) => choose(e, p.key)}>
+							<a class={['sleeve-pick', { on: current === p.key, tape: !p.arts.length, dubbed: p.demo }]} href="#{p.key}" aria-current={current === p.key ? 'true' : undefined} onclick={(e) => choose(e, p.key)}>
 								{#if p.arts.length === 1}<img src={p.arts[0]} alt="" width="64" height="64" loading="lazy" />
 								{:else if p.arts.length > 1}<span class="mosaic">{#each p.arts.slice(0, 4) as a}<img src={a} alt="" width="32" height="32" loading="lazy" />{/each}</span>{/if}
+								{#if p.demo}<span class="dub-tape" aria-hidden="true">Demos</span>{/if}
 								{#if p.arts.length}<span class="pick-title">{p.title}</span>{:else}<span class="tape-pick"><span class="pick-title">{p.title}</span></span>{/if}
 								<span class="pick-sub">{p.sub}</span>
 							</a>
