@@ -884,7 +884,6 @@ html.vt-micro::view-transition-new(root) { animation: .2s ease-out both vt-fade-
 
 /* ---- Videos: one set on the deck, the reels beside it ---- */
 .videos-page { display: grid; gap: calc(10 * var(--t)); }
-.tv-wrap { display: grid; gap: calc(3 * var(--t)); align-content: start; }
 .tv { display: grid; gap: calc(6 * var(--t)); padding: calc(10 * var(--t)); --cl: 14; --cr: 14; }
 .tv-glass { position: relative; aspect-ratio: 16 / 9; background: #000; box-shadow: 0 0 0 var(--t) #000, inset 0 0 calc(18 * var(--t)) rgba(0, 0, 0, .9); overflow: hidden; }
 .tv.tall .tv-glass { aspect-ratio: 16 / 9; }
@@ -900,12 +899,10 @@ html.vt-micro::view-transition-new(root) { animation: .2s ease-out both vt-fade-
 .tv-caption { display: flex; flex-wrap: wrap; justify-content: space-between; gap: calc(2 * var(--t)) calc(8 * var(--t)); margin: 0; padding: calc(3 * var(--t)) calc(6 * var(--t)); background: var(--night); color: var(--page); font-family: var(--typed); font-size: calc(7 * var(--t)); }
 .tv-caption b { font-family: var(--sign); font-size: calc(9 * var(--t)); color: var(--lamp-light); }
 .tv-caption a { color: var(--lamp); }
-.tv-note { margin: 0; font-size: calc(6 * var(--t)); color: var(--rain); font-family: var(--typed); text-align: right; }
 .reels { display: grid; gap: calc(10 * var(--t)); align-content: start; }
 .reel ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: calc(5 * var(--t)); }
 .reel-item { display: grid; gap: calc(3 * var(--t)); width: 100%; padding: calc(3 * var(--t)); text-align: left; color: var(--page); background: rgba(14, 27, 29, .72); border: 0; box-shadow: 0 0 0 var(--t) var(--night), inset 0 0 0 var(--t) var(--petrol-2); cursor: pointer; transition: transform .12s steps(2), box-shadow .12s steps(2); }
 .reel-item:hover { transform: translate(calc(-1 * var(--t)), calc(-1 * var(--t))); box-shadow: 0 0 0 var(--t) var(--night), inset 0 0 0 var(--t) var(--lamp-dark), calc(2 * var(--t)) calc(2 * var(--t)) 0 rgba(0, 0, 0, .5); }
-.reel-item[aria-pressed="true"] { box-shadow: 0 0 0 var(--t) var(--night), inset 0 0 0 var(--t) var(--lamp); }
 .reel-still { position: relative; display: block; aspect-ratio: 16 / 9; background: #000; overflow: hidden; }
 .reel-still img { width: 100%; height: 100%; object-fit: cover; image-rendering: auto; }
 .reel-still.tall img { object-fit: contain; }
@@ -915,12 +912,15 @@ html.vt-micro::view-transition-new(root) { animation: .2s ease-out both vt-fade-
 .reel-text b { font-family: var(--sign); font-weight: normal; font-size: calc(8 * var(--t)); line-height: 1.15; color: var(--lamp-light); }
 .reel-text small { font-family: var(--typed); font-size: calc(6 * var(--t)); color: var(--rain); }
 @media (min-width: 1000px) {
-  .videos-page { grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr); column-gap: calc(14 * var(--t)); }
-  .videos-page > .crumb, .videos-page > .title { grid-column: 1 / -1; }
-  .tv-wrap { position: sticky; top: calc(10 * var(--t)); }
-  .reel ul { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .reel ul { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 }
-html.vt-micro .tv-glass { view-transition-name: vt-tv; }
+/* the big screen: a tapped video grows out of its tile to fill the room, and shrinks back into it on close */
+.theatre { position: fixed; inset: 0; z-index: 60; display: grid; place-items: center; padding: calc(8 * var(--t)); }
+.theatre-back { position: absolute; inset: 0; border: 0; padding: 0; background: rgba(6, 10, 11, .9); cursor: zoom-out; }
+.theatre-tv { position: relative; width: min(100%, calc((100dvh - 150px) * 16 / 9)); max-height: 100%; }
+.theatre-close { justify-self: end; }
+html.theatre-open { overflow: hidden; }
+::view-transition-group(vt-film) { animation-duration: .38s; animation-timing-function: cubic-bezier(.2, .8, .2, 1); }
 
 /* ---- Timeline: one ruled column per year, each line tagged with what it is ---- */
 .tl { list-style: none; margin: 0; padding: calc(2 * var(--t)) calc(4 * var(--t)); border: calc(8 * var(--t)) solid transparent; border-image: url("/art/card.png") 8 fill / calc(8 * var(--t)) repeat; filter: drop-shadow(calc(2 * var(--t)) calc(2 * var(--t)) 0 var(--night)); color: var(--ink); }

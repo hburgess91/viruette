@@ -59,7 +59,7 @@
 		<button type="button" class="lb-shade" tabindex="-1" aria-hidden="true" onclick={() => show(null)}></button>
 		<figure class="lb-stage" tabindex="-1" bind:this={stage} onpointerdown={down} onpointerup={up}>
 			<img src={f.url} alt={f.alt} width={f.width} height={f.height} style:view-transition-name="vt-photo" draggable="false" />
-			<figcaption><span><b>{open + 1}</b> / {n}</span><span>{f.alt}</span>{#if f.credit}<small>{f.credit}</small>{/if}</figcaption>
+			<figcaption><span><b>{open + 1}</b> / {n}</span>{#if f.credit}<small>{f.credit}</small>{/if}</figcaption>
 		</figure>
 		<button type="button" class="lb-btn lb-prev fit fit-key" onclick={() => show(open! - 1)} aria-label="Previous frame">&larr;</button>
 		<button type="button" class="lb-btn lb-next fit fit-key" onclick={() => show(open! + 1)} aria-label="Next frame">&rarr;</button>
