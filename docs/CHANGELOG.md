@@ -19,6 +19,8 @@ setting, no bucket and no DNS record has been changed.
 - The channel key in Watch is now a lit dial with the channel's number; a swipe up or down on the picture also changes channel, and a pointer shows the dial the first few times.
 - Key sounds wake again after anything interrupts them (music starting, the phone locking), and the first tap unlocks sound on phones.
 - The footer's list of pages is gone (the keys at the top already do that job); the footer keeps the social links and the mailing list. The comic lyric book is linked from Lyrics, and the timeline from Press.
+- Record pages open with a strip of every record's sleeve (the one you're on lit) and an All records key, so the other releases are one tap away.
+- Two year-end lists from a Boston blog are now dated 2023 and 2024.
 - The words on a song page are headed just "Words": the notes saying where the words came from are gone, from the page and its data.
 - Generated art for the worlds is kept under `art/raw/worlds/` with its prompts; prepared images under `site/static/art/worlds/`.
 
