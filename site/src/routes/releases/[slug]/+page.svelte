@@ -14,9 +14,9 @@
 </script>
 <svelte:head><title>{data.title} / Viruette</title><meta name="description" content="{data.title}, {data.kind}, {data.issued}." /></svelte:head>
 <div class="page music-page">
-	<nav class="crate" aria-label="Records">
-		<a class="btn crate-all" href="/music"><span aria-hidden="true">◂</span> All<span class="crate-word"> records</span></a>
-		<ul>{#each data.crate as r (r.href)}<li><a class={['crate-sleeve', { here: r.here }]} href={r.href} aria-current={r.here ? 'page' : undefined} title={r.title}>{#if r.art}<img src={r.art} alt={r.title} width="56" height="56" />{:else}<span>{r.title}</span>{/if}</a></li>{/each}</ul>
+	<nav class="rstrip" aria-label="Records" style:--n={data.crate.length + 1}>
+		<a class="btn rstrip-all" href="/music"><span aria-hidden="true">◂</span> All<span class="rstrip-word"> records</span></a>
+		<ul>{#each data.crate as r (r.href)}<li><a class={['rstrip-sleeve', { here: r.here }]} href={r.href} aria-current={r.here ? 'page' : undefined} title={r.title}>{#if r.art}<img src={r.art} alt={r.title} width="56" height="56" />{:else}<span>{r.title}</span>{/if}</a></li>{/each}</ul>
 	</nav>
 	<section class="spotlight" aria-labelledby="rec-title">
 		<div class="record">
