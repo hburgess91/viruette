@@ -25,7 +25,7 @@ export const releasedItem = (s: Song): Item | undefined => {
 	const p = s.finished?.startsWith('/recordings/') ? playable(get(s.finished.slice(12))) : null;
 	return p ? { ...p, title: s.title, sub: `Released / ${releaseOf(s)?.title ?? ''}`.replace(/ \/ $/, ''), peaks: get(p.uid)?.audio?.peaks } : undefined;
 };
-export const item = (s: Song, v: Take): Item => ({ alt: releasedItem(s), uid: `take:${v.id}`, title: s.title, sub: `${v.label} / ${v.dateText}`, url: '/' + v.url, durationS: v.durationS, href: `/cutting-room/${s.slug}/${v.slug}`, fixture: !!v.fixture, art: releaseOf(s)?.art ? '/' + releaseOf(s)!.art!.url : null, peaks: v.peaks });
+export const item = (s: Song, v: Take): Item => ({ alt: releasedItem(s), uid: `take:${v.id}`, title: s.title, sub: `${v.label} / ${v.dateText}`, url: '/' + v.url, durationS: v.durationS, href: `/cutting-room#song-${s.slug}`, fixture: !!v.fixture, art: releaseOf(s)?.art ? '/' + releaseOf(s)!.art!.url : null, peaks: v.peaks });
 
 export interface TakeView { id: string; href: string; label: string; kind: Take['kind']; kindText: string; when: string; length: string; before: boolean; primary: boolean; provisional: boolean; tag: string | null; note: string | null; detail: string[]; play: Item }
 export interface SongView { slug: string; href: string; title: string; no: string; shelf: Song['shelf']; provisional: boolean; fixture: boolean; count: number; extras: number; lead: TakeView; takes: TakeView[]; finished: string | null; words: string | null; release: { title: string; href: string | null } | null; single: boolean; aside: string | null; search: string }
@@ -36,14 +36,14 @@ export function takeView(s: Song, v: Take): TakeView {
 	if (v.near.length) detail.push(`${v.primary ? 'Close to' : 'A near-identical export of'} ${v.near.join(' and ')}`);
 	if (v.provisional) detail.push('Filed under this song by its title. Not yet confirmed.');
 	if (v.before) detail.push('Recorded before Viruette');
-	return { id: v.id, href: `/cutting-room/${s.slug}/${v.slug}`, label: v.label, kind: v.kind, kindText: KIND[v.kind], when: v.dateText, length: clock(v.durationS), before: v.before, primary: v.primary, provisional: v.provisional, tag: v.sessionTag, note: v.note, detail, play: item(s, v) };
+	return { id: v.id, href: `/cutting-room#song-${s.slug}`, label: v.label, kind: v.kind, kindText: KIND[v.kind], when: v.dateText, length: clock(v.durationS), before: v.before, primary: v.primary, provisional: v.provisional, tag: v.sessionTag, note: v.note, detail, play: item(s, v) };
 }
 /** One song as a shelf shows it. `only` narrows it to the takes that belong on that shelf. */
 export function songView(s: Song, only?: (v: Take) => boolean, leadId?: string | null): SongView {
 	const vs = only ? s.versions.filter(only) : s.versions, takes = vs.map((v) => takeView(s, v));
 	const lead = takes.find((t) => t.id === (leadId ?? s.lead)) ?? takes.find((t) => t.primary) ?? takes[0];
 	const r = releaseOf(s);
-	return { slug: s.slug, href: `/cutting-room/${s.slug}`, title: s.title, no: s.trackNos.map((n) => String(n).padStart(2, '0')).join('/'), shelf: s.shelf, provisional: s.provisional, fixture: !!s.fixture,
+	return { slug: s.slug, href: `/cutting-room#song-${s.slug}`, title: s.title, no: s.trackNos.map((n) => String(n).padStart(2, '0')).join('/'), shelf: s.shelf, provisional: s.provisional, fixture: !!s.fixture,
 		count: takes.filter((t) => t.primary).length, extras: takes.filter((t) => !t.primary).length, lead, takes, finished: s.finished, words: s.words, release: r ? { title: r.title, href: r.href } : null, single: !!r?.single, aside: null,
 		search: [s.title, ...vs.flatMap((v) => [v.label, v.id])].join(' ').toLowerCase() };
 }

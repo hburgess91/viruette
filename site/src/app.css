@@ -1194,3 +1194,12 @@ a.tl-title:hover b { text-decoration: underline; text-decoration-thickness: var(
 /* a new face settles in: plaster-white, then the paint comes through in steps */
 .hero-head { pointer-events: none; animation: head-in .62s steps(6) both; }
 @keyframes head-in { 0% { filter: brightness(2.4) contrast(.4); opacity: .2; } 35% { filter: brightness(1.7) contrast(.7); opacity: 1; } 100% { filter: none; opacity: 1; } }
+/* Demos on a phone: sleeves first; a sleeve brings its songs up in their place, with a way back */
+.shelf-back { display: none; }
+@media (max-width: 759px), (max-aspect-ratio: 1/1) {
+  .floor-index.chosen:not(.dated) .floor-side { display: none; }
+  .floor-index:not(.chosen):not(.dated) .floor-main { display: none; }
+  .floor-index.chosen .shelf-back { display: inline-flex; align-items: center; gap: .5em; margin: 0 0 calc(8 * var(--t)); padding: calc(5 * var(--t)) calc(9 * var(--t));
+    background: none; border: var(--t) solid color-mix(in srgb, var(--rain) 55%, transparent); color: var(--rain); font: inherit; text-transform: uppercase; letter-spacing: .08em; cursor: pointer; }
+  .floor-index.chosen .shelf-back:hover { color: var(--page); border-color: var(--page); }
+}

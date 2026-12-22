@@ -292,3 +292,5 @@ was inferred from the folder they came in are marked provisional in the grant ev
 - Press: a review of Your Lacuna (High-Pass Filter) and the album's honourable mention in post-trash's 2024 year-end list; the section is headed Nominations and honours.
 - Demos on phones: the heading, count and tape art step aside (the lit Demos key already says where you are); Shuffle and By date share one row.
 - The bust: each press now changes the face as well as the weather, running through six heads in a shuffled order (the Your Lacuna face, the MERIDIAN face, and four band-member likenesses made in PixelLab from photo shoots) and the bare cut bust. The old view breaks up in blocks while the new face settles in.
+- Demos on phones: the sleeves come first; a sleeve brings its songs up in their place, with an "All records" button and the back gesture to return. Songs no longer link to a page of their own: the small # is gone, the player's title leads to the song in the list, and old song addresses lead there too. When the run moves to a song on another shelf, the list follows it.
+- Demos: an era renamed at the owner's request.

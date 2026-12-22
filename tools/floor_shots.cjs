@@ -24,6 +24,14 @@ const check = (ok, what) => { (ok ? notes : problems).push(`${ok ? 'ok  ' : 'FAI
 		check((await p.locator('section.shelf:not([hidden])').count()) === 1, `${name} demos: one shelf shown at a time`);
 		check(audio.length === 0, `${name} demos: no audio fetched before a tap`);
 		check((await p.locator('input[type=search]').count()) === 0, `${name} demos: no search box`);
+		// on a phone the sleeves come first; a sleeve brings its songs up in their place
+		const pick = async (g = 0) => { if (await p.locator('.shelf-back:visible').count()) { await p.locator('.shelf-back:visible').click(); await p.waitForTimeout(400); } await p.locator('.pick-group').nth(g).locator('.sleeve-pick').first().click(); await p.waitForTimeout(400); };
+		if (name === 'phone') {
+			check(!(await p.locator('.floor-main').isVisible()) && (await p.locator('.floor-side').isVisible()), `${name} demos: sleeves first, songs out of the way`);
+			await pick(0); check((await p.locator('.floor-main').isVisible()) && !(await p.locator('.floor-side').isVisible()) && (await p.locator('.shelf-back:visible').count()) === 1, `${name} demos: a sleeve brings its songs up, with a way back`);
+			await p.goBack(); await p.waitForTimeout(400); check(await p.locator('.floor-side').isVisible(), `${name} demos: back returns to the sleeves`);
+		}
+		await pick(0);
 
 		check(audio.length === 0, `${name} records: no audio fetched before a tap`);
 		const many = p.locator('section.shelf:not([hidden]) .song:has(button.song-more)').first();
@@ -54,7 +62,7 @@ const check = (ok, what) => { (ok ? notes : problems).push(`${ok ? 'ok  ' : 'FAI
 		await p.locator('.keys a[href="/lyrics"]').click(); await p.waitForURL('**/lyrics'); await p.waitForTimeout(700);
 		const s4 = await state(); check(!s4.paused && s4.t > 0, `${name} browsing: sound carries on across pages`);
 		await p.locator('.keys a[href="/cutting-room"]').click(); await p.waitForURL('**/cutting-room**'); await p.waitForTimeout(500);
-		await p.locator('.pick-group').nth(1).locator('.sleeve-pick').first().click(); await p.waitForTimeout(300); await overflow('outtakes');
+		await pick(1); await overflow('outtakes');
 		check((await p.locator('section.shelf.outtakes:not([hidden])').count()) === 1 && /#unreleased-/.test(p.url()), `${name} picker: an era opens on its own, and the address follows`);
 		check(!(await state()).paused, `${name} browsing: still playing on the outtakes shelf`);
 		await shot('04-outtakes');
@@ -73,16 +81,16 @@ const check = (ok, what) => { (ok ? notes : problems).push(`${ok ? 'ok  ' : 'FAI
 		await p.goto(base + '/cutting-room#before-the-band', { waitUntil: 'networkidle' }); await p.waitForTimeout(300); await overflow('before'); await shot('05-before');
 		check((await p.locator('section#before-the-band:not([hidden])').count()) === 1, `${name} address: #before-the-band opens that shelf`);
 		await p.goto(base + '/cutting-room/records', { waitUntil: 'networkidle' }); await p.waitForURL('**/cutting-room'); check(true, `${name} old shelf address leads to the one page`);
-		await p.waitForTimeout(300);
+		await p.waitForTimeout(300); await pick(0);
 		const link = '/cutting-room/' + (await p.locator('section.shelf:not([hidden]) .song:has(button.song-more)').first().getAttribute('id')).replace(/^song-/, '');
 		// a song's title plays it
 		await p.locator('section.shelf:not([hidden]) .song-title').nth(2).click(); await p.waitForTimeout(400);
 		check(await p.locator('section.shelf:not([hidden]) .song.playing').count() === 1, `${name} records: clicking a title plays that song`);
-		await p.goto(base + link, { waitUntil: 'networkidle' }); await overflow('song'); await shot('06-song');
-		const takeLink = await p.locator('.take-no').nth(1).getAttribute('href');
-		await p.goto(base + takeLink, { waitUntil: 'networkidle' });
-		check((await p.locator('.take.marked').count()) === 1, `${name} take address: opens with that take marked (${takeLink.split('/').slice(-1)})`);
-		await shot('07-take');
+		// old song addresses lead to the song in the list, its versions open
+		await p.goto(base + link); await p.waitForURL('**/cutting-room#song-*'); await p.waitForTimeout(500);
+		const slug = link.split('/').pop();
+		check(await p.locator(`#song-${slug}:visible`).count() === 1 && await p.locator(`#takes-${slug}`).count() === 1, `${name} old song address: shows the song in the list, versions open (${slug})`);
+		await overflow('song'); await shot('06-song');
 		const r = await p.request.get(base + '/demos'); check(r.ok() && /cutting-room/.test(await r.text()), `${name} old /demos address leads to the new room`);
 		await ctx.close();
 	}

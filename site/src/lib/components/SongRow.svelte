@@ -31,7 +31,7 @@
 			<button type="button" class="song-more" aria-expanded={open} aria-controls="takes-{song.slug}" onclick={() => within(() => (open = !open))}>
 				{song.takes.length}<span class="more-word">&nbsp;versions</span><span class="song-sign" aria-hidden="true"></span><span class="vh">: {open ? 'hide' : 'show'} the versions of {song.title}</span>
 			</button>
-		{:else}<a class="song-more none" href={song.href} aria-label="Link to {song.title}" title="Link to this song">#</a>{/if}
+		{:else}<span class="song-more none" aria-hidden="true"></span>{/if}
 	</div>
 	{#if many && open}<div id="takes-{song.slug}"><TakeList {song} /></div>{/if}
 </li>

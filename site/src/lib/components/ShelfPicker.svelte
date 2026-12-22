@@ -8,21 +8,25 @@
 	// `resolve` turns any other address fragment (a song's slug, say) into the shelf that holds it.
 	import { onMount } from 'svelte';
 	import { within } from '#lib/vt.ts';
-	let { groups, label, current = $bindable(null), resolve = () => null }: { groups: PickGroup[]; label: string; current?: string | null; resolve?: (hash: string) => string | null } = $props();
+	let { groups, label, current = $bindable(null), chosen = $bindable(false), resolve = () => null }: { groups: PickGroup[]; label: string; current?: string | null; chosen?: boolean; resolve?: (hash: string) => string | null } = $props();
+	// on a phone the sleeves and the songs take turns: `chosen` says the address names a shelf, so its songs are what shows
 	const all = $derived(groups.flatMap((g) => g.picks));
-	const fromHash = () => { const h = decodeURIComponent(location.hash.slice(1)); return all.some((p) => p.key === h) ? h : (h && resolve(h)) || all[0]?.key || null; };
+	const fromHash = () => { const h = decodeURIComponent(location.hash.slice(1)); chosen = !!h && (all.some((p) => p.key === h) || !!resolve(h)); return all.some((p) => p.key === h) ? h : (h && resolve(h)) || all[0]?.key || null; };
 	onMount(() => {
 		current = fromHash();
-		const on = () => (current = fromHash());
-		addEventListener('hashchange', on);
-		return () => removeEventListener('hashchange', on);
+		const on = () => within(() => (current = fromHash()));
+		addEventListener('hashchange', on); addEventListener('popstate', on);
+		return () => { removeEventListener('hashchange', on); removeEventListener('popstate', on); };
 	});
 	function choose(e: MouseEvent, key: string) {
 		if (e.metaKey || e.ctrlKey || e.shiftKey || e.button !== 0) return;
 		e.preventDefault();
-		within(() => (current = key));
-		history.replaceState(history.state, '', '#' + key);
-		requestAnimationFrame(() => { const el = document.getElementById(key); if (el && el.getBoundingClientRect().top < 0) el.scrollIntoView({ block: 'start' }); });
+		const phone = matchMedia('(max-width: 759px), (max-aspect-ratio: 1/1)').matches;
+		within(() => { current = key; chosen = true; });
+		// a phone's back gesture returns to the sleeves
+		if (phone && !history.state?.shelf) history.pushState({ ...history.state, shelf: true }, '', '#' + key); else history.replaceState(history.state, '', '#' + key);
+		if (phone) scrollTo({ top: 0 });
+		else requestAnimationFrame(() => { const el = document.getElementById(key); if (el && el.getBoundingClientRect().top < 0) el.scrollIntoView({ block: 'start' }); });
 	}
 </script>
 <nav class="picker" aria-label={label}>

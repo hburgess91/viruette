@@ -1,11 +1,17 @@
 <script lang="ts">
 	import { vtName } from '#lib/vt.ts';
 	import TakeList from '#lib/components/TakeList.svelte';
+	import { onMount } from 'svelte';
+	import { goto } from '$app/navigation';
 	let { data } = $props();
+	// old links: every song now lives in the Demos list, so this page sends the visitor there
+	const to = $derived(`/cutting-room#song-${data.song.slug}`);
+	onMount(() => { goto(to, { replaceState: true }); });
 	const s = $derived(data.song);
 	const theme = $derived(s.shelf === 'records' ? 'records' : s.shelf === 'outtakes' ? 'outtakes' : 'before');
 </script>
 <svelte:head>
+	<meta http-equiv="refresh" content="0; url={to}" /><link rel="canonical" href={to} />
 	<title>{s.title}{data.markedLabel ? `, ${data.markedLabel}` : ''} / The Cutting Room Floor / Viruette</title>
 	<meta name="description" content="{s.title}: {s.count} demo recording{s.count === 1 ? '' : 's'} by Viruette." />
 </svelte:head>

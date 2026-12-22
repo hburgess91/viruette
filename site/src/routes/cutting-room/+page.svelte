@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { onMount } from 'svelte';
+	import { onMount, untrack } from 'svelte';
 	import SongRow from '#lib/components/SongRow.svelte';
 	import Icon from '#lib/components/Icon.svelte';
 	import { vtName, within } from '#lib/vt.ts';
@@ -8,7 +8,8 @@
 	let { data } = $props();
 	let current: string | null = $state(null);
 	let opened: string | null = $state(null); // one song open at a time
-	let byDate = $state(false);
+	let byDate = $state(false), chosen = $state(false);
+	function back() { if (history.state?.shelf) history.back(); else { history.replaceState(history.state, '', location.pathname + location.search); within(() => (chosen = false)); scrollTo({ top: 0 }); } }
 	const dated = $derived(data.byDate.flatMap((g) => g.songs));
 	const dRun = $derived(dated.map((s) => s.lead.play));
 	const shelves = $derived(data.groups.flatMap((g) => g.shelves));
@@ -20,14 +21,28 @@
 	const shown = (key: string) => current === null || current === key;
 	const resolve = (h: string) => { const slug = h.replace(/^song-/, ''); return shelves.find((x) => x.songs.some((s) => s.slug === slug))?.key ?? null; };
 	function shuffle() { const r = [...run]; for (let i = r.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [r[i], r[j]] = [r[j], r[i]]; } player.playFrom(r, 0); }
+	// when the run moves on to a song on another shelf, the page follows it
+	$effect(() => {
+		const uid = player.current?.uid;
+		untrack(() => { if (uid && seenUid !== undefined && uid !== seenUid) follow(uid); seenUid = uid ?? null; });
+	});
+	let seenUid: string | null | undefined;
+	function follow(uid: string) {
+		if (byDate) return;
+		const x = shelves.find((x) => x.songs.some((s) => s.takes.some((t) => t.play.uid === uid))); if (!x || x.key === current) return;
+		within(() => (current = x.key)); history.replaceState(history.state, '', '#' + x.key);
+		requestAnimationFrame(() => document.querySelector('.song.playing')?.scrollIntoView({ block: 'nearest' }));
+	}
 	onMount(() => {
 		// arriving at a song's own fragment: open its shelf, then bring the song into view
 		const h = decodeURIComponent(location.hash.slice(1));
-		if (h && !shelves.some((x) => x.key === h)) requestAnimationFrame(() => document.getElementById('song-' + h.replace(/^song-/, ''))?.scrollIntoView({ block: 'center' }));
+		const slug = h.replace(/^song-/, ''), s = all.find((x) => x.slug === slug);
+		if (s && s.takes.length > 1) opened = slug;
+		if (h && !shelves.some((x) => x.key === h)) requestAnimationFrame(() => document.getElementById('song-' + slug)?.scrollIntoView({ block: 'center' }));
 	});
 </script>
 <svelte:head><title>Demos / The Cutting Room Floor / Viruette</title><meta name="description" content="Demos, outtakes and early recordings by Viruette, record by record and era by era." /></svelte:head>
-<div class="page room-floor floor-index">
+<div class={['page room-floor floor-index', { chosen, dated: byDate }]}>
 	<header class="floor-head">
 		<img class="floor-art" src="/art/hero/tape.png" alt="" width="240" height="284" />
 		<div class="floor-title">
@@ -40,7 +55,7 @@
 	{#if !data.recordings}<p class="unavailable">Nothing has been brought up from the basement yet.</p>
 	{:else}
 	<aside class="floor-side" hidden={byDate}>
-		<ShelfPicker {groups} label="Records and eras" bind:current {resolve} />
+		<ShelfPicker {groups} label="Records and eras" bind:current bind:chosen {resolve} />
 	</aside>
 	{/if}
 	{#if data.recordings}
@@ -55,6 +70,7 @@
 		{:else}
 		{#each shelves as x (x.key)}
 			<section class={['shelf', x.kind === 'record' ? 'records' : x.kind === 'era' ? 'outtakes' : 'before']} aria-labelledby="h-{x.key}" id={x.key} hidden={!shown(x.key)}>
+				<button type="button" class="shelf-back" onclick={back}><span aria-hidden="true">◀</span> All records</button>
 				<header class="record-head">
 					{#if x.arts.length === 1}{#if x.href}<a class="head-art" href={x.href} aria-label="{x.title}, the record as released"><img src={x.arts[0]} alt="" width="96" height="96" style:view-transition-name={vtName('cover', x.href.split('/').pop()!)} /></a>{:else}<img class="head-art" src={x.arts[0]} alt="" width="96" height="96" />{/if}{/if}
 					<div class="head-text"><h2 id="h-{x.key}">{x.title}</h2><p>{x.sub}</p></div>

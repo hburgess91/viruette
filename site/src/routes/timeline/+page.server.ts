@@ -10,7 +10,7 @@ const TYPE: Record<string, string> = { album: 'Album', ep: 'EP', single: 'Single
 export const load = () => {
 	const lines: Line[] = [];
 	for (const s of songs) for (const v of s.versions) if (v.primary && v.date)
-		lines.push({ key: `d-${v.id}`, date: v.date, when: v.dateText, kind: 'demo', title: s.title, sub: v.label, href: `/cutting-room/${s.slug}/${v.slug}`, out: false, play: { ...item(s, v), alt: undefined } });
+		lines.push({ key: `d-${v.id}`, date: v.date, when: v.dateText, kind: 'demo', title: s.title, sub: v.label, href: `/cutting-room#song-${s.slug}`, out: false, play: { ...item(s, v), alt: undefined } });
 	for (const r of all('releases')) if (r.issued?.value)
 		lines.push({ key: r.uid, date: r.issued.value, when: when(r.issued), kind: 'record', title: r.title, sub: TYPE[r.releaseType] ?? 'Release', href: `/releases/${r.slug}`, out: false, play: null });
 	for (const s of all('shows')) if (s.localDate?.value) {
