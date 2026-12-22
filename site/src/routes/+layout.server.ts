@@ -18,13 +18,13 @@ export const load = () => {
 	// the header: a few plain words, the same on every page and every screen
 	const nav = [
 		{ text: 'Listen', href: '/music', show: true, lead: true },
-		{ text: 'Demos', href: '/cutting-room', show: floor.recordings > 0 },
+		{ text: 'Demos', href: '/cutting-room', show: floor.recordings > 0, second: true, long: 'The demo archive' },
 		{ text: 'Shows', href: '/shows', show: true },
 		{ text: 'Videos', href: '/videos', show: all('films').some((f) => f.embedOk) },
 		{ text: 'Photos', href: '/photos', show: all('shoots').length > 0 },
 		{ text: 'Lyrics', href: '/lyrics', show: rooms.some((r) => r.href === '/lyrics') },
 		{ text: 'Press', href: '/epk', show: true }
-	].filter((n) => n.show).map(({ text, href, lead }) => ({ text, href, lead: !!lead }));
+	].filter((n) => n.show).map(({ text, href, lead, second, long }) => ({ text, href, lead: !!lead, second: !!second, long: long ?? text }));
 	// the next show, for the stub on the home page (the page hides it again once its day has passed)
 	const n = upcomingShows()[0], v = get(n?.venue?.uid);
 	const next = n ? { date: (n.localDate?.value ?? '') as string, when: when(n.localDate), venue: (v?.name ?? n.venue?.title ?? n.title) as string, place: (v?.city ?? '') as string, href: `/shows/${n.uid}`, tickets: (n.status === 'announced' && n.ticketsUrl) || null } : null;

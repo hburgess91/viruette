@@ -1191,6 +1191,9 @@ a.tl-title:hover b { text-decoration: underline; text-decoration-thickness: var(
 /* Listen: the first thing anyone looks for, so it is the biggest key, lit, with a play mark, everywhere */
 .plate.plate-lead { --piece: url("/art/hero/key_lit.png"); gap: calc(4 * var(--t)); }
 .plate.plate-lead .ico { width: .8em; height: .8em; flex: none; margin-top: -.1em; }
+/* the second door on the home page, under Listen: the demos, a step down from the lit key */
+.home-demos { justify-self: center; width: auto; min-width: min(100%, calc(150 * var(--t))); padding-inline: calc(10 * var(--t)); min-height: max(44px, calc(24 * var(--t))); margin-top: calc(-2 * var(--t)); font-size: calc(var(--f) * .9); letter-spacing: .05em; white-space: nowrap; }
+@media (max-width: 759px), (max-aspect-ratio: 1/1) { .home-demos { min-width: min(56vw, calc(180 * var(--t))); padding-inline: calc(8 * var(--t)); font-size: min(var(--f), 4vw); letter-spacing: .03em; } }
 .home-listen { justify-self: center; width: min(100%, calc(170 * var(--t))); min-height: max(52px, calc(32 * var(--t))); font-size: calc(var(--f) * 1.35); letter-spacing: .06em; }
 @media (max-width: 759px), (max-aspect-ratio: 1/1) { .home-listen { width: min(62vw, calc(200 * var(--t))); font-size: min(calc(var(--f) * 1.35), 5.6vw); } }
 /* streaming: labelled buttons with each service's own mark */
