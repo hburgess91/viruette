@@ -32,9 +32,9 @@
 				<ol class="tracks" aria-label="{title}, tracks">
 					{#each tracks as t (t.n)}
 						<li><div class={['trk', { on: isOn(t.play), off: !t.play }]}>
-							<button type="button" class="trk-hit" disabled={!t.play} aria-label="{isOn(t.play) && player.playing ? 'Pause' : 'Play'} {t.title}" onclick={() => tap(t)}>
-								<span class="trk-n">{#if isOn(t.play)}<Icon playing={player.playing} />{:else}{t.n}{/if}</span>
-								<span class="trk-t">{t.title}</span>
+							<button type="button" class="trk-hit" disabled={!t.play} onclick={() => tap(t)}>
+								<span class="trk-n" aria-hidden="true">{#if isOn(t.play)}<Icon playing={player.playing} />{:else}{t.n}{/if}</span>
+								<span class="trk-t"><span class="vh">{isOn(t.play) && player.playing ? 'Pause' : 'Play'} </span>{t.title}</span>
 							</button>
 							{#if t.words}<a class="trk-w" href={t.words}>Words</a>{/if}
 							<span class="trk-d">{t.length}</span>
