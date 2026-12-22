@@ -355,3 +355,4 @@ was inferred from the folder they came in are marked provisional in the grant ev
 - IndexNow: after each deploy, changed pages are sent to Bing and the other IndexNow engines (key file in site/static).
 - Deploys keep every build's scripts and styles in storage, so a page loaded mid-rollout never misses its files.
 - Photos: no written descriptions anywhere (the owner asked twice). Each photo is labelled by album and number, covers by record, video stills by video.
+- Demos on a phone: "All demos" stays pinned at the top while scrolling a record's demos, and the Demos key always returns to the list of records.

@@ -70,7 +70,7 @@
 		{:else}
 		{#each shelves as x (x.key)}
 			<section class={['shelf', x.kind === 'record' ? 'records' : x.kind === 'era' ? 'outtakes' : 'before']} aria-labelledby="h-{x.key}" id={x.key} hidden={!shown(x.key)}>
-				<button type="button" class="shelf-back" onclick={back}><span aria-hidden="true">◀</span> All records</button>
+				<button type="button" class="shelf-back" onclick={back}><span aria-hidden="true">◀</span> All demos</button>
 				<header class="record-head">
 					{#if x.arts.length === 1}{#if x.href}<a class="head-art" href={x.href} aria-label="{x.title}, the record as released"><img src={x.arts[0]} alt="" width="96" height="96" style:view-transition-name={vtName('cover', x.href.split('/').pop()!)} /></a>{:else}<img class="head-art" src={x.arts[0]} alt="" width="96" height="96" />{/if}{/if}
 					<div class="head-text"><h2 id="h-{x.key}">{x.title}</h2><p>{x.sub}</p></div>

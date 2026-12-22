@@ -1232,8 +1232,9 @@ a.tl-title:hover b { text-decoration: underline; text-decoration-thickness: var(
 @media (max-width: 759px), (max-aspect-ratio: 1/1) {
   .floor-index.chosen:not(.dated) .floor-side { display: none; }
   .floor-index:not(.chosen):not(.dated) .floor-main { display: none; }
-  .floor-index.chosen .shelf-back { display: inline-flex; align-items: center; gap: .5em; margin: 0 0 calc(8 * var(--t)); padding: calc(5 * var(--t)) calc(9 * var(--t));
-    background: none; border: var(--t) solid color-mix(in srgb, var(--rain) 55%, transparent); color: var(--rain); font: inherit; text-transform: uppercase; letter-spacing: .08em; cursor: pointer; }
+  /* the way back stays at the top of the screen however far down the songs go */
+  .floor-index.chosen .shelf-back { position: sticky; top: calc(4 * var(--t)); z-index: 5; display: inline-flex; align-items: center; gap: .5em; margin: 0 0 calc(8 * var(--t)); padding: calc(5 * var(--t)) calc(9 * var(--t));
+    min-height: 44px; background: var(--night); box-shadow: 0 calc(2 * var(--t)) 0 rgba(0, 0, 0, .35); border: var(--t) solid color-mix(in srgb, var(--rain) 55%, transparent); color: var(--rain); font: inherit; text-transform: uppercase; letter-spacing: .08em; cursor: pointer; }
   .floor-index.chosen .shelf-back:hover { color: var(--page); border-color: var(--page); }
 }
 /* ---------- the song's picture, full screen (lib/viz) ---------- */

@@ -9,12 +9,13 @@ export const vtName = (kind: string, id: string) => `vt-${kind}-${id.toLowerCase
 let running: { skipTransition(): void } | null = null;
 // a change within the page: shorter, and with the shelf, the year list and the song rows named for the moment
 export function within(update: () => void) {
-	const doc = document as Document & { startViewTransition?: (cb: () => Promise<void>) => { finished: Promise<void>; skipTransition(): void } };
+	const doc = document as Document & { startViewTransition?: (cb: () => Promise<void>) => { finished: Promise<void>; ready: Promise<void>; skipTransition(): void } };
 	if (!doc.startViewTransition) return update();
 	running?.skipTransition();
 	const html = document.documentElement;
 	html.classList.add('vt-micro');
 	const t = doc.startViewTransition(async () => { update(); await tick(); });
 	running = t;
+	t.ready.catch(() => {}); // a quick second tap cuts this one short: expected, not an error
 	t.finished.catch(() => {}).finally(() => { if (running === t) { running = null; html.classList.remove('vt-micro'); } });
 }

@@ -8,6 +8,7 @@
 	// `resolve` turns any other address fragment (a song's slug, say) into the shelf that holds it.
 	import { onMount } from 'svelte';
 	import { within } from '#lib/vt.ts';
+	import { afterNavigate } from '$app/navigation';
 	let { groups, label, current = $bindable(null), chosen = $bindable(false), resolve = () => null }: { groups: PickGroup[]; label: string; current?: string | null; chosen?: boolean; resolve?: (hash: string) => string | null } = $props();
 	// on a phone the sleeves and the songs take turns: `chosen` says the address names a shelf, so its songs are what shows
 	const all = $derived(groups.flatMap((g) => g.picks));
@@ -18,6 +19,9 @@
 		addEventListener('hashchange', on); addEventListener('popstate', on);
 		return () => { removeEventListener('hashchange', on); removeEventListener('popstate', on); };
 	});
+	// a link to this page from this page (the Demos key, pressed while a record's demos are showing) goes back to the
+	// sleeves: the address loses its fragment, and the shelf follows the address
+	afterNavigate((nav) => { if (nav.type === 'link' || nav.type === 'goto') within(() => (current = fromHash())); });
 	function choose(e: MouseEvent, key: string) {
 		if (e.metaKey || e.ctrlKey || e.shiftKey || e.button !== 0) return;
 		e.preventDefault();
