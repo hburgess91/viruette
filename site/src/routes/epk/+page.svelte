@@ -8,6 +8,7 @@
 <svelte:head><title>Press / Viruette</title><meta name="description" content="Writing about Viruette: reviews, interviews and features, newest first." /></svelte:head>
 <div class="page">
 	<h1 class="title">Press</h1>
+	{#if data.contact}<p class="press-contact"><span>Booking and press</span><a href="mailto:{data.contact}">{data.contact}</a></p>{/if}
 	{#if data.awards.length}<section class="awards" aria-labelledby="h-awards">
 		<h2 id="h-awards" class="label">{data.awards.some((a) => a.honour) ? 'Nominations and honours' : outlets.length === 1 ? `${outlets[0]} nominations` : 'Nominations'}</h2>
 		<ul class="rosettes">{#each data.awards as a}<li class="rosette">
