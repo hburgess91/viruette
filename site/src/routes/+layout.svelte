@@ -64,8 +64,6 @@
 <main id="main" tabindex="-1">{@render children()}</main>
 
 {#if !home}<footer class="foot">
-	<p class="foot-name">Viruette</p>
-	<ul class="foot-links">{#each data.rooms as r}<li><a class="link" href={r.href}>{r.name}</a></li>{/each}</ul>
 	<Elsewhere links={data.social} />
 	<MailingList compact />
 </footer>{/if}

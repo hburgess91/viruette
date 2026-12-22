@@ -74,8 +74,8 @@ button { font: inherit; color: inherit; border-radius: 0; }
   .brand-tag { display: none; }
 }
 @media (min-width: 420px) and (max-width: 759px) { .brand-tag { display: block; } }
-.foot-links { list-style: none; margin: 0 0 calc(6 * var(--t)); padding: 0; display: flex; flex-wrap: wrap; gap: 0 calc(12 * var(--t)); }
-.foot-links a { display: inline-flex; align-items: center; min-height: 44px; }
+.lyric-more { display: flex; flex-wrap: wrap; gap: calc(5 * var(--t)); }
+.press-more { margin: 0 0 calc(6 * var(--t)); }
 .brand-tag { white-space: nowrap; font-family: var(--typed); line-height: calc(13 * var(--t)); text-transform: uppercase; color: var(--mist); }
 
 /* ---------- the scene ---------- */
@@ -163,7 +163,6 @@ button { font: inherit; color: inherit; border-radius: 0; }
 .board a:hover b, .board a:focus-visible b { color: var(--lamp); }
 .foot { margin-top: calc(10 * var(--t)); padding: calc(8 * var(--t)) max(var(--pad), calc((100% - 1100px) / 2 + var(--pad))) calc(60 * var(--t)); color: var(--mist); }
 .foot p { margin: 0 0 calc(4 * var(--t)); }
-.foot-name { font-family: var(--sign); text-transform: uppercase; letter-spacing: var(--t); color: var(--page); }
 .link { background: none; border: 0; padding: 0; min-height: 44px; text-decoration: underline; text-decoration-thickness: var(--t); text-underline-offset: calc(3 * var(--t)); cursor: pointer; color: var(--page); }
 
 /* ---------- the deck: out of the way until something is playing ---------- */

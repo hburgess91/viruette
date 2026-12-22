@@ -3,6 +3,8 @@ import type { Analysis, Frame, Meta } from './engine.ts';
 import type { Frames, Img } from './kit.ts';
 
 export interface Post {
+	/** the name of the place or camera set-up being drawn this frame, e.g. 'laundromat' or 'street-wide': a new name is a cut. Read by tools/world_film.cjs */
+	shot?: string;
 	/** hold the frame to the world's palette, with an ordered dither of this strength (0 = none) */
 	dither: number;
 	/** rows slide sideways: [amplitude in pixels, waves per screen, speed] */

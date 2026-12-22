@@ -66,7 +66,7 @@ export class Viz {
 	#look: Look | null = null; #lookName = ''; #state: Record<string, Record<string, any>> = {};
 	#tear = 0; #secI = -1; #smoothE = 0; #crt = 0.6;
 	#world: { id: string; def: WorldDef; inst: { draw: (g: any) => void; pal?: string[] }; lut: ReturnType<typeof lut> } | null = null;
-	#worldKey = ''; #post: Post = freshPost(); #short = SHORT;
+	#worldKey = ''; #shot: string | undefined; #post: Post = freshPost(); #short = SHORT;
 	#channel = 0; #osd = 0; #onChange: ((name: string) => void) | null = null;
 	#clock: () => { t: number; playing: boolean };
 	constructor(out: HTMLCanvasElement, clock: () => { t: number; playing: boolean }) {
@@ -171,6 +171,7 @@ export class Viz {
 			c.save(); c.imageSmoothingEnabled = false;
 			w.inst.draw({ c, W, H, f, post, time: (now - this.#started) / 1000 });
 			c.restore();
+			if (post.shot !== this.#shot) { this.#shot = post.shot; document.documentElement.dataset.vizShot = post.shot ?? ''; }
 			if (post.dither >= 0) this.#quantise(post.dither);
 			this.#tearDraw(dt, now);
 			this.#osdDraw(dt);

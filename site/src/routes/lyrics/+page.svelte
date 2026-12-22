@@ -18,5 +18,5 @@
 			{/if}
 		</div>
 	{:else}<p class="unavailable">No lyrics have been filed yet.</p>{/if}
-	<p><a class="btn" href="/songs">Every song, with or without words</a></p>
+	<p class="lyric-more"><a class="btn" href="/songs">Every song, with or without words</a> <a class="btn" href="/objects/viruette-comic-lyric-book">The comic lyric book</a></p>
 </div>

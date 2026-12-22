@@ -18,6 +18,7 @@ setting, no bucket and no DNS record has been changed.
 - The Watch television in the player is bigger, with WATCH on a lit plate under the screen.
 - The channel key in Watch is now a lit dial with the channel's number; a swipe up or down on the picture also changes channel, and a pointer shows the dial the first few times.
 - Key sounds wake again after anything interrupts them (music starting, the phone locking), and the first tap unlocks sound on phones.
+- The footer's list of pages is gone (the keys at the top already do that job); the footer keeps the social links and the mailing list. The comic lyric book is linked from Lyrics, and the timeline from Press.
 - The words on a song page are headed just "Words": the notes saying where the words came from are gone, from the page and its data.
 - Generated art for the worlds is kept under `art/raw/worlds/` with its prompts; prepared images under `site/static/art/worlds/`.
 
