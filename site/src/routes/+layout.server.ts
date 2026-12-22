@@ -13,8 +13,7 @@ export const load = () => {
 		{ name: 'Objects', room: 'Stores', href: '/objects', n: all('objects').length },
 		{ name: 'Press', room: 'Enquiries', href: '/epk', n: all('press').length },
 		{ name: 'Videos', room: 'Screening room', href: '/videos', n: all('films').filter((f) => f.embedOk).length },
-		{ name: 'Photos', room: 'Darkroom', href: '/photos', n: all('shoots').length },
-		{ name: 'Timeline', room: 'Ledger', href: '/timeline', n: all('releases').length }
+		{ name: 'Photos', room: 'Darkroom', href: '/photos', n: all('shoots').length }
 	].filter((r) => r.n > 0);
 	// the header: a few plain words, the same on every page and every screen
 	const nav = [

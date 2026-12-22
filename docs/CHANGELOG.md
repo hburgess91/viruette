@@ -22,6 +22,7 @@ setting, no bucket and no DNS record has been changed.
 - Record pages open with a strip of every record's sleeve (the one you're on lit) and an All records key, so the other releases are one tap away.
 - Two year-end lists from a Boston blog are now dated 2023 and 2024.
 - Timeline: newest first all the way through, inside each year as well as across years.
+- The timeline page is gone, with its links from Press and the directory.
 - Videos: no spotlighted video; the page is the grid, and a tapped video grows out of its tile into a full-screen player that shrinks back on close.
 - Photo viewer: no descriptions under the pictures (kept as alt text only).
 - The comic lyric book and the two cancelled shows are off the site (kept, hidden, in the archive).
