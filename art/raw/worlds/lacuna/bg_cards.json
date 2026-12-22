@@ -1,0 +1,22 @@
+{
+ "id": "worlds/lacuna/bg_cards",
+ "prompt": "Looking straight down on a round card table: a game of patience laid out in rows of playing cards (plain card backs and blank faces), a glass, an ashtray with a thin curl of smoke, a pair of spectacles, all in a pool of lamp light with dark edges. Black ink on off-white paper, fine hatching and stipple shading, like an old steel engraving. Pixel art in the style of a late-16-bit / early-32-bit adventure game background (PC-98, Amiga): dense ordered dithering, hard pixel edges, no anti-aliasing, no outlines on scenery, light coming from within the scene. No people. No text, no letters, no logos.",
+ "w": 512,
+ "h": 512,
+ "palette": "lacuna",
+ "no_background": false,
+ "seed": 7304,
+ "refs": [
+  {
+   "path": "art/work/lacuna_cover.png",
+   "use": "style reference: black stipple and engraving lines on off-white paper, like a banknote portrait"
+  }
+ ],
+ "endpoint": "generate-image-v2",
+ "images": 1,
+ "seconds": 217,
+ "usage": {
+  "type": "usd",
+  "usd": 0.15
+ }
+}

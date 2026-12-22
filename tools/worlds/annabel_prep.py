@@ -3,8 +3,9 @@
 
   python3 tools/worlds/annabel_prep.py
 
-- five places at one table at night: the table (its hand painted out, so the world brings its own), a candle close up,
-  the window, the mirror, the glass. Lit as generated: the world darkens them and lets candlelight back in.
+- thirteen places: five at one table at night (the table, its hand painted out so the world brings its own; a candle
+  close up; the window; the mirror; the glass), darkened by the world and lit again by candlelight; and eight rooms of
+  the house painted already candlelit (desk, mantel, stair, bed, glasshouse, dining table, garden pond, hall).
 - the hand: reaching (closing on nothing), curling, resting, holding the glass. Moths: three wingbeat loops, small
   ones for the swarm and big ones for close-ups.
 """
@@ -37,6 +38,9 @@ def main():
             a[cold, :3] = (246, 220, 152)
             im = Image.fromarray(a, 'RGBA')
         AP.save(im, n + '.png')
+    # the rest of the house (the rework): painted already candlelit, so they need less darkening
+    for n, name in [('desk', 'desk'), ('mantel', 'mantel'), ('stair', 'stair'), ('bed', 'bed'), ('conservatory', 'glasshouse'), ('dining', 'dining'), ('garden', 'garden'), ('hall', 'hall')]:
+        if os.path.exists(raw('bg_' + n)): AP.save(AP.rgba(raw('bg_' + n)), name + '.png')
     print('reach', AP.strip([raw('anim_hand_reach', v) for v in range(9)], 'hand_reach.png', trim=False))
     print('curl', AP.strip([raw('anim_hand_curl', v) for v in range(9)], 'hand_curl.png', trim=False))
     print('rest', AP.strip([raw('hand_rest', v) for v in range(4)], 'hand_rest.png', trim=False))

@@ -1,0 +1,60 @@
+{
+ "assets": [
+  {
+   "id": "worlds/warp/sc_kettle",
+   "prompt": "Extreme close-up of an old dented metal kettle boiling furiously on a gas stove ring in the centre, blue gas flames under it, thick white steam pouring from the spout, the grimy tiled wall behind, a box of matches on the stove. Gritty black and white photocopy xerox look, high contrast, toner speckle, a few dark red accents. Pixel art in the style of a late-16-bit / early-32-bit adventure game background (PC-98, Amiga): dense ordered dithering, hard pixel edges, no anti-aliasing, no outlines on scenery, light coming from within the scene. No text, no letters, no logos.",
+   "w": 512,
+   "h": 288,
+   "palette": "warp",
+   "seed": 9308,
+   "refs": [
+    {
+     "path": "archive/data/intake/refs/6d70fb608694729dc87c-480.png",
+     "use": "style reference: gritty grey-white photocopy texture on black"
+    }
+   ]
+  },
+  {
+   "id": "worlds/warp/sc_pavement",
+   "prompt": "Top-down close-up of pale grey concrete paving slabs in harsh daylight, dotted all over with dozens of flattened grey and black chewing gum spots of many sizes, a long crack across the slabs, a cigarette butt, a crushed drink can, a few weeds in the joins, bright and evenly lit, flat top-down view, lots of texture. Gritty black and white photocopy xerox look, high contrast, toner speckle, a few dark red accents. Pixel art in the style of a late-16-bit / early-32-bit adventure game background (PC-98, Amiga): dense ordered dithering, hard pixel edges, no anti-aliasing, no outlines on scenery, light coming from within the scene. No text, no letters, no logos.",
+   "w": 512,
+   "h": 288,
+   "palette": "warp",
+   "seed": 9321,
+   "refs": [
+    {
+     "path": "archive/data/intake/refs/6d70fb608694729dc87c-480.png",
+     "use": "style reference: gritty grey-white photocopy texture on black"
+    }
+   ]
+  },
+  {
+   "id": "worlds/warp/sc_lockers",
+   "prompt": "A school changing room corridor: a long row of tall metal lockers, several of them dented and kicked in, one door hanging open on one hinge, a wooden bench, a strip light above, a drain in the tiled floor, a sports bag left on the bench. Nobody there. Three-quarter view. Gritty black and white photocopy xerox look, high contrast, toner speckle, a few dark red accents. Pixel art in the style of a late-16-bit / early-32-bit adventure game background (PC-98, Amiga): dense ordered dithering, hard pixel edges, no anti-aliasing, no outlines on scenery, light coming from within the scene. No text, no letters, no logos.",
+   "w": 512,
+   "h": 288,
+   "palette": "warp",
+   "seed": 9322,
+   "refs": [
+    {
+     "path": "archive/data/intake/refs/6d70fb608694729dc87c-480.png",
+     "use": "style reference: gritty grey-white photocopy texture on black"
+    }
+   ]
+  },
+  {
+   "id": "worlds/warp/sc_underpass",
+   "prompt": "A concrete pedestrian underpass tunnel at night in one-point perspective, a row of caged lamps along the ceiling, puddles on the floor reflecting them, a shopping trolley abandoned on its side, stains and drips down the walls, the far exit glowing. Nobody there. Centred vanishing point. Gritty black and white photocopy xerox look, high contrast, toner speckle, a few dark red accents. Pixel art in the style of a late-16-bit / early-32-bit adventure game background (PC-98, Amiga): dense ordered dithering, hard pixel edges, no anti-aliasing, no outlines on scenery, light coming from within the scene. No text, no letters, no logos.",
+   "w": 512,
+   "h": 288,
+   "palette": "warp",
+   "seed": 9323,
+   "refs": [
+    {
+     "path": "archive/data/intake/refs/6d70fb608694729dc87c-480.png",
+     "use": "style reference: gritty grey-white photocopy texture on black"
+    }
+   ]
+  }
+ ]
+}

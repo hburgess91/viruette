@@ -1,0 +1,124 @@
+{
+ "assets": [
+  {
+   "id": "worlds/sketch/sk_room",
+   "prompt": "A loose graphite pencil sketch of a small bedroom interior in perspective: a bed with a rumpled blanket, a window, a chair with clothes over it, a lamp and a shelf of things. Quick confident graphite pencil lines, construction lines still visible, light hatching in the shadows, as drawn in a sketchbook; the paper itself is not drawn. Pixel art sprite, late-16-bit era, hard 1-bit alpha edges, no anti-aliasing, whole subject inside the canvas, nothing cropped. No text, no letters, no people playing music.",
+   "w": 160,
+   "h": 112,
+   "palette": "sketch",
+   "no_background": true,
+   "seed": 33001,
+   "refs": [
+    {
+     "path": "site/static/art/eras/later.png",
+     "use": "style reference: loose pencil sketches on cream paper"
+    }
+   ]
+  },
+  {
+   "id": "worlds/sketch/sk_street",
+   "prompt": "A loose graphite pencil sketch of a street of terraced houses receding in perspective to a vanishing point, lampposts, a parked car, telephone wires and a tree. Quick confident graphite pencil lines, construction lines still visible, light hatching in the shadows, as drawn in a sketchbook; the paper itself is not drawn. Pixel art sprite, late-16-bit era, hard 1-bit alpha edges, no anti-aliasing, whole subject inside the canvas, nothing cropped. No text, no letters, no people playing music.",
+   "w": 160,
+   "h": 112,
+   "palette": "sketch",
+   "no_background": true,
+   "seed": 33002,
+   "refs": [
+    {
+     "path": "site/static/art/eras/later.png",
+     "use": "style reference: loose pencil sketches on cream paper"
+    }
+   ]
+  },
+  {
+   "id": "worlds/sketch/sk_hands",
+   "prompt": "A loose graphite pencil sketch of studies of hands: one hand holding a pencil, one resting open, one holding a mug, from different angles. Quick confident graphite pencil lines, construction lines still visible, light hatching in the shadows, as drawn in a sketchbook; the paper itself is not drawn. Pixel art sprite, late-16-bit era, hard 1-bit alpha edges, no anti-aliasing, whole subject inside the canvas, nothing cropped. No text, no letters, no people playing music.",
+   "w": 160,
+   "h": 112,
+   "palette": "sketch",
+   "no_background": true,
+   "seed": 33003,
+   "refs": [
+    {
+     "path": "site/static/art/eras/later.png",
+     "use": "style reference: loose pencil sketches on cream paper"
+    }
+   ]
+  },
+  {
+   "id": "worlds/sketch/sk_things",
+   "prompt": "A loose graphite pencil sketch of a still life of everyday things: a kettle, a mug, a pair of trainers, a bunch of keys and a cassette tape. Quick confident graphite pencil lines, construction lines still visible, light hatching in the shadows, as drawn in a sketchbook; the paper itself is not drawn. Pixel art sprite, late-16-bit era, hard 1-bit alpha edges, no anti-aliasing, whole subject inside the canvas, nothing cropped. No text, no letters, no people playing music.",
+   "w": 160,
+   "h": 112,
+   "palette": "sketch",
+   "no_background": true,
+   "seed": 33004,
+   "refs": [
+    {
+     "path": "site/static/art/eras/later.png",
+     "use": "style reference: loose pencil sketches on cream paper"
+    }
+   ]
+  },
+  {
+   "id": "worlds/sketch/sk_busstop",
+   "prompt": "A loose graphite pencil sketch of a bus stop with a shelter and a bench, a bicycle leaning against it, a bin and a lamppost. Quick confident graphite pencil lines, construction lines still visible, light hatching in the shadows, as drawn in a sketchbook; the paper itself is not drawn. Pixel art sprite, late-16-bit era, hard 1-bit alpha edges, no anti-aliasing, whole subject inside the canvas, nothing cropped. No text, no letters, no people playing music.",
+   "w": 160,
+   "h": 112,
+   "palette": "sketch",
+   "no_background": true,
+   "seed": 33005,
+   "refs": [
+    {
+     "path": "site/static/art/eras/later.png",
+     "use": "style reference: loose pencil sketches on cream paper"
+    }
+   ]
+  },
+  {
+   "id": "worlds/sketch/sk_window",
+   "prompt": "A loose graphite pencil sketch of a window seen from inside, a potted plant and a cup on the sill, rooftops, chimneys and a moon outside. Quick confident graphite pencil lines, construction lines still visible, light hatching in the shadows, as drawn in a sketchbook; the paper itself is not drawn. Pixel art sprite, late-16-bit era, hard 1-bit alpha edges, no anti-aliasing, whole subject inside the canvas, nothing cropped. No text, no letters, no people playing music.",
+   "w": 160,
+   "h": 112,
+   "palette": "sketch",
+   "no_background": true,
+   "seed": 33006,
+   "refs": [
+    {
+     "path": "site/static/art/eras/later.png",
+     "use": "style reference: loose pencil sketches on cream paper"
+    }
+   ]
+  },
+  {
+   "id": "worlds/sketch/sk_park",
+   "prompt": "A loose graphite pencil sketch of a corner of a park: a big bare tree, a bench, a lamppost, a path and birds on the grass. Quick confident graphite pencil lines, construction lines still visible, light hatching in the shadows, as drawn in a sketchbook; the paper itself is not drawn. Pixel art sprite, late-16-bit era, hard 1-bit alpha edges, no anti-aliasing, whole subject inside the canvas, nothing cropped. No text, no letters, no people playing music.",
+   "w": 160,
+   "h": 112,
+   "palette": "sketch",
+   "no_background": true,
+   "seed": 33007,
+   "refs": [
+    {
+     "path": "site/static/art/eras/later.png",
+     "use": "style reference: loose pencil sketches on cream paper"
+    }
+   ]
+  },
+  {
+   "id": "worlds/sketch/sk_table",
+   "prompt": "A loose graphite pencil sketch of a cafe table seen from above at an angle: two cups, a saucer, a folded newspaper with no words, a spoon and a pair of glasses. Quick confident graphite pencil lines, construction lines still visible, light hatching in the shadows, as drawn in a sketchbook; the paper itself is not drawn. Pixel art sprite, late-16-bit era, hard 1-bit alpha edges, no anti-aliasing, whole subject inside the canvas, nothing cropped. No text, no letters, no people playing music.",
+   "w": 160,
+   "h": 112,
+   "palette": "sketch",
+   "no_background": true,
+   "seed": 33008,
+   "refs": [
+    {
+     "path": "site/static/art/eras/later.png",
+     "use": "style reference: loose pencil sketches on cream paper"
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,12 @@
+{
+ "id": "worlds/homevideo/hv_sink",
+ "prompt": "Washing up after a family dinner, seen from behind: a mum at the kitchen sink with her hands in soapy water, a dad beside her drying a plate with a tea towel, a stack of plates on the draining board, a window above the sink onto a dark garden, warm overhead light. Pixel art like a still frame from a faded 1990s VHS camcorder home movie: soft warm faded colours, a slight magenta-green colour cast, dense ordered dithering, hard pixel edges, no anti-aliasing, no outlines on scenery. Ordinary candid family life, nobody posing, nobody dancing. No text, no letters, no numbers, no date stamp, no logos, no musical instruments.",
+ "w": 512,
+ "h": 288,
+ "palette": "homevideo",
+ "no_background": false,
+ "seed": 32005,
+ "endpoint": "generate-image-v2",
+ "images": 1,
+ "seconds": 172
+}

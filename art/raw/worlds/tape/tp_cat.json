@@ -1,0 +1,18 @@
+{
+ "id": "worlds/tape/tp_cat",
+ "prompt": "Close view at night of a black and white tuxedo cat asleep curled up on a rumpled duvet at the foot of a bed, a pair of headphones and a cassette walkman lying beside it, cold blue moonlight from a window falling across the blanket, a warm lamp glow at one edge of the picture. Pixel art in the style of a late-16-bit / early-32-bit adventure game background (PC-98, Amiga): dense ordered dithering, hard pixel edges, no anti-aliasing, no outlines on scenery, light coming from within the scene. No text, no letters, no numbers, no signs with writing, no logos, no people, no musical instruments.",
+ "w": 512,
+ "h": 288,
+ "palette": "tape",
+ "no_background": false,
+ "seed": 31002,
+ "refs": [
+  {
+   "path": "site/static/art/eras/before.png",
+   "use": "style and colour reference: pixel-art cassette, dark teal, cream labels, red"
+  }
+ ],
+ "endpoint": "generate-image-v2",
+ "images": 1,
+ "seconds": 131
+}

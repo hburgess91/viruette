@@ -1,18 +1,19 @@
-// DEMOS: the notebook. A spiral-bound notebook on the desk while a demo plays: pencil heads drawn and redrawn, lines
-// "boiling" (each drawing has three hand-traced frames, swapped on the beat, so it shimmers like hand-drawn animation),
-// a cyan dot that won't sit still, sticky notes, margin doodles and abstract scribbles. Never any words: the only marks
-// are pictures, scribbles and page numbers.
+// DEMOS: the notebook. A spiral-bound sketchbook on the desk while a demo plays, its pages turned on the bars: a new
+// spread every 2-4 bars in a verse and every 1-3 in a chorus, each song leafing through its own order of pages and
+// never back to one within ~40 s. The pages are many different things drawn in pencil: a bedroom, a street in
+// perspective, studies of hands, a kettle and trainers and keys, a bus stop, a window with a plant, a corner of a park,
+// a cafe table, a map of streets with a route marked, comic panels with empty speech bubbles, a to-do list of
+// squiggles crossed out one by one, a page of heads, a big portrait, a page of margin doodles, a collage of taped-in
+// heads. Never any words: lists and speech are squiggles, the only marks are pictures, scribbles and page numbers.
 //
-// Every section is a new page, turned on the section change. Intros start on a blank page and the first head is drawn
-// in, the pencil riding the line. Verses are study sheets (a big head, a row of heads, a bored margin, a taped-in
-// collage); bridges get rubbed out; the run-up hatches the page faster and faster; choruses bring the drawings to
-// life and fill the page (a wall of heads bobbing on the beat, highlighter swiped across on the bars, doodles popping
-// in, the dot grown big); the drop lands with a ring of cyan; the last chorus changes colour on every bar; the
-// notebook closes at the end.
+// Every page is already begun when it turns up and is drawn on with the music, stroke by stroke, the pencil riding
+// the line; it is finished before the next turn, so a page is never empty. Choruses bring the drawings to life
+// (lines boiling, highlighter swiped across on the bars, doodles hopping, the cyan dot grown big); the drop lands
+// with a ring of cyan; the last chorus changes colour on every bar; the notebook closes at the end.
 //
 // Demos come from every era of the band, so each song is coloured by its era (meta.g picks the record's palette),
-// then given its own version (see `version`): the paper, the ink, which heads and doodles, the highlighters, how
-// the dot moves, the note colours, the page layouts.
+// then given its own version (see `version`): the paper, the ink, the order of the pages, which takes of each
+// drawing, which heads and doodles, the highlighters, how the dot moves, the note colours.
 import type { WorldDef, WG, Ctx } from '../world.ts';
 import { clamp, glow, hash, lerp, smooth, spr, TAU, particles, rng, flat, tri, type Img } from '../kit.ts';
 import { text } from '../font.ts';
@@ -68,7 +69,10 @@ function scribble(kind: ScribK, w: number, h: number, r: () => number): Scrib {
 		case 'underline': { for (let x = 0; x < w; x += 2) pts.push([x, 1 + Math.sin(x * 0.08) * 1]); for (let x = w; x > 4; x -= 2) pts.push([x, h - 1 + Math.sin(x * 0.1) * 1]); break; }
 		case 'cross': { pts.push([0, 0], [w, h]); pts.push([w, 0], [0, h]); break; }
 	}
-	// densify to single pixels
+	return dense(pts, w, h);
+}
+/** A run of points made into single pixels in drawing order. */
+function dense(pts: Pt[], w: number, h: number): Scrib {
 	const out: number[] = [];
 	for (let i = 1; i < pts.length; i++) {
 		const [x0, y0] = pts[i - 1], [x1, y1] = pts[i], n = Math.max(1, Math.ceil(Math.hypot(x1 - x0, y1 - y0)));
@@ -78,13 +82,22 @@ function scribble(kind: ScribK, w: number, h: number, r: () => number): Scrib {
 }
 
 interface Item {
-	kind: 'face' | 'big' | 'doodle' | 'note' | 'scrib' | 'clip' | 'hl';
+	kind: 'face' | 'big' | 'doodle' | 'note' | 'scrib' | 'clip' | 'hl' | 'draw';
 	i: number; x: number; y: number; at: number; dur: number; erase: number; flip: boolean; col: string; sc?: Scrib; w: number; h: number; hop: number;
+	/** for a drawing: the part of it shown (a panel's crop), in the drawing's own pixels */ crop?: [number, number, number, number];
 }
+
+type Page = 'heads' | 'portrait' | 'room' | 'street' | 'hands' | 'things' | 'busstop' | 'window' | 'park' | 'table' | 'map' | 'comic' | 'list' | 'margins' | 'collage';
+const PAGES: Page[] = ['heads', 'portrait', 'room', 'street', 'hands', 'things', 'busstop', 'window', 'park', 'table', 'map', 'comic', 'list', 'margins', 'collage'];
+/** the drawn places and things: drawing index = subject * 4 + take (tools/worlds/sketch_prep.py) */
+const SUBJ: Partial<Record<Page, number>> = { room: 0, street: 1, hands: 2, things: 3, busstop: 4, window: 5, park: 6, table: 7 };
+const DRAWN = Object.keys(SUBJ) as Page[];
 
 function version(n: number, sessions: boolean) {
 	const r = rng(n * 6271 + 7), pick = <T,>(xs: readonly T[]) => xs[Math.floor(r() * xs.length)];
 	const shuffle = <T,>(xs: T[]) => { const a = [...xs]; for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(r() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+	const intro = pick(['portrait', 'room', 'window', 'street', 'things'] as Page[]);
+	const outro = pick(['window', 'park', 'portrait', 'table', 'room'].filter((q) => q !== intro) as Page[]);
 	return {
 		paper: pick(['graph', 'graph', 'lined', 'dot', 'plain', 'kraft'] as const),
 		grade: sessions ? pick(['faded', 'photocopy', 'aged', 'plain']) : pick(['plain', 'plain', 'aged', 'photocopy', 'faded']),
@@ -95,13 +108,48 @@ function version(n: number, sessions: boolean) {
 		bigs: shuffle([...Array(8).keys()]),
 		doodles: shuffle([...Array(71).keys()]).slice(0, 14 + Math.floor(r() * 14)),
 		notes: shuffle([...Array(20).keys()]).slice(0, 5),
-		verses: shuffle(['portrait', 'study', 'margins', 'collage']),
-		chorus: shuffle(['grid', 'big', 'burst']),
+		/** the song's own order of pages, and which take of each drawing comes first */
+		cycle: shuffle(PAGES.filter((q) => q !== intro && q !== outro)), intro, outro,
+		takes: Array.from({ length: 8 }, () => Math.floor(r() * 4)),
 		binding: pick(['spiral', 'spiral', 'stitch', 'pad'] as const),
 		ring: r() < 0.4, pencil: Math.floor(r() * 4), page0: 3 + Math.floor(r() * 40),
 		scribs: shuffle(['spiral', 'wave', 'zigzag', 'loops', 'hatch', 'arrow', 'star', 'ring', 'underline', 'spiral'] as ScribK[]),
+		panels: pick([3, 3, 4, 2]),
 		seed: Math.floor(r() * 1e6),
 	};
+}
+
+interface Seg { t0: number; t1: number; shot: Page; n: number; visit: number; ch: boolean; first: boolean; kind: string }
+/** The page turns, made once: on bar lines (every 2-4 bars in a verse, every 1-3 in a chorus), a page for each. */
+function plan(a: Ctx['a'], v: ReturnType<typeof version>, isCh: (k: string) => boolean): Seg[] {
+	const beats = a.b.length > 8 ? a.b : Array.from({ length: Math.ceil(a.d / 0.5) }, (_, i) => i * 0.5);
+	const bars: number[] = []; for (let i = Math.max(0, a.bar | 0); i < beats.length; i += 4) bars.push(beats[i]);
+	const secs = a.s.length ? a.s : [[0, a.d, 'verse', 50] as [number, number, string, number]];
+	const pieces: Omit<Seg, 'shot' | 'n' | 'visit'>[] = [];
+	secs.forEach(([s0, s1, kind]) => {
+		const ch = isCh(kind), inner = bars.filter((b) => b > s0 + 0.3 && b < s1 - 0.3);
+		const barLen = inner.length > 1 ? (inner[inner.length - 1] - inner[0]) / (inner.length - 1) : 2;
+		const nb = ch ? clamp(Math.round(4.2 / barLen), 1, 3) : clamp(Math.round((kind === 'bridge' ? 8 : 7) / barLen), 2, 4);
+		const edges = [s0];
+		if (inner.length) inner.forEach((b, i) => { if ((i + 1) % nb === 0 && s1 - b > barLen * 0.9) edges.push(b); });
+		else for (let t = s0 + 6; t < s1 - 3; t += 6) edges.push(t);
+		edges.push(s1);
+		for (let j = edges.length - 1; j > 0; j--) { const len = edges[j] - edges[j - 1], n = Math.ceil(len / 8); for (let q = n - 1; q > 0; q--) edges.splice(j, 0, edges[j - 1] + (len * q) / n); }
+		for (let j = 0; j < edges.length - 1; j++) pieces.push({ t0: edges[j], t1: edges[j + 1], ch, first: j === 0, kind });
+	});
+	const used = new Map<Page, number>(), visits = new Map<Page, number>(); let p = 0, prev: Page | '' = '';
+	const take = (t0: number): Page => {
+		const L = v.cycle.length;
+		for (let k = 0; k < L; k++) { const q = v.cycle[(p + k) % L]; if (q !== prev && t0 - (used.get(q) ?? -99) >= 40) { p += k + 1; return q; } }
+		let best = v.cycle[0], bt = 1e9; for (const q of v.cycle) { const u = used.get(q) ?? -99; if (q !== prev && u < bt) { bt = u; best = q; } }
+		return best;
+	};
+	return pieces.map((q, i) => {
+		const last = i === pieces.length - 1;
+		const shot = i === 0 ? v.intro : last ? v.outro : take(q.t0);
+		used.set(shot, q.t0); prev = shot; const visit = visits.get(shot) ?? 0; visits.set(shot, visit + 1);
+		return { ...q, shot, visit, n: Math.floor(hash(i, v.seed) * 1000) };
+	});
 }
 
 function create(x: Ctx) {
@@ -110,8 +158,15 @@ function create(x: Ctx) {
 	const v = version(x.variant, sessions);
 	const tone = grade(TONES[era] ?? PAL, v.grade);
 	const isCh = (k: string) => k === 'chorus' || k === 'peak';
-	const chs = a.s.map((s, i) => [s, i] as const).filter(([s]) => isCh(s[2]));
-	const beatsAt = (t: number) => t / (60 / (a.bpm || 120));
+	const segs = plan(a, v, isCh);
+	let segI = 0;
+	const segAt = (t: number) => {
+		if (segI >= segs.length) segI = 0;
+		while (segI > 0 && t < segs[segI].t0) segI--;
+		while (segI < segs.length - 1 && t >= segs[segI].t1) segI++;
+		return segI;
+	};
+	const spbSong = 60 / (a.bpm || 120);
 	const inkCol = v.ink === 'ballpoint' ? K.cyanD : v.ink === 'red' ? K.red : '';
 	const frame = (name: string, i: number) => { const A = anim[name]; return A && A.length ? A[((i % A.length) + A.length) % A.length] : undefined; };
 	/** A drawing in the song's ink: graphite as drawn, or every line in one pen colour. */
@@ -133,121 +188,184 @@ function create(x: Ctx) {
 	/** Draw with the top-left at (x, y), mirrored or not. */
 	const put = (c: CanvasRenderingContext2D, im: Img | undefined, X: number, Y: number, flip: boolean, a = 1) => { if (im) spr(c, im, X + (flip ? im.width : 0), Y, { ax: 0, ay: 0, flip, a }); };
 
-	// ---- the pages: one per section, laid out once
-	let verseN = 0;
-	const layouts = a.s.map(([, , kind], i) => {
-		if (isCh(kind)) return 'chorus:' + v.chorus[chs.findIndex(([, j]) => j === i) % v.chorus.length];
-		if (kind === 'intro' || (i === 0 && !isCh(kind))) return 'intro';
-		if (kind === 'outro') return 'outro';
-		if (kind === 'bridge') return 'erase';
-		return v.verses[verseN++ % v.verses.length];
-	});
-	const pages = new Map<string, Item[]>();
-	/** Long sections turn to a fresh page every 16 bars; the layout moves on with them. */
-	const PAGE_BEATS = 64;
-	function layoutOf(secI: number, sub: number) {
-		const k = layouts[secI] ?? 'margins';
-		if (!sub) return k;
-		if (k.startsWith('chorus:')) return 'chorus:' + v.chorus[(v.chorus.indexOf(k.slice(7)) + sub) % v.chorus.length];
-		if (k === 'erase' || k === 'outro') return k;
-		const i = v.verses.indexOf(k);
-		return v.verses[((i < 0 ? 0 : i) + sub) % v.verses.length];
+	// ---- the drawings, revealed stroke by stroke: each split once into STAGES cumulative layers, darkest lines first,
+	// swept across the page, with where the pencil is for each layer
+	const STAGES = 7;
+	const reveal = new Map<string, { st: HTMLCanvasElement[]; tips: Pt[] }>();
+	function stagesOf(im: Img, key: string) {
+		let R = reveal.get(key); if (R) return R;
+		const w = im.width, h = im.height, cv = document.createElement('canvas'); cv.width = w; cv.height = h;
+		const q = cv.getContext('2d', { willReadFrequently: true })!; q.drawImage(im, 0, 0);
+		const d = q.getImageData(0, 0, w, h).data, keys: number[] = [], idx: number[] = [], rr = rng(key.length * 31 + w);
+		const dir = hash(key.length, 3) < 0.5;
+		for (let i = 0; i < w * h; i++) {
+			if (d[i * 4 + 3] < 8) continue;
+			const L = (d[i * 4] * 0.3 + d[i * 4 + 1] * 0.59 + d[i * 4 + 2] * 0.11) / 255, x = i % w, y = (i / w) | 0;
+			const sweep = (dir ? x / w : 1 - x / w) * 0.55 + (y / h) * 0.45;
+			keys.push(L * 0.45 + sweep * 0.45 + rr() * 0.1); idx.push(i);
+		}
+		const sorted = [...keys].sort((p, q2) => p - q2), cut = (k: number) => sorted[Math.min(sorted.length - 1, Math.floor((sorted.length * k) / STAGES))] ?? 1;
+		const st: HTMLCanvasElement[] = [], tips: Pt[] = [];
+		for (let s2 = 1; s2 <= STAGES; s2++) {
+			const lo = s2 === 1 ? -1 : cut(s2 - 1), hi = s2 === STAGES ? 9 : cut(s2);
+			const c2 = document.createElement('canvas'); c2.width = w; c2.height = h; const x2 = c2.getContext('2d')!;
+			const img2 = x2.createImageData(w, h); let sx = 0, sy = 0, n = 0;
+			for (let j = 0; j < keys.length; j++) {
+				if (keys[j] > hi) continue;
+				const i = idx[j]; for (let k = 0; k < 4; k++) img2.data[i * 4 + k] = d[i * 4 + k];
+				if (keys[j] > lo) { sx += i % w; sy += (i / w) | 0; n++; }
+			}
+			x2.putImageData(img2, 0, 0); st.push(c2); tips.push(n ? [sx / n, sy / n] : [w / 2, h / 2]);
+		}
+		R = { st, tips }; reveal.set(key, R); return R;
 	}
-	function page(secI: number, sub: number, W: number, H: number): Item[] {
-		const key = `${secI}.${sub}:${W}x${H}`; let p = pages.get(key); if (p) return p;
-		p = layout(layoutOf(secI, sub), secI * 7 + sub, W, H); pages.set(key, p); return p;
+
+	// ---- the pages: one per turn, laid out once
+	const pages = new Map<string, { its: Item[]; end: number }>();
+	function page(si: number, W: number, H: number) {
+		const key = `${si}:${W}x${H}`; let p = pages.get(key); if (p) return p;
+		const its = layout(segs[si], si, W, H), end = Math.max(4, ...its.map((it) => (it.erase < 1e8 ? it.erase + 3 : it.at + Math.max(0.3, it.dur))));
+		p = { its, end }; pages.set(key, p); return p;
 	}
 	const margin = (W: number, H: number) => ({ x0: W > H ? 22 : 8, y0: W > H ? 8 : 22, x1: W - 6, y1: H - 6 });
-	function layout(kind: string, secI: number, W: number, H: number): Item[] {
-		const r = rng(v.seed + secI * 101 + W), its: Item[] = [], m = margin(W, H), pw = m.x1 - m.x0, ph = m.y1 - m.y0;
+	const DW = 160, DH = 112;
+	function layout(sg: Seg, si: number, W: number, H: number): Item[] {
+		const kind = sg.shot, r = rng(v.seed + si * 101 + W), its: Item[] = [], m = margin(W, H), pw = m.x1 - m.x0, ph = m.y1 - m.y0, wide = W > H;
 		const base = (k: Item['kind'], i: number, x0: number, y0: number, at: number, dur: number, w: number, h: number, extra: Partial<Item> = {}): Item => ({ kind: k, i, x: Math.round(x0), y: Math.round(y0), at, dur, erase: 1e9, flip: r() < 0.3, col: K.g1, w, h, hop: Math.floor(r() * 4), ...extra });
 		const face = () => v.faces[Math.floor(r() * v.faces.length)], doodle = () => v.doodles[Math.floor(r() * v.doodles.length)];
-		const scrib = (at: number, x0: number, y0: number, w: number, h: number, k?: ScribK) => { const sk = k ?? v.scribs[Math.floor(r() * v.scribs.length)]; its.push(base('scrib', 0, x0, y0, at, 2 + r() * 3, w, h, { sc: scribble(sk, w, h, r), col: r() < 0.25 ? K.cyanD : K.g1 })); };
-		const notesAt = (n: number, at0: number) => { for (let k = 0; k < n; k++) { const corner = k % 4; its.push(base('note', v.notes[(k + secI) % v.notes.length], corner % 2 ? m.x1 - 34 - r() * 10 : m.x0 + r() * 14, corner < 2 ? m.y0 + r() * 12 : m.y1 - 34 - r() * 10, at0 + k * 4, 0.3, 32, 32)); } };
-		const scatter = (n: number, at0: number, every: number, avoid?: [number, number, number, number]) => {
+		const scrib = (at: number, x0: number, y0: number, w: number, h: number, k?: ScribK, col?: string) => { const sk = k ?? v.scribs[Math.floor(r() * v.scribs.length)]; its.push(base('scrib', 0, x0, y0, at, 1.5 + r() * 2, w, h, { sc: scribble(sk, w, h, r), col: col ?? (r() < 0.25 ? K.cyanD : K.g1) })); };
+		const line = (pts: Pt[], at: number, dur: number, col: string = K.g1) => { const xs = pts.map((q) => q[0]), ys = pts.map((q) => q[1]), x0 = Math.min(...xs), y0 = Math.min(...ys); its.push(base('scrib', 0, x0, y0, at, dur, Math.max(...xs) - x0 + 1, Math.max(...ys) - y0 + 1, { sc: dense(pts.map(([px, py]) => [px - x0, py - y0] as Pt), 1, 1), col })); };
+		const wob = (pts: Pt[], amp = 1) => pts.map(([px, py]) => [px + (r() - 0.5) * amp, py + (r() - 0.5) * amp] as Pt);
+		const rect = (x0: number, y0: number, w: number, h: number) => wob([[x0, y0], [x0 + w, y0 + 0.5], [x0 + w - 0.5, y0 + h], [x0 + 0.5, y0 + h], [x0, y0 - 1]], 1.2);
+		const notesAt = (n: number, at0: number) => { for (let k = 0; k < n; k++) { const corner = (k + si) % 4; its.push(base('note', v.notes[(k + si) % v.notes.length], corner % 2 ? m.x1 - 34 - r() * 10 : m.x0 + r() * 14, corner < 2 ? m.y0 + r() * 12 : m.y1 - 34 - r() * 10, at0 + k * 3, 0.3, 32, 32)); } };
+		const scatter = (n: number, at0: number, every: number, box: [number, number, number, number], avoid?: [number, number, number, number]) => {
+			const [bx, by, bw, bh] = box; if (bw < 34 || bh < 34) return;
 			for (let k = 0; k < n; k++) {
 				let x0 = 0, y0 = 0;
-				for (let tries = 0; tries < 8; tries++) { x0 = m.x0 + r() * (pw - 32); y0 = m.y0 + r() * (ph - 32); if (!avoid || x0 + 32 < avoid[0] || x0 > avoid[0] + avoid[2] || y0 + 32 < avoid[1] || y0 > avoid[1] + avoid[3]) break; }
-				if (r() < 0.7) its.push(base('doodle', doodle(), x0, y0, at0 + k * every, 1 + r(), 32, 32));
-				else scrib(at0 + k * every, x0, y0, 16 + r() * 30, 8 + r() * 20);
+				for (let tries = 0; tries < 10; tries++) { x0 = bx + r() * (bw - 32); y0 = by + r() * (bh - 32); if (!avoid || x0 + 30 < avoid[0] || x0 > avoid[0] + avoid[2] - 2 || y0 + 30 < avoid[1] || y0 > avoid[1] + avoid[3] - 2) break; }
+				if (r() < 0.7) its.push(base('doodle', doodle(), x0, y0, at0 + k * every, 0.8 + r() * 0.6, 32, 32));
+				else scrib(at0 + k * every, x0, y0, 16 + r() * 16, 8 + r() * 16);
 			}
 		};
+		const drawing = (subj: Page, take: number, x0: number, y0: number, at: number, dur: number) => { const di = (SUBJ[subj] ?? 0) * 4 + ((v.takes[SUBJ[subj] ?? 0] + take) % 4); its.push(base('draw', di, x0, y0, at, dur, DW, DH, { flip: false })); return [x0, y0, DW, DH] as [number, number, number, number]; };
 		const bigW = 128, cxp = m.x0 + pw / 2, cyp = m.y0 + ph / 2;
+		// a chorus page gets the highlighter swiped across it on the bars
+		const hlAt = (y: number, at: number, h = 12) => its.push(base('hl', 0, m.x0, y, at, 1, pw, h, { col: v.hls[Math.floor(r() * v.hls.length)] }));
+		if (SUBJ[kind] != null) {
+			// a drawn place or thing: the drawing itself, begun already; beside it (or under it on a phone) something
+			// else from the same evening: another drawing, a head, notes and doodles
+			const other = DRAWN[(DRAWN.indexOf(kind) + 1 + (sg.n % 7)) % DRAWN.length];
+			if (wide) {
+				const dx = m.x0 + (pw >= DW + 70 ? 2 + r() * 8 : (pw - DW) / 2), dy = m.y0 + Math.max(0, (ph - DH) / 2 + (r() - 0.5) * 20);
+				const box = drawing(kind, sg.visit, dx, dy, 0, 9);
+				const rx = dx + DW + 6, rw = m.x1 - rx;
+				if (rw >= 66) {
+					if (sg.n % 3 === 0) its.push(base('face', face(), rx + (rw - 64) / 2, m.y0 + 6 + r() * 20, 6, 3, 64, 64));
+					else scatter(2, 6, 2, [rx, m.y0, rw, ph * 0.5]);
+					scatter(2, 8, 2, [rx, m.y0 + ph * 0.5, rw, ph * 0.5]);
+					scrib(10, rx - 10, dy + DH * 0.5, 30, 14, 'arrow');
+				}
+				notesAt(sg.n % 2, 5);
+				scrib(9, dx + 10, Math.min(m.y1 - 7, dy + DH + 2), DW - 20, 6, 'underline');
+				void box; void other;
+			} else {
+				const dx = m.x0 + (pw - DW) / 2;
+				drawing(kind, sg.visit, dx, m.y0 + 8, 0, 8);
+				drawing(other, sg.visit + 1, dx, m.y0 + DH + 22, 4, 8);
+				const y2 = m.y0 + DH * 2 + 34;
+				if (m.y1 - y2 >= 64) { its.push(base('face', face(), dx + 4, y2, 9, 3, 64, 64)); scatter(2, 10, 1.5, [dx + 72, y2, pw - 80, m.y1 - y2]); }
+				scrib(7, dx + 20, m.y0 + DH + 12, DW - 40, 6, 'underline');
+			}
+			if (sg.ch) { hlAt(m.y0 + ph * (0.3 + r() * 0.4), 2); hlAt(m.y0 + ph * (0.15 + r() * 0.7), 6, 8); }
+			return its;
+		}
 		switch (kind) {
-			case 'intro': {
-				// a blank page: one head drawn in slowly, a scribble or two after
-				const bx = W > H ? m.x0 + pw * 0.35 - bigW / 2 : cxp - bigW / 2, by = W > H ? cyp - bigW / 2 + 4 : m.y0 + ph * 0.3 - bigW / 2;
-				its.push(base('big', v.bigs[0], bx, by, 2, 16, bigW, bigW));
-				scrib(20, bx + bigW + 6, by + 30, 40, 26, 'arrow'); scatter(6, 22, 3, [bx, by, bigW, bigW]);
-				break;
-			}
 			case 'portrait': {
-				const bx = W > H ? m.x0 + 10 + r() * (pw * 0.45 - bigW) : cxp - bigW / 2, by = W > H ? cyp - bigW / 2 : m.y0 + 20;
-				its.push(base('big', v.bigs[(secI + 1) % 8], bx, by, 0.5, 8, bigW, bigW));
-				scrib(9, bx - 4, by - 4, bigW + 8, bigW + 8, 'ring'); scrib(12, bx + 10, by + bigW + 2, bigW - 20, 6, 'underline');
-				notesAt(2, 6); scatter(8, 10, 3, [bx, by, bigW, bigW]);
+				const bx = wide ? m.x0 + 10 + r() * Math.max(0, pw * 0.45 - bigW) : cxp - bigW / 2, by = wide ? cyp - bigW / 2 : m.y0 + 20;
+				its.push(base('big', v.bigs[(sg.visit + sg.n) % 8], bx, by, 0, 8, bigW, bigW));
+				scrib(8, bx - 4, by - 4, bigW + 8, bigW + 8, 'ring'); scrib(10, bx + 10, by + bigW + 2, bigW - 20, 6, 'underline');
+				notesAt(2, 5);
+				if (wide) scatter(5, 4, 1.5, [bx + bigW + 8, m.y0, m.x1 - bx - bigW - 8, ph]); else scatter(4, 4, 1.5, [m.x0, by + bigW + 8, pw, m.y1 - by - bigW - 8]);
+				if (sg.ch) hlAt(by + bigW * 0.55, 2, 16);
 				break;
 			}
-			case 'study': {
-				// a row (or column) of heads, each a new angle, drawn one after another
-				const n = W > H ? Math.max(2, Math.floor(pw / 66)) : Math.max(2, Math.floor(ph / 70)), sp = W > H ? pw / n : ph / n;
-				for (let k = 0; k < n; k++) { const fx = W > H ? m.x0 + k * sp + (sp - 64) / 2 : cxp - 32 + (k % 2 ? 14 : -14), fy = W > H ? cyp - 40 + (k % 2) * 8 : m.y0 + k * sp + (sp - 64) / 2; its.push(base('face', v.faces[(k + secI) % v.faces.length], fx, fy, 1 + k * 4, 3, 64, 64)); }
-				scrib(4 * n + 2, m.x0 + 4, W > H ? cyp + 34 : m.y1 - 14, pw - 8, 8, 'wave'); scatter(5, 6, 5);
+			case 'heads': {
+				// a study sheet: a few heads, each a new angle, drawn one after another
+				const n = wide ? Math.min(4, Math.max(2, Math.floor(pw / 70))) : Math.min(5, Math.max(2, Math.floor(ph / 72))), sp = wide ? pw / n : ph / n;
+				for (let k = 0; k < n; k++) { const fx = wide ? m.x0 + k * sp + (sp - 64) / 2 : cxp - 32 + (k % 2 ? 16 : -16), fy = wide ? cyp - 40 + (k % 2) * 12 : m.y0 + k * sp + (sp - 64) / 2; its.push(base('face', v.faces[(k + sg.n) % v.faces.length], fx, fy, k * 1.6, 2.5, 64, 64)); }
+				scrib(n * 1.6 + 1, m.x0 + 4, wide ? cyp + 38 : m.y1 - 14, pw - 8, 8, 'wave');
+				scatter(3, 3, 2, wide ? [m.x0, m.y0, pw, cyp - 44 - m.y0] : [m.x0, m.y0, pw, 30]);
+				if (sg.ch) hlAt(wide ? cyp + 6 : m.y0 + ph * 0.5, 2);
 				break;
 			}
 			case 'margins': {
 				// the bored page: doodles all over, scribbles, a hatched box, the odd head
-				scatter(Math.round((pw * ph) / 1400), 0.5, 1.5);
-				its.push(base('face', face(), cxp - 32, cyp - 32, 6, 4, 64, 64));
-				scrib(3, m.x0 + 6, m.y1 - 30, 40, 24, 'hatch'); scrib(14, m.x1 - 50, m.y0 + 6, 40, 40, 'spiral'); notesAt(1, 20);
+				its.push(base('face', face(), cxp - 32, cyp - 32, 0, 2, 64, 64));
+				scatter(Math.round((pw * ph) / 1500), 0.5, 0.6, [m.x0, m.y0, pw, ph], [cxp - 32, cyp - 32, 64, 64]);
+				scrib(3, m.x0 + 6, m.y1 - 30, 40, 24, 'hatch'); scrib(5, m.x1 - 50, m.y0 + 6, 40, 40, 'spiral'); notesAt(1, 6);
 				break;
 			}
 			case 'collage': {
-				// heads taped in, with notes and a doodle or two
-				const n = W > H ? 3 : 3;
+				// heads taped in, with notes, a cut-out of a drawing, a clip
+				for (let k = 0; k < 3; k++) {
+					const fx = wide ? m.x0 + 8 + k * (pw - 80) / 2 : m.x0 + 8 + (k % 2) * (pw - 80), fy = wide ? cyp - 36 + (k % 2 ? 14 : -14) : m.y0 + 8 + k * (ph - 80) / 2;
+					its.push(base('face', face(), fx, fy, k * 2, 0.4, 64, 64));
+					its.push(base('clip', (k + si) % 6, fx + 16, fy - 10, k * 2 + 0.2, 0.2, 32, 32));
+				}
+				notesAt(3, 2); scatter(4, 4, 1.5, [m.x0, m.y0, pw, ph]);
+				break;
+			}
+			case 'map': {
+				// a map of streets: roads drawn in, a river, blocks hatched, then a route marked to an X
+				const roads: Pt[][] = [];
+				for (let k = 0; k < 3; k++) { const y = m.y0 + ph * (0.2 + k * 0.3) + (r() - 0.5) * 16, pts: Pt[] = []; for (let x = m.x0; x <= m.x1; x += 12) pts.push([x, y + Math.sin(x * 0.03 + k) * 6]); roads.push(pts); line(pts, k * 0.8, 1.2); line(pts.map(([px, py]) => [px, py + 4] as Pt), k * 0.8 + 0.4, 1.2); }
+				for (let k = 0; k < 2 + (wide ? 1 : 0); k++) { const x = m.x0 + pw * (0.2 + k * 0.33) + (r() - 0.5) * 20, pts: Pt[] = []; for (let y = m.y0; y <= m.y1; y += 12) pts.push([x + Math.sin(y * 0.04 + k) * 5, y]); line(pts, 2.4 + k * 0.6, 1.2); }
+				const riv: Pt[] = []; for (let x = m.x0; x <= m.x1; x += 6) riv.push([x, m.y0 + ph * 0.55 + Math.sin(x * 0.05) * 10 + (x - m.x0) * 0.12]);
+				line(riv, 4, 2, K.cyanD); line(riv.map(([px, py]) => [px, py + 5] as Pt), 4.6, 2, K.cyanD);
+				for (let k = 0; k < 6; k++) scrib(5.5 + k * 0.5, m.x0 + 8 + r() * (pw - 40), m.y0 + 6 + r() * (ph - 30), 14 + r() * 14, 10 + r() * 8, 'hatch', K.g3);
+				for (let k = 0; k < 3; k++) its.push(base('doodle', doodle(), m.x0 + r() * (pw - 32), m.y0 + r() * (ph - 32), 7 + k, 0.6, 32, 32));
+				const route: Pt[] = []; let rx = m.x0 + 10, ry = m.y1 - 12; while (rx < m.x1 - 20) { route.push([rx, ry]); rx += 8 + r() * 10; ry = clamp(ry + (r() - 0.6) * 26, m.y0 + 10, m.y1 - 10); }
+				line(route, 8, 5, K.red); scrib(13, route[route.length - 1][0] - 5, route[route.length - 1][1] - 5, 10, 10, 'cross', K.red);
+				scrib(1, m.x1 - 26, m.y0 + 4, 20, 20, 'star', K.g2);
+				if (sg.ch) hlAt(m.y0 + ph * 0.2, 3, 8);
+				break;
+			}
+			case 'comic': {
+				// comic panels: the frames ruled in, a picture in each (a crop of a drawing or a head), empty speech bubbles
+				const n = wide ? clamp(v.panels, 2, 4) : 3, gap = 4;
+				const pwid = wide ? (pw - gap * (n - 1)) / n : pw, phei = wide ? Math.min(ph - 4, 150) : (ph - gap * (n - 1)) / n;
 				for (let k = 0; k < n; k++) {
-					const fx = W > H ? m.x0 + 8 + k * (pw - 80) / (n - 1) : m.x0 + 8 + (k % 2) * (pw - 80), fy = W > H ? cyp - 36 + (k % 2 ? 10 : -10) : m.y0 + 8 + k * (ph - 80) / (n - 1);
-					its.push(base('face', face(), fx, fy, 1 + k * 6, 0.4, 64, 64));
-					its.push(base('clip', (k + secI) % 6, fx + 16, fy - 10, 1.2 + k * 6, 0.2, 32, 32));
+					const px = wide ? m.x0 + k * (pwid + gap) : m.x0, py = wide ? m.y0 + (ph - phei) / 2 : m.y0 + k * (phei + gap), at = k * 2.4;
+					line(rect(px, py, pwid, phei), at, 0.8);
+					const subj = DRAWN[(sg.n + k * 3) % DRAWN.length];
+					if ((k + sg.n) % 3 === 2 && pwid >= 66 && phei >= 70) its.push(base('face', face(), px + (pwid - 64) / 2, py + phei - 66, at + 0.6, 1.4, 64, 64));
+					else { const cw = Math.min(DW, Math.floor(pwid - 4)), chh = Math.min(DH, Math.floor(phei - 4)); const di = (SUBJ[subj] ?? 0) * 4 + ((v.takes[SUBJ[subj] ?? 0] + k) % 4); its.push(base('draw', di, px + 2 + (pwid - 4 - cw) / 2, py + 2 + (phei - 4 - chh) / 2, at + 0.6, 1.8, cw, chh, { crop: [Math.floor(r() * (DW - cw + 1)), Math.floor(r() * (DH - chh + 1)), cw, chh], flip: false })); }
+					// the bubble: an oval with a tail, squiggles where words would be
+					const bw = Math.min(pwid - 12, 52), bh = 20, bx = px + 6 + r() * (pwid - bw - 12), by = py + 5;
+					const oval: Pt[] = []; for (let aa = 0; aa <= TAU + 0.2; aa += 0.25) oval.push([bx + bw / 2 + Math.cos(aa) * bw / 2, by + bh / 2 + Math.sin(aa) * bh / 2]);
+					oval.push([bx + bw * 0.4, by + bh + 6], [bx + bw * 0.3, by + bh - 1]);
+					its.push(base('hl', 0, bx + 2, by + 2, at + 1.6, 0.3, bw - 4, bh - 4, { col: K.paper }));
+					line(oval, at + 1.6, 0.6, K.g1);
+					for (let q = 0; q < 2; q++) { const wy = by + 6 + q * 6, ww = bw * (0.6 - q * 0.15), pts: Pt[] = []; for (let x = 0; x < ww; x += 2) pts.push([bx + bw * 0.2 + x, wy + Math.sin(x * 0.7 + q) * 1.5]); line(pts, at + 2 + q * 0.3, 0.4, K.g2); }
 				}
-				notesAt(3, 4); scatter(4, 8, 4);
+				if (sg.ch) hlAt(m.y1 - 12, 3, 6);
 				break;
 			}
-			case 'erase': {
-				// a page being rubbed out: what was drawn goes, leaving its ghost, and a few marks come back
-				const bx = cxp - bigW / 2, by = cyp - bigW / 2 - (W > H ? 0 : 20);
-				its.push(base('big', v.bigs[(secI + 3) % 8], bx, by, -1, 0.1, bigW, bigW, { erase: 4 }));
-				scatter(6, -1, 0, [bx, by, bigW, bigW]); its.forEach((it, k) => { if (it.kind !== 'big') { it.erase = 8 + k * 2; it.dur = 0.1; } });
-				scrib(14, bx + 10, by + 40, bigW - 20, 22, 'loops'); scrib(22, cxp - 20, by + bigW + 6, 40, 6, 'underline');
-				break;
-			}
-			case 'outro': {
-				its.push(base('big', v.bigs[(secI + 5) % 8], cxp - bigW / 2, cyp - bigW / 2, 0.5, 6, bigW, bigW));
-				scatter(8, 4, 2, [cxp - bigW / 2, cyp - bigW / 2, bigW, bigW]); notesAt(2, 2);
-				break;
-			}
+			case 'list':
 			default: {
-				const ck = kind.split(':')[1];
-				if (ck === 'grid') {
-					// a wall of heads, stamped in fast from the drop
-					const cs = 60, cols = Math.max(1, Math.floor(pw / cs)), rows = Math.max(1, Math.floor(ph / cs)), ox = m.x0 + (pw - cols * cs) / 2, oy = m.y0 + (ph - rows * cs) / 2;
-					for (let rr = 0; rr < rows; rr++) its.push(base('hl', 0, m.x0, oy + rr * cs + 26, 4 + rr * 4, 1, pw, 12, { col: v.hls[rr % v.hls.length] }));
-					for (let k = 0; k < rows * cols; k++) its.push(base('face', v.faces[k % v.faces.length], ox + (k % cols) * cs - 2, oy + Math.floor(k / cols) * cs - 4, k * 0.25, 0.25, 64, 64));
-					// doodles only in the strips the wall of heads leaves free
-					for (let k = 0; k < 8; k++) { const side = k % 2, top = W > H; const dx = top ? m.x0 + (k / 8) * (pw - 32) : side ? m.x0 : m.x1 - 32, dy = top ? (side ? m.y0 - 4 : m.y1 - 30) : m.y0 + (k / 8) * (ph - 32); if ((top && oy - m.y0 < 20) || (!top && ox - m.x0 < 20)) break; its.push(base('doodle', doodle(), dx, dy, 8 + k * 2, 0.3, 32, 32)); }
-				} else if (ck === 'big') {
-					const bx = cxp - bigW / 2, by = cyp - bigW / 2;
-					its.push(base('hl', 0, m.x0, by + bigW * 0.55, 4, 1, pw, 16, { col: v.hls[0] }));
-					its.push(base('big', v.bigs[(secI + 2) % 8], bx, by, 0, 0.5, bigW, bigW));
-					for (let k = 0; k < 12; k++) { const ang = (k / 12) * TAU, rx = Math.min(pw, ph * 1.8) * 0.46, ry = ph * 0.42; its.push(base('doodle', v.doodles[k % v.doodles.length], cxp + Math.cos(ang) * rx - 16, cyp + Math.sin(ang) * ry - 16, 1 + k * 0.5, 0.5, 32, 32)); }
-					notesAt(4, 2);
-				} else {
-					// a burst: doodles flung out from the middle, a head at the centre, scribbles radiating
-					its.push(base('face', v.faces[secI % v.faces.length], cxp - 32, cyp - 32, 0, 0.3, 64, 64));
-					for (let k = 0; k < 22; k++) { const ang = r() * TAU, d = 40 + r() * Math.max(pw, ph) * 0.5; its.push(base('doodle', doodle(), clamp(cxp + Math.cos(ang) * d - 16, m.x0, m.x1 - 32), clamp(cyp + Math.sin(ang) * d * 0.7 - 16, m.y0, m.y1 - 32), 0.5 + k * 0.5, 0.3, 32, 32)); }
-					for (let k = 0; k < 6; k++) scrib(2 + k * 3, m.x0 + r() * (pw - 40), m.y0 + r() * (ph - 20), 20 + r() * 30, 10 + r() * 14);
-					its.push(base('hl', 0, m.x0, m.y1 - 22, 6, 1, pw, 10, { col: v.hls[v.hls.length - 1] }));
+				// a list: boxes and lines of squiggle, crossed out one by one on the beats, ticks in some boxes
+				const rows = Math.max(4, Math.min(9, Math.floor((ph - 26) / 16))), lw = wide ? pw * 0.58 : pw - 12, lx = m.x0 + 6;
+				const tl: Pt[] = []; for (let x = 0; x < lw * 0.5; x += 2) tl.push([lx + x, m.y0 + 8 + Math.sin(x * 0.5) * 2.5]); line(tl, 0, 0.8, K.g1); scrib(0.8, lx, m.y0 + 13, lw * 0.5, 4, 'underline');
+				for (let k = 0; k < rows; k++) {
+					const y = m.y0 + 24 + k * 16, at = 0.8 + k * 0.7, len = lw * (0.45 + r() * 0.45);
+					line(rect(lx, y - 4, 7, 7), at, 0.3);
+					const pts: Pt[] = []; for (let x = 0; x < len; x += 2) pts.push([lx + 12 + x, y + Math.sin(x * 0.55 + k) * 2 + (r() - 0.5)]); line(pts, at + 0.2, 0.6, K.g1);
+					if (r() < 0.6) line(wob([[lx + 10, y], [lx + 14 + len, y - 1]], 1.5), at + 3 + r() * 4, 0.3, r() < 0.5 ? K.red : K.g1);
+					if (r() < 0.4) line([[lx + 1, y - 1], [lx + 3, y + 2], [lx + 8, y - 6]], at + 2, 0.2, K.g1);
 				}
+				if (wide) { const dx = m.x0 + pw * 0.64; drawing(DRAWN[sg.n % DRAWN.length], sg.visit, Math.min(dx, m.x1 - DW), m.y1 - DH - 4, 1, 6); notesAt(1, 3); }
+				else { scatter(3, 2, 1.5, [m.x0, m.y0 + 30 + rows * 16, pw, m.y1 - (m.y0 + 30 + rows * 16)]); }
+				if (sg.ch) hlAt(m.y0 + 24 + Math.floor(r() * rows) * 16 - 5, 2, 9);
 			}
 		}
 		return its;
@@ -294,7 +412,7 @@ function create(x: Ctx) {
 
 	// ---- drawing
 	const DOT = { x: 0, y: 0, trail: [] as Pt[] };
-	let lastSec = -1, turnAt = -9, oldCv: HTMLCanvasElement | null = null, pageNo = v.page0, lastBeatDot = -1, bursts: number[] = [];
+	let lastSec = -1, turnAt = -9, oldCv: HTMLCanvasElement | null = null, lastBeatDot = -1, bursts: number[] = [];
 	function plot(c: CanvasRenderingContext2D, s: Scrib, k: number, ox: number, oy: number, col: string, boil: number) {
 		const n = Math.floor(s.n * clamp(k)); c.fillStyle = col;
 		for (let i = 0; i < n; i++) { const j = Math.sin(i * 0.21 + boil * 2.4) > 0.6 ? 1 : 0; c.fillRect(ox + s.px[i * 2] + j * (boil % 2 ? 1 : 0), oy + s.px[i * 2 + 1] + j * (boil % 2 ? 0 : 1), 1, 1); }
@@ -320,6 +438,20 @@ function create(x: Ctx) {
 			if (ek >= 1) return;
 			c.globalAlpha = 1 - ek; const e = plot(c, it.sc, k, X, Y, it.col === K.g1 && inkCol ? inkCol : it.col, boil); c.globalAlpha = 1;
 			if (e) tip.p = e; if (ek > 0 && ek < 1) tip.e = [X + it.w / 2, Y + it.h / 2];
+			return;
+		}
+		if (it.kind === 'draw') {
+			// a drawing coming in stroke by stroke: the darkest lines first, swept across, the pencil where the new ones go
+			const D0 = frame('draws', it.i); if (!D0) return;
+			const D = inked(D0, 'draw') ?? D0, R = stagesOf(D, `${it.i}|${v.ink}`), [sx, sy, sw, sh] = it.crop ?? [0, 0, D.width, D.height];
+			const st = k * STAGES, i0 = Math.floor(st), fr = st - i0;
+			if (i0 > 0) c.drawImage(R.st[Math.min(STAGES, i0) - 1], sx, sy, sw, sh, X, Y, sw, sh);
+			if (i0 < STAGES && fr > 0.02) {
+				c.globalAlpha = fr; c.drawImage(R.st[i0], sx, sy, sw, sh, X, Y, sw, sh); c.globalAlpha = 1;
+				const [tx, ty] = R.tips[i0]; tip.p = [X + clamp(tx - sx, 0, sw) + Math.sin(beatIn * 9) * 6, Y + clamp(ty - sy, 0, sh) + Math.cos(beatIn * 7) * 4];
+			}
+			// in a chorus the finished drawing shimmers: drawn again a pixel over on the off-beats, faintly
+			if (alive > 0.5 && k >= 1 && Math.floor(f.beat) % 2) { c.globalAlpha = 0.3; c.drawImage(R.st[STAGES - 1], sx, sy, sw, sh, X + 1, Y, sw, sh); c.globalAlpha = 1; }
 			return;
 		}
 		let im: Img | undefined, sil: Img | undefined;
@@ -352,16 +484,17 @@ function create(x: Ctx) {
 		else put(c, im, X, Y, fl, a2);
 		if (ek > 0) { put(c, flat(im, K.g5), X, Y, it.flip, ek * 0.5); tip.e = [X + w * (0.2 + 0.6 * tri(f.t * 3)), Y + h * (0.3 + 0.4 * tri(f.t * 1.3))]; }
 	}
-	function drawPage(g: WG, secI: number, sub: number, beatIn: number, alive: number) {
+	/** The page as it stands `prog` (0..1) of the way through its time: everything on it laid down in order. */
+	function drawPage(g: WG, si: number, prog: number, alive: number) {
 		const { c, W, H, f } = g;
 		c.drawImage(paper(W, H), 0, 0);
-		const its = page(secI, sub, W, H), boil = (f.chorus ? Math.floor(f.beat * 2) : Math.floor(f.beat)) % 3;
+		const P = page(si, W, H), at = prog * P.end, boil = (f.chorus ? Math.floor(f.beat * 2) : Math.floor(f.beat)) % 3;
 		const tip = { p: null as Pt | null, e: null as Pt | null };
-		for (const it of its) if (it.kind === 'hl') item(g, it, beatIn, boil, alive, tip);
-		for (const it of its) if (it.kind !== 'hl' && it.kind !== 'note' && it.kind !== 'clip') item(g, it, beatIn, boil, alive, tip);
-		for (const it of its) if (it.kind === 'note' || it.kind === 'clip') item(g, it, beatIn, boil, alive, tip);
+		for (const it of P.its) if (it.kind === 'hl') item(g, it, at, boil, alive, tip);
+		for (const it of P.its) if (it.kind !== 'hl' && it.kind !== 'note' && it.kind !== 'clip') item(g, it, at, boil, alive, tip);
+		for (const it of P.its) if (it.kind === 'note' || it.kind === 'clip') item(g, it, at, boil, alive, tip);
 		// the page number
-		text(c, String(pageNo), W - 8, H - 12, K.g3, 1, 1);
+		text(c, String(v.page0 + si), W - 8, H - 12, K.g3, 1, 1);
 		return tip;
 	}
 	/** The cyan dot: the one thing on the page that is always moving. */
@@ -397,15 +530,18 @@ function create(x: Ctx) {
 		pal: tone,
 		draw(g: WG) {
 			const { c, W, H, f, post } = g;
-			// a new section turns the page: keep the last picture to turn away
-			const sec = a.s[f.secI], secBeat = sec ? beatsAt(f.t - sec[0]) : f.beat;
-			const sub = f.kind === 'outro' ? 0 : Math.floor(secBeat / PAGE_BEATS), beatIn = secBeat - sub * PAGE_BEATS, pk = f.secI * 100 + sub;
-			if (pk !== lastSec) {
-				if (lastSec >= 0 && f.t > 0.3) { oldCv ??= document.createElement('canvas'); oldCv.width = W; oldCv.height = H; oldCv.getContext('2d')!.drawImage(c.canvas, 0, 0); turnAt = f.t; pageNo++; }
-				lastSec = pk;
+			// a new page on the bar: keep the last picture to turn away
+			const si = segAt(f.t), sg = segs[si];
+			post.shot = sg.shot;
+			if (si !== lastSec) {
+				if (lastSec >= 0 && f.t > 0.3) { oldCv ??= document.createElement('canvas'); oldCv.width = W; oldCv.height = H; oldCv.getContext('2d')!.drawImage(c.canvas, 0, 0); turnAt = f.t; }
+				lastSec = si;
 			}
+			// the page is begun when it turns up and finished before the next turn: drawn along with the beats
+			const beatsIn = (f.t - sg.t0) / (f.spb || spbSong), span = Math.max(2, (sg.t1 - sg.t0) / (f.spb || spbSong));
+			const prog = clamp(0.24 + 0.76 * beatsIn / Math.max(1.5, span * 0.8));
 			const alive = f.chorus ? (f.finale ? 1.6 : 1) : f.runup;
-			const tip = drawPage(g, f.secI, sub, beatIn, alive);
+			const tip = drawPage(g, si, prog, alive);
 			// the run-up: the pencil hatches across the bottom of the page, faster and faster
 			if (f.runup > 0 && !f.chorus) {
 				const m = margin(W, H), y0 = m.y1 - 24, w = (m.x1 - m.x0) * f.runup;
@@ -459,6 +595,7 @@ function create(x: Ctx) {
 const world: WorldDef = {
 	id: 'sketch', pal: PAL, short: 180,
 	anim: {
+		draws: ['draws.png', -160],
 		faces: ['faces.png', 48], faces_sil: ['faces_sil.png', 16], bigs: ['bigs.png', 24], bigs_sil: ['bigs_sil.png', 8], doodles: ['doodles.png', -32],
 		notes: ['notes.png', 20], pencils: ['pencils.png', 4], erasers: ['erasers.png', 3], clips: ['clips.png', 6],
 	},

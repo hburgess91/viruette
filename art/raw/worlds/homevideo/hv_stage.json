@@ -1,0 +1,12 @@
+{
+ "id": "worlds/homevideo/hv_stage",
+ "prompt": "A primary school hall seen from the audience before a school play begins: rows of folding chairs with the backs of parents' heads in the foreground, a low wooden stage with red curtains half open, a painted cardboard backdrop of a forest with a paper moon, coloured stage lights, nobody on the stage. Pixel art like a still frame from a faded 1990s VHS camcorder home movie: soft warm faded colours, a slight magenta-green colour cast, dense ordered dithering, hard pixel edges, no anti-aliasing, no outlines on scenery. Ordinary candid family life, nobody posing, nobody dancing. No text, no letters, no numbers, no date stamp, no logos, no musical instruments.",
+ "w": 512,
+ "h": 288,
+ "palette": "homevideo",
+ "no_background": false,
+ "seed": 32001,
+ "endpoint": "generate-image-v2",
+ "images": 1,
+ "seconds": 445
+}

@@ -1,0 +1,200 @@
+{
+ "assets": [
+  {
+   "id": "worlds/warp/sc_dentist",
+   "prompt": "A dentist's surgery: an empty reclining dentist's chair in cracked vinyl in the centre, under a huge round operating lamp on an arm glaring hard white light down onto it, a tray of steel dental instruments on a swing arm, a small spit bowl, white tiled walls, an x-ray light box on the wall. Nobody there. Wide shot, centred composition. Gritty black and white photocopy xerox look, high contrast, toner speckle, a few dark red accents. Pixel art in the style of a late-16-bit / early-32-bit adventure game background (PC-98, Amiga): dense ordered dithering, hard pixel edges, no anti-aliasing, no outlines on scenery, light coming from within the scene. No text, no letters, no logos.",
+   "w": 512,
+   "h": 288,
+   "palette": "warp",
+   "seed": 9301,
+   "refs": [
+    {
+     "path": "archive/data/intake/refs/6d70fb608694729dc87c-480.png",
+     "use": "style reference: gritty grey-white photocopy texture on black"
+    }
+   ]
+  },
+  {
+   "id": "worlds/warp/sc_corridor",
+   "prompt": "A long empty institutional corridor in one-point perspective, a row of rectangular fluorescent tube lights on the ceiling receding into the distance, a few of them dead, scuffed shiny linoleum floor reflecting the lights, doors with small wired-glass windows along both walls, a fire extinguisher, a far door at the end. Centred vanishing point. Gritty black and white photocopy xerox look, high contrast, toner speckle, a few dark red accents. Pixel art in the style of a late-16-bit / early-32-bit adventure game background (PC-98, Amiga): dense ordered dithering, hard pixel edges, no anti-aliasing, no outlines on scenery, light coming from within the scene. No text, no letters, no logos.",
+   "w": 512,
+   "h": 288,
+   "palette": "warp",
+   "seed": 9302,
+   "refs": [
+    {
+     "path": "archive/data/intake/refs/6d70fb608694729dc87c-480.png",
+     "use": "style reference: gritty grey-white photocopy texture on black"
+    }
+   ]
+  },
+  {
+   "id": "worlds/warp/sc_copyshop",
+   "prompt": "Inside a cramped all-night copy shop: a big old photocopier in the centre with its lid open and its glass glowing bright, stacks and reams of paper, a wall pinned with photocopied flyers showing only pictures and shapes, a paper guillotine, a strip light. Nobody there. Gritty black and white photocopy xerox look, high contrast, toner speckle, a few dark red accents. Pixel art in the style of a late-16-bit / early-32-bit adventure game background (PC-98, Amiga): dense ordered dithering, hard pixel edges, no anti-aliasing, no outlines on scenery, light coming from within the scene. No text, no letters, no logos.",
+   "w": 512,
+   "h": 288,
+   "palette": "warp",
+   "seed": 9303,
+   "refs": [
+    {
+     "path": "archive/data/intake/refs/6d70fb608694729dc87c-480.png",
+     "use": "style reference: gritty grey-white photocopy texture on black"
+    }
+   ]
+  },
+  {
+   "id": "worlds/warp/sc_mirror",
+   "prompt": "A grimy small bathroom seen straight on: a cracked mirror above a chipped porcelain sink in the centre, a toothbrush in a glass on the sink, a dripping tap, a bare bulb above the mirror, cracked wall tiles, a medicine cabinet. Nobody there. Gritty black and white photocopy xerox look, high contrast, toner speckle, a few dark red accents. Pixel art in the style of a late-16-bit / early-32-bit adventure game background (PC-98, Amiga): dense ordered dithering, hard pixel edges, no anti-aliasing, no outlines on scenery, light coming from within the scene. No text, no letters, no logos.",
+   "w": 512,
+   "h": 288,
+   "palette": "warp",
+   "seed": 9304,
+   "refs": [
+    {
+     "path": "archive/data/intake/refs/6d70fb608694729dc87c-480.png",
+     "use": "style reference: gritty grey-white photocopy texture on black"
+    }
+   ]
+  },
+  {
+   "id": "worlds/warp/sc_skatepark",
+   "prompt": "A concrete skate park at night under tall floodlights, smooth concrete bowls and ramps, a half-pipe in the centre, a chain-link fence, tower blocks in the distance with a few lit windows, a skateboard lying abandoned on the ramp. Nobody there. Wide shot. Gritty black and white photocopy xerox look, high contrast, toner speckle, a few dark red accents. Pixel art in the style of a late-16-bit / early-32-bit adventure game background (PC-98, Amiga): dense ordered dithering, hard pixel edges, no anti-aliasing, no outlines on scenery, light coming from within the scene. No text, no letters, no logos.",
+   "w": 512,
+   "h": 288,
+   "palette": "warp",
+   "seed": 9305,
+   "refs": [
+    {
+     "path": "archive/data/intake/refs/6d70fb608694729dc87c-480.png",
+     "use": "style reference: gritty grey-white photocopy texture on black"
+    }
+   ]
+  },
+  {
+   "id": "worlds/warp/sc_vending",
+   "prompt": "A vending machine standing alone in a dim tiled corridor, front view, centred, its glass front glowing, rows of spiral coils holding human teeth and sets of false teeth instead of snacks, a coin slot and keypad, a grubby floor. Gritty black and white photocopy xerox look, high contrast, toner speckle, a few dark red accents. Pixel art in the style of a late-16-bit / early-32-bit adventure game background (PC-98, Amiga): dense ordered dithering, hard pixel edges, no anti-aliasing, no outlines on scenery, light coming from within the scene. No text, no letters, no logos.",
+   "w": 512,
+   "h": 288,
+   "palette": "warp",
+   "seed": 9306,
+   "refs": [
+    {
+     "path": "archive/data/intake/refs/6d70fb608694729dc87c-480.png",
+     "use": "style reference: gritty grey-white photocopy texture on black"
+    }
+   ]
+  },
+  {
+   "id": "worlds/warp/sc_kitchen",
+   "prompt": "A small kitchen after a fight: smashed dinner plates and shards scattered on the chequered tiled floor, an overturned chair, cupboard doors hanging open, an old fridge with its door ajar glowing, a single lamp hanging from the ceiling in the centre. Nobody there. Gritty black and white photocopy xerox look, high contrast, toner speckle, a few dark red accents. Pixel art in the style of a late-16-bit / early-32-bit adventure game background (PC-98, Amiga): dense ordered dithering, hard pixel edges, no anti-aliasing, no outlines on scenery, light coming from within the scene. No text, no letters, no logos.",
+   "w": 512,
+   "h": 288,
+   "palette": "warp",
+   "seed": 9307,
+   "refs": [
+    {
+     "path": "archive/data/intake/refs/6d70fb608694729dc87c-480.png",
+     "use": "style reference: gritty grey-white photocopy texture on black"
+    }
+   ]
+  },
+  {
+   "id": "worlds/warp/sc_kettle",
+   "prompt": "Extreme close-up of an old dented metal kettle boiling furiously on a gas stove ring in the centre, blue gas flames under it, thick white steam pouring from the spout, the grimy tiled wall behind. Gritty black and white photocopy xerox look, high contrast, toner speckle, a few dark red accents. Pixel art in the style of a late-16-bit / early-32-bit adventure game background (PC-98, Amiga): dense ordered dithering, hard pixel edges, no anti-aliasing, no outlines on scenery, light coming from within the scene. No text, no letters, no logos.",
+   "w": 512,
+   "h": 288,
+   "palette": "warp",
+   "seed": 9308,
+   "refs": [
+    {
+     "path": "archive/data/intake/refs/6d70fb608694729dc87c-480.png",
+     "use": "style reference: gritty grey-white photocopy texture on black"
+    }
+   ]
+  },
+  {
+   "id": "worlds/warp/sc_gum",
+   "prompt": "Macro close-up looking straight down at a city pavement: square concrete paving slabs covered in flattened dark chewing-gum spots, a long crack running through, a cigarette butt, a bottle cap, a drain grate, gritty texture, flat top-down view. Gritty black and white photocopy xerox look, high contrast, toner speckle, a few dark red accents. Pixel art in the style of a late-16-bit / early-32-bit adventure game background (PC-98, Amiga): dense ordered dithering, hard pixel edges, no anti-aliasing, no outlines on scenery, light coming from within the scene. No text, no letters, no logos.",
+   "w": 512,
+   "h": 288,
+   "palette": "warp",
+   "seed": 9309,
+   "refs": [
+    {
+     "path": "archive/data/intake/refs/6d70fb608694729dc87c-480.png",
+     "use": "style reference: gritty grey-white photocopy texture on black"
+    }
+   ]
+  },
+  {
+   "id": "worlds/warp/sc_funhouse",
+   "prompt": "The entrance of a carnival funhouse at night shaped like a giant open grinning mouth with huge square teeth, centred, rows of round light bulbs around the lips, a dark tunnel inside the mouth, a small ticket booth beside it, an empty fairground. Gritty black and white photocopy xerox look, high contrast, toner speckle, a few dark red accents. Pixel art in the style of a late-16-bit / early-32-bit adventure game background (PC-98, Amiga): dense ordered dithering, hard pixel edges, no anti-aliasing, no outlines on scenery, light coming from within the scene. No text, no letters, no logos.",
+   "w": 512,
+   "h": 288,
+   "palette": "warp",
+   "seed": 9310,
+   "refs": [
+    {
+     "path": "archive/data/intake/refs/6d70fb608694729dc87c-480.png",
+     "use": "style reference: gritty grey-white photocopy texture on black"
+    }
+   ]
+  },
+  {
+   "id": "worlds/warp/sc_bowling",
+   "prompt": "An empty bowling alley at night in one-point perspective straight down the lanes, polished wooden lanes, white pins standing at the far end, ball returns, a row of low ceiling lights, a blank screen above the lanes. Nobody there. Centred vanishing point. Gritty black and white photocopy xerox look, high contrast, toner speckle, a few dark red accents. Pixel art in the style of a late-16-bit / early-32-bit adventure game background (PC-98, Amiga): dense ordered dithering, hard pixel edges, no anti-aliasing, no outlines on scenery, light coming from within the scene. No text, no letters, no logos.",
+   "w": 512,
+   "h": 288,
+   "palette": "warp",
+   "seed": 9311,
+   "refs": [
+    {
+     "path": "archive/data/intake/refs/6d70fb608694729dc87c-480.png",
+     "use": "style reference: gritty grey-white photocopy texture on black"
+    }
+   ]
+  },
+  {
+   "id": "worlds/warp/sc_payphone",
+   "prompt": "A payphone box on a brick wall at night in the centre under one streetlight, the receiver hanging off the hook on its metal cord, a puddle on the pavement, a wet street, a drainpipe. Nobody there. Gritty black and white photocopy xerox look, high contrast, toner speckle, a few dark red accents. Pixel art in the style of a late-16-bit / early-32-bit adventure game background (PC-98, Amiga): dense ordered dithering, hard pixel edges, no anti-aliasing, no outlines on scenery, light coming from within the scene. No text, no letters, no logos.",
+   "w": 512,
+   "h": 288,
+   "palette": "warp",
+   "seed": 9312,
+   "refs": [
+    {
+     "path": "archive/data/intake/refs/6d70fb608694729dc87c-480.png",
+     "use": "style reference: gritty grey-white photocopy texture on black"
+    }
+   ]
+  },
+  {
+   "id": "worlds/warp/sc_waiting",
+   "prompt": "A dentist's waiting room: a row of plastic chairs, a glowing fish tank, a rubber plant, a low table with magazines, a reception hatch, a wall clock, one man sitting on a chair reading a magazine. Wide shot. Gritty black and white photocopy xerox look, high contrast, toner speckle, a few dark red accents. Pixel art in the style of a late-16-bit / early-32-bit adventure game background (PC-98, Amiga): dense ordered dithering, hard pixel edges, no anti-aliasing, no outlines on scenery, light coming from within the scene. No text, no letters, no logos.",
+   "w": 512,
+   "h": 288,
+   "palette": "warp",
+   "seed": 9313,
+   "refs": [
+    {
+     "path": "archive/data/intake/refs/6d70fb608694729dc87c-480.png",
+     "use": "style reference: gritty grey-white photocopy texture on black"
+    }
+   ]
+  },
+  {
+   "id": "worlds/warp/sc_lab",
+   "prompt": "A dental technician's workshop: wooden shelves crammed with rows of white plaster casts of teeth and jaws and sets of false teeth, a workbench in the centre with a small drill, a bright desk lamp, jars of tools. Gritty black and white photocopy xerox look, high contrast, toner speckle, a few dark red accents. Pixel art in the style of a late-16-bit / early-32-bit adventure game background (PC-98, Amiga): dense ordered dithering, hard pixel edges, no anti-aliasing, no outlines on scenery, light coming from within the scene. No text, no letters, no logos.",
+   "w": 512,
+   "h": 288,
+   "palette": "warp",
+   "seed": 9314,
+   "refs": [
+    {
+     "path": "archive/data/intake/refs/6d70fb608694729dc87c-480.png",
+     "use": "style reference: gritty grey-white photocopy texture on black"
+    }
+   ]
+  }
+ ]
+}

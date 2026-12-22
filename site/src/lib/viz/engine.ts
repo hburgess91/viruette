@@ -43,6 +43,14 @@ function lut(pal: string[]) {
 	return { L, P };
 }
 const freshPost = (): Post => ({ dither: 0.09, wobble: [0, 0, 0], fade: 0, flash: ['#ffffff', 0], zoom: 1, invert: 0, crt: 0.55 });
+// A world that works out a size of less than nothing (a ring shrinking past zero, a pool of light on a big beat) must
+// draw nothing, not throw and lose the rest of the frame: every ellipse and arc on the page clamps its radii at zero.
+if (typeof CanvasRenderingContext2D !== 'undefined' && !(CanvasRenderingContext2D.prototype as any).__clamped) {
+	const P = CanvasRenderingContext2D.prototype as any, el = P.ellipse, ar = P.arc;
+	P.ellipse = function (x: number, y: number, rx: number, ry: number, ...rest: number[]) { return el.call(this, x, y, Math.max(0, rx || 0), Math.max(0, ry || 0), ...rest); };
+	P.arc = function (x: number, y: number, r: number, ...rest: any[]) { return ar.call(this, x, y, Math.max(0, r || 0), ...rest); };
+	P.__clamped = true;
+}
 const load = (src: string) => new Promise<HTMLImageElement | null>((ok) => { const i = new Image(); i.onload = () => ok(i); i.onerror = () => ok(null); i.src = src; });
 let index: Promise<Record<string, Meta>> | null = null;
 const metaFor = async (key: string) => { index ??= fetch('/viz/index.json').then((r) => (r.ok ? r.json() : {})).catch(() => ({})); return (await index)[key] ?? null; };
@@ -56,7 +64,7 @@ function stand(d: number): Analysis {
 const after = (list: number[], t: number) => { let lo = 0, hi = list.length; while (lo < hi) { const m = (lo + hi) >> 1; if (list[m] <= t) lo = m + 1; else hi = m; } return lo; };
 
 export class Viz {
-	#out: HTMLCanvasElement; #pic = document.createElement('canvas'); #prev = document.createElement('canvas');
+	#warned = false; #out: HTMLCanvasElement; #pic = document.createElement('canvas'); #prev = document.createElement('canvas');
 	#c = this.#pic.getContext('2d', { willReadFrequently: true })!;
 	#gl: WebGLRenderingContext | null = null; #prog: WebGLProgram | null = null; #tex: WebGLTexture | null = null; #u: Record<string, WebGLUniformLocation | null> = {};
 	#raf = 0; #started = performance.now(); #last = 0;
@@ -178,7 +186,8 @@ export class Viz {
 		if (chName === 'world' && this.#world) {
 			const w = this.#world, post = (this.#post = freshPost());
 			c.save(); c.imageSmoothingEnabled = false;
-			w.inst.draw({ c, W, H, f, post, time: (now - this.#started) / 1000 });
+			// a fault in one frame of a world keeps what was drawn so far, and the next frame tries again
+			try { w.inst.draw({ c, W, H, f, post, time: (now - this.#started) / 1000 }); } catch (e) { for (let k = 0; k < 32; k++) c.restore(); c.save(); if (!this.#warned) { this.#warned = true; console.warn('world', w.id, e); } }
 			c.restore();
 			if (post.shot !== this.#shot) { this.#shot = post.shot; document.documentElement.dataset.vizShot = post.shot ?? ''; }
 			if (post.dither >= 0) this.#quantise(post.dither);

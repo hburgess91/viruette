@@ -1,0 +1,17 @@
+{
+ "id": "worlds/warp/sc_lab",
+ "prompt": "A dental technician's workshop: wooden shelves crammed with rows of white plaster casts of teeth and jaws and sets of false teeth, a workbench in the centre with a small drill, a bright desk lamp, jars of tools. Gritty black and white photocopy xerox look, high contrast, toner speckle, a few dark red accents. Pixel art in the style of a late-16-bit / early-32-bit adventure game background (PC-98, Amiga): dense ordered dithering, hard pixel edges, no anti-aliasing, no outlines on scenery, light coming from within the scene. No text, no letters, no logos.",
+ "w": 512,
+ "h": 288,
+ "palette": "warp",
+ "seed": 9314,
+ "refs": [
+  {
+   "path": "archive/data/intake/refs/6d70fb608694729dc87c-480.png",
+   "use": "style reference: gritty grey-white photocopy texture on black"
+  }
+ ],
+ "endpoint": "generate-image-v2",
+ "images": 1,
+ "seconds": 117
+}

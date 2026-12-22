@@ -1,0 +1,11 @@
+{
+ "id": "worlds/windows/sc_taxi",
+ "endpoint": "generate-image-v2",
+ "w": 512,
+ "h": 288,
+ "palette": "windows",
+ "seed": 5112,
+ "prompt": "Inside a taxi at night looking out through the windshield from the back seat: the driver's shoulder and head in shadow, the dashboard with a glowing meter, an air freshener hanging from the mirror, the wet city street ahead with neon shop signs and the red tail lights of cars, rain drops on the glass. Cinematic shot. Pixel art in the style of a late-16-bit / early-32-bit adventure game background (PC-98, Amiga): dense ordered dithering, hard pixel edges, no anti-aliasing, light coming from within the scene. No text, no letters, no logos.",
+ "images": 1,
+ "seconds": 130
+}

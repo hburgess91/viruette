@@ -1,0 +1,11 @@
+{
+ "id": "worlds/windows/sc_alley",
+ "endpoint": "generate-image-v2",
+ "w": 512,
+ "h": 288,
+ "palette": "windows",
+ "seed": 5109,
+ "prompt": "A narrow back alley at night: a payphone on the brick wall lit by a red neon arrow sign over a back door, dumpsters, steam rising from a grate, fire escapes overhead, wet cobblestones reflecting the neon, a person in a long coat talking on the payphone. Wide cinematic shot. Pixel art in the style of a late-16-bit / early-32-bit adventure game background (PC-98, Amiga): dense ordered dithering, hard pixel edges, no anti-aliasing, light coming from within the scene. No text, no letters, no logos.",
+ "images": 1,
+ "seconds": 148
+}

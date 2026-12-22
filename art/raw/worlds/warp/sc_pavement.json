@@ -1,0 +1,17 @@
+{
+ "id": "worlds/warp/sc_pavement",
+ "prompt": "Top-down close-up of pale grey concrete paving slabs in harsh daylight, dotted all over with dozens of flattened grey and black chewing gum spots of many sizes, a long crack across the slabs, a cigarette butt, a crushed drink can, a few weeds in the joins, bright and evenly lit, flat top-down view, lots of texture. Gritty black and white photocopy xerox look, high contrast, toner speckle, a few dark red accents. Pixel art in the style of a late-16-bit / early-32-bit adventure game background (PC-98, Amiga): dense ordered dithering, hard pixel edges, no anti-aliasing, no outlines on scenery, light coming from within the scene. No text, no letters, no logos.",
+ "w": 512,
+ "h": 288,
+ "palette": "warp",
+ "seed": 9321,
+ "refs": [
+  {
+   "path": "archive/data/intake/refs/6d70fb608694729dc87c-480.png",
+   "use": "style reference: gritty grey-white photocopy texture on black"
+  }
+ ],
+ "endpoint": "generate-image-v2",
+ "images": 1,
+ "seconds": 118
+}

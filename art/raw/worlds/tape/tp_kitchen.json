@@ -1,0 +1,18 @@
+{
+ "id": "worlds/tape/tp_kitchen",
+ "prompt": "A small dark kitchen late at night seen from the doorway: an electric kettle on the counter by the window, the only light cold blue moonlight through the window over the sink and the tiny orange glow of the kettle's switch, a mug and a jar of teabags, the dim outline of the fridge, plates in a drying rack. Pixel art in the style of a late-16-bit / early-32-bit adventure game background (PC-98, Amiga): dense ordered dithering, hard pixel edges, no anti-aliasing, no outlines on scenery, light coming from within the scene. No text, no letters, no numbers, no signs with writing, no logos, no people, no musical instruments.",
+ "w": 512,
+ "h": 288,
+ "palette": "tape",
+ "no_background": false,
+ "seed": 31004,
+ "refs": [
+  {
+   "path": "site/static/art/eras/before.png",
+   "use": "style and colour reference: pixel-art cassette, dark teal, cream labels, red"
+  }
+ ],
+ "endpoint": "generate-image-v2",
+ "images": 1,
+ "seconds": 161
+}

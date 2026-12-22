@@ -1,0 +1,11 @@
+{
+ "id": "worlds/windows/sc_records",
+ "endpoint": "generate-image-v2",
+ "w": 512,
+ "h": 288,
+ "palette": "windows",
+ "seed": 5113,
+ "prompt": "A record shop window at night seen from the sidewalk: vinyl record sleeves with colourful abstract artwork on display stands, a turntable on a crate, a small warm lamp inside, a circular neon sign shaped like a record, crates of records on shelves inside, a sleeping cat on the window ledge, rain on the glass. Cinematic shot. Pixel art in the style of a late-16-bit / early-32-bit adventure game background (PC-98, Amiga): dense ordered dithering, hard pixel edges, no anti-aliasing, light coming from within the scene. No text, no letters, no logos.",
+ "images": 1,
+ "seconds": 179
+}

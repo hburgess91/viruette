@@ -47,6 +47,8 @@ def erase_swing(im):
 
 def save_bg(name, src):
     im = Image.open(src)
+    t, b, l, r = TRIM.get(os.path.basename(src)[:-4], (0, 0, 0, 0))
+    if t or b or l or r: im = im.crop((l, t, im.width - r, im.height - b))
     if name == 'park': im = erase_swing(im)
     im = indexed(im).convert('RGB').quantize(palette=pal_image(), dither=Image.Dither.NONE)
     im.save(os.path.join(OUT, name + '.png'), optimize=True)
@@ -93,9 +95,14 @@ def candles(src, box=(232, 182, 296, 200)):
     return (x0, y0 - 4), tips
 
 
-BG = {'backyard': 'bg_backyard_b', 'kitchen': 'bg_kitchen', 'car': 'bg_car_b', 'beach': 'bg_beach_b', 'snow': 'bg_snow',
+BG = {'backyard': 'bg_backyard_b', 'car': 'bg_car_b', 'beach': 'bg_beach_b', 'snow': 'bg_snow',
       'birthday': 'bg_birthday_b', 'park': 'bg_park', 'yard': 'bg_yard_night_b', 'living': 'bg_living_b', 'lake': 'bg_lake',
-      'campfire': 'bg_campfire', 'driveway': 'bg_driveway'}
+      'campfire': 'bg_campfire', 'driveway': 'bg_driveway',
+      # the rework: the other takes of four places (a different angle each), and the ordinary-day places made for it
+      'garden': 'bg_backyard', 'park2': 'bg_park_b', 'snowstreet': 'bg_snow_b', 'cabin': 'bg_lake_b',
+      'stage': 'hv_stage', 'bbq': 'hv_bbq', 'fair': 'hv_fair', 'hall': 'hv_hall', 'sink': 'hv_sink', 'presents': 'hv_presents', 'gran': 'hv_gran', 'cake': 'hv_cake'}
+# a cream frame the generator drew round a picture: (top, bottom, left, right) pixels to cut
+TRIM = {'hv_cake': (3, 1, 9, 9)}
 
 if __name__ == '__main__':
     for k, n in BG.items():
@@ -107,19 +114,13 @@ if __name__ == '__main__':
     print('run_b', strip([raw('runner', 7), raw('anim_runner_b', 1), raw('runner', 14), raw('anim_runner_b', 1)], 'run_b'))
     print('wave_a', strip(frames('anim_waver_a') or [raw('waver', 3)], 'wave_a'))
     print('wave_b', strip(frames('anim_waver_b') or [raw('waver', 10)], 'wave_b'))
-    print('poses_a', strip(frames('anim_dancer_a') or [raw('dancer_a', v) for v in (0, 2, 4, 8, 9)], 'poses_a'))
-    print('poses_b', strip([raw('dancer_b', v) for v in (0, 1, 2, 3, 4, 5, 7, 8, 9, 11, 12, 13, 14, 15)], 'poses_b'))
-    print('dance_b', strip((frames('anim_dancer_b') or [])[1:], 'dance_b'))
-    print('poses_kid', strip([raw('dancer_c', v) for v in (0, 1, 2, 3)] + (frames('anim_dancer_c') or [])[1:], 'poses_kid'))
-    print('poses_kid2', strip([raw('dancer_c', v) for v in (4, 5, 6)], 'poses_kid2'))
-    print('poses_gran', strip([raw('dancer_d', v) for v in range(16)], 'poses_gran'))
     SPK = (0, 1, 8, 10, 14)
     print('spark_kids', strip([raw('sparkler_kid', v) for v in SPK], 'spark_kids'), 'tips', [tip(raw('sparkler_kid', v)) for v in SPK])
     print('swing', strip([raw('swing_kid', v) for v in (4, 9, 10, 3)], 'swing'))
     print('jumper', strip([raw('jumper', v) for v in (1, 5, 12, 0)], 'jumper'))
     print('cars', strip([raw('car', v) for v in (0, 1, 3)], 'cars'))
     print('gull', strip([raw('gull', v) for v in (1, 6, 16, 24)], 'gull'))
-    for n, picks in {'snow_kid': (0, 8, 10, 12, 13), 'sledder': (0, 5, 8, 15), 'clapper': (3, 7, 11, 14, 15, 5, 2), 'digger': (0, 1, 3, 11), 'hand2': (0, 1, 2, 3)}.items():
+    for n, picks in {'snow_kid': (0, 8, 10, 12, 13), 'sledder': (0, 5, 8, 15), 'digger': (0, 1, 3, 11), 'hand2': (0, 1, 2, 3)}.items():
         print(n, strip([raw(n, v) for v in picks], n))
     tot = sum(os.path.getsize(os.path.join(OUT, f)) for f in os.listdir(OUT))
     print('total', tot // 1024, 'KB')

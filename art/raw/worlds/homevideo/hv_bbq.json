@@ -1,0 +1,12 @@
+{
+ "id": "worlds/homevideo/hv_bbq",
+ "prompt": "A back garden barbecue on a summer evening: a kettle grill smoking with sausages on it, a dad in an apron turning them with tongs, a folding table with bowls of salad and bread rolls, garden chairs, a washing line, a wooden fence and trees behind, warm low sun. Pixel art like a still frame from a faded 1990s VHS camcorder home movie: soft warm faded colours, a slight magenta-green colour cast, dense ordered dithering, hard pixel edges, no anti-aliasing, no outlines on scenery. Ordinary candid family life, nobody posing, nobody dancing. No text, no letters, no numbers, no date stamp, no logos, no musical instruments.",
+ "w": 512,
+ "h": 288,
+ "palette": "homevideo",
+ "no_background": false,
+ "seed": 32002,
+ "endpoint": "generate-image-v2",
+ "images": 1,
+ "seconds": 125
+}

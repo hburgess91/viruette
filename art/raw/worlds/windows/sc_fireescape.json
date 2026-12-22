@@ -1,0 +1,11 @@
+{
+ "id": "worlds/windows/sc_fireescape",
+ "endpoint": "generate-image-v2",
+ "w": 512,
+ "h": 288,
+ "palette": "windows",
+ "seed": 5106,
+ "prompt": "Close-up of a black iron fire escape outside an apartment window at night: potted tomato plants and herbs on the grating, a string of small warm bulbs, a ginger cat sitting on the window sill, the open window behind with warm lamp light and a curtain, red brick wall, the street far below glimpsed through the grating. Cinematic close shot. Pixel art in the style of a late-16-bit / early-32-bit adventure game background (PC-98, Amiga): dense ordered dithering, hard pixel edges, no anti-aliasing, light coming from within the scene. No text, no letters, no logos.",
+ "images": 1,
+ "seconds": 161
+}

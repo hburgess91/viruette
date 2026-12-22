@@ -129,4 +129,19 @@ for name, idx, out in [('cat_sleep', [0, 10, 5], 'cat_sleep.png'), ('cat_sit', [
                        ('prop_plant', [1, 25, 41], 'plant.png'), ('prop_tv', [2, 7, 16], 'tv.png'), ('moth', [0, 4], 'moth.png')]:
     s = pick(name, idx)
     if s is not None: save(s, out)
+
+# ---- the places round the bedroom and out in the night (the rework): whole pictures, held to the palette, saved indexed
+def save_indexed(a, name):
+    im = Image.fromarray(snap(a)[..., :3].astype('uint8'), 'RGB')
+    pal = Image.new('P', (1, 1)); pal.putpalette([v for c in P for v in c] + [0] * (768 - 3 * len(P)))
+    im.quantize(palette=pal, dither=Image.Dither.NONE).save(os.path.join(OUT, name), optimize=True)
+
+
+# a cream frame the generator drew round some pictures: (top, bottom, left, right) pixels to cut
+TRIM = {'tp_cat': (4, 5, 9, 9)}
+for name in ('tp_drawer', 'tp_cat', 'tp_chair', 'tp_kitchen', 'tp_street', 'tp_carradio', 'tp_bus', 'tp_laundrette'):
+    a = raw(name)
+    if a is None: continue
+    t, b, l, r = TRIM.get(name, (0, 0, 0, 0)); a = a[t:a.shape[0] - b, l:a.shape[1] - r]
+    save_indexed(a, name[3:] + '.png'); print(name, a.shape[1], 'x', a.shape[0])
 tot = sum(os.path.getsize(os.path.join(OUT, f)) for f in os.listdir(OUT)); print('total KB', tot // 1024)

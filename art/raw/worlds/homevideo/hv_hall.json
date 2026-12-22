@@ -1,0 +1,12 @@
+{
+ "id": "worlds/homevideo/hv_hall",
+ "prompt": "The front hallway of a family house: coats and anoraks piled on wall hooks, wellington boots and children's shoes on a mat by the front door with a frosted glass panel, a radiator, a small table with keys and a telephone, the stairs going up on one side, a patterned carpet runner, daylight. Pixel art like a still frame from a faded 1990s VHS camcorder home movie: soft warm faded colours, a slight magenta-green colour cast, dense ordered dithering, hard pixel edges, no anti-aliasing, no outlines on scenery. Ordinary candid family life, nobody posing, nobody dancing. No text, no letters, no numbers, no date stamp, no logos, no musical instruments.",
+ "w": 512,
+ "h": 288,
+ "palette": "homevideo",
+ "no_background": false,
+ "seed": 32004,
+ "endpoint": "generate-image-v2",
+ "images": 1,
+ "seconds": 130
+}

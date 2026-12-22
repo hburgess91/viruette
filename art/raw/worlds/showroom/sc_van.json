@@ -1,0 +1,17 @@
+{
+ "id": "worlds/showroom/sc_van",
+ "prompt": "Inside the back of a delivery van at night, looking out through the open rear doors onto a wet street lit by orange sodium streetlights: white plaster jewellery-display busts (an elegant sculpted woman's head, neck and shoulders, the top of the skull sliced off flat, smooth white plaster) strapped upright to the van wall with yellow ratchet straps, bubble wrap, blankets on the floor, rain outside, cold blue shadows inside the van. Pixel art in the style of a late-16-bit / early-32-bit adventure game background (PC-98, Amiga): dense ordered dithering, hard pixel edges, no anti-aliasing, no outlines on scenery, light coming from within the scene. No people. No text, no letters, no logos.",
+ "w": 512,
+ "h": 288,
+ "seed": 9102,
+ "refs": [
+  {
+   "path": "site/static/art/hero/bust.png",
+   "use": "subject reference only: the white plaster jewellery-display bust with the top of its head cut off flat and a thin chain necklace"
+  }
+ ],
+ "no_background": false,
+ "endpoint": "generate-image-v2",
+ "images": 1,
+ "seconds": 137
+}

@@ -155,6 +155,31 @@ def main():
         if has(n):
             fr = [fit(crop_ink(rgba(raw(n, i))), w, h) for i in range(16) if has(n, i)]
             save(strip(fr), n + 's.png')
+
+    # --- the reworked dream: more places, and the face from the sleeve turning up in them ----------------------
+    for n in ['field', 'mirror', 'parlour', 'moon', 'cards', 'cinema', 'sheets', 'train']:
+        if has('bg_' + n): save(rgba(raw('bg_' + n)), n + '.png')
+    if has('bg_field'): a = rgba(raw('bg_field')); save(cut_sky(a, 286, thr=150, reach=30), 'field_fg.png')
+    if has('bg_parlour'):
+        # the papered wall (above the dado, not the picture, the lamp or the chair): where the faces come into the pattern
+        m = np.zeros((512, 512), bool); m[:300] = True
+        m[100:222, 208:302] = False; m[150:420, 390:512] = False; m[240:420, 330:420] = False
+        a = np.zeros((512, 512, 4), 'uint8'); a[m] = (255, 255, 255, 255); save(a, 'parlour_wall.png', colors=2)
+    # the face itself, taken from the sleeve: an ink-only dither at three sizes (paper see-through), and a soft one
+    cover = os.path.join(ROOT, 'art/work/lacuna_cover.png')
+    if os.path.exists(cover):
+        im = Image.open(cover).convert('L').crop((69, 131, 411, 309))
+        B = np.array([[0, 8, 2, 10], [12, 4, 14, 6], [3, 11, 1, 9], [15, 7, 13, 5]]) / 16 + 1 / 32
+        for w in (192, 96, 40):
+            h = round(w * im.height / im.width)
+            s = np.clip((np.array(im.resize((w, h), Image.LANCZOS)).astype(float) / 255 - 0.12) / 0.8, 0, 1)
+            ink = s < np.tile(B, (h // 4 + 1, w // 4 + 1))[:h, :w]
+            out = np.zeros((h, w, 4), 'uint8'); out[ink] = (11, 10, 10, 255); save(out, f'face_{w}.png', colors=2)
+        # soft: darkness as opacity, for faces in clouds, on the moon, in water
+        w = 160; h = round(w * im.height / im.width)
+        s = np.array(im.resize((w, h), Image.LANCZOS)).astype(float) / 255
+        out = np.zeros((h, w, 4), 'uint8'); out[..., :3] = 20; out[..., 3] = np.clip((1 - s) * 1.25 * 255, 0, 255)
+        Image.fromarray(out, 'RGBA').save(os.path.join(OUT, 'face_soft.png'), optimize=True); print('face_soft.png', os.path.getsize(os.path.join(OUT, 'face_soft.png')) // 1024, 'KB')
     tot = sum(os.path.getsize(os.path.join(OUT, f)) for f in os.listdir(OUT))
     print('total', tot // 1024, 'KB')
 

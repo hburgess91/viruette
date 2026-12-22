@@ -6,7 +6,11 @@
 - facade / street: the picture, a copy with its sky cut out (so dusk and the sun can move behind it), and a mask of
   every pane of window glass (so lit rooms show through the glass while frames and fire escapes stay in front).
 - roof: the picture and a copy with the sky cut out.
-- sprites: chosen variants packed side by side; silhouettes lifted by windows_sil.py.
+- the neighbourhood: one picture per place (sc_*.png), kept with the transparency PixelLab gave its darkest,
+  flattest areas (skies, glass, night windows, shadowed walls) so worlds/windows.ts can paint the song's own sky
+  or light behind them; held to their own few colours so they stay small.
+- the train: holes inside the car (its windows) filled with lit interior.
+- sprites: chosen variants packed side by side. No figures: the dancing and window silhouettes are gone.
 Window rectangles are printed for worlds/windows.ts.
 """
 import json, os, sys
@@ -16,7 +20,6 @@ from scipy import ndimage
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 RAW = os.path.join(ROOT, 'art/raw/worlds/windows'); OUT = os.path.join(ROOT, 'site/static/art/worlds/windows')
-sys.path.insert(0, os.path.dirname(__file__)); import windows_sil as SIL
 
 
 def rgba(p): return np.array(Image.open(p).convert('RGBA'))
@@ -107,15 +110,26 @@ def strip(files, name, frame=None):
 def raw(n, v=0): return os.path.join(RAW, f'{n}.png' if v == 0 else f'{n}.{v}.png')
 
 
-def sil_strip(picks, name):
-    """picks: [(kind, variant)]; silhouettes on a 40x48 canvas, side by side."""
-    got = []
-    for kind, v in picks:
-        s = SIL.lift(raw(kind, v))
-        if s is not None: got.append(s)
-    s = Image.new('RGBA', (40 * len(got), 48))
-    for i, im in enumerate(got): s.paste(im, (i * 40, 0))
-    s.save(os.path.join(OUT, name), optimize=True); return len(got)
+PLACES = ('laundromat', 'bodega', 'subway', 'diner', 'busstop', 'fireescape', 'kitchen', 'stairwell', 'alley', 'watertower',
+          'bridge', 'taxi', 'records', 'pharmacy', 'dawn', 'tv', 'crossing')
+
+
+def place(n):
+    """A place as a palette PNG: its own colours, transparency kept (alpha 0 or 255)."""
+    a = rgba(raw('sc_' + n)); a[..., 3] = np.where(a[..., 3] > 127, 255, 0); a[a[..., 3] == 0, :3] = 0
+    im = Image.fromarray(a, 'RGBA').quantize(colors=min(255, len(np.unique(a.reshape(-1, 4), axis=0))), method=Image.Quantize.FASTOCTREE, dither=Image.Dither.NONE)
+    im.save(os.path.join(OUT, f'sc_{n}.png'), optimize=True)
+
+
+def train():
+    """The train car: the holes inside it (glass, interiors) filled warm, the outside left clear; cropped to the car."""
+    a = rgba(raw('sp_train')); tr = a[..., 3] < 128
+    lab, n = ndimage.label(tr); edge = set(np.unique(np.concatenate([lab[0], lab[-1], lab[:, 0], lab[:, -1]])))
+    holes = tr & ~np.isin(lab, list(edge))
+    a[holes] = (242, 201, 76, 255)  # the lamp colour; worlds/windows.ts lights it
+    a[..., 3] = np.where(a[..., 3] > 127, 255, 0)
+    ys, xs = np.where(a[..., 3] > 0); a = a[ys.min():ys.max() + 1, xs.min():xs.max() + 1]
+    save(a, 'train.png'); return a.shape
 
 
 def main():
@@ -136,16 +150,8 @@ def main():
     print('blots', strip([raw('blot', v) for v in range(16)], 'blots.png'))
     print('pigeons', strip([raw('pigeon', v) for v in (0, 1, 2, 4, 6, 7, 9, 13, 14, 16, 19, 21)], 'pigeons.png'))
     print('pigeon_fly', strip([raw('pigeon_fly', v) for v in range(1, 8)], 'pigeon_fly.png'))
-    print('close_dancer', strip([raw('close_dancer', v) for v in range(1, 9)], 'close_dancer.png'))
-    print('sil_dance', sil_strip([('fig_dancer', v) for v in (0, 1, 2, 3, 4, 6, 7, 8, 10, 13, 14, 15)], 'sil_dance.png'))
-    PICK = {'fig_smoker': (0, 2, 3, 8, 10, 11, 12), 'fig_couple': (5, 9, 13, 14), 'fig_cat': (0, 2, 5, 9, 12), 'fig_phones': (6, 14, 15),
-            'life_reading': (0, 3, 4, 5, 8, 10, 11, 13, 14), 'life_cooking': (2,), 'life_phone': (0, 1, 2, 5, 6, 7, 9, 10, 12, 13, 14, 15),
-            'life_plants': (2, 3, 5, 7, 9, 10, 12, 13, 15), 'life_mirror': (8, 13, 14, 15), 'life_sleeper': (5,), 'life_kiss': (1, 3, 6, 8, 11, 12, 14, 15),
-            'life_argue': (3, 4, 7, 9, 10, 13, 14), 'life_party': (0, 2, 9, 10)}
-    life = [(k, v) for k, vs in PICK.items() if os.path.exists(raw(k)) for v in vs]
-    for n in ('stretch', 'wave', 'laundry', 'dog', 'painter'):  # not yet looked at: every variant that lifts cleanly
-        if os.path.exists(raw('life_' + n)): life += [('life_' + n, v) for v in range(16)]
-    print('sil_life', sil_strip(life, 'sil_life.png'))
+    for n in PLACES: place(n)
+    print('train', train())
     json.dump(zones, open(os.path.join(OUT, 'zones.json'), 'w'))
     for k, z in zones.items():
         if 'windows' in z: print(k, json.dumps(z['windows']))

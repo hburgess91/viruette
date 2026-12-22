@@ -1,0 +1,11 @@
+{
+ "id": "worlds/windows/sc_crossing",
+ "endpoint": "generate-image-v2",
+ "w": 512,
+ "h": 288,
+ "palette": "windows",
+ "seed": 5117,
+ "prompt": "Looking down from a high window onto a street intersection at night in the rain: white crosswalk stripes, a yellow taxi waiting at the line, people with umbrellas crossing, traffic lights on poles, the wet asphalt reflecting shop lights. Top-down angle, cinematic shot. Pixel art in the style of a late-16-bit / early-32-bit adventure game background (PC-98, Amiga): dense ordered dithering, hard pixel edges, no anti-aliasing, light coming from within the scene. No text, no letters, no logos.",
+ "images": 1,
+ "seconds": 227
+}

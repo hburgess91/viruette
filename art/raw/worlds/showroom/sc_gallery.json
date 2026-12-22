@@ -1,0 +1,17 @@
+{
+ "id": "worlds/showroom/sc_gallery",
+ "prompt": "A museum sculpture gallery at night, lights off: rows of white plaster jewellery-display busts (an elegant sculpted woman's head, neck and shoulders, the top of the skull sliced off flat, smooth white plaster) on white pedestals inside glass cases along a long polished parquet corridor, tall arched windows with pale moonlight falling across the floor in stripes, green exit-sign glow in the distance, deep blue shadows. Pixel art in the style of a late-16-bit / early-32-bit adventure game background (PC-98, Amiga): dense ordered dithering, hard pixel edges, no anti-aliasing, no outlines on scenery, light coming from within the scene. No people. No text, no letters, no logos.",
+ "w": 512,
+ "h": 288,
+ "seed": 9115,
+ "refs": [
+  {
+   "path": "site/static/art/hero/bust.png",
+   "use": "subject reference only: the white plaster jewellery-display bust with the top of its head cut off flat and a thin chain necklace"
+  }
+ ],
+ "no_background": false,
+ "endpoint": "generate-image-v2",
+ "images": 1,
+ "seconds": 99
+}

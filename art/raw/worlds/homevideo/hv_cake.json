@@ -1,0 +1,12 @@
+{
+ "id": "worlds/homevideo/hv_cake",
+ "prompt": "Children in paper party hats sitting round a kitchen table eating slices of birthday cake, plastic cups of orange squash, a mum leaning in to pour juice, balloons tied to the chairs, crumbs and torn wrapping paper on the table, afternoon light from a window. Pixel art like a still frame from a faded 1990s VHS camcorder home movie: soft warm faded colours, a slight magenta-green colour cast, dense ordered dithering, hard pixel edges, no anti-aliasing, no outlines on scenery. Ordinary candid family life, nobody posing, nobody dancing. No text, no letters, no numbers, no date stamp, no logos, no musical instruments.",
+ "w": 512,
+ "h": 288,
+ "palette": "homevideo",
+ "no_background": false,
+ "seed": 32008,
+ "endpoint": "generate-image-v2",
+ "images": 1,
+ "seconds": 154
+}

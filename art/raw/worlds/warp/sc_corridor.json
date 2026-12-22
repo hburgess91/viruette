@@ -1,0 +1,17 @@
+{
+ "id": "worlds/warp/sc_corridor",
+ "prompt": "A long empty institutional corridor in one-point perspective, a row of rectangular fluorescent tube lights on the ceiling receding into the distance, a few of them dead, scuffed shiny linoleum floor reflecting the lights, doors with small wired-glass windows along both walls, a fire extinguisher, a far door at the end. Centred vanishing point. Gritty black and white photocopy xerox look, high contrast, toner speckle, a few dark red accents. Pixel art in the style of a late-16-bit / early-32-bit adventure game background (PC-98, Amiga): dense ordered dithering, hard pixel edges, no anti-aliasing, no outlines on scenery, light coming from within the scene. No text, no letters, no logos.",
+ "w": 512,
+ "h": 288,
+ "palette": "warp",
+ "seed": 9302,
+ "refs": [
+  {
+   "path": "archive/data/intake/refs/6d70fb608694729dc87c-480.png",
+   "use": "style reference: gritty grey-white photocopy texture on black"
+  }
+ ],
+ "endpoint": "generate-image-v2",
+ "images": 1,
+ "seconds": 142
+}

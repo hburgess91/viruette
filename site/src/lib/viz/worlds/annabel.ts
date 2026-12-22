@@ -10,7 +10,7 @@
 // candles burn at the end, and which uncanny thing happens (the mirror's candle out of step, a shadow crossing the
 // wall, flames that lean toward the hand).
 import type { WorldDef, WG, Ctx } from '../world.ts';
-import type { Frame } from '../engine.ts';
+import type { Analysis, Frame } from '../engine.ts';
 import { clamp, glow, hash, lerp, smooth, spr, TAU, particles, rng, flat, type Img } from '../kit.ts';
 import { text } from '../font.ts';
 
@@ -25,7 +25,8 @@ const TONES: Record<string, string[] | null> = {
 	home: ['#100c0a', '#221a14', '#3a2c22', '#584232', '#7c5e44', '#a08060', '#c8a884', '#e6d2b0', '#f4ead8', '#34402e', '#566a46', '#8aa06a', '#4a8a6a', '#9ac8a8', '#9a3a3a', '#c8ccd0'],
 };
 
-type Place = 'table' | 'candle' | 'window' | 'mirror' | 'glass';
+type Place = 'table' | 'candle' | 'window' | 'mirror' | 'glass' | 'desk' | 'mantel' | 'stair' | 'bed' | 'glasshouse' | 'dining' | 'garden' | 'hall';
+const ROOMS: Place[] = ['table', 'candle', 'window', 'mirror', 'glass', 'desk', 'mantel', 'stair', 'bed', 'glasshouse', 'dining', 'garden', 'hall'];
 type Mood = 'light' | 'window' | 'swell' | 'hand' | 'flame' | 'mirror' | 'hold' | 'gutter' | 'rest' | 'build' | 'finale' | 'snuff';
 // the flames in each picture: wick x, flame base y, flame height
 const FLAMES: Record<Place, [number, number, number][]> = {
@@ -34,14 +35,36 @@ const FLAMES: Record<Place, [number, number, number][]> = {
 	window: [[303, 318, 20]],
 	mirror: [[321, 331, 20]],
 	glass: [[250, 140, 34], [456, 170, 30], [505, 176, 28]],
+	desk: [], mantel: [], stair: [], bed: [], glasshouse: [], dining: [], garden: [], hall: [],
+};
+// the rooms of the house painted already lit: where their lights are (x, y, radius), for the pools of light, the moths
+// and the flicker; in a chorus they pulse one after another on the beat
+const LIGHTS: Partial<Record<Place, [number, number, number][]>> = {
+	desk: [[168, 122, 70]],
+	mantel: [[109, 125, 34], [140, 135, 34], [158, 125, 34], [174, 150, 34], [200, 195, 34], [306, 195, 34], [327, 205, 34], [374, 210, 34], [407, 155, 34], [448, 176, 34]],
+	stair: [[318, 204, 80]],
+	bed: [[98, 228, 40], [112, 236, 40], [125, 300, 60]],
+	glasshouse: [[392, 195, 60], [167, 230, 46], [121, 262, 40], [103, 266, 40], [227, 259, 40], [416, 287, 40]],
+	dining: [[212, 172, 40], [234, 168, 40], [257, 162, 44], [281, 168, 40], [302, 172, 40]],
+	hall: [[52, 150, 60], [460, 150, 60], [140, 190, 40], [370, 200, 40], [207, 220, 28], [328, 212, 28], [256, 255, 50]],
+	mirror: [[321, 318, 110], [257, 230, 60]],
+	garden: [[405, 75, 40], [487, 98, 34], [320, 132, 44], [403, 178, 44], [178, 268, 36], [335, 350, 30], [383, 340, 26], [395, 378, 26], [261, 352, 26]],
 };
 type Fr = [number, number, number?];
 const FRAMES: Record<Place, Fr[]> = {
 	table: [[230, 260], [256, 300], [337, 230, 2], [200, 330], [150, 210, 2], [380, 300]],
 	candle: [[257, 200], [257, 150], [257, 240], [257, 170]],
 	window: [[255, 230], [255, 150], [255, 330], [300, 300, 2]],
-	mirror: [[257, 230], [257, 190], [300, 330], [257, 197, 2]],
+	mirror: [[257, 230], [257, 190], [300, 330], [257, 197, 1.4]],
 	glass: [[256, 260], [210, 300], [380, 200], [256, 180]],
+	desk: [[220, 220], [180, 170, 1.45], [260, 280, 1.4], [300, 160, 1.3]],
+	mantel: [[256, 230], [160, 160, 1.45], [380, 190, 1.45], [256, 330, 1.3]],
+	stair: [[256, 240], [318, 210, 1.45], [200, 200, 1.35], [330, 330, 1.3]],
+	bed: [[256, 260], [110, 260, 1.45], [380, 320, 1.35], [180, 170, 1.35]],
+	glasshouse: [[256, 260], [392, 220, 1.45], [150, 240, 1.45], [256, 120, 1.3]],
+	dining: [[256, 260], [257, 180, 1.45], [256, 380, 1.3], [256, 120, 1.35]],
+	garden: [[256, 260], [256, 360, 1.45], [150, 260, 1.35], [360, 220, 1.35]],
+	hall: [[256, 250], [256, 250, 1.45], [80, 200, 1.45], [430, 200, 1.45]],
 };
 const EXTRA: [number, number, number][] = [[214, 300, 22], [70, 330, 26], [420, 300, 18], [290, 318, 14], [470, 350, 24], [385, 262, 16]];
 const MIRROR = { cx: 257, cy: 197, rx: 80, ry: 110 };
@@ -62,6 +85,9 @@ function version(n: number) {
 		uncanny: pick(['mirror', 'shadow', 'lean'] as const),
 		match: r() < 0.85,
 		seed: Math.floor(r() * 1e6),
+		// the song's route through the house: the table opens it, the window or the garden closes it
+		decks: { intro: ['table' as Place, ...shuffle(['window', 'candle', 'desk', 'hall'] as Place[], r)], outro: shuffle(['window', 'table', 'garden', 'mirror', 'bed'] as Place[], r), verse: shuffle(ROOMS, r), bridge: shuffle(['window', 'mirror', 'stair', 'bed', 'garden', 'glasshouse', 'hall', 'desk'] as Place[], r), chorus: shuffle(['table', 'candle', 'glass', 'mantel', 'dining', 'glasshouse', 'hall', 'mirror', 'garden', 'stair', 'desk'] as Place[], r) },
+		chBars: pick([1, 2, 2]), vBars: pick([2, 3, 4]),
 	};
 }
 
@@ -84,21 +110,9 @@ function create(x: Ctx) {
 	const scene = document.createElement('canvas'), lit = document.createElement('canvas');
 	const size = (cv: HTMLCanvasElement, W: number, H: number) => { if (cv.width !== W || cv.height !== H) { cv.width = W; cv.height = H; } return cv.getContext('2d')!; };
 
-	/** Which place this moment is shot in: chapters hold one place, or cut between two or more on bar lines. */
-	function placeOf(m: Mood, f: Frame): Place {
-		const bar = Math.floor(f.bar), ph2 = Math.floor(bar / 2), ph4 = Math.floor(bar / 4);
-		switch (m) {
-			case 'light': case 'gutter': case 'rest': case 'hand': return m === 'hand' && ph4 % 3 === 2 ? 'glass' : 'table';
-			case 'window': return 'window';
-			case 'mirror': return ph4 % 4 === 3 ? 'table' : 'mirror';
-			case 'hold': return ph4 % 3 === 2 ? 'table' : 'glass';
-			case 'swell': return f.dropAge < f.spb * 8 ? 'table' : (['table', 'candle', 'table', 'glass'] as Place[])[ph2 % 4];
-			case 'flame': return (['candle', 'candle', 'table', 'window'] as Place[])[ph2 % 4];
-			case 'build': return (['table', 'candle', 'window', 'table', 'glass'] as Place[])[ph2 % 5];
-			case 'finale': return f.dropAge < f.spb * 8 ? 'table' : (['table', 'candle', 'mirror', 'table', 'window', 'glass'] as Place[])[bar % 6];
-			case 'snuff': return f.secT / f.secLen > 0.82 ? 'window' : 'table';
-		}
-	}
+	// the song cut into shots: a chorus cuts every bar or two, a verse every two to four
+	const okP = (l: Place[]) => l.filter((p) => !!img[p]);
+	const cuts = cutSong(a, { intro: okP(v.decks.intro), outro: okP(v.decks.outro), verse: okP(v.decks.verse), bridge: okP(v.decks.bridge), chorus: okP(v.decks.chorus) }, { chBars: v.chBars, vBars: v.vBars });
 
 	// --- the state of the night ----------------------------------------------------------------------------------
 	/** How many candles burn on the table (0, 1, 2), and how strongly (0..1, for gutters and snuffing). */
@@ -182,7 +196,8 @@ function create(x: Ctx) {
 		sc.restore();
 		// which flames burn in this picture
 		const flames = FLAMES[place].map(([fx, fb, fh], i) => {
-			let on = place === 'table' ? i < cs.n : place === 'candle' ? cs.n > 0 : place === 'mirror' ? cs.n > 0 : place === 'glass' ? cs.n > 1 || i === 0 : cs.n > 0;
+			// only the table's candles are lit by the match and put out at the end; the rest of the house keeps burning
+			let on = place === 'table' ? i < cs.n : true;
 			if (m === 'light' && place === 'table' && i === 0) on = cs.n > 0;
 			if (m === 'snuff' && place === 'table') on = i < cs.n;
 			return { fx, fb, fh, on, i, body: 0 };
@@ -190,7 +205,10 @@ function create(x: Ctx) {
 		// the last chorus: more candles, lit one by one along the table
 		if (m === 'finale' && place === 'table') EXTRA.slice(0, v.extra).forEach(([ex, ey, eh], j) => { if (f.chorusBeats >= 4 + j * 4) flames.push({ fx: ex, fb: ey - eh, fh: 13, on: true, i: 10 + j, body: eh }); });
 		// 2. darkness, then candlelight lets the picture back in around each flame
-		const dark = place === 'window' ? 0.5 : place === 'mirror' ? 0.58 : m === 'gutter' ? 0.9 : m === 'light' ? 0.88 : m === 'snuff' ? 0.8 : 0.72 - (f.chorus ? 0.12 : 0) - (m === 'finale' ? 0.15 : 0);
+		// candlelight, but readable: the old close-ups are darkened more than the rooms painted already lit
+		const lit0 = LIGHTS[place];
+		const dark = clamp((lit0 ? 0.1 : place === 'window' ? 0.12 : place === 'mirror' ? 0.05 : place === 'candle' ? 0.2 : 0.3)
+			+ (m === 'gutter' ? 0.18 : 0) + (m === 'light' && place === 'table' ? 0.2 : 0) + (m === 'snuff' && place === 'table' ? 0.15 : 0) - (f.chorus ? 0.1 : 0) - (m === 'finale' ? 0.08 : 0), 0, 0.7);
 		c.drawImage(scene, 0, 0);
 		c.fillStyle = K.ink; c.globalAlpha = dark; c.fillRect(0, 0, W, H); c.globalAlpha = 1;
 		lc.globalCompositeOperation = 'source-over'; lc.clearRect(0, 0, W, H);
@@ -202,6 +220,14 @@ function create(x: Ctx) {
 			const gr = lc.createRadialGradient(sx, sy, 0, sx, sy, r); gr.addColorStop(0, 'rgba(255,255,255,1)'); gr.addColorStop(0.45, 'rgba(255,255,255,0.55)'); gr.addColorStop(1, 'rgba(255,255,255,0)');
 			lc.fillStyle = gr; lc.fillRect(sx - r, sy - r, r * 2, r * 2);
 		}
+		// the lights the room was painted with: each breathes; in a chorus they swell one after another on the beat
+		if (lit0) lit0.forEach(([lx, ly, lr], i) => {
+			const [sx, sy] = toScreen(lx, ly), chase = f.chorus ? Math.max(0, 1 - Math.abs(((f.beat - i) % lit0.length + lit0.length) % lit0.length) * 0.9) : 0;
+			const r = lr * 2.2 * K2 * (0.95 + 0.05 * Math.sin(f.t * 11 + i * 2)) * (1 + chase * 0.35);
+			pools.push([sx, sy, r * 0.5]);
+			const gr = lc.createRadialGradient(sx, sy, 0, sx, sy, r); gr.addColorStop(0, 'rgba(255,255,255,1)'); gr.addColorStop(0.5, 'rgba(255,255,255,0.45)'); gr.addColorStop(1, 'rgba(255,255,255,0)');
+			lc.fillStyle = gr; lc.fillRect(sx - r, sy - r, r * 2, r * 2);
+		});
 		// a match flaring in the dark before the first candle
 		if (m === 'light' && cs.strike > -0.5 && cs.strike < f.spb * 2.5 && place === 'table') {
 			const [sx, sy] = toScreen(150, 175), r = 70 * Math.min(1, (cs.strike + 0.5) * 3);
@@ -235,6 +261,13 @@ function create(x: Ctx) {
 		if (place === 'table') glow(c, 255, 235, 60, K.green, (0.1 + f.energy * 0.12 + (f.chorus ? f.kick * 0.15 : 0)) * (m === 'gutter' ? 1.6 : 1));
 		if (place === 'window') { glow(c, 276, 80, 40, K.pale, 0.35); glow(c, 255, 200, 150, K.pale, 0.08); }
 		if (place === 'glass') glow(c, 355, 260, 90, K.green, 0.12 + (f.chorus ? f.kick * 0.15 : 0));
+		if (lit0) lit0.forEach(([lx, ly, lr], i) => {
+			const chase = f.chorus ? Math.max(0, 1 - Math.abs(((f.beat - i) % lit0.length + lit0.length) % lit0.length) * 0.9) : 0;
+			const fl = 0.85 + 0.15 * Math.sin(f.t * 13 + i * 3) * Math.sin(f.t * 5.1 + i);
+			glow(c, lx, ly, lr * 0.9 * (1 + chase * 0.5), K.honey, (0.22 + chase * 0.35 + (f.drop > 0 ? f.drop * 0.3 : 0)) * fl);
+			glow(c, lx, ly, lr * 0.25, K.cream, 0.35 * fl + chase * 0.3);
+		});
+		roomLife(c, place, f);
 		c.restore();
 		// 4. moths around the lights
 		swarm(g, m, place, pools, cm, K2);
@@ -246,6 +279,33 @@ function create(x: Ctx) {
 		return cm;
 	}
 
+	/** What moves in the rooms with the music: the clock's pendulum, the fire, rain on the glass roof, ripples. */
+	function roomLife(c: CanvasRenderingContext2D, place: Place, f: Frame) {
+		if (place === 'mantel') {
+			// the fire in the grate leaps on the kick; sparks go up
+			glow(c, 256, 330, 70 + f.kick * 30, K.ochre, 0.3 + (f.chorus ? f.kick * 0.3 : 0.05));
+			c.fillStyle = K.honey; particles(16, 81, f.t, 2, (i, age, r1) => { c.globalAlpha = 1 - age; c.fillRect(Math.round(225 + r1 * 62 + Math.sin(age * 8 + i) * 3), Math.round(345 - age * 60), 1, 1); }); c.globalAlpha = 1;
+		} else if (place === 'glasshouse') {
+			// rain on the glass roof, heavier in a chorus
+			c.fillStyle = K.pale; c.globalAlpha = 0.5;
+			particles(f.chorus ? 60 : 25, 83, f.t, 0.8, (i, age, r1) => { const xx = 150 + r1 * 300, yy = age * 200; c.fillRect(Math.round(xx + age * 6), Math.round(yy), 1, 3); });
+			c.globalAlpha = 1;
+		} else if (place === 'dining') {
+			// the wine glasses ring: a glint on each downbeat in a chorus
+			if (f.chorus) { const b = ((f.beat % 1) + 1) % 1; [[205, 330], [300, 330], [235, 300], [278, 300]].forEach(([gx, gy], i) => { if (Math.floor(f.beat) % 4 === i) glow(c, gx, gy, 10, K.bone, (1 - b) * 0.8); }); }
+		} else if (place === 'bed') {
+			// the curtain stirs in a draught
+			c.fillStyle = K.umber; c.globalAlpha = 0.12 + 0.08 * Math.sin(f.t * 0.7); c.fillRect(40 + Math.sin(f.t * 0.9) * 6, 0, 30, 200); c.globalAlpha = 1;
+		} else if (place === 'hall') {
+			// a draught down the hall: dust in the light of the open door
+			c.fillStyle = K.cream; particles(20, 85, f.t, 6, (i, age, r1, r2) => { if (Math.sin(age * TAU) > 0) c.fillRect(Math.round(230 + r1 * 52), Math.round(210 + r2 * 90 - age * 10), 1, 1); });
+		} else if (place === 'garden') {
+			// the candle boats bob on the beat and the water ripples
+			c.fillStyle = K.honey; c.globalAlpha = 0.5;
+			for (let k = 0; k < 6; k++) { const yy = 338 + k * 10, wv = Math.sin(f.t * 2 + k) * 6 + (f.chorus ? Math.sin(f.beat * Math.PI) * 3 : 0); c.fillRect(Math.round(215 + wv + k * 9), yy, 200 - k * 18, 1); }
+			c.globalAlpha = 1;
+		}
+	}
 	/** Where the hand is (picture pixels), when it is in this picture. */
 	function handAt(m: Mood, place: Place, f: Frame): [number, number, Img | undefined, boolean] | null {
 		const k = clamp(f.secT / Math.max(1, f.secLen));
@@ -292,6 +352,8 @@ function create(x: Ctx) {
 	function mirrorView(c: CanvasRenderingContext2D, m: Mood, f: Frame, lit: boolean) {
 		const { cx, cy, rx, ry } = MIRROR;
 		c.save(); c.beginPath(); c.ellipse(cx, cy, rx, ry, 0, 0, TAU); c.clip();
+		// the glass holds the room's candlelight, a little too warm
+		glow(c, cx - 20, cy + 40, 130, K.ochre, 0.3 + (f.chorus ? f.kick * 0.15 : 0)); glow(c, cx + 30, cy - 40, 70, K.cream, 0.12);
 		// the reflected candle, back in the glass: lit when the real one is out, or flickering on its own beat
 		const odd = v.uncanny === 'mirror' || m === 'mirror';
 		const on = odd ? (lit ? Math.sin(f.t * 0.7) > -0.3 : true) : lit;
@@ -337,7 +399,8 @@ function create(x: Ctx) {
 		pal: TONES[v.tone] ?? undefined,
 		draw(g: WG) {
 			const { c, W, H, f, post } = g;
-			const m = chapters[f.secI] ?? 'swell', place = placeOf(m, f);
+			const m = chapters[f.secI] ?? 'swell', cut = cutAt(cuts, f.t), place = cut.id;
+			post.shot = place;
 			c.fillStyle = K.ink; c.fillRect(0, 0, W, H);
 			const cm = picture(g, m, place);
 			// the home-movie camera: REC, the tape counter (never a calendar date), a wobble of tracking
@@ -358,16 +421,70 @@ function create(x: Ctx) {
 			if (f.chorus) post.zoom = 1 + f.barKick * 0.01;
 			if (m === 'gutter') post.wobble = [0.8, 1, 1.5];
 			// cuts: two frames of black between places, a breath of black on a new framing
-			if ((f.secI > 0 && f.secT < 0.06) || cm.since < 0.04) post.fade = 1;
-			post.fade = Math.max(post.fade, f.t < 2 ? 1 - f.t / 2 : 0, smooth(f.d - 5, f.d, f.t));
+			if ((f.t - cut.t0 < 0.05 && f.t > 1) || cm.since < 0.04) post.fade = 0.45;
+			post.fade = Math.max(post.fade, f.t < 2 ? 1 - f.t / 2 : 0, smooth(f.d - 3, f.d, f.t));
 			post.crt = v.camera === 'tape' ? 0.75 : 0.55; post.dither = 0.1;
 		},
 	};
 }
 
+// --- the song cut into shots ------------------------------------------------------------------------------------
+type Cls = 'intro' | 'verse' | 'chorus' | 'bridge' | 'outro';
+interface Cut<P extends string> { id: P; t0: number; t1: number; n: number; cls: Cls; si: number; first: boolean }
+/** Chorus shots of one or two bars, verse shots of two to four (never much over 13 s), intro and outro their own places;
+ *  each place not seen again for a minute when it can be helped, in the song's own order. */
+function cutSong<P extends string>(a: Analysis, decks: Record<Cls, P[]>, o: { chBars: number; vBars: number }): Cut<P>[] {
+	const isCh = (k: string) => k === 'chorus' || k === 'peak';
+	const cls = (si: number): Cls => { const k = a.s[si]?.[2] ?? 'verse'; return isCh(k) ? 'chorus' : k === 'bridge' ? 'bridge' : k === 'intro' ? 'intro' : k === 'outro' ? 'outro' : 'verse'; };
+	const secAt = (t: number) => { const i = a.s.findIndex(([s0, s1]) => t >= s0 && t < s1); return i < 0 ? (t <= (a.s[0]?.[0] ?? 0) ? 0 : a.s.length - 1) : i; };
+	const barT: number[] = [];
+	for (let i = Math.max(0, a.bar); i < a.b.length; i += 4) barT.push(a.b[i]);
+	const bl0 = barT.length > 1 ? (barT[barT.length - 1] - barT[0]) / (barT.length - 1) : 2;
+	// where the beats were not found (a long fade at either end), carry on the bars at the song's pace
+	while (barT.length && barT[0] > bl0 * 1.2) barT.unshift(barT[0] - bl0);
+	if (!barT.length || barT[0] > 0.5) barT.unshift(0);
+	while (barT[barT.length - 1] + bl0 < a.d - bl0 * 0.4) barT.push(barT[barT.length - 1] + bl0);
+	barT.push(a.d);
+	const barLen = Math.max(0.8, bl0);
+	const lenFor = (c: Cls) => {
+		let L = c === 'chorus' ? o.chBars : c === 'intro' || c === 'outro' ? 4 : c === 'bridge' ? Math.min(o.vBars, 3) : o.vBars;
+		while (L * barLen < (c === 'chorus' ? 2.6 : 4.5) && L < 16) L *= 2;
+		while (L > 1 && L * barLen > (c === 'chorus' ? 8 : 13)) L--;
+		return L;
+	};
+	const last: Record<string, number> = {}, ptr: Record<string, number> = {};
+	const out: Cut<P>[] = [];
+	let k = 0, n = 0;
+	while (k < barT.length - 1) {
+		const t0 = barT[k], si = secAt(t0 + 0.08), c = cls(si), L = lenFor(c);
+		let j = k + 1;
+		while (j < barT.length - 1 && j - k < L && secAt(barT[j] + 0.08) === si) j++;
+		// a sliver left at the end of a section joins this shot
+		if (j < barT.length - 1 && secAt(barT[j] + 0.08) === si && barT[Math.min(barT.length - 1, j + 1)] - barT[j] < barLen * 0.6) j++;
+		const t1 = j >= barT.length - 1 ? a.d : barT[j];
+		const deck = decks[c].length ? decks[c] : decks.verse, prev = out[out.length - 1]?.id;
+		const p0 = ptr[c] ?? 0;
+		let pick = -1, best = -1, bestAge = -1;
+		for (let q = 0; q < deck.length; q++) {
+			const i = (p0 + q) % deck.length, id = deck[i]; if (id === prev) continue;
+			const age = t0 - (last[id] ?? -999);
+			if (age >= 60) { pick = i; break; }
+			if (age > bestAge) { bestAge = age; best = i; }
+		}
+		if (pick < 0) pick = best < 0 ? p0 % deck.length : best;
+		ptr[c] = pick + 1;
+		const id = deck[pick];
+		out.push({ id, t0, t1, n: n++, cls: c, si, first: !out.length || out[out.length - 1].si !== si });
+		last[id] = t1; k = j;
+	}
+	return out;
+}
+const cutAt = <T extends { t0: number }>(cuts: T[], t: number) => { let lo = 0, hi = cuts.length - 1; while (lo < hi) { const m = (lo + hi + 1) >> 1; if (cuts[m].t0 <= t) lo = m; else hi = m - 1; } return cuts[lo]; };
+const shuffle = <T,>(xs: T[], r: () => number) => { const o = xs.slice(); for (let i = o.length - 1; i > 0; i--) { const j = Math.floor(r() * (i + 1)); [o[i], o[j]] = [o[j], o[i]]; } return o; };
+
 const world: WorldDef = {
 	id: 'annabel', pal: PAL, short: 180,
-	img: { table: 'table.png', candle: 'candle.png', window: 'window.png', mirror: 'mirror.png', glass: 'glass.png' },
+	img: { table: 'table.png', candle: 'candle.png', window: 'window.png', mirror: 'mirror.png', glass: 'glass.png', desk: 'desk.png', mantel: 'mantel.png', stair: 'stair.png', bed: 'bed.png', glasshouse: 'glasshouse.png', dining: 'dining.png', garden: 'garden.png', hall: 'hall.png' },
 	anim: {
 		hand_reach: ['hand_reach.png', 9], hand_curl: ['hand_curl.png', 9], hand_rest: ['hand_rest.png', 4], hand_glass: ['hand_glass.png', 4],
 		flap_a: ['flap_a.png', 7], flap_b: ['flap_b.png', 7], flap_c: ['flap_c.png', 7], moths: ['moths.png', 16], moth_big: ['moth_big.png', 16],

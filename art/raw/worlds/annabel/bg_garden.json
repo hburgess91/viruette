@@ -1,0 +1,22 @@
+{
+ "id": "worlds/annabel/bg_garden",
+ "prompt": "A walled garden at night: a still round pond with floating candles in small paper boats, lily pads, a stone bench, tall ivy on the wall, lanterns hanging in a tree; warm reflections on the water. Warm, readable candlelight: the room is clearly visible in amber light, rich browns and deep greens, soft shadows but not black. No people. Pixel art in the style of a late-16-bit / early-32-bit adventure game background (PC-98, Amiga): dense ordered dithering, hard pixel edges, no anti-aliasing, no outlines on scenery, light coming from within the scene. No text, no letters, no logos.",
+ "w": 512,
+ "h": 512,
+ "palette": "annabel",
+ "no_background": false,
+ "seed": 7326,
+ "refs": [
+  {
+   "path": "archive/data/intake/refs/8a7025b3115a4a67d6a5-480.png",
+   "use": "light and colour reference: candlelit amber room, green glass, plants"
+  }
+ ],
+ "endpoint": "generate-image-v2",
+ "images": 1,
+ "seconds": 426,
+ "usage": {
+  "type": "usd",
+  "usd": 0.15
+ }
+}

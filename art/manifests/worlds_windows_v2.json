@@ -1,0 +1,158 @@
+{
+ "assets": [
+  {
+   "id": "worlds/windows/sc_bodega",
+   "endpoint": "generate-image-v2",
+   "w": 512,
+   "h": 288,
+   "palette": "windows",
+   "seed": 5102,
+   "prompt": "A corner bodega at night seen from across the wet street: a bright shop window stacked with fruit crates, flowers in buckets and snacks, glowing neon signs shaped like a coffee cup and a beer bottle in the window, a striped awning, a clerk behind the counter visible inside, a newspaper box on the sidewalk, puddles reflecting the neon, dark brick building above. Wide cinematic shot. Pixel art in the style of a late-16-bit / early-32-bit adventure game background (PC-98, Amiga): dense ordered dithering, hard pixel edges, no anti-aliasing, light coming from within the scene. No text, no letters, no logos."
+  },
+  {
+   "id": "worlds/windows/sc_subway",
+   "endpoint": "generate-image-v2",
+   "w": 512,
+   "h": 288,
+   "palette": "windows",
+   "seed": 5103,
+   "prompt": "An underground subway station late at night seen straight across the tracks from the opposite platform: the far platform with a tiled wall with a coloured mosaic band, a row of steel columns, fluorescent lights, a wooden bench with one person in a coat sitting waiting, a trash can; in the lower third the empty track bed with rails and gravel. Flat side-on view, wide cinematic shot. Pixel art in the style of a late-16-bit / early-32-bit adventure game background (PC-98, Amiga): dense ordered dithering, hard pixel edges, no anti-aliasing, light coming from within the scene. No text, no letters, no logos."
+  },
+  {
+   "id": "worlds/windows/sc_diner",
+   "endpoint": "generate-image-v2",
+   "w": 512,
+   "h": 288,
+   "palette": "windows",
+   "seed": 5104,
+   "prompt": "Inside a 24-hour diner at 3am: a long counter with chrome stools, a coffee pot on a warmer, a glass pie case lit from within, a short-order cook at the grill behind the pass-through window with steam rising, a waitress leaning on the counter, one customer in a coat hunched over a cup of coffee, big dark windows behind showing the night street with a red neon glow. Wide cinematic shot. Pixel art in the style of a late-16-bit / early-32-bit adventure game background (PC-98, Amiga): dense ordered dithering, hard pixel edges, no anti-aliasing, light coming from within the scene. No text, no letters, no logos."
+  },
+  {
+   "id": "worlds/windows/sc_busstop",
+   "endpoint": "generate-image-v2",
+   "w": 512,
+   "h": 288,
+   "palette": "windows",
+   "seed": 5105,
+   "prompt": "A city bus shelter at night in heavy rain seen from across the street: a glass shelter with a lit advertising panel showing an abstract coloured poster, one person with an umbrella waiting on the bench, a street lamp, wet sidewalk reflecting the light, dark brick buildings with a few lit windows behind, a puddle in the gutter in the foreground. Wide cinematic shot. Pixel art in the style of a late-16-bit / early-32-bit adventure game background (PC-98, Amiga): dense ordered dithering, hard pixel edges, no anti-aliasing, light coming from within the scene. No text, no letters, no logos."
+  },
+  {
+   "id": "worlds/windows/sc_fireescape",
+   "endpoint": "generate-image-v2",
+   "w": 512,
+   "h": 288,
+   "palette": "windows",
+   "seed": 5106,
+   "prompt": "Close-up of a black iron fire escape outside an apartment window at night: potted tomato plants and herbs on the grating, a string of small warm bulbs, a ginger cat sitting on the window sill, the open window behind with warm lamp light and a curtain, red brick wall, the street far below glimpsed through the grating. Cinematic close shot. Pixel art in the style of a late-16-bit / early-32-bit adventure game background (PC-98, Amiga): dense ordered dithering, hard pixel edges, no anti-aliasing, light coming from within the scene. No text, no letters, no logos."
+  },
+  {
+   "id": "worlds/windows/sc_kitchen",
+   "endpoint": "generate-image-v2",
+   "w": 512,
+   "h": 288,
+   "palette": "windows",
+   "seed": 5107,
+   "prompt": "A small apartment kitchen at night seen from outside through an open window: a person in a t-shirt stirring a pot on an old gas stove, steam rising, a hanging lamp, dishes in a rack, a little radio on a shelf, tiled wall, potted plants on the windowsill in the foreground, brick wall around the window frame. Cinematic medium shot. Pixel art in the style of a late-16-bit / early-32-bit adventure game background (PC-98, Amiga): dense ordered dithering, hard pixel edges, no anti-aliasing, light coming from within the scene. No text, no letters, no logos."
+  },
+  {
+   "id": "worlds/windows/sc_stairwell",
+   "endpoint": "generate-image-v2",
+   "w": 512,
+   "h": 288,
+   "palette": "windows",
+   "seed": 5108,
+   "prompt": "Looking up an old apartment building stairwell from the ground floor: a square spiral of wooden banisters and stairs climbing up five floors, a bare light bulb on every landing, worn green plaster walls, a bicycle leaning under the stairs, brass mailboxes on the wall, a skylight at the very top. Dramatic upward perspective. Pixel art in the style of a late-16-bit / early-32-bit adventure game background (PC-98, Amiga): dense ordered dithering, hard pixel edges, no anti-aliasing, light coming from within the scene. No text, no letters, no logos."
+  },
+  {
+   "id": "worlds/windows/sc_alley",
+   "endpoint": "generate-image-v2",
+   "w": 512,
+   "h": 288,
+   "palette": "windows",
+   "seed": 5109,
+   "prompt": "A narrow back alley at night: a payphone on the brick wall lit by a red neon arrow sign over a back door, dumpsters, steam rising from a grate, fire escapes overhead, wet cobblestones reflecting the neon, a person in a long coat talking on the payphone. Wide cinematic shot. Pixel art in the style of a late-16-bit / early-32-bit adventure game background (PC-98, Amiga): dense ordered dithering, hard pixel edges, no anti-aliasing, light coming from within the scene. No text, no letters, no logos."
+  },
+  {
+   "id": "worlds/windows/sc_watertower",
+   "endpoint": "generate-image-v2",
+   "w": 512,
+   "h": 288,
+   "palette": "windows",
+   "seed": 5110,
+   "prompt": "A rooftop at dusk right next to a big old wooden water tower on iron legs: a tar roof with vents and a skylight, a folding chair and string lights, a door to the stairs, the city skyline with other water towers behind under a teal and peach dusk sky, a few windows lit far away. Wide cinematic shot. Pixel art in the style of a late-16-bit / early-32-bit adventure game background (PC-98, Amiga): dense ordered dithering, hard pixel edges, no anti-aliasing, light coming from within the scene. No text, no letters, no logos."
+  },
+  {
+   "id": "worlds/windows/sc_bridge",
+   "endpoint": "generate-image-v2",
+   "w": 512,
+   "h": 288,
+   "palette": "windows",
+   "seed": 5111,
+   "prompt": "A steel suspension bridge at night seen from the riverbank: tall towers and cables, a long straight road deck crossing the picture with car headlights and red tail lights, the dark river below reflecting the lights, the city skyline lit on the far side. Wide cinematic shot. Pixel art in the style of a late-16-bit / early-32-bit adventure game background (PC-98, Amiga): dense ordered dithering, hard pixel edges, no anti-aliasing, light coming from within the scene. No text, no letters, no logos."
+  },
+  {
+   "id": "worlds/windows/sc_taxi",
+   "endpoint": "generate-image-v2",
+   "w": 512,
+   "h": 288,
+   "palette": "windows",
+   "seed": 5112,
+   "prompt": "Inside a taxi at night looking out through the windshield from the back seat: the driver's shoulder and head in shadow, the dashboard with a glowing meter, an air freshener hanging from the mirror, the wet city street ahead with neon shop signs and the red tail lights of cars, rain drops on the glass. Cinematic shot. Pixel art in the style of a late-16-bit / early-32-bit adventure game background (PC-98, Amiga): dense ordered dithering, hard pixel edges, no anti-aliasing, light coming from within the scene. No text, no letters, no logos."
+  },
+  {
+   "id": "worlds/windows/sc_records",
+   "endpoint": "generate-image-v2",
+   "w": 512,
+   "h": 288,
+   "palette": "windows",
+   "seed": 5113,
+   "prompt": "A record shop window at night seen from the sidewalk: vinyl record sleeves with colourful abstract artwork on display stands, a turntable on a crate, a small warm lamp inside, a circular neon sign shaped like a record, crates of records on shelves inside, a sleeping cat on the window ledge, rain on the glass. Cinematic shot. Pixel art in the style of a late-16-bit / early-32-bit adventure game background (PC-98, Amiga): dense ordered dithering, hard pixel edges, no anti-aliasing, light coming from within the scene. No text, no letters, no logos."
+  },
+  {
+   "id": "worlds/windows/sc_pharmacy",
+   "endpoint": "generate-image-v2",
+   "w": 512,
+   "h": 288,
+   "palette": "windows",
+   "seed": 5114,
+   "prompt": "A 24-hour pharmacy on a street corner at night: a big glowing green cross sign on the corner of the building, bright white aisles visible through the glass front, a pharmacist at the back counter, a delivery bicycle locked outside, an empty crosswalk with traffic lights in the foreground, wet asphalt. Wide cinematic shot. Pixel art in the style of a late-16-bit / early-32-bit adventure game background (PC-98, Amiga): dense ordered dithering, hard pixel edges, no anti-aliasing, light coming from within the scene. No text, no letters, no logos."
+  },
+  {
+   "id": "worlds/windows/sc_dawn",
+   "endpoint": "generate-image-v2",
+   "w": 512,
+   "h": 288,
+   "palette": "windows",
+   "seed": 5115,
+   "prompt": "An empty city street at dawn: a street sweeper truck brushing the gutter, a man walking home with his jacket over his shoulder, a delivery van unloading bread outside a closed shop, steam from a manhole, brick apartment buildings with fire escapes catching the first pale pink light, a pale sky. Wide cinematic shot. Pixel art in the style of a late-16-bit / early-32-bit adventure game background (PC-98, Amiga): dense ordered dithering, hard pixel edges, no anti-aliasing, light coming from within the scene. No text, no letters, no logos."
+  },
+  {
+   "id": "worlds/windows/sc_tv",
+   "endpoint": "generate-image-v2",
+   "w": 512,
+   "h": 288,
+   "palette": "windows",
+   "seed": 5116,
+   "prompt": "A dark living room at night: an old CRT television glowing blue on a low cabinet, a person asleep on a couch under a blanket, a cat on the arm of the couch, a lamp switched off, a window behind showing the lit windows of the apartment block across the street. Cinematic shot. Pixel art in the style of a late-16-bit / early-32-bit adventure game background (PC-98, Amiga): dense ordered dithering, hard pixel edges, no anti-aliasing, light coming from within the scene. No text, no letters, no logos."
+  },
+  {
+   "id": "worlds/windows/sc_crossing",
+   "endpoint": "generate-image-v2",
+   "w": 512,
+   "h": 288,
+   "palette": "windows",
+   "seed": 5117,
+   "prompt": "Looking down from a high window onto a street intersection at night in the rain: white crosswalk stripes, a yellow taxi waiting at the line, people with umbrellas crossing, traffic lights on poles, the wet asphalt reflecting shop lights. Top-down angle, cinematic shot. Pixel art in the style of a late-16-bit / early-32-bit adventure game background (PC-98, Amiga): dense ordered dithering, hard pixel edges, no anti-aliasing, light coming from within the scene. No text, no letters, no logos."
+  },
+  {
+   "id": "worlds/windows/sp_train",
+   "endpoint": "generate-image-v2",
+   "w": 512,
+   "h": 128,
+   "palette": "windows",
+   "seed": 5120,
+   "no_background": true,
+   "prompt": "Side view of one long silver subway train car, flat orthographic side-on view filling the width: brushed steel body with ribbed panels, a row of lit windows with warm interior light and a few passengers sitting inside reading, sliding doors, a coloured stripe along the side, wheels and undercarriage at the bottom. Pixel art in the style of a late-16-bit / early-32-bit adventure game background (PC-98, Amiga): dense ordered dithering, hard pixel edges, no anti-aliasing, light coming from within the scene. No text, no letters, no logos."
+  }
+ ]
+}

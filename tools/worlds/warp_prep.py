@@ -3,13 +3,15 @@
 
   python3 tools/worlds/warp_prep.py
 
+- sc_*.png: the places (512x288 PixelLab scenes, already on the warp palette), saved as 16-colour PNGs. The bright
+  blobs of each (lamps, tubes, screens, bulbs) are printed as LIGHTS for worlds/warp.ts, which pulses them on beats.
 - spin.png / crack.png: the tooth turning on its roots, and cracking (animate-with-text strips, grey keyed out).
 - teeth.png: the four still teeth; shards.png: broken enamel (and a few small whole teeth) for the drop.
-- kid.png / skater.png: sixteen poses each, shown one a beat like stop-motion.
 - jaw_top.png / jaw_low.png: the dental x-ray split at the bite, so the jaw can bite on the kick.
 - tvs.png: the wall of televisions with every screen cut out; screen rectangles are printed for worlds/warp.ts.
 - pliers.png: dental forceps.
 """
+import json
 import os
 import numpy as np
 from PIL import Image
@@ -18,6 +20,9 @@ from scipy import ndimage
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 RAW = os.path.join(ROOT, 'art/raw/worlds/warp'); OUT = os.path.join(ROOT, 'site/static/art/worlds/warp')
 os.makedirs(OUT, exist_ok=True)
+# no dancing figures any more
+for old in ('kid.png', 'skater.png'):
+    if os.path.exists(os.path.join(OUT, old)): os.remove(os.path.join(OUT, old))
 
 
 def raw(name, i=0): return os.path.join(RAW, f'{name}.png' if i == 0 else f'{name}.{i}.png')
@@ -47,8 +52,6 @@ strip([raw('anim_crack', i) for i in range(5)], 'crack.png')
 strip([raw('tooth', i) for i in range(4)], 'teeth.png')
 SHARDS = [0, 1, 5, 7, 16, 17, 20, 21, 22, 26, 27, 28, 32, 34, 35, 36, 40, 48, 49, 51, 55, 56, 57, 63, 19, 25, 50]
 strip([raw('shard', i) for i in SHARDS], 'shards.png')
-strip([raw('kid', i) for i in range(16)], 'kid.png')
-strip([raw('skater', i) for i in range(16)], 'skater.png')
 strip([raw('pliers', i) for i in range(4)], 'pliers.png')
 
 # the x-ray, cropped, split at the bite
@@ -66,13 +69,10 @@ for i in np.argsort(sz)[::-1]:
     if sz[i] < 500: break
     comp = ndimage.binary_fill_holes(lab == i + 1)
     ys, xs = np.nonzero(comp); r = [int(xs.min()), int(ys.min()), int(xs.max()) + 1, int(ys.max()) + 1]
-    # a screen split in two by a reflection is one screen
     hit = next((q for q in rects if not (r[2] < q[0] or r[0] > q[2] or r[3] < q[1] or r[1] > q[3])), None)
     if hit: hit[:] = [min(hit[0], r[0]), min(hit[1], r[1]), max(hit[2], r[2]), max(hit[3], r[3])]
     else: rects.append(r)
 for r in rects:
-    sub = m[r[1]:r[3], r[0]:r[2]] | ndimage.binary_dilation(m[r[1]:r[3], r[0]:r[2]], iterations=2)
-    # the screen is the rectangle less its rounded corners: everything inside the box that is screen-grey or dark vignette
     box = np.zeros(m.shape, bool); box[r[1]:r[3], r[0]:r[2]] = True
     lum = t[..., :3].mean(2)
     cut |= box & (m | (lum < 150)) & ndimage.binary_dilation(box & m, iterations=3)
@@ -80,4 +80,30 @@ t[cut, 3] = 0
 save(t, 'tvs.png')
 rects.sort(key=lambda r: (r[1] // 40, r[0]))
 print('screens', len(rects), rects)
+
+# the places
+# (sc_gum came back near-black: replaced by sc_pavement)
+PLACES = sorted(f[3:-4] for f in os.listdir(RAW) if f.startswith('sc_') and f.endswith('.png') and f.count('.') == 1 and f != 'sc_gum.png')
+lights = {}
+for p in PLACES:
+    im = Image.open(raw('sc_' + p)).convert('RGB')
+    a = np.array(im).astype(int); lum = a.mean(2)
+    if p == 'pavement':
+        # a night pavement is black slabs: photocopied it reads as pale slabs with dark gum, the red can kept red
+        grey = (a.max(2) - a.min(2)) < 40
+        a[grey] = 215 - a[grey] * 0.85; a = np.clip(a, 0, 255).astype(int)
+        im = Image.fromarray(a.astype('uint8'), 'RGB'); lum = a.mean(2)
+    # the lights: the brightest blobs, biggest first
+    b = lum > 215
+    lab, n = ndimage.label(ndimage.binary_closing(b, iterations=2))
+    found = []
+    for i in range(1, n + 1):
+        ys, xs = np.nonzero(lab == i)
+        if len(xs) < 14: continue
+        found.append([int(xs.mean()), int(ys.mean()), int(max(4, min(60, np.sqrt(len(xs)) * 1.2))), len(xs)])
+    found.sort(key=lambda q: -q[3])
+    lights[p] = [q[:3] for q in found[:14]]
+    im.quantize(colors=16, method=Image.Quantize.MEDIANCUT, dither=Image.Dither.NONE).save(os.path.join(OUT, f'sc_{p}.png'), optimize=True)
+    print(p, os.path.getsize(os.path.join(OUT, f'sc_{p}.png')) // 1024, 'KB', 'mean', int(lum.mean()))
+print('LIGHTS =', json.dumps(lights, separators=(',', ':')))
 tot = sum(os.path.getsize(os.path.join(OUT, f)) for f in os.listdir(OUT)); print('total', tot // 1024, 'KB')

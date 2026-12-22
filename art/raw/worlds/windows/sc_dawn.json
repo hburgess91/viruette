@@ -1,0 +1,11 @@
+{
+ "id": "worlds/windows/sc_dawn",
+ "endpoint": "generate-image-v2",
+ "w": 512,
+ "h": 288,
+ "palette": "windows",
+ "seed": 5115,
+ "prompt": "An empty city street at dawn: a street sweeper truck brushing the gutter, a man walking home with his jacket over his shoulder, a delivery van unloading bread outside a closed shop, steam from a manhole, brick apartment buildings with fire escapes catching the first pale pink light, a pale sky. Wide cinematic shot. Pixel art in the style of a late-16-bit / early-32-bit adventure game background (PC-98, Amiga): dense ordered dithering, hard pixel edges, no anti-aliasing, light coming from within the scene. No text, no letters, no logos.",
+ "images": 1,
+ "seconds": 197
+}

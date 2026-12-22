@@ -1,0 +1,22 @@
+{
+ "id": "worlds/aspic/bg_alley",
+ "prompt": "The back alley behind the tavern at night: wet cobbles, stacked crates and empty barrels, a back door with light spilling out, washing strung between the leaning houses overhead, a cat on a wall, the moon between the roofs. Drawn as a scratchboard woodcut illustration: heavy black ink with bone-white scratched highlights and warm amber lamp light. No people. Pixel art in the style of a late-16-bit / early-32-bit adventure game background (PC-98, Amiga): dense ordered dithering, hard pixel edges, no anti-aliasing, no outlines on scenery, light coming from within the scene. No text, no letters, no logos.",
+ "w": 512,
+ "h": 512,
+ "palette": "aspic",
+ "no_background": false,
+ "seed": 7350,
+ "refs": [
+  {
+   "path": "archive/data/intake/refs/19c22e9e1e6900d0777c-480.png",
+   "use": "style reference: scratchboard woodcut, heavy black ink with bone-white scratched lines"
+  }
+ ],
+ "endpoint": "generate-image-v2",
+ "images": 1,
+ "seconds": 63,
+ "usage": {
+  "type": "usd",
+  "usd": 0.15
+ }
+}

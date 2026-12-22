@@ -1,16 +1,17 @@
-// DEMOS: the bedroom four-track. Late at night in a small bedroom where the demos get made: the boombox's reels turn
-// at the song's tempo, its needles kick, the desk lamp glows, fairy lights hang round the window and the night goes on
-// outside it while the clock on the sill counts the hour away. Lo-fi on purpose: worn tape, a tracking band that
-// rolls, the deck's counter in the corner, like a home recording played back on an old VCR.
+// DEMOS: the bedroom four-track, and the night round it. Late at night in a small bedroom where the demos get made:
+// the boombox's reels turn at the song's tempo, its needles kick, the desk lamp glows, fairy lights hang round the
+// window. And then out of the room with the tape still playing: the drawer of cassettes, the cat asleep on the bed,
+// headphones on the chair, the kettle in the dark kitchen, the street from the window, a car radio, the night bus,
+// the laundrette. Lo-fi on purpose: worn tape, a tracking band that rolls, the deck's counter in the corner.
 //
-// Shots, chosen by the song's sections: the room (slow pans over the wall, the bed, the window), the view out of the
-// window, the desk under the lamp, the boombox close up, the cassette's reels very close, and the shelf of
-// knick-knacks. Choruses bring the room alive: the needles peg, the lamp flares, things on the desk and shelf hop on
-// the kicks, posters swing, the fairy lights chase, and the drop zooms into the turning reels.
+// The edit: a new place every 2-4 bars in the verses and every 1-2 bars in the choruses, each song walking its own
+// order through the places (no place again within ~40 s); the drop of every chorus lands on the cassette's reels
+// very close, a new tape each time. The music shows in light and machines only: lamps and screens on the beats,
+// needles, faders, spinning drums and reels, rain harder in the choruses, headlights sweeping on the bars.
 //
 // Demos come from every era of the band, so each song is coloured by its era (meta.g picks the record's palette),
 // then given its own version (see `version`): the hour, the weather, the lamp, the cassette in the deck, the cat,
-// the shots, how the lights chase, the deck's overlay.
+// the order of the places, how the lights chase, the deck's overlay. No dates anywhere: counters only.
 import type { WorldDef, WG, Ctx } from '../world.ts';
 import { clamp, glow, hash, lerp, smooth, spr, frameAt, morph, TAU, beam, particles, rng, type Img } from '../kit.ts';
 import { text } from '../font.ts';
@@ -55,18 +56,22 @@ const SWING: [number, number, number, number][] = [[131, 94, 48, 59], [119, 157,
 const DSWING: [number, number, number, number][] = [[275, 148, 98, 48], [381, 153, 104, 58], [76, 243, 118, 68], [318, 305, 115, 56], [486, 146, 99, 67], [541, 273, 107, 74], [452, 84, 50, 54], [472, 28, 48, 59], [517, 66, 50, 61], [28, 175, 70, 73]];
 const ROOM_SKY = [208, 84, 118, 128] as const; // the glass in the room picture
 const ROOM_SPOTS: Record<string, [number, number]> = { window: [266, 150], desk: [140, 250], bed: [410, 300], wallL: [90, 160], wallR: [420, 175], sill: [300, 200], lamp: [170, 215] };
-const DESK_SPOTS: [number, number][] = [[150, 150], [330, 180], [520, 200], [400, 300], [230, 260], [600, 120]];
+const DESK_SPOTS: [number, number][] = [[430, 170], [560, 200], [150, 120], [500, 300], [620, 130], [340, 110]];
 // the boombox: VU faces, tape windows and their spindles, speakers, keys
 const DECK = { vu: [[102, 45, 22, 10], [131, 45, 22, 10]], win: [[72, 63, 55, 34], [130, 63, 55, 34]], hubs: [[86, 79], [110, 79], [145, 79], [170, 79]], spk: [[37, 87, 26], [219, 87, 26], [37, 46, 9], [219, 46, 9]], band: [60, 34, 134, 7], keys: [72, 131] };
 const CASS_HUBS: [number, number][] = [[32, 31], [66, 31]];
 
-type Shot = 'room' | 'window' | 'desk' | 'deck' | 'reels' | 'shelf' | 'four';
+type Shot = 'room' | 'window' | 'desk' | 'deck' | 'reels' | 'shelf' | 'four' | 'drawer' | 'cat' | 'chair' | 'kitchen' | 'street' | 'carradio' | 'bus' | 'laundrette';
+/** every place the edit walks through (the reels are the chorus's home shot, kept for the drops) */
+const PLACES: Shot[] = ['room', 'window', 'desk', 'deck', 'shelf', 'four', 'drawer', 'cat', 'chair', 'kitchen', 'street', 'carradio', 'bus', 'laundrette'];
 
 function version(n: number, era: string, sessions: boolean) {
 	const r = rng(n * 7919 + 29), pick = <T,>(xs: readonly T[]) => xs[Math.floor(r() * xs.length)];
 	const hour = pick(['dusk', 'late', 'late', 'small', 'small', 'dawn', 'storm'] as const);
 	const weather = hour === 'storm' ? 'rain' : pick(hour === 'dusk' || hour === 'late' ? (['clear', 'clear', 'rain', 'snow', 'fog', 'fireflies'] as const) : (['clear', 'clear', 'rain', 'snow', 'fog'] as const));
 	const shuffle = <T,>(xs: T[]) => { const a = [...xs]; for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(r() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+	const intro = pick(['street', 'window', 'drawer', 'kitchen', 'bus', 'room'] as Shot[]);
+	const outro = pick(['room', 'window', 'cat', 'street', 'deck'].filter((q) => q !== intro) as Shot[]);
 	return {
 		era, hour, weather,
 		grade: sessions ? pick(['faded', 'faded', 'warm', 'plain']) : pick(['plain', 'plain', 'warm', 'cool', 'faded']),
@@ -75,21 +80,57 @@ function version(n: number, era: string, sessions: boolean) {
 		tape: Math.floor(r() * 9),
 		mode: pick(['play', 'rec', 'rec', 'dub'] as const),
 		cat: r() < 0.25 ? -1 : Math.floor(r() * 3),
-		osd: pick(['counter', 'counter', 'date', 'play', 'none'] as const),
-		verses: shuffle(['room', 'desk', 'deck', 'four', 'room'] as Shot[]),
-		chorus: pick([['four', 'deck', 'room'], ['deck', 'four', 'desk'], ['room', 'four', 'shelf'], ['four', 'shelf', 'deck', 'room'], ['shelf', 'room', 'four']] as Shot[][]),
-		intro: pick(['window', 'room', 'desk', 'window', 'four'] as Shot[]),
-		bridge: pick(['window', 'shelf', 'window', 'room'] as Shot[]),
+		osd: pick(['counter', 'counter', 'clock', 'play', 'none'] as const),
+		/** the song's own walk through the places */
+		cycle: shuffle(PLACES.filter((q) => q !== intro && q !== outro)),
+		intro, outro,
 		counter0: Math.floor(r() * 700),
 		clockSpan: 35 + Math.floor(r() * 60),
 		tracking: 0.4 + r() * 0.6,
 		props: shuffle([0, 1, 2, 3, 4, 5, 6]),
-		date: [Math.floor(r() * 12), 1 + Math.floor(r() * 28)],
 		spots: shuffle(Object.keys(ROOM_SPOTS)),
-		tour: shuffle(['room', 'desk', 'deck', 'four', 'shelf', 'window'] as Shot[]),
+		/** the washing in the drums, the lights going past the bus, the car outside */
+		wash: shuffle([K.red, K.blue, K.amber, K.cream, K.sky, K.orange, K.purple]),
+		seed: Math.floor(r() * 1e6),
 	};
 }
-const MONTHS = ['JAN', 'FEB', 'MAR', 'APR', 'MAY', 'JUN', 'JUL', 'AUG', 'SEP', 'OCT', 'NOV', 'DEC'];
+
+interface Seg { t0: number; t1: number; shot: Shot; n: number; ch: boolean; first: boolean; kind: string }
+/** The edit, made once: cuts on bar lines (every 2-4 bars in a verse, every 1-2 in a chorus) and a place for each piece. */
+function plan(a: Ctx['a'], v: ReturnType<typeof version>, isCh: (k: string) => boolean): Seg[] {
+	const beats = a.b.length > 8 ? a.b : Array.from({ length: Math.ceil(a.d / 0.5) }, (_, i) => i * 0.5);
+	const bars: number[] = []; for (let i = Math.max(0, a.bar | 0); i < beats.length; i += 4) bars.push(beats[i]);
+	const secs = a.s.length ? a.s : [[0, a.d, 'verse', 50] as [number, number, string, number]];
+	const pieces: Omit<Seg, 'shot' | 'n'>[] = [];
+	secs.forEach(([s0, s1, kind]) => {
+		const ch = isCh(kind), inner = bars.filter((b) => b > s0 + 0.3 && b < s1 - 0.3);
+		const barLen = inner.length > 1 ? (inner[inner.length - 1] - inner[0]) / (inner.length - 1) : 2;
+		const nb = ch ? clamp(Math.round(4 / barLen), 1, 3) : clamp(Math.round((kind === 'bridge' ? 8 : 6.5) / barLen), 2, 4);
+		const edges = [s0];
+		if (inner.length) inner.forEach((b, i) => { if ((i + 1) % nb === 0 && s1 - b > barLen * 0.9) edges.push(b); });
+		else for (let t = s0 + 6; t < s1 - 3; t += 6) edges.push(t);
+		edges.push(s1);
+		// where no beats were found (a free intro, a held chord) the camera still moves on: no piece longer than ~8 s
+		for (let j = edges.length - 1; j > 0; j--) { const len = edges[j] - edges[j - 1], n = Math.ceil(len / 8); for (let q = n - 1; q > 0; q--) edges.splice(j, 0, edges[j - 1] + (len * q) / n); }
+		for (let j = 0; j < edges.length - 1; j++) pieces.push({ t0: edges[j], t1: edges[j + 1], ch, first: j === 0, kind });
+	});
+	const used = new Map<Shot, number>(); let p = 0, prev: Shot | '' = '';
+	const take = (t0: number): Shot => {
+		const L = v.cycle.length;
+		for (let k = 0; k < L; k++) { const q = v.cycle[(p + k) % L]; if (q !== prev && t0 - (used.get(q) ?? -99) >= 40) { p += k + 1; return q; } }
+		let best = v.cycle[0], bt = 1e9; for (const q of v.cycle) { const u = used.get(q) ?? -99; if (q !== prev && u < bt) { bt = u; best = q; } }
+		return best;
+	};
+	return pieces.map((q, i) => {
+		let shot: Shot;
+		if (i === 0) shot = v.intro;
+		else if (i === pieces.length - 1 && !q.ch) shot = v.outro;
+		else if (q.ch && q.first) shot = 'reels';
+		else shot = take(q.t0);
+		used.set(shot, q.t0); prev = shot;
+		return { ...q, shot, n: Math.floor(hash(i, v.seed) * 1000) };
+	});
+}
 
 function create(x: Ctx) {
 	const { img, anim, a, meta } = x, g0 = meta?.g ?? null;
@@ -97,34 +138,18 @@ function create(x: Ctx) {
 	const v = version(x.variant, era, sessions);
 	const tone = grade(TONES[era] ?? PAL, v.grade);
 	const isCh = (k: string) => k === 'chorus' || k === 'peak';
-	const chs = a.s.filter((s) => isCh(s[2]));
-	// which shot each section starts on
-	let verseN = 0;
-	const base: Shot[] = a.s.map(([s0, s1, kind], i) => {
-		if (isCh(kind)) return v.chorus[0];
-		if (kind === 'intro' || (i === 0 && s1 - s0 < 30)) return v.intro;
-		if (kind === 'outro' || (i === a.s.length - 1 && !isCh(kind))) return v.intro === 'window' ? 'room' : 'window';
-		if (kind === 'bridge') return v.bridge;
-		return v.verses[verseN++ % v.verses.length];
-	});
+	const segs = plan(a, v, isCh);
+	let segI = 0;
+	const segAt = (t: number) => {
+		if (segI >= segs.length) segI = 0;
+		while (segI > 0 && t < segs[segI].t0) segI--;
+		while (segI < segs.length - 1 && t >= segs[segI].t1) segI++;
+		return segs[segI];
+	};
+	/** the piece of the edit now on screen, and how far through it (0..1) */
+	let seg: Seg = segs[0], segK = 0;
 	const hourStart = { dusk: 20 * 60 + 40, late: 23 * 60 + 10, small: 2 * 60 + 15, dawn: 4 * 60 + 35, storm: 30 }[v.hour];
-	let lastShot = '', shotAt = -9, lastSec = -1, secAt = -9, catUp = -9;
-	const flashBars = new Set<number>();
-
-	/** The shot at this moment: verses hold theirs and look elsewhere every 8 bars; choruses cut on every second bar. */
-	function shotOf(f: WG['f']): Shot {
-		const b = base[f.secI] ?? 'room', barIn = Math.floor(f.secT / (f.spb * 4));
-		if (f.chorus) {
-			if (f.dropAge < f.spb * 8) return 'reels';
-			const k = Math.floor((barIn - 2) / 2);
-			return v.chorus[((k % v.chorus.length) + f.chorusN) % v.chorus.length];
-		}
-		// long verses look round the room: every 8 bars the next thing along
-		const step = f.kind === 'outro' ? 0 : Math.floor(barIn / 8) % 3;
-		if (step === 0) return b;
-		const i = v.tour.indexOf(b);
-		return v.tour[(Math.max(0, i) + step + (f.secI % 2)) % v.tour.length];
-	}
+	let lastShot = '', shotAt = -9, catUp = -9, homeN = 0;
 
 	// ---- the night outside
 	/** How far the night has got: 0 deepest night, 1 daylight; the hour's own course over the song. */
@@ -241,9 +266,9 @@ function create(x: Ctx) {
 	// ---- the shots
 	function room(g: WG, s: number) {
 		const { c, W, H, f } = g, R = img.room; if (!R) return;
-		const spots = v.spots, k = f.chorus ? Math.floor(f.bar / 2) : f.secI + Math.floor(f.secT / (f.spb * 16));
+		const spots = v.spots, k = seg.n;
 		const from = ROOM_SPOTS[spots[k % spots.length]], to = ROOM_SPOTS[spots[(k + 1) % spots.length]];
-		const along = f.chorus ? 0.2 : smooth(0, 1, (f.secT % (f.spb * 16)) / (f.spb * 16)) * 0.6;
+		const along = smooth(0, 1, segK) * (seg.ch ? 0.3 : 0.6);
 		const px = lerp(from[0], to[0], along), py = lerp(from[1], to[1], along);
 		const cx = Math.round(clamp(px - W / 2 / s, 0, 512 - W / s)), cy = Math.round(clamp(py - H / 2 / s - (f.chorus ? f.barKick * 2 : 0), 0, 512 - H / s));
 		c.save(); c.scale(s, s); c.translate(-cx, -cy);
@@ -294,7 +319,8 @@ function create(x: Ctx) {
 		// close at the window; on a wide screen the whole window, on a phone a slow look from one pane to the other
 		const s = Math.max(W / 512, H / 512) > 1 ? Math.max(W / 512, H / 512) : 1;
 		const maxX = 512 * s - W, maxY = 512 * s - H;
-		const cx = Math.round(maxX * (0.5 + 0.5 * Math.sin(f.t * 0.05 + f.secI))), cy = Math.round(clamp((150 + 30 * Math.sin(f.t * 0.04)) * s - (f.kind === 'outro' ? smooth(0, 20, f.secT) * 40 : 0), 0, maxY));
+		const e = smooth(0, 1, segK), from = hash(seg.n, 1), to = hash(seg.n, 2);
+		const cx = Math.round(maxX * lerp(from, to, e * 0.8)), cy = Math.round(clamp(lerp(240 + hash(seg.n, 3) * 100, 240 + hash(seg.n, 4) * 100, e * 0.8) * s - H / 2, 0, maxY));
 		c.save(); c.translate(-cx, -cy); c.scale(s, s);
 		for (const [x0, x1] of [[66, 247], [266, 446]]) { sky(g, x0, 59, x1 - x0, 380, 2); weather(g, x0, 59, x1 - x0, 380, 2); }
 		c.drawImage(Wn, 0, 0);
@@ -315,9 +341,9 @@ function create(x: Ctx) {
 	function desk(g: WG) {
 		const { c, W, H, f } = g, D = img.desk; if (!D) return room(g, 1);
 		const s = Math.max(1, W / D.width, H / D.height);
-		const k = f.chorus ? Math.floor(f.bar) : Math.floor(f.secT / (f.spb * 8)) + f.secI;
+		const k = seg.n;
 		const p0 = DESK_SPOTS[k % DESK_SPOTS.length], p1 = DESK_SPOTS[(k + 1) % DESK_SPOTS.length];
-		const along = f.chorus ? 0.1 : smooth(0, 1, (f.secT % (f.spb * 8)) / (f.spb * 8)) * 0.5;
+		const along = smooth(0, 1, segK) * 0.6;
 		const px = lerp(p0[0], p1[0], along), py = lerp(p0[1], p1[1], along);
 		const cx = Math.round(clamp(px * s - W / 2, 0, D.width * s - W)), cy = Math.round(clamp(py * s - H / 2, 0, D.height * s - H));
 		c.save(); c.translate(-cx, -cy); c.scale(s, s);
@@ -416,7 +442,7 @@ function create(x: Ctx) {
 		c.save(); c.translate(cx, cy); c.rotate(tilt); c.scale(s, s); c.translate(-48, -32);
 		// the tape packs behind the window, then the shell over them, then the hubs
 		const pr = f.progress, turn = f.beat * 0.25 * TAU;
-		c.drawImage(C[v.tape], 0, 0);
+		c.drawImage(C[(v.tape + homeN) % C.length], 0, 0);
 		c.save(); c.beginPath(); c.rect(38, 24, 22, 14); c.clip();
 		c.fillStyle = K.night; c.fillRect(38, 24, 22, 14);
 		c.fillStyle = mix(K.dark, K.orange, 0.25); c.beginPath(); c.arc(CASS_HUBS[0][0], CASS_HUBS[0][1], lerp(17, 7, pr), 0, TAU); c.fill(); c.beginPath(); c.arc(CASS_HUBS[1][0], CASS_HUBS[1][1], lerp(7, 17, pr), 0, TAU); c.fill();
@@ -501,7 +527,7 @@ function create(x: Ctx) {
 		const { c, W, H, f } = g, F = img.four; if (!F) return deck(g);
 		const s = H > W ? Math.max(2, H / 192) : Math.max(1, W / 320, H / 192);
 		const spots: [number, number][] = H > W ? [[236, 60], [70, 140], [236, 115], [130, 80]] : [[160, 96]];
-		const k = f.chorus ? Math.floor(f.bar / 2) : Math.floor(f.secT / (f.spb * 8));
+		const k = seg.n;
 		const [px, py] = spots[k % spots.length];
 		const cx = Math.round(clamp(px * s - W / 2, 0, 320 * s - W)), cy = Math.round(clamp(py * s - H / 2 + (f.chorus ? f.barKick * 2 : 0), 0, Math.max(0, 192 * s - H)));
 		c.save(); c.translate(-cx, -cy); c.scale(s, s);
@@ -541,6 +567,213 @@ function create(x: Ctx) {
 		glow(c, 40, -20, 160, v.lamp === 'red' ? K.red : v.lamp === 'tv' ? K.sky : K.amber, v.lamp === 'dim' ? 0.08 : 0.14 + (f.chorus ? f.barKick * 0.1 : 0));
 		c.restore();
 	}
+	// ---- the places round the room and out in the night: whole pictures (tools/worlds/tape_prep.py), a slow camera
+	// move across each, and what moves in them drawn on top in the picture's own pixels
+	/** The picture through the camera: from one spot to another over the piece of the edit, pushing in or pulling back.
+	 * Leaves the canvas in picture pixels (call c.restore() after drawing on it). */
+	function view(g: WG, im: Img, spots: [number, number][], sway = 0) {
+		const { c, W, H, f } = g, n = seg.n, L = spots.length;
+		const p0 = spots[n % L], p1 = spots[(n + 1 + ((n >> 2) % Math.max(1, L - 1))) % L];
+		const e = smooth(0, 1, segK) * (seg.ch ? 0.4 : 0.75);
+		const mv = n % 3, zz = (mv === 0 ? 1 + segK * 0.14 : mv === 1 ? 1.14 - segK * 0.12 : 1.04) + (f.chorus ? f.barKick * 0.02 : 0);
+		const s = Math.max(1, W / im.width, H / im.height) * zz;
+		const px = lerp(p0[0], p1[0], e), py = lerp(p0[1], p1[1], e);
+		const vw = W / s, vh = H / s;
+		const cx = clamp(px - vw / 2 + Math.sin(f.t * 0.9) * sway, 0, im.width - vw), cy = clamp(py - vh / 2 + Math.sin(f.t * 1.3) * sway * 0.6 - (sway ? f.barKick * sway * 0.8 : 0), 0, im.height - vh);
+		c.save(); c.imageSmoothingEnabled = false; c.scale(s, s); c.translate(-Math.round(cx * s) / s, -Math.round(cy * s) / s);
+		c.drawImage(im, 0, 0);
+		return s;
+	}
+	/** Headlights from the road crossing a room: a pale slanted band, every other bar on some bars. */
+	function headlights(c: CanvasRenderingContext2D, f: WG['f'], w: number, h: number, a = 0.1) {
+		const bar = Math.floor(f.bar / 2); if (hash(bar, 11 + v.seed % 7) > 0.45) return;
+		const kk = (f.bar / 2) % 1, hx = lerp(w + 60, -160, kk);
+		c.save(); c.globalCompositeOperation = 'lighter'; c.globalAlpha = a * Math.sin(kk * Math.PI);
+		c.fillStyle = K.pale; c.beginPath(); c.moveTo(hx, 0); c.lineTo(hx + 50, 0); c.lineTo(hx + 130, h); c.lineTo(hx + 70, h); c.closePath(); c.fill(); c.restore();
+	}
+	/** Dust turning in a beam of light. */
+	function motes(c: CanvasRenderingContext2D, f: WG['f'], x0: number, y0: number, w: number, h: number, col: string, n = 14) {
+		particles(n, 61, f.t, 7, (i, age, r1, r2, r3) => { const tw = Math.sin(age * Math.PI); c.fillStyle = col; c.globalAlpha = tw * (0.5 + (f.chorus ? f.kick * 0.4 : 0)); c.fillRect(Math.round(x0 + r1 * w + Math.sin(age * 3 + r3 * 7) * 6), Math.round(y0 + r2 * h - age * 12), 1, 1); });
+		c.globalAlpha = 1;
+	}
+	/** Rain running down glass inside a rectangle: drops that sit, then slide; heavier in a chorus. */
+	function glassRain(c: CanvasRenderingContext2D, f: WG['f'], x0: number, y0: number, w: number, h: number, n: number) {
+		const heavy = v.weather === 'rain' || v.hour === 'storm' ? 1 : 0.45;
+		particles(Math.round(n * heavy * (f.chorus ? 1.5 : 1)), 43, f.t, 4, (i, age, r1, r2) => {
+			const px = x0 + r1 * w, py = y0 + r2 * h * 0.7 + (age > 0.6 ? (age - 0.6) * h * 1.6 : 0);
+			if (py > y0 + h) return;
+			c.fillStyle = K.pale; c.globalAlpha = 0.55; c.fillRect(Math.round(px), Math.round(py), 1, 2); c.fillStyle = K.ink; c.globalAlpha = 0.4; c.fillRect(Math.round(px), Math.round(py) + 2, 1, 1);
+		});
+		c.globalAlpha = 1;
+	}
+	const lampCol = () => (v.lamp === 'red' ? K.red : v.lamp === 'tv' ? K.sky : K.amber);
+	/** The drawer of cassettes under the lamp: the light breathes, a glint runs along the spines on the beat. */
+	function drawer(g: WG) {
+		const { c, f } = g, D = img.drawer; if (!D) return desk(g);
+		view(g, D, [[150, 110], [300, 150], [410, 210], [230, 80], [90, 200]]);
+		const flare = f.chorus ? 0.1 + f.barKick * 0.25 : f.runup * 0.15;
+		glow(c, 20, 20, 220, lampCol(), 0.12 + flare); glow(c, 60, 140, 70, K.cream, 0.05 + flare * 0.5);
+		// a glint along one row of spines, a step on every beat
+		const rows: [number, number, number, number][] = [[118, 40, 240, 68], [215, 92, 330, 128], [305, 118, 440, 232]], b = Math.floor(f.beat);
+		const [x0, y0, x1, y1] = rows[Math.floor(f.beat / 8) % 3], q = (f.beat % 8) / 8;
+		glow(c, lerp(x0, x1, q), lerp(y0, y1, q), 16 + f.kick * 10, K.bone, 0.15 + f.kick * (f.chorus ? 0.3 : 0.12));
+		if (f.chorus) for (let k = 0; k < 3; k++) { const [a0, b0, a1, b1] = rows[k], qq = ((b + k * 3) % 8) / 8; glow(c, lerp(a0, a1, qq), lerp(b0, b1, qq), 10, K.amber, f.kick * 0.25); }
+		motes(c, f, 0, 0, 260, 200, K.cream, 16);
+		c.restore();
+	}
+	/** The cat asleep on the bed: breathing, the walkman's light keeping time beside it, the lamp and the moon. */
+	function catBed(g: WG) {
+		const { c, f } = g, C = img.cat; if (!C) return room(g, 1);
+		view(g, C, [[258, 135], [200, 170], [330, 120], [400, 165], [300, 60]]);
+		// breathing: the cat's body rises and falls (its patch of picture stretched a pixel or two)
+		const br = Math.sin(f.t * 1.7) * 0.5 + 0.5, CX = 201, CY = 104, CW = 116, CH = 56;
+		c.drawImage(C, CX, CY, CW, CH, CX, CY - Math.round(br * 2), CW, CH + Math.round(br * 2));
+		if (f.drop > 0.9) catUp = f.t;
+		const ear = f.t - catUp < 1.2 ? 1 : 0; // an ear twitch when the chorus lands
+		if (ear) { c.fillStyle = K.ink; c.fillRect(240, 100, 3, 3); }
+		// the walkman's light on the beat, the moon through the window, the lamp
+		glow(c, 236, 194, 6 + f.kick * 8, K.red, 0.3 + f.kick * 0.5); c.fillStyle = f.kick > 0.4 ? K.bone : K.red; c.fillRect(235, 193, 2, 2);
+		glow(c, 335, 20, 90, K.sky, 0.12 + (f.chorus ? f.barKick * 0.1 : 0));
+		glow(c, 474, 150, 70 + (f.chorus ? f.barKick * 30 : 0), lampCol(), 0.2 + (f.chorus ? f.barKick * 0.2 : 0));
+		headlights(c, f, C.width, C.height, 0.07);
+		c.restore();
+	}
+	/** Headphones on the chair: the stereo's display dancing green with the song. */
+	function chair(g: WG) {
+		const { c, f } = g, C = img.chair; if (!C) return desk(g);
+		view(g, C, [[215, 110], [300, 95], [170, 190], [420, 140], [320, 150]]);
+		// the display: eight bars of the song's loudness, peaking on the kicks
+		const dx = 304, dy = 87;
+		c.fillStyle = K.ink; c.fillRect(dx, dy, 26, 9);
+		for (let i = 0; i < 8; i++) {
+			const h = clamp(0.25 + f.energy * 0.5 + (hash(Math.floor(f.t * 10), i) - 0.5) * 0.35 + (f.chorus && (i + Math.floor(f.beat)) % 3 === 0 ? f.kick * 0.4 : f.kick * 0.15)) * 7;
+			c.fillStyle = h > 6 ? K.amber : K.sea; c.fillRect(dx + 1 + i * 3, dy + 8 - Math.round(h), 2, Math.round(h));
+		}
+		glow(c, dx + 13, dy + 4, 40 + f.kick * 12, K.sea, 0.16 + f.energy * 0.12 + (f.chorus ? f.kick * 0.1 : 0));
+		glow(c, 330, 30, 130, lampCol(), 0.06 + (f.chorus ? f.barKick * 0.12 : 0));
+		motes(c, f, 200, 40, 220, 160, K.pale, 12);
+		headlights(c, f, C.width, C.height, 0.08);
+		c.restore();
+	}
+	/** The kettle in the dark kitchen: it comes to the boil over the song, steam on the beats, the switch's little light. */
+	function kitchen(g: WG) {
+		const { c, f } = g, Kt = img.kitchen; if (!Kt) return room(g, 1);
+		view(g, Kt, [[300, 95], [372, 150], [210, 140], [120, 150], [330, 200]]);
+		// the moon in the window, a cloud going over it every so often
+		const cloud = 0.5 + 0.5 * Math.sin(f.t * 0.3 + v.seed);
+		glow(c, 300, 70, 60, K.sky, 0.16 + cloud * 0.12);
+		const boil = clamp(0.25 + f.progress * 0.6 + (f.chorus ? 0.35 : 0) + f.runup * 0.3);
+		particles(Math.round(6 + boil * 22), 71, f.t, 2.4, (i, age, r1, r2) => {
+			const sx = 382 + age * 18 + Math.sin(age * 6 + r1 * 9) * 4 * age, sy = 128 - age * 70 * (0.6 + r2 * 0.6);
+			c.fillStyle = r2 < 0.5 ? K.pale : K.cream; c.globalAlpha = (1 - age) * 0.5 * boil; c.fillRect(Math.round(sx), Math.round(sy), 1 + (age > 0.5 ? 1 : 0), 2);
+		});
+		c.globalAlpha = 1;
+		// the switch's light, brighter on the beat
+		glow(c, 361, 165, 8 + f.kick * 8, K.orange, 0.35 + f.kick * 0.35); c.fillStyle = K.amber; c.fillRect(360, 164, 2, 2);
+		// a puff on the chorus kicks
+		if (f.chorus && f.kick > 0.6) glow(c, 386, 118, 14, K.bone, f.kick * 0.2);
+		glow(c, 120, 90, 80, K.blue, 0.06);
+		c.restore();
+	}
+	/** The street from the window: the lamp, the rain, a car going by on the bars, the lit window across the road. */
+	function street(g: WG) {
+		const { c, f } = g, S = img.street; if (!S) return windowView(g);
+		view(g, S, [[260, 110], [380, 95], [180, 170], [330, 215], [440, 150]]);
+		const flick = f.hit > 0.9 && hash(Math.floor(f.t * 9), 2) < 0.3 ? 0.35 : 1;
+		glow(c, 262, 70, 30 + (f.chorus ? f.kick * 10 : 0), K.orange, 0.3 * flick); beam(c, 262, 72, 0, 70, 60, K.orange, 0.1 * flick);
+		// the window across the road: on, off, a TV's flicker in it
+		const on = hash(Math.floor(f.bar / 4), v.seed % 13) < 0.7 || f.chorus;
+		if (on) glow(c, 375, 83, 14, f.chorus && Math.floor(f.beat) % 2 ? K.sky : K.amber, 0.25 + (f.chorus ? f.kick * 0.2 : 0)); else { c.fillStyle = K.dark; c.fillRect(363, 74, 25, 19); }
+		// a car along the road on some bars: headlights first, the light running over the wet road
+		const cb = Math.floor(f.bar / 2), kk = (f.bar / 2) % 1;
+		if (hash(cb, 5) < (f.chorus ? 0.8 : 0.5)) {
+			const dir = hash(cb, 6) < 0.5, k2 = dir ? kk : 1 - kk, x = lerp(40, 540, k2), y = lerp(140, 245, k2);
+			c.fillStyle = K.ink; c.fillRect(Math.round(x - 14), Math.round(y - 6), 28, 8); c.fillStyle = K.dark; c.fillRect(Math.round(x - 9), Math.round(y - 10), 16, 5);
+			const hx = dir ? x + 14 : x - 14;
+			glow(c, hx, y - 2, 18, K.cream, 0.45); beam(c, hx, y - 2, dir ? -1.9 : 1.9, 60, 30, K.cream, 0.12);
+			glow(c, dir ? x - 14 : x + 14, y - 2, 6, K.red, 0.5);
+			glow(c, hx + (dir ? 30 : -30), y + 14, 26, K.cream, 0.12);
+		}
+		weather(g, 0, 0, S.width, S.height, 1);
+		glassRain(c, f, 0, 0, S.width, S.height, 30);
+		c.restore();
+	}
+	/** The car radio at night: its display riding the song, the tape turning, wipers on the bars, streetlights going by. */
+	function carRadio(g: WG) {
+		const { c, f } = g, R = img.carradio; if (!R) return deck(g);
+		view(g, R, [[360, 150], [210, 140], [380, 210], [300, 70], [440, 120]], 1.5);
+		// the windscreen: rain gathering, wiped every two bars (every bar in a chorus)
+		const per = f.chorus ? 1 : 2, wk = (f.bar / per) % 1, sweep = wk < 0.35 ? Math.sin((wk / 0.35) * Math.PI) : 0;
+		glassRain(c, f, 0, 0, 512, 92, Math.round(20 + (1 - wk) * 30));
+		const ang = lerp(-2.9, -0.25, sweep);
+		c.strokeStyle = K.ink; c.lineWidth = 4; c.beginPath(); c.moveTo(250, 112); c.lineTo(250 + Math.cos(ang) * 230, 112 + Math.sin(ang) * 230); c.stroke(); c.lineWidth = 1;
+		// streetlights passing over the dash, one a beat
+		const q = f.beat % 1; glow(c, lerp(560, -60, q), 70, 50, K.orange, 0.18 + (f.chorus ? f.kick * 0.15 : 0));
+		glow(c, 425, 16, 26, K.orange, 0.3);
+		// the display: a level for each band, the tape's counter
+		const dx = 312, dy = 125;
+		c.fillStyle = K.pale; c.fillRect(dx, dy, 98, 28);
+		for (let i = 0; i < 14; i++) {
+			const h = clamp(0.2 + f.energy * 0.55 + (hash(Math.floor(f.t * 9), i + 3) - 0.5) * 0.4 + (i < 4 ? f.kick * 0.4 : f.kick * 0.1)) * 14;
+			c.fillStyle = K.dark; for (let y = 0; y < Math.round(h); y += 2) c.fillRect(dx + 4 + i * 5, dy + 24 - y, 3, 1);
+		}
+		const n = Math.floor(v.counter0 + f.t * 1.3) % 1000;
+		text(c, String(n).padStart(3, '0'), dx + 90, dy + 2, K.dark, 1, 1);
+		glow(c, dx + 49, dy + 14, 60, K.sea, 0.12 + f.energy * 0.08);
+		// the cassette's hubs turning
+		const turn = f.beat * 0.25 * TAU; hubDraw(c, 340, 220, 3.5, turn); hubDraw(c, 380, 220, 3.5, turn * 1.1);
+		c.restore();
+	}
+	/** The night bus: lights going past the windows, faster with the song; the tubes flickering; the stop light on the drop. */
+	function bus(g: WG) {
+		const { c, f } = g, B = img.bus; if (!B) return street(g);
+		view(g, B, [[250, 120], [400, 120], [130, 180], [330, 200], [460, 100]], 2);
+		const wins: [number, number, number, number][] = [[228, 52, 122, 110], [360, 44, 70, 150], [446, 40, 66, 190], [60, 90, 70, 60]];
+		const sp = 60 + f.energy * 80 + (f.chorus ? 60 : 0), cols = [K.orange, K.red, K.amber, K.sky, K.cream, v.wash[0]];
+		for (const [x0, y0, w, h] of wins) {
+			c.save(); c.beginPath(); c.rect(x0, y0, w, h); c.clip();
+			particles(10, 29 + x0, f.t * sp / 100, 1, (i, age, r1, r2, r3) => {
+				const px = x0 + w + 20 - age * (w + 40), py = y0 + h * (0.2 + r2 * 0.6);
+				glow(c, px, py, 8 + r3 * 14, cols[i % cols.length], 0.35 + (f.chorus && i % 2 === Math.floor(f.beat) % 2 ? f.kick * 0.3 : 0));
+			});
+			c.restore();
+			glassRain(c, f, x0, y0, w, h, 10);
+		}
+		// the strip lights: steady, a stutter when the song hits hard
+		const stut = f.hit > 0.85 && hash(Math.floor(f.t * 14), 3) < 0.4 ? 0.3 : 1;
+		glow(c, 92, 40, 40, K.pale, 0.15 * stut); glow(c, 200, 20, 50, K.pale, 0.12 * stut);
+		if (stut < 1) { c.fillStyle = K.ink; c.globalAlpha = 0.25; c.fillRect(0, 0, B.width, B.height); c.globalAlpha = 1; }
+		// the stop light, on for a chorus's first bar
+		if (f.chorus && f.dropAge < f.spb * 4) glow(c, 433, 145, 14, K.red, 0.5 + f.kick * 0.3);
+		c.restore();
+	}
+	/** The laundrette: the drums turning a bar a turn, the washing in them; the tubes; the vending machine; rain outside. */
+	function laundrette(g: WG) {
+		const { c, f } = g, Ld = img.laundrette; if (!Ld) return room(g, 1);
+		view(g, Ld, [[200, 150], [100, 120], [300, 140], [420, 150], [150, 220]]);
+		const drums: [number, number, number][] = [[46, 95, 26], [106, 106, 19], [152, 113, 14], [184, 124, 10], [32, 238, 26], [110, 224, 22], [155, 198, 15], [186, 190, 10]];
+		drums.forEach(([dx, dy, r], i) => {
+			const spin = (f.beat / 4) * TAU * (i % 2 ? 1 : -1) * (f.chorus ? 2 : 1) + i;
+			c.save(); c.beginPath(); c.arc(dx, dy, r * 0.78, 0, TAU); c.clip();
+			c.fillStyle = K.night; c.globalAlpha = 0.5; c.fillRect(dx - r, dy - r, r * 2, r * 2); c.globalAlpha = 1;
+			for (let k = 0; k < 5; k++) {
+				const an = spin + (k * TAU) / 5 + Math.sin(f.t * 2 + k) * 0.3, rr = r * (0.35 + 0.25 * hash(k, i));
+				c.fillStyle = v.wash[(k + i) % v.wash.length]; c.beginPath(); c.arc(dx + Math.cos(an) * rr, dy + Math.sin(an) * rr + r * 0.2, r * 0.26, 0, TAU); c.fill();
+			}
+			c.fillStyle = K.sky; c.globalAlpha = 0.25; c.fillRect(dx - r, Math.round(dy + r * 0.25 + Math.sin(spin * 2) * 2), r * 2, r); c.globalAlpha = 1;
+			c.restore();
+			c.fillStyle = K.pale; c.globalAlpha = 0.6; c.fillRect(Math.round(dx - r * 0.45), Math.round(dy - r * 0.55), Math.max(1, Math.round(r * 0.3)), 1); c.globalAlpha = 1;
+		});
+		// the tubes (one of them failing on the hits), the vending machine's glow, the rain on the big window
+		const fail = f.hit > 0.8 && hash(Math.floor(f.t * 12), 7) < 0.5;
+		glow(c, 175, 25, 40, K.pale, 0.14); glow(c, 345, 25, 40, K.pale, fail ? 0.02 : 0.14); glow(c, 210, 70, 24, K.pale, 0.1); glow(c, 310, 72, 24, K.pale, 0.1);
+		glow(c, 287, 160, 50 + (f.chorus ? f.kick * 16 : 0), K.sky, 0.18 + (f.chorus ? f.kick * 0.12 : 0));
+		// the lights on the machines' panels, chasing on the beat
+		for (let k = 0; k < 6; k++) { const on = (k + Math.floor(f.beat)) % 3 === 0; c.fillStyle = on ? K.orange : K.dark; c.fillRect(28 + k * 22, 172 - k * 3, 2, 2); if (on) glow(c, 29 + k * 22, 173 - k * 3, 5, K.orange, 0.4); }
+		glassRain(c, f, 335, 75, 177, 120, 30);
+		c.restore();
+	}
+
 	// ---- the tape itself: tracking band, head-switching noise, grain, the deck's words
 	function vhs(g: WG, shot: Shot) {
 		const { c, W, H, f, post } = g;
@@ -557,7 +790,7 @@ function create(x: Ctx) {
 		particles(26, 81, g.time * 6, 1, (i, age, r1, r2, r3) => { c.fillStyle = r3 < 0.5 ? K.pale : K.dark; c.globalAlpha = 0.35; c.fillRect(Math.round(r1 * W), Math.round(r2 * H), 1 + Math.round(r3 * 2), 1); });
 		c.globalAlpha = 1;
 		// the overlay: what the deck says, when the picture first comes up and when the section turns
-		const since = f.t - secAt, show = f.t < 4 || since < 2.5;
+		const since = f.t - shotAt, show = f.t < 4 || (seg.first && since < 2.5);
 		const mode = v.mode === 'play' ? 'PLAY' : 'REC';
 		const stopping = f.t > f.d - 3;
 		if (v.osd !== 'none' && !stopping) {
@@ -567,7 +800,7 @@ function create(x: Ctx) {
 			}
 			if (v.osd === 'counter') { const n = Math.floor(v.counter0 + f.t * 1.3) % 10000; text(c, String(n).padStart(4, '0'), W - 6, H - 13, K.bone, 1, 1); }
 			// a tape counter where a date would be: a date would read as when the demo was made
-			if (v.osd === 'date') text(c, `0:${String(Math.floor(f.t / 60)).padStart(2, '0')}:${String(Math.floor(f.t) % 60).padStart(2, '0')}`, 6, H - 13, K.bone);
+			if (v.osd === 'clock') text(c, `0:${String(Math.floor(f.t / 60)).padStart(2, '0')}:${String(Math.floor(f.t) % 60).padStart(2, '0')}`, 6, H - 13, K.bone);
 			if (v.osd === 'play' && show) text(c, 'SP', W - 6, 6, K.bone, 1, 1);
 		}
 		if (stopping) text(c, 'STOP', 6, 6, K.bone);
@@ -580,26 +813,42 @@ function create(x: Ctx) {
 		pal: tone,
 		draw(g: WG) {
 			const { c, W, H, f, post } = g;
-			if (f.secI !== lastSec) { lastSec = f.secI; secAt = f.t; }
-			const shot = shotOf(f);
-			if (shot !== lastShot) { if (lastShot) shotAt = f.t; lastShot = shot; }
+			seg = segAt(f.t); segK = clamp((f.t - seg.t0) / Math.max(0.5, seg.t1 - seg.t0));
+			const shot = seg.shot;
+			if (shot !== lastShot) { if (lastShot) shotAt = f.t; if (shot === 'reels') homeN++; lastShot = shot; }
+			post.shot = shot;
 			c.fillStyle = K.ink; c.fillRect(0, 0, W, H);
-			if (shot === 'room') room(g, 1);
-			else if (shot === 'window') windowView(g);
-			else if (shot === 'desk') desk(g);
-			else if (shot === 'deck') deck(g);
-			else if (shot === 'reels') reels(g);
-			else if (shot === 'four') four(g);
-			else shelf(g);
+			switch (shot) {
+				case 'room': room(g, 1); break;
+				case 'window': windowView(g); break;
+				case 'desk': desk(g); break;
+				case 'deck': deck(g); break;
+				case 'reels': reels(g); break;
+				case 'four': four(g); break;
+				case 'shelf': shelf(g); break;
+				case 'drawer': drawer(g); break;
+				case 'cat': catBed(g); break;
+				case 'chair': chair(g); break;
+				case 'kitchen': kitchen(g); break;
+				case 'street': street(g); break;
+				case 'carradio': carRadio(g); break;
+				case 'bus': bus(g); break;
+				case 'laundrette': laundrette(g); break;
+			}
 			// the run-up: the picture leans in and the light comes up
 			if (f.runup > 0 && !f.chorus) { post.zoom = Math.max(post.zoom, 1 + f.runup * 0.05); glow(c, W / 2, H / 2, Math.max(W, H) * 0.6, K.amber, f.runup * 0.1); }
 			// the drop: a warm flash; the last chorus a brighter one; every bar of the finale a small one
 			if (f.drop > 0) post.flash = [f.finale ? K.bone : K.cream, f.drop * f.drop * f.drop * (f.finale ? 0.45 : 0.3)];
-			else if (f.finale && f.barKick > 0.6 && !flashBars.has(Math.floor(f.bar))) { flashBars.add(Math.floor(f.bar)); }
 			if (f.finale && f.drop <= 0) post.flash = [K.amber, f.barKick * 0.12];
 			if (f.chorus) post.zoom = Math.max(post.zoom, 1 + f.barKick * 0.012);
 			vhs(g, shot);
-			if (f.t - shotAt < 0.05 && f.t > 0.5) post.fade = 0.8;
+			// a cut: the tape skips (a burst of tracking noise and the picture slipping) rather than going dark
+			const cutAge = f.t - shotAt;
+			if (cutAge < 0.22 && f.t > 1) {
+				const k = 1 - cutAge / 0.22, cv = c.canvas;
+				for (let y = 0; y < H; y += 3) if (hash(y, Math.floor(g.time * 40)) < 0.35 * k) c.drawImage(cv, 0, y, W, 2, Math.round((hash(y, 9) - 0.5) * 16 * k), y, W, 2);
+				c.fillStyle = K.pale; c.globalAlpha = 0.5 * k; for (let i = 0; i < 12; i++) c.fillRect(Math.round(hash(i, Math.floor(g.time * 30)) * W), Math.round(hash(i + 9, Math.floor(g.time * 30)) * H), 4 + Math.round(hash(i, 3) * 20), 1); c.globalAlpha = 1;
+			}
 			post.fade = Math.max(post.fade, f.t < 1.2 ? 1 - f.t / 1.2 : 0, smooth(f.d - 3, f.d, f.t));
 			post.crt = 0.7; post.dither = 0.12;
 		},
@@ -608,7 +857,8 @@ function create(x: Ctx) {
 
 const world: WorldDef = {
 	id: 'tape', pal: PAL, short: 180,
-	img: { room: 'room.png', swing: 'swing.png', window: 'window.png', desk: 'desk.png', dswing: 'dswing.png', deck: 'deck.png', four: 'fourtrack.png' },
+	img: { room: 'room.png', swing: 'swing.png', window: 'window.png', desk: 'desk.png', dswing: 'dswing.png', deck: 'deck.png', four: 'fourtrack.png',
+		drawer: 'drawer.png', cat: 'cat.png', chair: 'chair.png', kitchen: 'kitchen.png', street: 'street.png', carradio: 'carradio.png', bus: 'bus.png', laundrette: 'laundrette.png' },
 	anim: {
 		cassettes: ['cassettes.png', 9], cat_sleep: ['cat_sleep.png', 3], cat_sit: ['cat_sit.png', 3], lava: ['lava.png', 8], globe: ['globe.png', 3],
 		walkman: ['walkman.png', 4], toy: ['toy.png', 3], plant: ['plant.png', 3], tv: ['tv.png', 3], moth: ['moth.png', 2],

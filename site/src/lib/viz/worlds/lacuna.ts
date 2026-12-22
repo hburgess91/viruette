@@ -11,7 +11,8 @@
 // chorus brings the red ink. Every song is its own version (see `version`): its ink and paper, its route through the
 // places, its sky, how the watcher shows itself, its rosette, its moths, its floating things, how shots cut, the mat.
 import type { WorldDef, WG, Ctx } from '../world.ts';
-import { clamp, glow, hash, lerp, smooth, spr, TAU, beam, particles, rng, type Img } from '../kit.ts';
+import type { Analysis } from '../engine.ts';
+import { clamp, glow, hash, lerp, smooth, spr, TAU, beam, particles, rng, flat, type Img } from '../kit.ts';
 import { text } from '../font.ts';
 
 const PAL = ['#0b0a0a', '#2a2726', '#4f4a46', '#7d7671', '#aaa39b', '#d3cdc3', '#efeae0', '#fbf8f1', '#b8322a', '#7a1f1b', '#6f8fa6', '#3b5266', '#e2b04a', '#f6e2a4'];
@@ -33,41 +34,41 @@ const TONES: Record<string, [string[], string[]?]> = {
 	tvblue: [['#06101a', '#0e2236', '#1c3b58', '#33607e', '#5e8ca4', '#98bccc', '#cde2e6', '#f2fafa'], ['#e05a4a', '#8a2e28', '#8fd0e8', '#3a7090', '#f0c060', '#fff0c0']],
 	nightshot: [['#020a04', '#06210d', '#0f3d1a', '#1d6230', '#3a8a4c', '#6cb276', '#a8d8a6', '#e2f6dc'], ['#c8f0b8', '#3f8a45', '#9be08f', '#2d6a3a', '#d8ffc8', '#f0ffe8']],
 };
-type SceneId = 'plain' | 'well' | 'shaft' | 'room' | 'hall' | 'lamp' | 'stairs' | 'lake' | 'sleeve' | 'porch' | 'tv' | 'road' | 'yard' | 'table';
-interface Route { name: string; intro: SceneId; verse: SceneId[]; chorus: SceneId[]; bridge: SceneId[]; outro: SceneId; finale?: SceneId }
-// three sets of places (out under the sky, inside the house, down the shaft), mixed differently by each route
-const ROUTES: Route[] = [
-	{ name: 'sky', intro: 'plain', verse: ['plain', 'stairs'], chorus: ['plain', 'stairs', 'plain', 'lake'], bridge: ['room', 'lamp'], outro: 'plain', finale: 'plain' },
-	{ name: 'descent', intro: 'well', verse: ['well', 'plain'], chorus: ['shaft', 'shaft', 'plain'], bridge: ['hall', 'room'], outro: 'well', finale: 'shaft' },
-	{ name: 'house', intro: 'room', verse: ['room', 'hall'], chorus: ['lamp', 'room', 'lamp', 'hall'], bridge: ['shaft', 'lake'], outro: 'room', finale: 'lamp' },
-	{ name: 'night', intro: 'lake', verse: ['lake', 'hall'], chorus: ['lamp', 'shaft', 'lake'], bridge: ['room'], outro: 'lake', finale: 'lake' },
-	{ name: 'sleeve', intro: 'sleeve', verse: ['sleeve', 'room', 'plain'], chorus: ['plain', 'shaft', 'sleeve'], bridge: ['lamp', 'hall'], outro: 'sleeve', finale: 'plain' },
-	{ name: 'wander', intro: 'plain', verse: ['stairs', 'hall', 'well'], chorus: ['plain', 'lamp', 'shaft'], bridge: ['lake', 'room'], outro: 'plain', finale: 'shaft' },
-	{ name: 'climb', intro: 'stairs', verse: ['stairs', 'room'], chorus: ['stairs', 'plain', 'lamp'], bridge: ['well', 'hall'], outro: 'stairs', finale: 'stairs' },
-];
-// the demo sessions: home video of the same dream; the choruses still go down the shaft and out onto the plain
-const HOME_ROUTES: Route[] = [
-	{ name: 'porch', intro: 'porch', verse: ['porch', 'yard'], chorus: ['porch', 'plain', 'porch', 'lamp'], bridge: ['tv'], outro: 'porch', finale: 'porch' },
-	{ name: 'tv', intro: 'tv', verse: ['tv', 'table'], chorus: ['tv', 'shaft', 'tv', 'plain'], bridge: ['yard'], outro: 'tv', finale: 'tv' },
-	{ name: 'drive', intro: 'road', verse: ['road', 'yard'], chorus: ['road', 'plain', 'road', 'well'], bridge: ['table', 'tv'], outro: 'road', finale: 'road' },
-	{ name: 'evening', intro: 'yard', verse: ['yard', 'table'], chorus: ['porch', 'lamp', 'yard'], bridge: ['tv', 'room'], outro: 'yard', finale: 'porch' },
-	{ name: 'kitchen', intro: 'table', verse: ['table', 'tv', 'yard'], chorus: ['table', 'lamp', 'porch'], bridge: ['road'], outro: 'table', finale: 'lamp' },
-];
+type SceneId = 'plain' | 'well' | 'shaft' | 'room' | 'hall' | 'lamp' | 'stairs' | 'lake' | 'sleeve' | 'field' | 'mirror' | 'parlour' | 'moon' | 'cards' | 'cinema' | 'sheets' | 'train'
+	| 'porch' | 'tv' | 'road' | 'yard' | 'table';
+// where each kind of section may go: the song shuffles these into its own order (see cutSong)
+const DREAM: SceneId[] = ['plain', 'well', 'shaft', 'room', 'hall', 'lamp', 'stairs', 'lake', 'field', 'mirror', 'parlour', 'moon', 'cards', 'cinema', 'sheets', 'train'];
+const OPEN: SceneId[] = ['sleeve', 'field', 'plain', 'moon', 'lake', 'train', 'sheets'];
+const CLOSE: SceneId[] = ['plain', 'lake', 'field', 'sleeve', 'moon', 'stairs'];
+const BIG: SceneId[] = ['plain', 'shaft', 'lamp', 'stairs', 'cinema', 'sheets', 'moon', 'lake', 'mirror', 'parlour', 'cards', 'hall', 'field', 'room'];
+const HOME_P: SceneId[] = ['porch', 'tv', 'road', 'yard', 'table'];
+// the places where the face from the sleeve can turn up (and how: see the places)
+const FACES: SceneId[] = ['plain', 'field', 'mirror', 'parlour', 'moon', 'cards', 'cinema', 'sheets', 'lake', 'lamp', 'train', 'room', 'stairs', 'shaft', 'tv', 'yard'];
 const MONTHS = ['JAN', 'FEB', 'MAR', 'APR', 'MAY', 'JUN', 'JUL', 'AUG', 'SEP', 'OCT', 'NOV', 'DEC'];
+void MONTHS;
 
 /** The song's own version of the dream, chosen once from its number. */
 function version(n: number, home: boolean) {
 	const r = rng(n * 7919 + 101), pick = <T,>(xs: readonly T[]) => xs[Math.floor(r() * xs.length)];
 	const tone = home ? pick(['tape', 'tape', 'kodak', 'kodak', 'tvblue', 'nightshot', 'sepia'] as const)
 		: pick(['paper', 'paper', 'paper', 'sepia', 'cyanotype', 'negative', 'sanguine', 'bruise', 'xerox', 'verdigris'] as const);
-	const route = home ? pick(HOME_ROUTES) : pick(ROUTES);
 	const moods = { grey: [0, 1, 4, 5, 8, 11, 14, 16, 17, 20, 25, 26, 34, 35, 38, 39, 42, 44, 46, 53, 54, 59, 60, 61], pale: [2, 3, 6, 9, 12, 13, 15, 18, 24, 28, 31, 37, 40, 43, 49, 51, 56, 58, 62], red: [7, 10, 19, 23, 30, 32, 41, 48, 52, 55, 57], blue: [22, 45, 47, 50, 63] };
 	const mood = pick(['grey', 'grey', 'pale', 'pale', 'red', 'blue', 'mixed'] as const);
 	const pool = mood === 'mixed' ? [...moods.grey, ...moods.pale, ...moods.red] : mood === 'red' || mood === 'blue' ? [...moods[mood], ...moods.grey.slice(0, 4)] : moods[mood];
 	const moths = Array.from({ length: 5 }, () => pool[Math.floor(r() * pool.length)]);
 	const things = Array.from({ length: 6 }, () => Math.floor(r() * 64));
+	// the song's route through the places: its own shuffles for the openings, verses, choruses and the close
+	const dream = shuffle(DREAM, r), big = shuffle(BIG, r);
+	const decks = home
+		? { intro: shuffle(HOME_P, r), outro: shuffle(HOME_P, r), verse: shuffle([...HOME_P, ...dream.slice(0, 7)], r), bridge: shuffle([...HOME_P, ...dream.slice(7, 12)], r), chorus: shuffle([...HOME_P, ...big.slice(0, 7)], r) }
+		: { intro: shuffle(OPEN, r), outro: shuffle(CLOSE, r), verse: dream, bridge: shuffle(DREAM, r), chorus: big };
+	// the face from the sleeve: where it turns up in this song, and how it comes and goes with the music
+	const faces = new Set(shuffle(FACES, r).slice(0, 9 + Math.floor(r() * 5)));
 	return {
-		tone, route, mood, moths, things,
+		tone, decks, mood, moths, things, faces,
+		face: pick(['chorus', 'pulse', 'breath', 'grow', 'beat'] as const),
+		route: { name: pick(['sky', 'descent', 'house', 'night', 'wander']) },
+		chBars: pick([1, 2, 2]), vBars: pick([2, 3, 4]),
 		sky: pick(['still', 'drift', 'drift', 'gale', 'ash', 'rain', 'night'] as const),
 		eye: pick(['one', 'one', 'many', 'weep', 'sun', 'moon'] as const),
 		ros: { petals: 5 + Math.floor(r() * 11), strands: 1 + Math.floor(r() * 3), rings: 2 + Math.floor(r() * 4), step: Math.floor(r() * 4) - 1, amp: 2 + r() * 5, rays: 24 + Math.floor(r() * 4) * 12, spin: (r() < 0.5 ? -1 : 1) * (0.5 + r()) },
@@ -75,16 +76,14 @@ function version(n: number, home: boolean) {
 		float: pick(['rise', 'rise', 'drift', 'fall', 'orbit'] as const),
 		cut: home ? 'tape' as const : pick(['blink', 'blink', 'hard', 'ink'] as const),
 		mat: home ? pick(['full', 'full', 'letter'] as const) : pick(['full', 'full', 'plate', 'plate', 'iris', 'letter'] as const),
-		cad: pick([2, 4, 4, 8]),
 		blinkEvery: pick([2, 4, 4, 8]),
 		spin: (r() < 0.5 ? -1 : 1) * (0.2 + r() * 0.6),
 		faller: r() < 0.5, figure: r() < 0.6,
-		date: { m: Math.floor(r() * 12), d: 1 + Math.floor(r() * 28), h: 1 + Math.floor(r() * 11), min: Math.floor(r() * 60), pm: r() < 0.7 },
 		lean: (r() - 0.5) * 2,
 	};
 }
 type Version = ReturnType<typeof version>;
-interface Shot { id: SceneId; start: number; len: number; n: number }
+type Shot = Cut<SceneId>;
 interface Cam { x: number; y: number; s: number }
 
 function create(x: Ctx) {
@@ -95,43 +94,11 @@ function create(x: Ctx) {
 	const P = [...ramp, ...(acc ?? PAL.slice(8))];
 	// the places this world has pictures for; a route's missing place falls back to the plain
 	const have = (id: SceneId) => !!img[({ porch: 'h_porch', tv: 'h_tv', road: 'h_road', yard: 'h_yard', table: 'h_table' } as Record<string, string>)[id] ?? id];
-	const or = (id: SceneId): SceneId => (have(id) ? id : home && have('porch') ? 'porch' : 'plain');
 
-	// --- bars and the shot for each one --------------------------------------------------------------------
-	const barT: number[] = [];
-	for (let i = Math.max(0, a.bar); i < a.b.length; i += 4) barT.push(a.b[i]);
-	if (!barT.length) barT.push(0);
-	const secAt = (t: number) => { const i = a.s.findIndex(([s0, s1]) => t >= s0 && t < s1); return i < 0 ? (t <= 0 ? 0 : a.s.length - 1) : i; };
-	const isCh = (k: string) => k === 'chorus' || k === 'peak';
-	const chIdx = a.s.map((_, i) => i).filter((i) => isCh(a.s[i][2])), lastCh = chIdx.length > 1 ? chIdx[chIdx.length - 1] : -1;
-	const cls = (si: number) => { const k = a.s[si]?.[2] ?? 'verse'; return isCh(k) ? 'chorus' : k === 'bridge' ? 'bridge' : k === 'intro' ? 'intro' : k === 'outro' ? 'outro' : 'verse'; };
-	const ord = a.s.map((_, i) => a.s.slice(0, i).filter((_, j) => cls(j) === cls(i)).length);
-	const R = v.route;
-	const plan: Shot[] = [];
-	{
-		let prevSi = -1, j = 0;
-		for (let k = 0; k < barT.length; k++) {
-			const si = secAt(barT[k] + 0.08); j = si === prevSi ? j + 1 : 0; prevSi = si;
-			const c0 = cls(si), [s0, s1] = a.s[si] ?? [0, a.d];
-			let id: SceneId;
-			if (c0 === 'intro' || (si === 0 && j < 4 && c0 !== 'chorus')) id = R.intro;
-			else if (c0 === 'outro') id = R.outro;
-			else {
-				const list = c0 === 'chorus' ? (si === lastCh && R.finale ? [R.finale, ...R.chorus.filter((s) => s !== R.finale)] : R.chorus) : c0 === 'bridge' ? R.bridge : R.verse;
-				const cad = c0 === 'chorus' ? (s1 - s0 > 40 ? Math.max(4, v.cad) : v.cad) : 8;
-				id = list[(Math.floor(j / cad) + ord[si]) % list.length];
-			}
-			plan.push({ id: or(id), start: k, len: 1, n: 0 });
-		}
-		// runs of the same place make one shot
-		let n = 0;
-		for (let k = 0; k < plan.length; k++) {
-			if (k > 0 && plan[k].id === plan[k - 1].id && secAt(barT[k] + 0.08) === secAt(barT[k - 1] + 0.08)) { plan[k].start = plan[k - 1].start; plan[k].n = plan[k - 1].n; }
-			else plan[k].n = n++;
-		}
-		for (let k = plan.length - 1; k >= 0; k--) plan[k].len = k + 1 < plan.length && plan[k + 1].start === plan[k].start ? plan[k + 1].len : k - plan[k].start + 1;
-	}
-	const barOf = (f: WG['f']) => clamp(Math.floor(f.bar), 0, plan.length - 1);
+	// --- the song cut into shots: its own order of places, choruses cut every bar or two ----------------------------
+	const cls = (si: number) => { const k = a.s[si]?.[2] ?? 'verse'; return k === 'chorus' || k === 'peak' ? 'chorus' : k === 'bridge' ? 'bridge' : k === 'intro' ? 'intro' : k === 'outro' ? 'outro' : 'verse'; };
+	const okD = (d: SceneId[]) => d.filter(have);
+	const cuts = cutSong(a, { intro: okD(v.decks.intro), outro: okD(v.decks.outro), verse: okD(v.decks.verse), bridge: okD(v.decks.bridge), chorus: okD(v.decks.chorus) }, { chBars: v.chBars, vBars: v.vBars });
 
 	// --- cached pictures ------------------------------------------------------------------------------------------
 	const canvas = (w: number, h: number) => { const cv = document.createElement('canvas'); cv.width = w; cv.height = h; return [cv, cv.getContext('2d')!] as const; };
@@ -310,7 +277,7 @@ function create(x: Ctx) {
 		c.fillStyle = C.ink; c.globalAlpha = clamp(k); c.fillRect(0, top, W, bottom - top); c.globalAlpha = 1;
 		if (k > 0.3) particles(40, 57, g.time * 0.15, 10, (i, age, r1, r2) => { if (Math.sin(age * TAU) > 0.1) { c.fillStyle = r1 < 0.15 ? C.lampL : C.pale; c.fillRect(Math.round(r1 * W), Math.round(top + r2 * (bottom - top) * 0.85), 1, 1); } });
 	}
-	const nightK = (f: WG['f']) => (v.sky === 'night' ? 0.55 : 0) + (f.alt ? 0.25 : 0) + (cls(f.secI) === 'outro' ? smooth(0, 1, f.secT / Math.max(4, f.secLen)) * 0.3 : 0);
+	const nightK = (f: WG['f']) => Math.min(0.75, (v.sky === 'night' ? 0.55 : 0) + (f.alt ? 0.2 : 0) + (cls(f.secI) === 'outro' ? smooth(0, 1, f.secT / Math.max(4, f.secLen)) * 0.3 : 0));
 	/** A tiny figure standing (or walking) far off. People live here; nobody performs. */
 	function figure(g: WG, x0: number, y0: number, s: number, walk = 0) {
 		const F = walk ? anim.figure_walks : anim.figures; if (!F?.length) return;
@@ -326,6 +293,8 @@ function create(x: Ctx) {
 		const hz = Y(cam, 336);
 		night(g, 0, hz, nightK(f));
 		clouds(g, hz * 0.08, hz * 0.62, 6, f.chorus ? smooth(0, 3, f.dropAge) : f.runup * 0.5);
+		// the face in the clouds, as big as the sky
+		if (hasFace('plain')) faceAt(c, W / 2 - v.lean * W * 0.2, hz * 0.4, Math.max(W * 1.1, 300), faceK(f, sh) * 0.6, { soft: true, col: C.mid });
 		const es = clamp(Math.min(W * 0.62, H * 0.66) / 224, 0.4, 0.9) * (0.85 + open * 0.2);
 		const ey = hz * (H > W ? 0.42 : 0.44) + Math.sin(f.t * 0.3) * 2;
 		watcher(g, W / 2 + v.lean * W * 0.12, ey, es, hz);
@@ -355,7 +324,7 @@ function create(x: Ctx) {
 		// moths come up out of the well
 		const mx = X(cam, 335), my = Y(cam, 352);
 		moths(g, mx, my - 30 - (f.t * 7) % 40, f.chorus ? 14 : 4 + Math.round(f.runup * 8), 50 * s, 30, { seed: 5 });
-		if (into > 0) { c.fillStyle = C.ink; c.globalAlpha = smooth(0.82, 1, f.runup) * 0.9; c.fillRect(0, 0, W, H); c.globalAlpha = 1; }
+		if (into > 0) { c.fillStyle = C.ink; c.globalAlpha = smooth(0.82, 1, f.runup) * 0.4; c.fillRect(0, 0, W, H); c.globalAlpha = 1; }
 		weather(g, H);
 	}
 	function shaft(g: WG, sh: Shot) {
@@ -372,6 +341,7 @@ function create(x: Ctx) {
 		}
 		// the walls fly past in a chorus: a dark band of speed at the edges
 		c.restore();
+		if (hasFace('shaft')) { const fk = faceK(f, sh); glow(c, cx, cy, 40 * base, C.white, 0.4 * fk); faceAt(c, cx, cy, 70 * base * (1 + z * 0.9), fk, {}); }
 		const speed = f.chorus ? 1 : f.runup;
 		if (speed > 0.05) { const gr = c.createRadialGradient(cx, cy, Math.min(W, H) * 0.2, cx, cy, Math.max(W, H) * 0.7); gr.addColorStop(0, 'rgba(0,0,0,0)'); gr.addColorStop(1, C.ink); c.globalAlpha = 0.45 * speed; c.fillStyle = gr; c.fillRect(0, 0, W, H); c.globalAlpha = 1; }
 		// the eye at the bottom of the shaft, opening as we fall to it, in the last chorus (and the bridge of a descent)
@@ -411,14 +381,15 @@ function create(x: Ctx) {
 		const cam = place(W, H, 512, 512, px, py, s * (1 + f.barKick * 0.01));
 		draw(c, img.room, cam);
 		// the frame holds the eye
-		const [tl, tr, bl] = FRAME, E = eyeAt(open);
+		const [tl, tr, bl] = FRAME, E = hasFace('room') ? img.face_96 : eyeAt(open);
 		if (E) {
 			c.save(); c.translate(-cam.x, -cam.y); c.scale(cam.s, cam.s);
 			c.beginPath(); c.moveTo(tl[0], tl[1]); c.lineTo(tr[0], tr[1]); c.lineTo(tr[0] + bl[0] - tl[0], tr[1] + bl[1] - tl[1]); c.lineTo(bl[0], bl[1]); c.closePath(); c.clip();
 			c.fillStyle = C.paper; c.fill();
 			c.transform(tr[0] - tl[0], tr[1] - tl[1], bl[0] - tl[0], bl[1] - tl[1], tl[0], tl[1]);
 			const sw = E.width * 0.42, sx0 = (E.width - sw) / 2;
-			c.globalAlpha = clamp(0.35 + open); c.drawImage(E, sx0, 0, sw, E.height, -0.08, 0.06, 1.16, 0.88);
+			if (hasFace('room')) { c.globalAlpha = clamp(0.25 + faceK(f, sh)); c.drawImage(E, E.width * 0.25, 0, E.width * 0.5, E.height, -0.1, 0.1, 1.2, 0.8); }
+			else { c.globalAlpha = clamp(0.35 + open); c.drawImage(E, sx0, 0, sw, E.height, -0.08, 0.06, 1.16, 0.88); }
 			c.restore();
 			if (f.finale) glow(c, X(cam, 266), Y(cam, 180), 10 * cam.s, C.red, 0.4 + 0.3 * f.kick);
 		}
@@ -468,7 +439,9 @@ function create(x: Ctx) {
 		// dust in the light
 		particles(30, 81, f.t, 6, (i, age, r1, r2) => { const px = bx + (r1 - 0.5) * 160 * cam.s, py = by + (r2 - 0.4) * 140 * cam.s + age * 20; c.fillStyle = C.pale; if (Math.sin(age * TAU) > 0) c.fillRect(Math.round(px), Math.round(py), 1, 1); });
 		const n = f.chorus ? (f.finale ? 40 : 30) : 6 + Math.round(f.runup * 18);
-		moths(g, bx, by, n, 46 + 30 * cam.s, 30 + 22 * cam.s, { seed: 9, big: f.chorus ? 3 : 1 });
+		// in some songs the moths come together into the face around the bulb
+		if (hasFace('lamp')) mothFace(g, bx, by + 6, Math.min(W * 0.8, 260), faceK(f, sh));
+		moths(g, bx, by, hasFace('lamp') ? Math.round(n * 0.4) : n, 46 + 30 * cam.s, 30 + 22 * cam.s, { seed: 9, big: f.chorus ? 3 : 1 });
 		floaters(g, f.chorus ? 4 : 0, 0, W, 0, H, cam.s * 0.8, 11);
 	}
 	function stairs(g: WG, sh: Shot, k: number) {
@@ -480,6 +453,7 @@ function create(x: Ctx) {
 		draw(c, img.stairs, cam);
 		night(g, 0, Y(cam, 340), nightK(f) * 0.7);
 		const ex = X(cam, 250), ey = Y(cam, 82);
+		if (hasFace('stairs')) faceAt(c, ex, ey + 30 * cam.s, 330 * cam.s, faceK(f, sh) * 0.5, { soft: true, col: C.mid });
 		const es = clamp(Math.min(W * 0.5, H * 0.7) / 224, 0.35, 0.75) * (0.85 + open * 0.2);
 		if (ey > -60) watcher(g, ex, ey, es, Y(cam, 340));
 		// light down the stairs in a chorus
@@ -504,9 +478,10 @@ function create(x: Ctx) {
 		const es = clamp(Math.min(W * 0.5, H * 0.62) / 224, 0.32, 0.6) * (0.85 + open * 0.2);
 		const ex = X(cam, 256), ey = Y(cam, 155);
 		watcher(g, ex, ey, es, hz);
-		// its reflection on the water, broken by the ripples
+		// its reflection on the water, broken by the ripples: in some songs not the eye but the face
 		const E = eyeAt(open);
-		if (E) {
+		if (hasFace('lake')) faceInWater(c, ex, hz + 6, Math.min(W * 0.9, 340 * cam.s), 0.35 + 0.5 * faceK(f, sh), f.t);
+		else if (E) {
 			const ry = hz + (hz - ey) * 0.7;
 			for (let i = 0; i < 12; i++) {
 				const sy = (i * E.height) / 12, off = Math.round(Math.sin(f.t * 2 + i * 0.9) * (2 + i * 0.4));
@@ -530,6 +505,243 @@ function create(x: Ctx) {
 		c.strokeStyle = C.ink; c.lineWidth = 1; c.strokeRect(bx + 0.5, by + 0.5, Math.round(bw) - 1, Math.round(bh) - 1);
 		halo(g, W / 2, by + bh / 2, Math.min(W, H) / 220, (f.chorus ? 0.5 : 0) * (1 - openK * 0.5));
 		moths(g, W / 2, by + bh / 2, f.chorus ? 14 : 2, bw * 0.4, bh * 0.6, { seed: 17 });
+	}
+	// --- the face from the sleeve ---------------------------------------------------------------------------------
+	// it turns up in this song's own set of places (v.faces), and comes and goes with the music in the song's own way
+	const hasFace = (id: SceneId) => v.faces.has(id) && !!img.face_96;
+	function faceK(f: WG['f'], sh: Shot) {
+		const inBar = ((f.bar % 1) + 1) % 1, since = f.t - sh.t0, k = clamp(since / Math.max(1, sh.t1 - sh.t0));
+		let o: number;
+		switch (v.face) {
+			// it surfaces when a chorus lands; in verses only a glimpse on the last bar of four
+			case 'chorus': o = f.chorus ? smooth(0, f.spb * 3, since) * (0.85 + 0.15 * f.kick) : Math.max(f.runup * 0.8, Math.floor(f.bar) % 4 === 3 ? 0.8 * (1 - inBar) : 0.3); break;
+			// it shows on every downbeat and sinks back through the bar
+			case 'pulse': o = (f.chorus ? 0.5 : 0.25) + 0.5 * Math.exp(-inBar * 3.2); break;
+			// slowly in and out over four bars
+			case 'breath': o = 0.6 - 0.4 * Math.cos(((f.bar / 4) % 1) * TAU); break;
+			// it develops over the shot like a photograph
+			case 'grow': o = smooth(0.05, 0.6, k) * (f.chorus ? 1 : 0.85); break;
+			// on the beats: there, gone, there
+			default: o = f.chorus ? (Math.floor(f.beat) % 2 ? 0.95 : 0.35) : Math.floor(f.beat) % 4 === 0 ? 0.8 : 0.15;
+		}
+		return clamp(o);
+	}
+	const faceIm = (w: number) => (w > 120 ? img.face_192 : w > 56 ? img.face_96 : img.face_40) ?? img.face_96;
+	/** The face, w pixels wide, centred at (x, y): crisp ink, or soft (its darkness as opacity) for skies, moons and water. */
+	function faceAt(c: CanvasRenderingContext2D, x: number, y: number, w: number, a: number, o: { col?: string; soft?: boolean; flip?: boolean; flipY?: boolean; rot?: number } = {}) {
+		const im0 = o.soft ? img.face_soft : faceIm(w); if (!im0 || a <= 0.01) return;
+		const im = o.col ? flat(im0, o.col) : im0, s = w / im0.width;
+		c.save(); c.globalAlpha = clamp(a); c.translate(Math.round(x), Math.round(y)); if (o.rot) c.rotate(o.rot);
+		c.scale(o.flip ? -s : s, o.flipY ? -s : s); c.drawImage(im, -im0.width / 2, -im0.height / 2); c.restore();
+	}
+	/** The face as a reflection on water: flipped, squashed and broken into sliding bands. */
+	function faceInWater(c: CanvasRenderingContext2D, x: number, y: number, w: number, a: number, t: number) {
+		const im0 = img.face_soft; if (!im0 || a <= 0.01) return;
+		const im = flat(im0, C.soot), s = w / im0.width, n = 14, bh = im0.height / n;
+		c.save(); c.globalAlpha = clamp(a);
+		for (let i = 0; i < n; i++) {
+			const off = Math.round(Math.sin(t * 2.1 + i * 0.8) * (1 + i * 0.35));
+			c.drawImage(im, 0, im0.height - (i + 1) * bh, im0.width, bh, Math.round(x - (im0.width * s) / 2 + off), Math.round(y + i * bh * s * 0.6), im0.width * s, bh * s * 0.6 + 1);
+		}
+		c.restore();
+	}
+	// moths that come together into the face: the ink of the small face, sampled
+	const facePts: [number, number][] = (() => {
+		const F = img.face_40; if (!F) return [];
+		const [cv, q] = canvas(F.width, F.height); q.drawImage(F, 0, 0); const d = q.getImageData(0, 0, F.width, F.height).data, out: [number, number][] = [];
+		for (let y = 0; y < F.height; y += 1) for (let x = (y % 2); x < F.width; x += 2) if (d[(y * F.width + x) * 4 + 3] > 127) out.push([x / F.width - 0.5, y / F.height - 0.5]);
+		void cv; return out;
+	})();
+	function mothFace(g: WG, cx: number, cy: number, w: number, form: number) {
+		const { c, f } = g, h = w * 0.52;
+		c.fillStyle = C.ink;
+		for (let i = 0; i < facePts.length; i++) {
+			const [u, vv] = facePts[i], h1 = hash(i, 91), h2 = hash(i, 92);
+			const ang = h1 * TAU + f.t * (0.8 + h2) * (h2 < 0.5 ? -1 : 1), rr = w * (0.35 + h2 * 0.4);
+			const ox = cx + Math.cos(ang) * rr, oy = cy + Math.sin(ang) * rr * 0.6;
+			const k = smooth(0, 1, clamp(form * 1.3 - h1 * 0.3));
+			const px = lerp(ox, cx + u * w, k) + Math.sin(f.t * 9 + i) * (1 - k * 0.8), py = lerp(oy, cy + vv * h, k) + Math.cos(f.t * 7 + i) * (1 - k * 0.8);
+			const up = Math.sin(f.t * 24 + i * 1.7) > 0;
+			c.fillRect(Math.round(px), Math.round(py), 1, 1);
+			c.fillRect(Math.round(px) - 1, Math.round(py) - (up ? 1 : 0), 1, 1); c.fillRect(Math.round(px) + 1, Math.round(py) - (up ? 1 : 0), 1, 1);
+		}
+	}
+	// the papered wall of the parlour with faces in its pattern, made once
+	const wallFaces = (() => {
+		const M = img.parlour_wall, F = img.face_40; if (!M || !F) return null;
+		const [cv, q] = canvas(512, 512);
+		for (let row = 0, y = 14; y < 320; y += 30, row++) for (let x = (row % 2) * 24 - 4; x < 520; x += 48) q.drawImage(F, x, y);
+		q.globalCompositeOperation = 'destination-in'; q.drawImage(M, 0, 0); return cv;
+	})();
+	/** A framing from a list: verses drift through the shot, a chorus jumps to the next framing on every bar. */
+	function framing<T>(f: WG['f'], sh: Shot, list: T[]) { const bars = Math.floor((f.t - sh.t0) / Math.max(0.5, f.spb * 4)); return list[(f.chorus ? bars + sh.n : sh.n) % list.length]; }
+
+	// --- the new places ---------------------------------------------------------------------------------------------
+	function field(g: WG, sh: Shot, k: number) {
+		const { c, W, H, f } = g, fk = hasFace('field') ? faceK(f, sh) : 0;
+		// wide on the field; a chorus jumps in on the lit window across it and back
+		const [px, py, s] = f.chorus ? framing(f, sh, [[300, 250, 1], [333, 288, 2.6], [256, 300, 1.15], [333, 290, 1.8]]) : [lerp(180, 340, k), H > W ? 250 : 270, 1 + k * 0.08];
+		const cam = place(W, H, 512, 512, px, py, s);
+		draw(c, img.field, cam);
+		const hz = Y(cam, 286);
+		night(g, 0, hz, Math.min(0.6, nightK(f)));
+		clouds(g, hz * 0.1, hz * 0.7, 5, f.chorus ? 0.5 : 0);
+		// the face in the clouds: grey as cloud shadow, huge and drifting
+		if (fk > 0.02) faceAt(c, W * 0.5 + Math.sin(f.t * 0.05) * 30, hz * 0.42, Math.max(W * 0.9, 260), fk * 0.55, { soft: true, col: C.mid });
+		draw(c, img.field_fg, cam);
+		// the window across the field: lit, and the face looking out of it
+		const wx = X(cam, 333), wy = Y(cam, 292), ws = cam.s;
+		const lit = clamp(0.4 + nightK(f) + (f.chorus ? 0.3 + f.kick * 0.3 : 0));
+		glow(c, wx, wy, (6 + lit * 10) * ws, C.lamp, lit * 0.7);
+		if (fk > 0.02 && ws > 1.5) { c.fillStyle = C.lampL; c.fillRect(Math.round(wx - 4 * ws), Math.round(wy - 3 * ws), Math.round(8 * ws), Math.round(6 * ws)); faceAt(c, wx, wy, 8 * ws, fk, {}); }
+		floaters(g, f.chorus ? 5 : 1, 0, W, 0, hz, 0.8, 31);
+		weather(g, H);
+	}
+	const MIR = { cx: 343, cy: 188, rx: 86, ry: 116 };
+	function mirror(g: WG, sh: Shot, k: number) {
+		const { c, W, H, f } = g, fk = hasFace('mirror') ? faceK(f, sh) : 0;
+		const [px, py, s] = f.chorus ? framing(f, sh, [[343, 200, 1.6], [300, 300, 1], [343, 188, 2.1], [400, 380, 1.4]]) : [lerp(250, 343, smooth(0, 1, k)), lerp(330, 220, k), 1.1 + k * 0.3];
+		const cam = place(W, H, 512, 512, px, py, s);
+		draw(c, img.mirror, cam);
+		// the glass: window light drifts across it; the face rises in it like a reflection that isn't yours
+		c.save(); c.beginPath(); c.ellipse(X(cam, MIR.cx), Y(cam, MIR.cy), MIR.rx * cam.s, MIR.ry * cam.s, 0, 0, TAU); c.clip();
+		beam(c, X(cam, MIR.cx - 120), Y(cam, MIR.cy - 140), -0.5 + Math.sin(f.t * 0.2) * 0.1, 300 * cam.s, 120 * cam.s, C.white, 0.15 + open * 0.1);
+		if (fk > 0.02) faceAt(c, X(cam, MIR.cx), Y(cam, MIR.cy - 8) + Math.sin(f.t * 0.7) * 2, MIR.rx * 2.1 * cam.s * (1 + (f.chorus ? f.barKick * 0.03 : 0)), fk, {});
+		else if (eyes.length) eye(g, X(cam, MIR.cx), Y(cam, MIR.cy), 0.6 * cam.s, open * 0.8, {});
+		c.restore();
+		// the candlestick on the dresser
+		const fl = 0.25 + open * 0.3 + (f.chorus ? f.kick * 0.3 : 0);
+		glow(c, X(cam, 456), Y(cam, 372), (16 + fl * 20) * cam.s, C.lamp, fl * 0.6);
+		moths(g, X(cam, 456), Y(cam, 360), f.chorus ? 10 : 3, 30 * cam.s, 24 * cam.s, { seed: 33 });
+	}
+	function parlour(g: WG, sh: Shot, k: number) {
+		const { c, W, H, f } = g, fk = hasFace('parlour') ? faceK(f, sh) : 0;
+		const [px, py, s] = f.chorus ? framing(f, sh, [[256, 230, 1], [255, 160, 1.9], [440, 300, 1.5], [150, 180, 1.6]]) : [lerp(140, 380, k), H > W ? 260 : 230, 1.05];
+		const cam = place(W, H, 512, 512, px, py, s);
+		draw(c, img.parlour, cam);
+		// the damask turns into faces: on the beat in a chorus, slowly in a verse
+		if (wallFaces && fk > 0.02) { c.save(); c.globalAlpha = fk * (f.chorus ? 0.75 : 0.5); c.drawImage(wallFaces, -cam.x, -cam.y, 512 * cam.s, 512 * cam.s); c.restore(); }
+		// the blank picture on the wall holds the face
+		c.save(); c.beginPath(); c.rect(X(cam, 223), Y(cam, 115), 66 * cam.s, 93 * cam.s); c.clip();
+		c.fillStyle = C.pale; c.globalAlpha = 0.6; c.fillRect(X(cam, 223), Y(cam, 115), 66 * cam.s, 93 * cam.s); c.globalAlpha = 1;
+		if (hasFace('parlour')) faceAt(c, X(cam, 256), Y(cam, 160), 64 * cam.s, 0.5 + 0.5 * fk, {}); else eye(g, X(cam, 256), Y(cam, 160), 0.28 * cam.s, open, {});
+		c.restore();
+		// the standard lamp brightens on the kick
+		const L = 0.3 + open * 0.3 + (f.chorus ? f.kick * 0.35 : 0);
+		glow(c, X(cam, 440), Y(cam, 200), (40 + L * 40) * cam.s, C.lampL, L * 0.5);
+		moths(g, X(cam, 440), Y(cam, 195), f.chorus ? 12 : 3, 34 * cam.s, 26 * cam.s, { seed: 35 });
+	}
+	const MOON = [310, 219, 84] as const;
+	function moonShot(g: WG, sh: Shot, k: number) {
+		const { c, W, H, f } = g, fk = hasFace('moon') ? faceK(f, sh) : 0;
+		const [px, py, s] = f.chorus ? framing(f, sh, [[300, 240, 1], [310, 222, 1.7], [200, 380, 1.3], [310, 260, 1.25]]) : [lerp(220, 320, k), lerp(330, 240, smooth(0, 1, k)), 1.05];
+		const cam = place(W, H, 512, 512, px, py, s);
+		draw(c, img.moon, cam);
+		const [mx, my, mr] = [X(cam, MOON[0]), Y(cam, MOON[1]), MOON[2] * cam.s];
+		glow(c, mx, my, mr * 2.2, C.white, 0.18 + (f.chorus ? f.kick * 0.15 : 0) + f.drop * 0.3);
+		// the face on the moon, in its grey seas
+		c.save(); c.beginPath(); c.arc(mx, my, mr - 1, 0, TAU); c.clip();
+		if (fk > 0.02) faceAt(c, mx, my + mr * 0.05, mr * 2.3, fk * 0.85, { soft: true, col: C.mid });
+		c.restore();
+		// clouds cross it, and the chimneys smoke
+		const CL = anim.clouds;
+		if (CL?.length) for (let i = 0; i < 3; i++) { const im = CL[(i + sh.n) % CL.length], wv = W + im.width; spr(c, flat(im, C.soot), ((hash(i, 61) * wv + f.t * (4 + i * 2)) % wv) - im.width / 2, Y(cam, 60 + i * 40), { ax: 0.5, ay: 0.5, a: 0.75, s: 0.8 }); }
+		c.fillStyle = C.mid;
+		particles(24, 65, f.t, 5, (i, age, r1) => { const [sx, sy] = [[63, 140], [130, 230], [450, 175], [490, 200]][i % 4]; c.globalAlpha = (1 - age) * 0.6; c.fillRect(Math.round(X(cam, sx) + age * 14 + Math.sin(age * 6 + i) * 3), Math.round(Y(cam, sy) - age * 50), 2, 2); });
+		c.globalAlpha = 1;
+		// windows wake on the beat in a chorus
+		if (f.chorus) particles(6, 67, Math.floor(f.beat), 1, (i, age, r1, r2) => glow(c, X(cam, 60 + r1 * 400), Y(cam, 300 + r2 * 180), 6 * cam.s, C.lamp, 0.5 * f.kick));
+	}
+	const CARDS: [number, number, number, number][] = [[247, 117, 284, 174], [286, 117, 326, 174], [131, 199, 172, 256], [183, 215, 224, 272], [235, 229, 276, 286], [287, 242, 328, 299], [339, 254, 380, 311]];
+	function cards(g: WG, sh: Shot, k: number) {
+		const { c, W, H, f } = g, fk = hasFace('cards') ? faceK(f, sh) : 0;
+		const [px, py, s] = f.chorus ? framing(f, sh, [[256, 230, 1], [256, 250, 1.3], [190, 240, 1.5], [320, 270, 1.4]]) : [256 + Math.sin(f.t * 0.1) * 20, lerp(220, 290, k), lerp(1, 1.15, k)];
+		c.save(); c.translate(W / 2, H / 2); c.rotate(f.t * 0.01 + sh.n * 0.3); c.translate(-W / 2, -H / 2);
+		const cam = place(W, H, 512, 512, px, py, s * 1.06);
+		draw(c, img.cards, cam);
+		// the lamp overhead brightens on the kick
+		glow(c, X(cam, 256), Y(cam, 210), 200 * cam.s, C.white, 0.08 + (f.chorus ? f.kick * 0.12 : 0) + f.drop * 0.3);
+		// the cards turn over one by one (on the beat in a chorus, on the bar otherwise) and show the face
+		const step = f.chorus ? Math.floor(f.beat) : Math.floor(f.bar);
+		CARDS.forEach(([x0, y0, x1, y1], i) => {
+			const turn = (step + i * 3 + sh.n) % (f.chorus ? 4 : 7), fl = f.chorus ? ((f.beat % 1) + 1) % 1 : ((f.bar % 1) + 1) % 1;
+			const shown = hasFace('cards') ? (turn === 0 || fk > 0.7 && i % 2 === 0) : false; if (!shown) return;
+			const flip = turn === 0 ? Math.abs(Math.cos(Math.min(1, fl * 4) * Math.PI)) : 1, cx = X(cam, (x0 + x1) / 2), cy = Y(cam, (y0 + y1) / 2);
+			c.save(); c.translate(cx, cy); c.scale(fl < 0.25 && turn === 0 ? flip : 1, 1);
+			c.fillStyle = C.white; c.fillRect(-(x1 - x0) / 2 * cam.s, -(y1 - y0) / 2 * cam.s, (x1 - x0) * cam.s, (y1 - y0) * cam.s);
+			c.strokeStyle = C.red; c.lineWidth = 1; c.strokeRect(-(x1 - x0) / 2 * cam.s + 2.5, -(y1 - y0) / 2 * cam.s + 2.5, (x1 - x0) * cam.s - 5, (y1 - y0) * cam.s - 5);
+			faceAt(c, 0, -5 * cam.s, (x1 - x0 - 6) * cam.s, 1, {}); faceAt(c, 0, 9 * cam.s, (x1 - x0 - 6) * cam.s, 1, { flipY: true, flip: true });
+			c.restore();
+		});
+		// smoke from the ashtray
+		c.fillStyle = C.lt; particles(16, 69, f.t, 4, (i, age, r1) => { c.globalAlpha = (1 - age) * 0.5; c.fillRect(Math.round(X(cam, 366) + Math.sin(age * 5 + r1 * 6) * 8 * age), Math.round(Y(cam, 350) - age * 70), 1, 2); });
+		c.globalAlpha = 1;
+		c.restore();
+	}
+	const SCREEN_C = [284, 171, 441, 259] as const;
+	function cinema(g: WG, sh: Shot, k: number) {
+		const { c, W, H, f } = g, fk = hasFace('cinema') ? faceK(f, sh) : 0;
+		const [px, py, s] = f.chorus ? framing(f, sh, [[300, 300, 1], [362, 215, 1.9], [256, 420, 1.15], [362, 230, 1.4]]) : [lerp(240, 340, k), lerp(330, 250, k), 1 + k * 0.25];
+		const cam = place(W, H, 512, 512, px, py, s);
+		draw(c, img.cinema, cam);
+		const [x0, y0, x1, y1] = SCREEN_C, sx = X(cam, x0), sy = Y(cam, y0), sw = (x1 - x0) * cam.s, sh2 = (y1 - y0) * cam.s;
+		const flick = 0.9 + 0.1 * Math.sin(f.t * 47) * Math.sin(f.t * 13);
+		// the picture: the face, or the eye, flickering; between them the white of an empty reel
+		c.save(); c.beginPath(); c.rect(sx, sy, sw, sh2); c.clip();
+		c.fillStyle = C.white; c.fillRect(sx, sy, sw, sh2);
+		if (fk > 0.02) faceAt(c, sx + sw / 2, sy + sh2 / 2, sw * (f.chorus ? 1.15 + f.barKick * 0.05 : 1), fk * flick, {});
+		else eye(g, sx + sw / 2, sy + sh2 / 2, (sh2 * 0.8) / 112, open, {});
+		c.fillStyle = C.lt; particles(10, 71, f.t * 8, 1, (i, age, r1, r2) => { c.globalAlpha = 0.6; c.fillRect(Math.round(sx + r1 * sw), Math.round(sy + r2 * sh2), 1, Math.round(1 + r2 * 4)); });
+		c.globalAlpha = 1; c.restore();
+		// the projector beam over the seats, swelling on the kick
+		beam(c, X(cam, 200), Y(cam, -30), -1.05, 380 * cam.s, 120 * cam.s, C.white, (0.12 + (f.chorus ? f.kick * 0.15 : 0.03)) * flick);
+		c.fillStyle = C.pale; particles(30, 73, f.t, 6, (i, age, r1, r2) => { const u = r1, px2 = lerp(X(cam, 200), sx + sw / 2, u) + (r2 - 0.5) * 40 * u * cam.s, py2 = lerp(Y(cam, -30), sy + sh2 / 2, u) + Math.sin(age * 6 + i) * 3; if (Math.sin(age * TAU) > 0) c.fillRect(Math.round(px2), Math.round(py2), 1, 1); });
+	}
+	function sheets(g: WG, sh: Shot, k: number) {
+		const { c, W, H, f } = g, fk = hasFace('sheets') ? faceK(f, sh) : 0, S = img.sheets; if (!S) return;
+		const [px, py, s] = f.chorus ? framing(f, sh, [[256, 260, 1], [290, 330, 1.7], [400, 160, 1.4], [200, 300, 1.25]]) : [lerp(200, 320, k), lerp(240, 300, k), 1.08];
+		const cam = place(W, H, 512, 512, px, py, s);
+		draw(c, S, cam);
+		// the wind in the sheets: the band of washing slides and billows, harder in a chorus
+		const wind = (f.chorus ? 3 : 1.2) + f.kick * (f.chorus ? 2 : 0);
+		for (let yy = 205; yy < 410; yy += 3) {
+			const off = Math.round(Math.sin(f.t * 2.3 + yy * 0.08) * wind * ((yy - 205) / 205) * cam.s);
+			if (off) c.drawImage(S, 60, yy, 300, 3, X(cam, 60) + off, Y(cam, yy), 300 * cam.s, 3 * cam.s);
+		}
+		// the face printed on the big sheet, rippling with it
+		if (fk > 0.02) {
+			const F = img.face_96; if (F) {
+				const cx = X(cam, 290), cy = Y(cam, 342), w = 150 * cam.s, sc = w / F.width, n = 16, cw = F.width / n;
+				c.save(); c.globalAlpha = fk * 0.9;
+				for (let i = 0; i < n; i++) c.drawImage(F, i * cw, 0, cw, F.height, cx - w / 2 + i * cw * sc, cy - (F.height * sc) / 2 + Math.sin(f.t * 2.3 + i * 0.5) * wind * 1.5 * cam.s, cw * sc + 1, F.height * sc);
+				c.restore();
+			}
+		}
+		clouds(g, Y(cam, 0), Y(cam, 160), 4, 0);
+		floaters(g, f.chorus ? 5 : 1, 0, W, 0, H * 0.6, 0.8, 37);
+		weather(g, H);
+	}
+	function train(g: WG, sh: Shot, k: number) {
+		const { c, W, H, f } = g, fk = hasFace('train') ? faceK(f, sh) : 0;
+		const [px, py, s] = f.chorus ? framing(f, sh, [[256, 300, 1], [256, 250, 1.6], [70, 260, 1.6], [440, 260, 1.6]]) : [256, lerp(330, 270, k), 1 + k * 0.2];
+		// the carriage rocks on the rails, a jolt on every bar
+		const rock = Math.sin(f.beat * Math.PI) * 0.6 + (f.inBar === 0 ? Math.exp(-(((f.beat % 1) + 1) % 1) * 8) * 1.5 : 0);
+		const cam = place(W, H, 512, 512, px, py + rock, s);
+		draw(c, img.train, cam);
+		// telegraph poles whip past the windows: shadows sweep the carriage, on the beat in a chorus
+		const sp = f.chorus ? 2 : 0.7, ph = ((f.t * sp) % 1 + 1) % 1;
+		c.fillStyle = C.ink; c.globalAlpha = 0.18;
+		const bx = lerp(-W * 0.3, W * 1.3, ph); c.beginPath(); c.moveTo(bx, 0); c.lineTo(bx + 30, 0); c.lineTo(bx - 40, H); c.lineTo(bx - 70, H); c.fill();
+		c.globalAlpha = 1;
+		// the ceiling lamp flickers with the kick
+		glow(c, X(cam, 256), Y(cam, 210), (24 + (f.chorus ? f.kick * 30 : 6)) * cam.s, C.white, 0.4);
+		// the face, reflected in the windows on both sides
+		if (fk > 0.02) {
+			c.save(); c.beginPath(); c.rect(X(cam, 0), Y(cam, 150), 90 * cam.s, 180 * cam.s); c.rect(X(cam, 422), Y(cam, 150), 90 * cam.s, 180 * cam.s); c.clip();
+			faceAt(c, X(cam, 40), Y(cam, 230), 170 * cam.s, fk * 0.55, { soft: true, col: C.soot, flip: true });
+			faceAt(c, X(cam, 472), Y(cam, 230), 170 * cam.s, fk * 0.55, { soft: true, col: C.soot });
+			c.restore();
+		}
 	}
 	// --- home video (the demo sessions) --------------------------------------------------------------------------
 	// the tapes' rooms are kept small (352) and blown up, like a camcorder's soft picture; anchors in their pixels
@@ -567,7 +779,8 @@ function create(x: Ctx) {
 			const [tx, ty, tw, th] = TV, E = eyeAt(open);
 			c.save(); c.beginPath(); c.rect(X(cam, tx), Y(cam, ty), tw * cam.s, th * cam.s); c.clip();
 			c.fillStyle = C.white; c.fillRect(X(cam, tx), Y(cam, ty), tw * cam.s, th * cam.s);
-			if (E) { const es = (th * cam.s * 0.9) / E.height * (f.chorus ? 1.6 + f.barKick * 0.1 : 1.1); spr(c, E, X(cam, tx + tw / 2), Y(cam, ty + th / 2), { ax: 0.5, ay: 0.5, s: es }); }
+			if (hasFace('tv') && faceK(f, sh) > 0.3) faceAt(c, X(cam, tx + tw / 2), Y(cam, ty + th / 2), tw * cam.s * (f.chorus ? 1.5 : 1.1), 1, {});
+			else if (E) { const es = (th * cam.s * 0.9) / E.height * (f.chorus ? 1.6 + f.barKick * 0.1 : 1.1); spr(c, E, X(cam, tx + tw / 2), Y(cam, ty + th / 2), { ax: 0.5, ay: 0.5, s: es }); }
 			c.fillStyle = C.ink; c.globalAlpha = 0.35; for (let yy = Math.round(Y(cam, ty)); yy < Y(cam, ty + th); yy += 2) c.fillRect(X(cam, tx), yy, tw * cam.s, 1); c.globalAlpha = 1;
 			c.restore();
 			const flick = 0.85 + 0.15 * Math.sin(f.t * 23) * Math.sin(f.t * 7);
@@ -596,6 +809,7 @@ function create(x: Ctx) {
 		} else {
 			// the yard at dusk: the lit window, and fireflies in the long grass that rise in a chorus
 			glow(c, bx, by, (34 + fl * 30) * cam.s, C.lampL, fl * 0.5);
+			if (hasFace('yard')) faceAt(c, bx, by, 26 * cam.s, faceK(f, sh), {});
 			moths(g, bx, by, f.chorus ? 14 : 4, 20 * cam.s, 30 * cam.s, { seed: 25 });
 			const n = f.chorus ? 50 : 18;
 			particles(n, 27, f.t, 5, (i, age, r1, r2) => {
@@ -631,14 +845,14 @@ function create(x: Ctx) {
 		const { c, W, H, post } = g;
 		if (v.cut === 'blink') {
 			const k = toCut < 0.16 ? 1 - toCut / 0.16 : sinceCut < 0.22 ? 1 - sinceCut / 0.22 : 0; if (k <= 0) return;
-			const lid = (H / 2 + 6) * smooth(0, 1, k);
+			const lid = (H / 2) * 0.72 * smooth(0, 1, k);
 			c.fillStyle = C.ink;
 			for (const dir of [1, -1]) {
 				c.beginPath();
 				const y0 = dir > 0 ? 0 : H, edge = dir > 0 ? lid : H - lid, bulge = dir * H * 0.12 * (1 - k * 0.7);
 				c.moveTo(0, y0); c.lineTo(0, edge - bulge); c.quadraticCurveTo(W / 2, edge + bulge, W, edge - bulge); c.lineTo(W, y0); c.closePath(); c.fill();
 			}
-		} else if (v.cut === 'hard') { if (sinceCut < 0.05) post.fade = 1; }
+		} else if (v.cut === 'hard') { if (sinceCut < 0.05) post.fade = 0.5; }
 		else if (v.cut === 'ink') { const k = 1 - sinceCut / 0.45; if (k > 0) { c.fillStyle = C.white; c.globalAlpha = k * k; c.fillRect(0, 0, W, H); c.globalAlpha = 1; } }
 		else if (sinceCut < 0.18) { for (let i = 0; i < Math.ceil(H / 64); i++) c.drawImage(noise, -Math.floor(Math.random() * 200), i * 64 - Math.floor(Math.random() * 30), 512, 64); post.wobble = [3, 2, 9]; }
 	}
@@ -667,9 +881,10 @@ function create(x: Ctx) {
 			open += (tgt - open) * Math.min(1, (f.drop > 0.9 ? 30 : tgt > open ? 2.5 : 0.8) * Math.max(dt, 0.016));
 			swarmK += ((f.chorus ? 1 : 0) - swarmK) * Math.min(1, dt * 2);
 			fall += dt * ((f.chorus ? 0.55 + f.kick * 0.25 : 0.12) + f.runup * 0.5 + f.drop * 0.8) * (60 / Math.max(60, f.bpm)) * 1.6;
-			const kb = barOf(f), sh = plan[kb] ?? { id: 'plain' as SceneId, start: 0, len: 1, n: 0 };
-			const t0 = barT[sh.start] ?? 0, t1 = barT[sh.start + sh.len] ?? f.d, k = clamp((f.t - t0) / Math.max(1, t1 - t0));
-			const nxt = plan[kb + 1], toCut = nxt && nxt.start !== sh.start ? (barT[kb + 1] ?? 1e9) - f.t : 9, sinceCut = f.t - t0;
+			const sh = cutAt(cuts, f.t), i0 = cuts.indexOf(sh), nxt = cuts[i0 + 1];
+			const t0 = sh.t0, t1 = sh.t1, k = clamp((f.t - t0) / Math.max(1, t1 - t0));
+			const toCut = nxt ? nxt.t0 - f.t : 9, sinceCut = f.t - t0;
+			post.shot = sh.id;
 			c.fillStyle = C.paper; c.fillRect(0, 0, W, H);
 			// the camcorder is held by hand
 			if (home) { c.save(); c.translate(Math.round(Math.sin(f.t * 1.3) * 2 + Math.sin(f.t * 3.1) * 1), Math.round(Math.cos(f.t * 1.1) * 2)); }
@@ -683,6 +898,14 @@ function create(x: Ctx) {
 				case 'stairs': stairs(g, sh, k); break;
 				case 'lake': lake(g, sh, k); break;
 				case 'sleeve': sleeve(g, sh, k); break;
+				case 'field': field(g, sh, k); break;
+				case 'mirror': mirror(g, sh, k); break;
+				case 'parlour': parlour(g, sh, k); break;
+				case 'moon': moonShot(g, sh, k); break;
+				case 'cards': cards(g, sh, k); break;
+				case 'cinema': cinema(g, sh, k); break;
+				case 'sheets': sheets(g, sh, k); break;
+				case 'train': train(g, sh, k); break;
 				default: homeShot(g, sh, k);
 			}
 			if (home) c.restore();
@@ -694,7 +917,7 @@ function create(x: Ctx) {
 			// the chorus lands: the paper flashes; in the last one, red
 			if (f.drop > 0) post.flash = [f.finale ? P[8] : P[7], f.drop * f.drop * (f.finale ? 0.3 : 0.45)];
 			post.zoom = 1 + f.runup * 0.06 + (f.chorus ? f.barKick * 0.012 : 0) + (home ? 0.03 : 0);
-			post.fade = Math.max(post.fade, smooth(f.d - 4, f.d, f.t));
+			post.fade = Math.max(post.fade, smooth(f.d - 3, f.d, f.t));
 			post.dither = home ? 0.14 : 0.1;
 			post.crt = home ? 0.8 : 0.5;
 			if (home && f.hit > 0.95 && f.chorus) post.wobble = [1.2, 3, 6];
@@ -702,11 +925,67 @@ function create(x: Ctx) {
 	};
 }
 
+// --- the song cut into shots ------------------------------------------------------------------------------------
+type Cls = 'intro' | 'verse' | 'chorus' | 'bridge' | 'outro';
+interface Cut<P extends string> { id: P; t0: number; t1: number; n: number; cls: Cls; si: number; first: boolean }
+/** Chorus shots of one or two bars, verse shots of two to four (never much over 13 s), intro and outro their own places;
+ *  each place not seen again for a minute when it can be helped, in the song's own order. */
+function cutSong<P extends string>(a: Analysis, decks: Record<Cls, P[]>, o: { chBars: number; vBars: number }): Cut<P>[] {
+	const isCh = (k: string) => k === 'chorus' || k === 'peak';
+	const cls = (si: number): Cls => { const k = a.s[si]?.[2] ?? 'verse'; return isCh(k) ? 'chorus' : k === 'bridge' ? 'bridge' : k === 'intro' ? 'intro' : k === 'outro' ? 'outro' : 'verse'; };
+	const secAt = (t: number) => { const i = a.s.findIndex(([s0, s1]) => t >= s0 && t < s1); return i < 0 ? (t <= (a.s[0]?.[0] ?? 0) ? 0 : a.s.length - 1) : i; };
+	const barT: number[] = [];
+	for (let i = Math.max(0, a.bar); i < a.b.length; i += 4) barT.push(a.b[i]);
+	const bl0 = barT.length > 1 ? (barT[barT.length - 1] - barT[0]) / (barT.length - 1) : 2;
+	// where the beats were not found (a long fade at either end), carry on the bars at the song's pace
+	while (barT.length && barT[0] > bl0 * 1.2) barT.unshift(barT[0] - bl0);
+	if (!barT.length || barT[0] > 0.5) barT.unshift(0);
+	while (barT[barT.length - 1] + bl0 < a.d - bl0 * 0.4) barT.push(barT[barT.length - 1] + bl0);
+	barT.push(a.d);
+	const barLen = Math.max(0.8, bl0);
+	const lenFor = (c: Cls) => {
+		let L = c === 'chorus' ? o.chBars : c === 'intro' || c === 'outro' ? 4 : c === 'bridge' ? Math.min(o.vBars, 3) : o.vBars;
+		while (L * barLen < (c === 'chorus' ? 2.6 : 4.5) && L < 16) L *= 2;
+		while (L > 1 && L * barLen > (c === 'chorus' ? 8 : 13)) L--;
+		return L;
+	};
+	const last: Record<string, number> = {}, ptr: Record<string, number> = {};
+	const out: Cut<P>[] = [];
+	let k = 0, n = 0;
+	while (k < barT.length - 1) {
+		const t0 = barT[k], si = secAt(t0 + 0.08), c = cls(si), L = lenFor(c);
+		let j = k + 1;
+		while (j < barT.length - 1 && j - k < L && secAt(barT[j] + 0.08) === si) j++;
+		// a sliver left at the end of a section joins this shot
+		if (j < barT.length - 1 && secAt(barT[j] + 0.08) === si && barT[Math.min(barT.length - 1, j + 1)] - barT[j] < barLen * 0.6) j++;
+		const t1 = j >= barT.length - 1 ? a.d : barT[j];
+		const deck = decks[c].length ? decks[c] : decks.verse, prev = out[out.length - 1]?.id;
+		const p0 = ptr[c] ?? 0;
+		let pick = -1, best = -1, bestAge = -1;
+		for (let q = 0; q < deck.length; q++) {
+			const i = (p0 + q) % deck.length, id = deck[i]; if (id === prev) continue;
+			const age = t0 - (last[id] ?? -999);
+			if (age >= 60) { pick = i; break; }
+			if (age > bestAge) { bestAge = age; best = i; }
+		}
+		if (pick < 0) pick = best < 0 ? p0 % deck.length : best;
+		ptr[c] = pick + 1;
+		const id = deck[pick];
+		out.push({ id, t0, t1, n: n++, cls: c, si, first: !out.length || out[out.length - 1].si !== si });
+		last[id] = t1; k = j;
+	}
+	return out;
+}
+const cutAt = <T extends { t0: number }>(cuts: T[], t: number) => { let lo = 0, hi = cuts.length - 1; while (lo < hi) { const m = (lo + hi + 1) >> 1; if (cuts[m].t0 <= t) lo = m; else hi = m - 1; } return cuts[lo]; };
+const shuffle = <T,>(xs: T[], r: () => number) => { const o = xs.slice(); for (let i = o.length - 1; i > 0; i--) { const j = Math.floor(r() * (i + 1)); [o[i], o[j]] = [o[j], o[i]]; } return o; };
+
 const world: WorldDef = {
 	id: 'lacuna', pal: PAL, short: 192,
 	img: {
 		plain: 'plain.png', plain_fg: 'plain_fg.png', shaft: 'shaft.png', room: 'room.png', hall: 'hall.png', lamp: 'lamp.png', stairs: 'stairs.png', well: 'well.png', well_fg: 'well_fg.png',
 		lake: 'lake.png', sleeve: 'sleeve.png', eye: 'eye.png', eye_wide: 'eye_wide.png',
+		field: 'field.png', field_fg: 'field_fg.png', mirror: 'mirror.png', parlour: 'parlour.png', parlour_wall: 'parlour_wall.png', moon: 'moon.png', cards: 'cards.png', cinema: 'cinema.png', sheets: 'sheets.png', train: 'train.png',
+		face_192: 'face_192.png', face_96: 'face_96.png', face_40: 'face_40.png', face_soft: 'face_soft.png',
 		h_porch: 'h_porch.png', h_tv: 'h_tv.png', h_road: 'h_road.png', h_yard: 'h_yard.png', h_table: 'h_table.png',
 	},
 	anim: { eye_blink: ['eye_blink.png', -224], eye_look: ['eye_look.png', -224], moths: ['moths.png', -32], moths_b: ['moths_b.png', -64], moths_s: ['moths_s.png', -16], things: ['things.png', -64], clouds: ['clouds.png', -160], figures: ['figures.png', -48], figure_walks: ['figure_walks.png', -48], fallers: ['fallers.png', -64] },

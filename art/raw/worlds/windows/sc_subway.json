@@ -1,0 +1,11 @@
+{
+ "id": "worlds/windows/sc_subway",
+ "endpoint": "generate-image-v2",
+ "w": 512,
+ "h": 288,
+ "palette": "windows",
+ "seed": 5103,
+ "prompt": "An underground subway station late at night seen straight across the tracks from the opposite platform: the far platform with a tiled wall with a coloured mosaic band, a row of steel columns, fluorescent lights, a wooden bench with one person in a coat sitting waiting, a trash can; in the lower third the empty track bed with rails and gravel. Flat side-on view, wide cinematic shot. Pixel art in the style of a late-16-bit / early-32-bit adventure game background (PC-98, Amiga): dense ordered dithering, hard pixel edges, no anti-aliasing, light coming from within the scene. No text, no letters, no logos.",
+ "images": 1,
+ "seconds": 118
+}

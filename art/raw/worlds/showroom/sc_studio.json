@@ -1,0 +1,17 @@
+{
+ "id": "worlds/showroom/sc_studio",
+ "prompt": "A small photographer's studio: one white plaster jewellery-display bust wearing a long necklace on a stool in front of a seamless pale grey paper backdrop, two big studio flash lights with white umbrellas and a softbox on stands either side, cables on the floor, a camera on a tripod in the foreground seen from behind, cool clean light with deep shadows at the edges of the room. Pixel art in the style of a late-16-bit / early-32-bit adventure game background (PC-98, Amiga): dense ordered dithering, hard pixel edges, no anti-aliasing, no outlines on scenery, light coming from within the scene. No people. No text, no letters, no logos.",
+ "w": 512,
+ "h": 288,
+ "seed": 9113,
+ "refs": [
+  {
+   "path": "site/static/art/hero/bust.png",
+   "use": "subject reference only: the white plaster jewellery-display bust with the top of its head cut off flat and a thin chain necklace"
+  }
+ ],
+ "no_background": false,
+ "endpoint": "generate-image-v2",
+ "images": 1,
+ "seconds": 124
+}

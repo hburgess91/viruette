@@ -124,23 +124,25 @@ def main():
         bars = box & ~glass
         out = np.zeros_like(a); out[bars] = a[bars]
         save(Image.fromarray(out, 'RGBA'), 'window_bars.png')
+    # the rework's places: kitchen, cellar, card table, hearth, guest room, canal, the taps, the back alley
+    for n in ('kitchen', 'cellar', 'cards', 'hearth', 'room', 'canal', 'taps', 'alley'):
+        if has('bg_' + n): save(rgba(raw('bg_' + n)), n + '.png')
     # sprites
     print('lamps', strip([raw('lamp', v) for v in (1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 14, 15)], 'lamps.png', trim=False))
     A = {
         'horse_drink': anim('anim_horse_drink', range(0, 9)), 'horse_sway': anim('anim_horse_sway'),
-        'bird_drink': anim('anim_bird_drink', range(0, 9)), 'bird_jig': anim('anim_bird_sway'),
+        'bird_drink': anim('anim_bird_drink', range(0, 9)),
         'bull_argue': anim('anim_bull_argue'), 'bull_laugh': anim('anim_bull_laugh'),
-        'dog_dance': anim('anim_dog_dance'), 'dog_stomp': anim('anim_dog_dance2'),
         'pig_wipe': anim('anim_pig_wipe'), 'pig_toast': anim('anim_pig_toast'),
-        'hare_drink': anim('anim_hare_drink', range(0, 9)), 'hare_jig': anim('anim_hare_dance'),
-        'fox_spin': anim('anim_fox_dance'), 'fox_sway': anim('anim_fox_dance2'),
+        'hare_drink': anim('anim_hare_drink', range(0, 9)),
         'walk': anim('anim_walker_walk'),
     }
     for k, fs in A.items():
         if all(os.path.exists(f) for f in fs): print(k, strip(fs, f'p_{k}.png'))
         else: print(k, 'missing')
-    # still poses (no hare with a fiddle: pat_rabbit is never used)
-    for k in ('pat_hare', 'pat_fox', 'pat_cat', 'pat_goat', 'pat_owl', 'pat_couple', 'pat_argue', 'pat_walker', 'pat_dog', 'pat_bird', 'pat_horse', 'pat_bull', 'pat_pig'):
+    # still poses (no hare with a fiddle: pat_rabbit is never used; and since the rework nobody dances, so the dancing
+    # loops and poses of the dog, the fox, the couple and the bird are left out)
+    for k in ('pat_hare', 'pat_cat', 'pat_goat', 'pat_owl', 'pat_argue', 'pat_walker', 'pat_horse', 'pat_bull', 'pat_pig'):
         if has(k): print(k, strip([raw(k, v) for v in range(4)], f's_{k[4:]}.png'))
     # aspic moulds (whole jellies) and loose bits (peas, parsley) for the jelly layer
     if has('bits'):

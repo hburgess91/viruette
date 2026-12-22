@@ -1,15 +1,16 @@
-// ASPIC: a tavern at night, cut in wood and set in jelly. Animal-headed patrons drink, sway, argue, doze and, when a
-// chorus lands, dance; lamps swing on their chains in time; outside the street shines wet under the sign. The whole
+// ASPIC: a tavern at night, cut in wood and set in jelly. Animal-headed patrons drink, talk, argue, play cards and doze
+// (nobody dances: when a chorus lands the room itself sways like a jelly turned out of its mould); lamps swing in time; outside the street shines wet under the sign. The whole
 // picture is held in aspic: on every beat it quivers like something turned out of a mould, and when a chorus lands it
 // shudders and little moulds of jelly drop onto the counter and wobble along. Nobody here plays an instrument: the
 // music is only ever felt, in the lamps, the floor and the jelly.
 //
 // Every song gets its own night (see `version`): the colour of the print (sepia woodcut, absinthe, claret, gaslight,
 // tallow, a faded home-movie tape, stark ink), the hour (early, late with sleepers, closing time when the lamps go
-// out), the weather outside, how the jelly moves (quiver, slosh, set, ripple), what is suspended in it, how the room
-// dances (ring, pairs, stomp, reel), the frame around the picture, the lamps, the cast and where each section is shot.
+// out), the weather outside, how the jelly moves (quiver, slosh, set, ripple), what is suspended in it, the frame around
+// the picture, the lamps, the cast, and the song's own route through fourteen places (bar, taps, booth, card table,
+// hearth, floor, kitchen, cellar, guest room, window, street, canal, alley, yard), cut on the bars.
 import type { WorldDef, WG, Ctx } from '../world.ts';
-import type { Frame } from '../engine.ts';
+import type { Analysis, Frame } from '../engine.ts';
 import { clamp, glow, hash, lerp, smooth, spr, TAU, beam, particles, rng, tri, flat, type Img } from '../kit.ts';
 import { text } from '../font.ts';
 
@@ -26,27 +27,30 @@ const TONES: Record<string, string[] | null> = {
 	ink: ['#050404', '#0e0b0a', '#1c1714', '#2e2620', '#4a3e34', '#8a7b6a', '#cfc2ab', '#faf3e3', '#6a1010', '#c02818', '#e09a30', '#f8d870', '#2e4a3e', '#6f8c6a'],
 };
 
-type Shot = 'bar' | 'street' | 'booth' | 'floor' | 'window' | 'yard';
-type Who = 'horse' | 'bird' | 'bull' | 'dog' | 'pig' | 'hare' | 'fox';
-// each patron's loops: calm (verses), party (choruses); a sip holds still most of a phrase, then lifts and lowers
-const MOVES: Record<Who, { calm: string[]; party: string[]; still: string }> = {
-	horse: { calm: ['horse_drink', 'horse_sway'], party: ['horse_sway'], still: 's_horse' },
-	bird: { calm: ['bird_drink', 'bird_drink'], party: ['bird_jig'], still: 's_bird' },
-	bull: { calm: ['bull_argue', 'bull_laugh'], party: ['bull_laugh'], still: 's_bull' },
-	dog: { calm: ['dog_dance'], party: ['dog_dance', 'dog_stomp'], still: 's_dog' },
-	pig: { calm: ['pig_wipe'], party: ['pig_toast'], still: 's_pig' },
-	hare: { calm: ['hare_drink'], party: ['hare_jig'], still: 's_hare' },
-	fox: { calm: ['fox_sway'], party: ['fox_spin', 'fox_sway'], still: 's_fox' },
+type Shot = 'bar' | 'street' | 'booth' | 'floor' | 'window' | 'yard' | 'kitchen' | 'cellar' | 'cards' | 'hearth' | 'room' | 'canal' | 'taps' | 'alley';
+const PLACES: Shot[] = ['bar', 'street', 'booth', 'floor', 'window', 'yard', 'kitchen', 'cellar', 'cards', 'hearth', 'room', 'canal', 'taps', 'alley'];
+type Who = 'horse' | 'bird' | 'bull' | 'pig' | 'hare' | 'owl' | 'goat' | 'cat' | 'argue';
+// what each patron does: drinks, talks, argues, wipes the counter, or (the stills) sits, leans, dozes; nobody dances
+const MOVES: Record<Who, { calm: string[]; still: string; poses?: number[] }> = {
+	horse: { calm: ['horse_drink', 'horse_drink', 'horse_sway'], still: 's_horse' },
+	bird: { calm: ['bird_drink'], still: 's_bird', poses: [0] },
+	bull: { calm: ['bull_argue', 'bull_laugh'], still: 's_bull' },
+	pig: { calm: ['pig_wipe', 'pig_toast'], still: 's_pig' },
+	hare: { calm: ['hare_drink'], still: 's_hare' },
+	owl: { calm: [], still: 's_owl' },
+	goat: { calm: [], still: 's_goat' },
+	cat: { calm: [], still: 's_cat', poses: [0, 1] },
+	argue: { calm: [], still: 's_argue' },
 };
 const SIPS = new Set(['horse_drink', 'bird_drink', 'hare_drink', 'pig_toast']);
-const LOOPS = ['horse_drink', 'horse_sway', 'bird_drink', 'bird_jig', 'bull_argue', 'bull_laugh', 'dog_dance', 'dog_stomp', 'pig_wipe', 'pig_toast', 'hare_drink', 'hare_jig', 'fox_spin', 'fox_sway', 'walk'];
-const STILLS = ['hare', 'fox', 'argue', 'walker', 'dog', 'bird', 'horse', 'bull', 'pig', 'cat', 'goat', 'owl', 'couple'];
+const LOOPS = ['horse_drink', 'horse_sway', 'bird_drink', 'bull_argue', 'bull_laugh', 'pig_wipe', 'pig_toast', 'hare_drink', 'walk'];
+const STILLS = ['hare', 'argue', 'walker', 'horse', 'bull', 'pig', 'cat', 'goat', 'owl'];
 
 /** The song's own night in the tavern, chosen once from its number. */
 function version(n: number) {
 	const r = rng(Math.imul(n + 1, 2654435761) ^ 0x5bd1e995), pick = <T,>(xs: readonly T[]) => xs[Math.floor(r() * xs.length)];
 	const tone = pick(['woodcut', 'woodcut', 'absinthe', 'claret', 'gaslight', 'tallow', 'tape', 'ink'] as const);
-	const crowd: Who[] = ['horse', 'bird', 'bull', 'dog', 'hare', 'fox'];
+	const crowd: Who[] = ['horse', 'bird', 'bull', 'hare', 'owl', 'cat'];
 	for (let i = crowd.length - 1; i > 0; i--) { const j = Math.floor(r() * (i + 1)); [crowd[i], crowd[j]] = [crowd[j], crowd[i]]; }
 	return {
 		tone,
@@ -54,13 +58,16 @@ function version(n: number) {
 		outside: pick(['moon', 'moon', 'rain', 'rain', 'fog', 'snow'] as const),
 		jelly: pick(['quiver', 'quiver', 'slosh', 'set', 'ripple'] as const),
 		bits: pick(['moulds', 'moulds', 'peas', 'both', 'none'] as const),
-		dance: pick(['ring', 'pairs', 'stomp', 'reel'] as const),
+		talk: pick(['quiet', 'rowdy', 'cards'] as const),
 		frame: tone === 'tape' ? 'tape' : pick(['none', 'none', 'mould', 'print', 'print', 'tape'] as const),
 		lamp: Math.floor(r() * 14), swing: 0.6 + r() * 0.8,
-		intro: pick(['street', 'street', 'window', 'bar'] as const),
-		verse: pick([['bar', 'booth'], ['bar', 'window'], ['booth', 'bar'], ['bar', 'street']] as const),
-		chorus: pick(['floor', 'bar', 'alt', 'alt'] as const),
-		bridge: pick(['booth', 'window', 'street', 'yard'] as const),
+		// the song's route: it arrives from outside, drinks its way round the house, and goes home
+		decks: {
+			intro: shuffle(['street', 'canal', 'alley', 'window'] as Shot[], r), outro: shuffle(['street', 'yard', 'alley', 'canal', 'room'] as Shot[], r),
+			verse: shuffle(PLACES, r), bridge: shuffle(['cellar', 'room', 'kitchen', 'yard', 'window', 'hearth', 'alley', 'canal'] as Shot[], r),
+			chorus: shuffle(['bar', 'floor', 'taps', 'booth', 'cards', 'hearth', 'kitchen', 'street', 'window', 'bar', 'floor'] as Shot[], r),
+		},
+		chBars: pick([1, 2, 2]), vBars: pick([2, 3, 4]),
 		crowd, seed: Math.floor(r() * 1e6),
 	};
 }
@@ -78,6 +85,14 @@ const FRAMES: Record<Shot, Fr[]> = {
 	floor: [[256, 372], [256, 290], [140, 385], [372, 385], [256, 420]],
 	window: [[240, 240], [240, 330], [150, 250], [330, 250], [300, 420]],
 	yard: [[256, 300], [200, 360], [330, 150], [330, 420]],
+	kitchen: [[256, 280], [320, 300, 1.5], [110, 300, 1.4], [256, 180]],
+	cellar: [[256, 300], [257, 230, 1.4], [120, 300, 1.3], [400, 280, 1.3]],
+	cards: [[256, 256], [230, 260, 1.4], [330, 380, 1.3], [400, 150, 1.4]],
+	hearth: [[256, 280], [240, 300, 1.45], [90, 330, 1.35], [410, 340, 1.35]],
+	room: [[256, 300], [320, 250, 1.4], [120, 350, 1.3], [400, 360, 1.3]],
+	canal: [[256, 280], [170, 230, 1.4], [400, 380, 1.3], [256, 420]],
+	taps: [[256, 260], [420, 260, 1.4], [300, 330, 1.45], [200, 120, 1.3]],
+	alley: [[256, 300], [180, 330, 1.4], [320, 150, 1.35], [420, 400, 1.3]],
 };
 
 const osc = (t: number, w = 3.1, d = 4.5) => (t < 0 ? 0 : Math.exp(-t * d) * Math.sin(t * TAU * w));
@@ -87,23 +102,14 @@ function create(x: Ctx) {
 	const isCh = (k: string) => k === 'chorus' || k === 'peak';
 	const chs = a.s.map((s, i) => [s, i] as const).filter(([s]) => isCh(s[2]));
 	const lastCh = chs.length ? chs[chs.length - 1][1] : -1;
-	// the shot for each section
-	let verseN = 0, chorusN = 0;
-	const shots: Shot[] = a.s.map(([s0, s1, kind], i) => {
-		if (i === 0 && (kind === 'intro' || s1 - s0 < 20)) return v.intro;
-		if (kind === 'outro' || (i === a.s.length - 1 && !isCh(kind))) return v.hour === 'closing' || v.bridge === 'yard' ? 'yard' : 'street';
-		if (kind === 'bridge') return v.bridge;
-		if (isCh(kind)) {
-			const n = chorusN++;
-			if (i === lastCh && chs.length > 1) return 'floor';
-			return v.chorus === 'alt' ? (n % 2 ? 'bar' : 'floor') : (v.chorus as Shot);
-		}
-		return v.verse[verseN++ % 2] as Shot;
-	});
+	// the song cut into shots on its bars: every bar or two in a chorus, two to four in a verse; the song's own order
+	const okS = (l: Shot[]) => l.filter((p) => !!img[p]);
+	const cuts = cutSong(a, { intro: okS(v.decks.intro), outro: okS(v.decks.outro), verse: okS(v.decks.verse), bridge: okS(v.decks.bridge), chorus: okS(v.decks.chorus) }, { chBars: v.chBars, vBars: v.vBars });
+	void lastCh;
 	// who is in tonight: a barkeep and a rotating crowd
-	type Pat = { who: Who; calm: string; party: string; off: number; flip: boolean; hop: number };
+	type Pat = { who: Who; calm: string; off: number; flip: boolean };
 	const R = rng(v.seed);
-	const mk = (who: Who): Pat => ({ who, calm: MOVES[who].calm[Math.floor(R() * MOVES[who].calm.length)], party: MOVES[who].party[Math.floor(R() * MOVES[who].party.length)], off: Math.floor(R() * 16), flip: R() < 0.5, hop: R() });
+	const mk = (who: Who): Pat => ({ who, calm: MOVES[who].calm.length ? MOVES[who].calm[Math.floor(R() * MOVES[who].calm.length)] : '', off: Math.floor(R() * 16), flip: R() < 0.5 });
 	const crowd = [...v.crowd, ...v.crowd].map(mk);
 	const keep = mk('pig');
 	const bitsOn = v.bits === 'moulds' || v.bits === 'both', peasOn = v.bits === 'peas' || v.bits === 'both';
@@ -159,29 +165,19 @@ function create(x: Ctx) {
 			if (u < per - 4) return fr[0];
 			return fr[Math.min(n - 1, Math.floor(tri((u - (per - 4)) / 8) * (n - 0.01)))];
 		}
-		const seq = n * 2 - 2, i = (((Math.floor((f.beat + off) * (fast ? 2 : 1)) % seq) + seq) % seq);
+		// gestures run at their own easy pace, not on the beat
+		const seq = n * 2 - 2, i = (((Math.floor(f.t * 3.2 + off * 1.7) % seq) + seq) % seq); void fast;
 		return fr[i < n ? i : seq - i];
 	}
-	/** One patron at (x, y) (feet), in the mood of the section. */
-	function patron(c: CanvasRenderingContext2D, p: Pat, f: Frame, x: number, y: number, party: boolean, o: { s?: number; flipEach?: boolean; doze?: boolean; a?: number } = {}) {
-		let im = loopFrame(party ? p.party : p.calm, f, p.off, party);
-		if (!im || o.doze) { const st = anim[MOVES[p.who].still]; im = st?.[p.off % Math.max(1, st.length)] ?? im; }
+	/** One patron at (x, y) (feet): drinking, talking, wiping, or still (sitting, leaning, dozing). They breathe; they
+	 *  do not move to the beat. */
+	function patron(c: CanvasRenderingContext2D, p: Pat, f: Frame, x: number, y: number, _party: boolean, o: { s?: number; doze?: boolean; a?: number } = {}) {
+		let im = p.calm && !o.doze ? loopFrame(p.calm, f, p.off, false) : undefined;
+		if (!im) { const st = anim[MOVES[p.who].still], poses = MOVES[p.who].poses; im = st?.[poses ? poses[p.off % poses.length] : p.off % Math.max(1, st.length)]; }
 		if (!im) return;
-		const bf = ((f.beat % 1) + 1) % 1, s = o.s ?? 1;
-		let hop = 0, sq = 0, flip = p.flip;
-		if (party) {
-			const mine = v.dance === 'stomp' ? 0 : v.dance === 'pairs' ? (p.off % 2) * 0.5 : p.hop * 0.5;
-			const ph = (((bf + mine) % 1) + 1) % 1;
-			hop = Math.round(Math.sin(ph * Math.PI) * (v.dance === 'stomp' ? 5 : 3) * s);
-			sq = Math.exp(-ph * f.spb * 7) * 0.08;
-			if (v.dance === 'reel' || o.flipEach) flip = (Math.floor(f.bar * 2) + p.off) % 2 === 0;
-		} else if (!o.doze) {
-			sq = Math.exp(-bf * f.spb * 6) * 0.025;
-		}
-		const breathe = o.doze ? Math.sin(f.t * 1.3 + p.off) * 0.02 : 0;
-		spr(c, im, x, y - hop, { flip, sx: s * (1 + sq), sy: s * (1 - sq + breathe), a: o.a });
+		const s = o.s ?? 1, breathe = Math.sin(f.t * (o.doze ? 1.1 : 1.6) + p.off) * (o.doze ? 0.02 : 0.008);
+		spr(c, im, x, y, { flip: p.flip, sx: s, sy: s * (1 + breathe), a: o.a });
 		if (o.doze) {
-			// zzz, drifting up
 			const k = ((f.t * 0.4 + p.off * 0.37) % 1);
 			text(c, 'z', x + 8 + k * 6, y - im.height * s - 4 - k * 14, K.parch, 1, 0);
 		}
@@ -189,11 +185,11 @@ function create(x: Ctx) {
 
 	// --- the camera --------------------------------------------------------------------------------------------------
 	/** The framing for this moment: held for a phrase (shorter in a chorus), with a slow drift; a new one is a cut. */
-	function frame(shot: Shot, f: Frame) {
+	function frame(shot: Shot, f: Frame, cut: { t0: number; t1: number; cls: string }) {
 		const list = FRAMES[shot], phraseLen = f.chorus ? 2 : 4;
-		// the opening and the close are one long move: in towards the door, or slowly away
-		if (f.kind === 'intro' || f.kind === 'outro' || (f.secI === 0 && !f.chorus)) {
-			const k = smooth(0, 1, f.secT / Math.max(4, f.secLen)), A = list[1 % list.length], B = list[0];
+		// the opening and the close: each shot one long move, in towards the door, or slowly away
+		if (cut.cls === 'intro' || cut.cls === 'outro') {
+			const k = smooth(0, 1, (f.t - cut.t0) / Math.max(2, cut.t1 - cut.t0)), A = list[1 % list.length], B = list[0];
 			const [p0, p1] = f.kind === 'outro' ? [B, A] : [A, B];
 			return { since: 9, px: lerp(p0[0], p1[0], k), py: lerp(p0[1], p1[1], k), s: 1 };
 		}
@@ -278,7 +274,7 @@ function create(x: Ctx) {
 		const spots: [number, number][] = [[60, 492], [150, 500], [258, 488], [462, 424], [500, 470], [360, 505]];
 		for (let i = 0; i < Math.min(crowdN, spots.length); i++) {
 			const p = crowd[i], [sx, sy] = spots[i];
-			patron(c, p, f, sx + (party && v.dance === 'ring' ? Math.round(Math.sin(f.bar * Math.PI / 2 + i) * 6) : 0), sy, party);
+			patron(c, p, f, sx, sy, party, { doze: p.who === 'goat' });
 		}
 		// the lamps, swinging, and their light
 		BAR.lamps.forEach(([lx, ly, len], i) => hangLamp(c, lx, ly, len, swingAng(f, i), i < lit, f));
@@ -293,8 +289,8 @@ function create(x: Ctx) {
 		for (const [wx, wy, ww, wh] of STREET.win) {
 			c.save(); c.beginPath(); c.rect(wx, wy, ww, wh); c.clip();
 			for (let i = 0; i < 3; i++) {
-				const p = crowd[i + 1], im = loopFrame(party ? p.party : p.calm, f, p.off, party);
-				if (im) spr(c, flat(im, K.soot), wx + 12 + i * 26 + Math.sin(f.t * 0.3 + i) * 4, wy + wh + 30 - (party ? Math.round(Math.abs(Math.sin(f.beat * Math.PI)) * 3) : 0), { flip: (Math.floor(f.bar) + i) % 2 === 0 });
+				const p = crowd[i + 1], im = p.calm ? loopFrame(p.calm, f, p.off, false) : anim[MOVES[p.who].still]?.[0];
+				if (im) spr(c, flat(im, K.soot), wx + 12 + i * 26 + Math.sin(f.t * 0.3 + i) * 4, wy + wh + 30, { flip: p.flip });
 			}
 			c.restore();
 		}
@@ -321,21 +317,16 @@ function create(x: Ctx) {
 			spr(c, sg, sx + ox, sy + len - 1, { ax: 0.5, ay: 0, rot: sAng * 0.5 });
 		}
 		hangLamp(c, STREET.lantern[0], STREET.lantern[1], 4, swingAng(f, 5) * 0.8, darkness > 0.1, f, 0.8);
-		// someone staggers home past the door now and then; in a chorus they tumble out to dance
+		// someone staggers home past the door now and then
 		const W2 = anim.p_walk ?? anim.s_walker;
 		const lap = Math.floor(f.bar / 8), k = (f.bar / 8) % 1;
 		if (W2?.length && hash(lap, 11) < 0.75 && !party) {
 			const dir = hash(lap, 12) < 0.5 ? 1 : -1, wx = dir > 0 ? lerp(-60, 560, k) : lerp(560, -60, k);
-			const fi = anim.p_walk ? Math.floor(f.beat * 2) % W2.length : Math.floor(f.beat) % W2.length;
-			spr(c, W2[fi], wx + Math.sin(f.beat * Math.PI) * 3, 508, { flip: dir < 0, rot: Math.sin(f.beat * Math.PI) * 0.05, snap: false });
+			const fi = Math.floor(f.t * 6) % W2.length;
+			spr(c, W2[fi], wx + Math.sin(f.t * 2.1) * 3, 508, { flip: dir < 0, rot: Math.sin(f.t * 2.1) * 0.05, snap: false });
 		}
-		if (party) {
-			for (let i = 0; i < 3; i++) {
-				const p = crowd[(i + f.chorusN) % crowd.length], out = clamp((f.chorusBeats - i * 2) / 6);
-				const px = lerp(dx, 260 + i * 70, out), py = lerp(dy + 40, 470 + i * 14, out), s = lerp(0.6, 1, out);
-				if (f.chorusBeats > i * 2) patron(c, p, f, px, py, true, { s });
-			}
-		}
+		// in a chorus the door swings open on the bar and the room's light spills out over the cobbles
+		if (party) { const k = Math.exp(-((((f.bar % 1) + 1) % 1) * 3)); beam(c, dx, dy - 10, 0.5, 220, 160, K.gold, 0.12 + k * 0.2); }
 		c.restore();
 	}
 
@@ -368,23 +359,16 @@ function create(x: Ctx) {
 		glow(c, hx, hy, 90, K.red, 0.18 * fl + (party ? f.kick * 0.12 : 0));
 		glow(c, hx, hy, 40, K.amber, 0.35 * fl);
 		particles(18, 31, f.t, 2.2, (i, age, r1) => { c.fillStyle = r1 < 0.5 ? K.gold : K.amber; c.fillRect(Math.round(hx + (r1 - 0.5) * 50 + Math.sin(age * 9 + i) * 4), Math.round(hy - age * 70), 1, 1); });
-		// the dancers: a ring turning on the beat, pairs, a stamping line or a reel across the floor
-		const n = party ? Math.min(crowd.length, crowdN + 3) : Math.min(3, crowdN);
-		const ppl: [number, number, Pat, number][] = [];
-		for (let i = 0; i < n; i++) {
-			const p = crowd[i];
-			let px: number, py: number;
-			if (!party) { px = 120 + i * 140 + Math.sin(f.t * 0.2 + i) * 10; py = 455 - (i % 2) * 24; }
-			else if (v.dance === 'ring' || f.finale) { const ang = (f.beat / 16) * TAU + (i / n) * TAU; px = FLOOR.mid[0] + Math.cos(ang) * 165; py = FLOOR.mid[1] + Math.sin(ang) * 30; }
-			else if (v.dance === 'pairs') { const pr = Math.floor(i / 2), side = i % 2 ? 1 : -1, ang = (f.beat / 8) * TAU * side; px = 110 + pr * 150 + side * 22 + Math.cos(ang) * 6; py = 425 + (pr % 2) * 26 + Math.sin(ang) * 4; }
-			else if (v.dance === 'stomp') { px = 70 + i * (380 / Math.max(1, n - 1)); py = 430 + (i % 2) * 18; }
-			else { const k = (((f.bar / 4 + i / n) % 1) + 1) % 1; px = lerp(-40, 560, k); py = 418 + (i % 3) * 18; }
-			ppl.push([px, py, p, i]);
-		}
+		// the room: people standing about with their drinks, talking, one asleep by the fire; in a chorus more come in
+		const n = Math.min(crowd.length, (party ? crowdN + 2 : crowdN));
+		const spots: [number, number][] = [[95, 440], [190, 470], [330, 462], [420, 430], [250, 425], [470, 488]];
+		const ppl: [number, number, Pat][] = [];
+		for (let i = 0; i < Math.min(n, spots.length); i++) ppl.push([spots[i][0] + Math.sin(f.t * 0.15 + i) * 4, spots[i][1], crowd[i]]);
 		ppl.sort((p, q) => p[1] - q[1]);
-		if (lateNight(f) && !party) sleeper(c, f, 470, 430, 1);
-		if (party && anim.s_couple) { const cp = anim.s_couple, bf = ((f.beat % 1) + 1) % 1; spr(c, cp[Math.floor(f.beat) % cp.length], FLOOR.mid[0] + Math.sin(f.bar * Math.PI / 2) * 40, FLOOR.mid[1] - 8 - Math.round(Math.sin(bf * Math.PI) * 2)); }
-		for (const [px, py, p] of ppl) patron(c, p, f, px, py, party, { s: party ? lerp(0.85, 1.05, (py - 400) / 60) : 1 });
+		if (lateNight(f) || party) sleeper(c, f, 470, 430, 1);
+		// two at a table by the wall, arguing over their drinks
+		if (anim.s_argue) spr(c, anim.s_argue[v.seed % anim.s_argue.length], 150, 405, { sy: 1 + Math.sin(f.t * 1.4) * 0.01 });
+		for (const [px, py, p] of ppl) patron(c, p, f, px, py, party, { s: lerp(0.9, 1.05, (py - 420) / 70) });
 		dropMoulds(c, f, (i) => [70 + ((i * 67 + f.chorusN * 29) % 380), 470 + (i % 3) * 12], 1.5);
 		c.restore();
 	}
@@ -399,10 +383,10 @@ function create(x: Ctx) {
 		const pulse = party ? f.kick * 0.25 : 0.06;
 		glow(c, wx + ww / 2, wy + wh / 2, ww * 0.7, K.gold, 0.15 + pulse);
 		for (let i = 0; i < 5; i++) {
-			const p = crowd[i % crowd.length], fi = loopFrame(party ? p.party : p.calm, f, p.off, party);
+			const p = crowd[i % crowd.length], fi = p.calm ? loopFrame(p.calm, f, p.off, false) : anim[MOVES[p.who].still]?.[0];
 			if (!fi) continue;
-			const sx = wx + 20 + ((i * 61 + f.t * (party ? 6 : 2) * (i % 2 ? 1 : -1)) % (ww + 40) + ww + 40) % (ww + 40) - 20;
-			spr(c, flat(fi, K.soot), sx, wy + wh + 26 - (party ? Math.round(Math.abs(Math.sin((f.beat + i * 0.5) * Math.PI)) * 4) : 0), { a: 0.85, flip: (Math.floor(f.bar) + i) % 2 === 0, s: 1.1 });
+			const sx = wx + 20 + ((i * 61 + f.t * 2 * (i % 2 ? 1 : -1)) % (ww + 40) + ww + 40) % (ww + 40) - 20;
+			spr(c, flat(fi, K.soot), sx, wy + wh + 26, { a: 0.85, flip: p.flip, s: 1.1 });
 		}
 		c.restore();
 		if (img.window_bars) c.drawImage(img.window_bars, 0, 0);
@@ -421,6 +405,114 @@ function create(x: Ctx) {
 			const k = ((f.t * 0.03 + i * 0.27) % 1), bx = lerp(-20, 540, k), by = 80 + i * 18 + Math.sin(f.t * 2 + i) * 6, up = Math.sin(f.t * 9 + i * 2) > 0;
 			c.fillStyle = K.soot; c.fillRect(Math.round(bx), Math.round(by), 1, 1); c.fillRect(Math.round(bx) - 2, Math.round(by) - (up ? 1 : -1), 2, 1); c.fillRect(Math.round(bx) + 1, Math.round(by) - (up ? 1 : -1), 2, 1);
 		}
+		c.restore();
+	}
+
+	// --- the rework's places ------------------------------------------------------------------------------------------
+	/** A piece of the picture that quivers like a jelly on its plate: the top slides, the foot stays put. */
+	function quiver(c: CanvasRenderingContext2D, im: Img, x0: number, y0: number, w: number, h: number, amp: number, t: number) {
+		if (Math.abs(amp) < 0.2) return;
+		for (let y = 0; y < h; y += 2) { const u = 1 - y / h, dx = Math.round(amp * u * u * Math.sin(t)); if (dx) c.drawImage(im, x0, y0 + y, w, 2, x0 + dx, y0 + y, w, 2); }
+	}
+	/** How hard the jellies shake now: a kick on every beat, a big shudder when the chorus lands. */
+	const shake = (f: Frame) => { const bf = ((f.beat % 1) + 1) % 1; return osc(bf * f.spb, 3.4, 4) * (f.chorus ? 4 : 2) + (f.dropAge < 3 ? osc(f.dropAge, 2.4, 1.6) * 6 : 0); };
+	function lampGlow(c: CanvasRenderingContext2D, x0: number, y0: number, r: number, f: Frame, i = 0, beat = false) {
+		const fl = 0.85 + 0.15 * Math.sin(f.t * 13 + i * 3) * Math.sin(f.t * 7.3 + i);
+		const pulse = beat && f.chorus ? Math.exp(-((((f.beat - i) % 4) + 4) % 4) * 2) * 0.35 : 0;
+		glow(c, x0, y0, r, K.amber, (0.25 + pulse) * fl); glow(c, x0, y0, r * 0.3, K.gold, 0.5 * fl + pulse);
+	}
+	function steam(c: CanvasRenderingContext2D, f: Frame, x0: number, y0: number, n: number, seed: number, rise = 90) {
+		c.fillStyle = K.parch;
+		particles(n, seed, f.t, 3, (i, age, r1) => { c.globalAlpha = (1 - age) * 0.35; c.fillRect(Math.round(x0 + (r1 - 0.5) * 30 + Math.sin(age * 5 + i) * 8 * age), Math.round(y0 - age * rise), 2, 2); });
+		c.globalAlpha = 1;
+	}
+	function kitchen(g: WG, fr: ReturnType<typeof frame>) {
+		const { c, f } = g, im = img.kitchen; place(g, im, fr.px, fr.py, fr.s); c.drawImage(im, 0, 0);
+		// the jellies on the table quiver on every beat; the pots steam harder in a chorus
+		quiver(c, im, 290, 275, 110, 70, shake(f), f.t * 20);
+		steam(c, f, 90, 270, f.chorus ? 30 : 14, 91); steam(c, f, 160, 275, f.chorus ? 20 : 8, 93);
+		glow(c, 127, 360, 50, K.red, 0.2 + (f.chorus ? f.kick * 0.2 : 0.05));
+		lampGlow(c, 339, 120, 60, f, 0, true);
+		// the cook (the barkeep) wiping a bowl at the end of the table
+		patron(c, keep, f, 470, 470, f.chorus, { s: 1.1 });
+		c.restore();
+	}
+	function cellar(g: WG, fr: ReturnType<typeof frame>) {
+		const { c, f } = g, im = img.cellar; place(g, im, fr.px, fr.py, fr.s); c.drawImage(im, 0, 0);
+		// the lantern on its hook swings with the bar; the floor above thumps on the kick (dust sifts down)
+		const ang = swingAng(f, 0);
+		lampGlow(c, 257 + Math.sin(ang) * 20, 207, 80, f, 0);
+		c.fillStyle = K.tan;
+		particles(f.chorus ? 40 : 12, 95, f.t, 2.5, (i, age, r1) => { c.globalAlpha = (1 - age) * (f.chorus ? 0.3 + f.kick * 0.5 : 0.3); c.fillRect(Math.round(60 + r1 * 400), Math.round(30 + age * 200), 1, 1); });
+		c.globalAlpha = 1;
+		glow(c, 230, 180, 70, K.red, 0.12 + (f.chorus ? f.kick * 0.15 : 0));
+		c.restore();
+	}
+	function cardTable(g: WG, fr: ReturnType<typeof frame>) {
+		const { c, f } = g, im = img.cards; place(g, im, fr.px, fr.py, fr.s); c.drawImage(im, 0, 0);
+		// a card dealt across the table on every bar (every beat in a chorus), the coins glinting
+		const per = f.chorus ? 1 : 4, u = ((f.beat / per) % 1 + 1) % 1, n = Math.floor(f.beat / per);
+		const sx = 450, sy = 470, tx = 150 + hash(n, 3) * 220, ty = 210 + hash(n, 4) * 180, k = smooth(0, 0.45, u);
+		c.save(); c.translate(lerp(sx, tx, k), lerp(sy, ty, k)); c.rotate(lerp(0.6, (hash(n, 5) - 0.5) * 1.2, k) + (1 - k) * 4);
+		c.fillStyle = K.bone; c.fillRect(-12, -17, 24, 34); c.strokeStyle = K.umber; c.lineWidth = 1; c.strokeRect(-11.5, -16.5, 23, 33);
+		c.fillStyle = hash(n, 6) < 0.5 ? K.red : K.ink; c.fillRect(-3, -4, 6, 8);
+		c.restore();
+		for (let i = 0; i < 5; i++) { const on = Math.floor(f.beat) % 5 === i; if (on) glow(c, [210, 270, 330, 250, 300][i], [250, 230, 410, 420, 270][i], 8, K.gold, (1 - (((f.beat % 1) + 1) % 1)) * 0.9); }
+		lampGlow(c, 444, 40, 90, f, 1);
+		steam(c, f, 345, 110, 10, 97, 60);
+		c.restore();
+	}
+	function hearth(g: WG, fr: ReturnType<typeof frame>) {
+		const { c, f } = g, im = img.hearth; place(g, im, fr.px, fr.py, fr.s); c.drawImage(im, 0, 0);
+		// the fire leaps on the kick and throws sparks up the chimney
+		const fl = 0.75 + 0.25 * Math.sin(f.t * 9) * Math.sin(f.t * 5.1);
+		glow(c, 240, 320, 110, K.red, 0.2 * fl + (f.chorus ? f.kick * 0.25 : 0.05)); glow(c, 240, 330, 50, K.gold, 0.4 * fl);
+		c.fillStyle = K.gold; particles(f.chorus ? 26 : 12, 99, f.t, 1.8, (i, age, r1) => { c.globalAlpha = 1 - age; c.fillRect(Math.round(200 + r1 * 80 + Math.sin(age * 9 + i) * 4), Math.round(330 - age * 110), 1, 1); }); c.globalAlpha = 1;
+		lampGlow(c, 47, 180, 40, f, 0, true); lampGlow(c, 480, 213, 40, f, 2, true);
+		// one dozes in the armchair, one warms a drink at the fire
+		sleeper(c, f, 405, 400, 1);
+		patron(c, crowd[3], f, 95, 420, f.chorus, { s: 1 });
+		c.restore();
+	}
+	function room(g: WG, fr: ReturnType<typeof frame>) {
+		const { c, f } = g, im = img.room; place(g, im, fr.px, fr.py, fr.s); c.drawImage(im, 0, 0);
+		// a candle by the bed; the noise from downstairs comes up through the boards: the jug rattles on the beat
+		lampGlow(c, 329, 290, 70, f, 0);
+		quiver(c, im, 420, 380, 60, 60, shake(f) * 0.5, f.t * 24);
+		beam(c, 320, 193, 0.35, 260, 120, K.parch, 0.06 + (f.chorus ? f.kick * 0.05 : 0));
+		c.restore();
+	}
+	function canal(g: WG, fr: ReturnType<typeof frame>) {
+		const { c, f } = g, im = img.canal; place(g, im, fr.px, fr.py, fr.s); c.drawImage(im, 0, 0);
+		// the water: bands of it slide, the lit windows breaking up in it; more in a chorus
+		const amp = 1 + (f.chorus ? 1.5 + f.kick * 2 : 0.5);
+		for (let y = 330; y < 512; y += 3) { const off = Math.round(Math.sin(f.t * 1.8 + y * 0.2) * amp * (0.4 + (y - 330) / 180)); if (off) c.drawImage(im, 0, y, 512, 3, off, y, 512, 3); }
+		lampGlow(c, 24, 173, 40, f, 0, true); lampGlow(c, 249, 211, 40, f, 1, true);
+		// someone crosses the bridge on the way home
+		const W2 = anim.p_walk, k = ((f.t / 14) % 1);
+		if (W2?.length) spr(c, W2[Math.floor(f.t * 6) % W2.length], lerp(60, 290, k), 182 + Math.sin(k * Math.PI) * -10, { s: 0.45 });
+		weatherIn(c, f, [0, 0, 512, 512]);
+		c.restore();
+	}
+	function taps(g: WG, fr: ReturnType<typeof frame>) {
+		const { c, f } = g, im = img.taps; place(g, im, fr.px, fr.py, fr.s); c.drawImage(im, 0, 0);
+		// the tankards on their hooks clink together, the jelly on the counter shivers on the beat
+		quiver(c, im, 0, 40, 450, 130, shake(f) * 0.6, f.t * 18);
+		quiver(c, im, 250, 300, 100, 60, shake(f) * 1.3, f.t * 22);
+		lampGlow(c, 491, 107, 70, f, 0, true);
+		if (f.chorus && f.inBar === 0) glow(c, 420, 250, 30, K.bone, Math.max(0, 1 - (((f.beat % 1) + 1) % 1) * 3) * 0.7);
+		c.restore();
+	}
+	function alley(g: WG, fr: ReturnType<typeof frame>) {
+		const { c, f } = g, im = img.alley; place(g, im, fr.px, fr.py, fr.s); c.drawImage(im, 0, 0);
+		// the back door breathes light with the kick: the room inside is loud
+		const k = 0.15 + (f.chorus ? f.kick * 0.35 : f.kick * 0.1);
+		glow(c, 173, 340, 80, K.amber, k); beam(c, 173, 330, -0.2, 160, 110, K.gold, k * 0.5);
+		// the washing overhead stirs
+		quiver(c, im, 260, 140, 130, 60, Math.sin(f.t * 0.8) * 3, f.t * 2);
+		const W2 = anim.p_walk, lap = Math.floor(f.t / 12), u = (f.t / 12) % 1;
+		if (W2?.length && hash(lap, 21) < 0.7) spr(c, W2[Math.floor(f.t * 6) % W2.length], lerp(560, 300, u), 470 - u * 30, { s: lerp(1, 0.7, u), flip: true });
+		weatherIn(c, f, [0, 0, 512, 512]);
 		c.restore();
 	}
 
@@ -499,20 +591,29 @@ function create(x: Ctx) {
 		pal: TONES[v.tone] ?? undefined,
 		draw(g: WG) {
 			const { c, W, H, f, post } = g;
-			const shot = shots[f.secI] ?? 'bar';
+			const cut = cutAt(cuts, f.t), shot = cut.id;
+			post.shot = shot;
 			// how full the place is: filling up over the song, fuller in the choruses; late nights start full
 			const crowdN = Math.round(clamp((v.hour === 'early' ? 1 + f.progress * 4 : 3 + f.progress * 3) + (f.chorus ? 2 : 0), 1, 6));
 			const darkness = v.hour === 'closing' ? 0.6 + 0.4 * smooth(0.7, 1, f.progress) : 0.7;
-			const fr = frame(shot, f);
+			const fr = frame(shot, f, cut);
 			c.fillStyle = K.ink; c.fillRect(0, 0, W, H);
 			if (shot === 'bar') bar(g, fr, crowdN);
 			else if (shot === 'street') street(g, fr, darkness);
 			else if (shot === 'booth') booth(g, fr, crowdN, v.hour !== 'early');
 			else if (shot === 'floor') floor(g, fr, crowdN);
 			else if (shot === 'window') windowShot(g, fr);
+			else if (shot === 'kitchen') kitchen(g, fr);
+			else if (shot === 'cellar') cellar(g, fr);
+			else if (shot === 'cards') cardTable(g, fr);
+			else if (shot === 'hearth') hearth(g, fr);
+			else if (shot === 'room') room(g, fr);
+			else if (shot === 'canal') canal(g, fr);
+			else if (shot === 'taps') taps(g, fr);
+			else if (shot === 'alley') alley(g, fr);
 			else yard(g, fr);
 			// the night outside darkens a little more in the quiet parts; closing time dims everything
-			const dim = (1 - f.level) * 0.12 + (f.alt ? 0.08 : 0) + (f.kind === 'intro' ? 0.4 * (1 - smooth(0, 1, f.secT / Math.max(1, f.secLen))) : 0) + (v.hour === 'closing' ? smooth(0.85, 1, f.progress) * 0.35 : 0);
+			const dim = (1 - f.level) * 0.12 + (f.alt ? 0.08 : 0) + (f.kind === 'intro' ? 0.2 * (1 - smooth(0, 1, f.secT / Math.max(1, f.secLen))) : 0) + (v.hour === 'closing' ? smooth(0.85, 1, f.progress) * 0.35 : 0);
 			if (dim > 0.01) { c.fillStyle = K.ink; c.globalAlpha = dim; c.fillRect(0, 0, W, H); c.globalAlpha = 1; }
 			contents(g);
 			// the jelly: quiver, shear and squash, then the frame stays still over it
@@ -525,8 +626,8 @@ function create(x: Ctx) {
 			if (f.runup > 0) post.zoom = 1 + f.runup * 0.04;
 			if (f.chorus) post.zoom = 1 + f.barKick * 0.012;
 			// a cut is a couple of frames of black, like a splice
-			if ((f.secI > 0 && f.secT < 0.05) || fr.since < 0.035) post.fade = 1;
-			post.fade = Math.max(post.fade, f.t < 1.2 ? 1 - f.t / 1.2 : 0, smooth(f.d - 3.5, f.d, f.t));
+			if ((f.t - cut.t0 < 0.05 && f.t > 1) || fr.since < 0.035) post.fade = 0.45;
+			post.fade = Math.max(post.fade, f.t < 1.2 ? 1 - f.t / 1.2 : 0, smooth(f.d - 3, f.d, f.t));
 			post.crt = v.frame === 'tape' ? 0.75 : 0.55; post.dither = v.tone === 'ink' ? 0.14 : 0.1;
 		},
 	};
@@ -537,9 +638,63 @@ const FLOOR = { hearth: [256, 215] as [number, number], mid: [256, 432] as [numb
 const WIN = { box: [130, 146, 222, 160] as [number, number, number, number] };
 const YARD = { sleeper: [304, 462] as [number, number] };
 
+// --- the song cut into shots ------------------------------------------------------------------------------------
+type Cls = 'intro' | 'verse' | 'chorus' | 'bridge' | 'outro';
+interface Cut<P extends string> { id: P; t0: number; t1: number; n: number; cls: Cls; si: number; first: boolean }
+/** Chorus shots of one or two bars, verse shots of two to four (never much over 13 s), intro and outro their own places;
+ *  each place not seen again for a minute when it can be helped, in the song's own order. */
+function cutSong<P extends string>(a: Analysis, decks: Record<Cls, P[]>, o: { chBars: number; vBars: number }): Cut<P>[] {
+	const isCh = (k: string) => k === 'chorus' || k === 'peak';
+	const cls = (si: number): Cls => { const k = a.s[si]?.[2] ?? 'verse'; return isCh(k) ? 'chorus' : k === 'bridge' ? 'bridge' : k === 'intro' ? 'intro' : k === 'outro' ? 'outro' : 'verse'; };
+	const secAt = (t: number) => { const i = a.s.findIndex(([s0, s1]) => t >= s0 && t < s1); return i < 0 ? (t <= (a.s[0]?.[0] ?? 0) ? 0 : a.s.length - 1) : i; };
+	const barT: number[] = [];
+	for (let i = Math.max(0, a.bar); i < a.b.length; i += 4) barT.push(a.b[i]);
+	const bl0 = barT.length > 1 ? (barT[barT.length - 1] - barT[0]) / (barT.length - 1) : 2;
+	// where the beats were not found (a long fade at either end), carry on the bars at the song's pace
+	while (barT.length && barT[0] > bl0 * 1.2) barT.unshift(barT[0] - bl0);
+	if (!barT.length || barT[0] > 0.5) barT.unshift(0);
+	while (barT[barT.length - 1] + bl0 < a.d - bl0 * 0.4) barT.push(barT[barT.length - 1] + bl0);
+	barT.push(a.d);
+	const barLen = Math.max(0.8, bl0);
+	const lenFor = (c: Cls) => {
+		let L = c === 'chorus' ? o.chBars : c === 'intro' || c === 'outro' ? 4 : c === 'bridge' ? Math.min(o.vBars, 3) : o.vBars;
+		while (L * barLen < (c === 'chorus' ? 2.6 : 4.5) && L < 16) L *= 2;
+		while (L > 1 && L * barLen > (c === 'chorus' ? 8 : 13)) L--;
+		return L;
+	};
+	const last: Record<string, number> = {}, ptr: Record<string, number> = {};
+	const out: Cut<P>[] = [];
+	let k = 0, n = 0;
+	while (k < barT.length - 1) {
+		const t0 = barT[k], si = secAt(t0 + 0.08), c = cls(si), L = lenFor(c);
+		let j = k + 1;
+		while (j < barT.length - 1 && j - k < L && secAt(barT[j] + 0.08) === si) j++;
+		// a sliver left at the end of a section joins this shot
+		if (j < barT.length - 1 && secAt(barT[j] + 0.08) === si && barT[Math.min(barT.length - 1, j + 1)] - barT[j] < barLen * 0.6) j++;
+		const t1 = j >= barT.length - 1 ? a.d : barT[j];
+		const deck = decks[c].length ? decks[c] : decks.verse, prev = out[out.length - 1]?.id;
+		const p0 = ptr[c] ?? 0;
+		let pick = -1, best = -1, bestAge = -1;
+		for (let q = 0; q < deck.length; q++) {
+			const i = (p0 + q) % deck.length, id = deck[i]; if (id === prev) continue;
+			const age = t0 - (last[id] ?? -999);
+			if (age >= 60) { pick = i; break; }
+			if (age > bestAge) { bestAge = age; best = i; }
+		}
+		if (pick < 0) pick = best < 0 ? p0 % deck.length : best;
+		ptr[c] = pick + 1;
+		const id = deck[pick];
+		out.push({ id, t0, t1, n: n++, cls: c, si, first: !out.length || out[out.length - 1].si !== si });
+		last[id] = t1; k = j;
+	}
+	return out;
+}
+const cutAt = <T extends { t0: number }>(cuts: T[], t: number) => { let lo = 0, hi = cuts.length - 1; while (lo < hi) { const m = (lo + hi + 1) >> 1; if (cuts[m].t0 <= t) lo = m; else hi = m - 1; } return cuts[lo]; };
+const shuffle = <T,>(xs: T[], r: () => number) => { const o = xs.slice(); for (let i = o.length - 1; i > 0; i--) { const j = Math.floor(r() * (i + 1)); [o[i], o[j]] = [o[j], o[i]]; } return o; };
+
 const world: WorldDef = {
 	id: 'aspic', pal: PAL, short: 180,
-	img: { bar: 'bar.png', bar_front: 'bar_front.png', street: 'street.png', sign: 'sign.png', booth: 'booth.png', booth_front: 'booth_front.png', floor: 'floor.png', window: 'window.png', window_bars: 'window_bars.png', yard: 'yard.png' },
+	img: { kitchen: 'kitchen.png', cellar: 'cellar.png', cards: 'cards.png', hearth: 'hearth.png', room: 'room.png', canal: 'canal.png', taps: 'taps.png', alley: 'alley.png', bar: 'bar.png', bar_front: 'bar_front.png', street: 'street.png', sign: 'sign.png', booth: 'booth.png', booth_front: 'booth_front.png', floor: 'floor.png', window: 'window.png', window_bars: 'window_bars.png', yard: 'yard.png' },
 	anim: {
 		lamps: ['lamps.png', 14], moulds: ['moulds.png', 24], loose: ['loose.png', 3],
 		...Object.fromEntries(LOOPS.map((k) => [`p_${k}`, [`p_${k}.png`, k.endsWith('_drink') ? 9 : 8] as [string, number]])),

@@ -1,0 +1,124 @@
+{
+ "assets": [
+  {
+   "id": "worlds/lacuna/bg_field",
+   "prompt": "A wide open field of long grass at dusk seen from low down, the grass in the foreground; far away across the field a single small farmhouse with one lit square window; a vast pale sky with long soft clouds filling the top two thirds. Black ink on off-white paper, fine hatching and stipple shading, like an old steel engraving. Pixel art in the style of a late-16-bit / early-32-bit adventure game background (PC-98, Amiga): dense ordered dithering, hard pixel edges, no anti-aliasing, no outlines on scenery, light coming from within the scene. No people. No text, no letters, no logos.",
+   "w": 512,
+   "h": 512,
+   "palette": "lacuna",
+   "no_background": false,
+   "seed": 7300,
+   "refs": [
+    {
+     "path": "art/work/lacuna_cover.png",
+     "use": "style reference: black stipple and engraving lines on off-white paper, like a banknote portrait"
+    }
+   ]
+  },
+  {
+   "id": "worlds/lacuna/bg_mirror",
+   "prompt": "A bedroom wall with a large oval mirror in a carved wooden frame hanging above a plain wooden dresser; on the dresser a hairbrush, a water jug and a candlestick; a lace curtain at one side; the mirror's glass is blank and pale, catching window light. Black ink on off-white paper, fine hatching and stipple shading, like an old steel engraving. Pixel art in the style of a late-16-bit / early-32-bit adventure game background (PC-98, Amiga): dense ordered dithering, hard pixel edges, no anti-aliasing, no outlines on scenery, light coming from within the scene. No people. No text, no letters, no logos.",
+   "w": 512,
+   "h": 512,
+   "palette": "lacuna",
+   "no_background": false,
+   "seed": 7301,
+   "refs": [
+    {
+     "path": "art/work/lacuna_cover.png",
+     "use": "style reference: black stipple and engraving lines on off-white paper, like a banknote portrait"
+    }
+   ]
+  },
+  {
+   "id": "worlds/lacuna/bg_parlour",
+   "prompt": "A quiet old parlour: every wall covered in a regular repeating damask wallpaper pattern, a high-backed armchair, a small round side table with a teacup, a standard lamp, a framed blank picture; seen straight on from the middle of the room. Black ink on off-white paper, fine hatching and stipple shading, like an old steel engraving. Pixel art in the style of a late-16-bit / early-32-bit adventure game background (PC-98, Amiga): dense ordered dithering, hard pixel edges, no anti-aliasing, no outlines on scenery, light coming from within the scene. No people. No text, no letters, no logos.",
+   "w": 512,
+   "h": 512,
+   "palette": "lacuna",
+   "no_background": false,
+   "seed": 7302,
+   "refs": [
+    {
+     "path": "art/work/lacuna_cover.png",
+     "use": "style reference: black stipple and engraving lines on off-white paper, like a banknote portrait"
+    }
+   ]
+  },
+  {
+   "id": "worlds/lacuna/bg_moon",
+   "prompt": "A huge full moon rising low over the steep rooftops and chimneys of a sleeping village at night, telegraph wires crossing the sky, a few small lit windows; the moon is blank and very bright, filling a quarter of the sky. Black ink on off-white paper, fine hatching and stipple shading, like an old steel engraving. Pixel art in the style of a late-16-bit / early-32-bit adventure game background (PC-98, Amiga): dense ordered dithering, hard pixel edges, no anti-aliasing, no outlines on scenery, light coming from within the scene. No people. No text, no letters, no logos.",
+   "w": 512,
+   "h": 512,
+   "palette": "lacuna",
+   "no_background": false,
+   "seed": 7303,
+   "refs": [
+    {
+     "path": "art/work/lacuna_cover.png",
+     "use": "style reference: black stipple and engraving lines on off-white paper, like a banknote portrait"
+    }
+   ]
+  },
+  {
+   "id": "worlds/lacuna/bg_cards",
+   "prompt": "Looking straight down on a round card table: a game of patience laid out in rows of playing cards (plain card backs and blank faces), a glass, an ashtray with a thin curl of smoke, a pair of spectacles, all in a pool of lamp light with dark edges. Black ink on off-white paper, fine hatching and stipple shading, like an old steel engraving. Pixel art in the style of a late-16-bit / early-32-bit adventure game background (PC-98, Amiga): dense ordered dithering, hard pixel edges, no anti-aliasing, no outlines on scenery, light coming from within the scene. No people. No text, no letters, no logos.",
+   "w": 512,
+   "h": 512,
+   "palette": "lacuna",
+   "no_background": false,
+   "seed": 7304,
+   "refs": [
+    {
+     "path": "art/work/lacuna_cover.png",
+     "use": "style reference: black stipple and engraving lines on off-white paper, like a banknote portrait"
+    }
+   ]
+  },
+  {
+   "id": "worlds/lacuna/bg_cinema",
+   "prompt": "An empty old picture house seen from the back rows: rows of empty seats, curtained walls, a beam of projector light from behind cutting through the dark over the seats to a large blank glowing white screen. Black ink on off-white paper, fine hatching and stipple shading, like an old steel engraving. Pixel art in the style of a late-16-bit / early-32-bit adventure game background (PC-98, Amiga): dense ordered dithering, hard pixel edges, no anti-aliasing, no outlines on scenery, light coming from within the scene. No people. No text, no letters, no logos.",
+   "w": 512,
+   "h": 512,
+   "palette": "lacuna",
+   "no_background": false,
+   "seed": 7305,
+   "refs": [
+    {
+     "path": "art/work/lacuna_cover.png",
+     "use": "style reference: black stipple and engraving lines on off-white paper, like a banknote portrait"
+    }
+   ]
+  },
+  {
+   "id": "worlds/lacuna/bg_sheets",
+   "prompt": "White bedsheets hanging on a long washing line in an empty back garden, billowing in the wind; a wooden fence, a bare tree, a flat horizon and a huge sky; the biggest sheet in the middle is flat and blank. Black ink on off-white paper, fine hatching and stipple shading, like an old steel engraving. Pixel art in the style of a late-16-bit / early-32-bit adventure game background (PC-98, Amiga): dense ordered dithering, hard pixel edges, no anti-aliasing, no outlines on scenery, light coming from within the scene. No people. No text, no letters, no logos.",
+   "w": 512,
+   "h": 512,
+   "palette": "lacuna",
+   "no_background": false,
+   "seed": 7306,
+   "refs": [
+    {
+     "path": "art/work/lacuna_cover.png",
+     "use": "style reference: black stipple and engraving lines on off-white paper, like a banknote portrait"
+    }
+   ]
+  },
+  {
+   "id": "worlds/lacuna/bg_train",
+   "prompt": "Inside an empty railway carriage at dusk, looking along the aisle between rows of empty seats, luggage racks overhead, the long windows on both sides showing a flat empty landscape and a pale sky; the window glass reflects faintly. Black ink on off-white paper, fine hatching and stipple shading, like an old steel engraving. Pixel art in the style of a late-16-bit / early-32-bit adventure game background (PC-98, Amiga): dense ordered dithering, hard pixel edges, no anti-aliasing, no outlines on scenery, light coming from within the scene. No people. No text, no letters, no logos.",
+   "w": 512,
+   "h": 512,
+   "palette": "lacuna",
+   "no_background": false,
+   "seed": 7310,
+   "refs": [
+    {
+     "path": "art/work/lacuna_cover.png",
+     "use": "style reference: black stipple and engraving lines on off-white paper, like a banknote portrait"
+    }
+   ]
+  }
+ ]
+}

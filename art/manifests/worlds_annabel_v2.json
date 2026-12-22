@@ -1,0 +1,124 @@
+{
+ "assets": [
+  {
+   "id": "worlds/annabel/bg_desk",
+   "prompt": "An old writing desk by candlelight: a brass candlestick with a lit candle, open letters and envelopes, an inkwell and a quill, a small green glass bottle, a pressed flower, a potted fern; dark green wallpaper behind; seen close up from the chair. Warm, readable candlelight: the room is clearly visible in amber light, rich browns and deep greens, soft shadows but not black. No people. Pixel art in the style of a late-16-bit / early-32-bit adventure game background (PC-98, Amiga): dense ordered dithering, hard pixel edges, no anti-aliasing, no outlines on scenery, light coming from within the scene. No text, no letters, no logos.",
+   "w": 512,
+   "h": 512,
+   "palette": "annabel",
+   "no_background": false,
+   "seed": 7320,
+   "refs": [
+    {
+     "path": "archive/data/intake/refs/8a7025b3115a4a67d6a5-480.png",
+     "use": "light and colour reference: candlelit amber room, green glass, plants"
+    }
+   ]
+  },
+  {
+   "id": "worlds/annabel/bg_mantel",
+   "prompt": "A fireplace mantelpiece crowded with lit candles of different heights in brass holders, a carved clock with no numbers, a green glass vase of lilies, trailing ivy; a low fire glowing in the grate below; seen straight on. Warm, readable candlelight: the room is clearly visible in amber light, rich browns and deep greens, soft shadows but not black. No people. Pixel art in the style of a late-16-bit / early-32-bit adventure game background (PC-98, Amiga): dense ordered dithering, hard pixel edges, no anti-aliasing, no outlines on scenery, light coming from within the scene. No text, no letters, no logos.",
+   "w": 512,
+   "h": 512,
+   "palette": "annabel",
+   "no_background": false,
+   "seed": 7321,
+   "refs": [
+    {
+     "path": "archive/data/intake/refs/8a7025b3115a4a67d6a5-480.png",
+     "use": "light and colour reference: candlelit amber room, green glass, plants"
+    }
+   ]
+  },
+  {
+   "id": "worlds/annabel/bg_stair",
+   "prompt": "A narrow old staircase climbing into the dark of an old house, a candle in a brass holder on the newel post lighting the carved banister and the patterned wallpaper, a picture frame on the wall, a moth near the flame. Warm, readable candlelight: the room is clearly visible in amber light, rich browns and deep greens, soft shadows but not black. No people. Pixel art in the style of a late-16-bit / early-32-bit adventure game background (PC-98, Amiga): dense ordered dithering, hard pixel edges, no anti-aliasing, no outlines on scenery, light coming from within the scene. No text, no letters, no logos.",
+   "w": 512,
+   "h": 512,
+   "palette": "annabel",
+   "no_background": false,
+   "seed": 7322,
+   "refs": [
+    {
+     "path": "archive/data/intake/refs/8a7025b3115a4a67d6a5-480.png",
+     "use": "light and colour reference: candlelit amber room, green glass, plants"
+    }
+   ]
+  },
+  {
+   "id": "worlds/annabel/bg_bed",
+   "prompt": "A bedroom at night by candlelight: a carved wooden bed with a canopy and rumpled white sheets, a nightstand with a candle and a glass of water and a book, a window with a curtain; amber light on the sheets. Warm, readable candlelight: the room is clearly visible in amber light, rich browns and deep greens, soft shadows but not black. No people. Pixel art in the style of a late-16-bit / early-32-bit adventure game background (PC-98, Amiga): dense ordered dithering, hard pixel edges, no anti-aliasing, no outlines on scenery, light coming from within the scene. No text, no letters, no logos.",
+   "w": 512,
+   "h": 512,
+   "palette": "annabel",
+   "no_background": false,
+   "seed": 7323,
+   "refs": [
+    {
+     "path": "archive/data/intake/refs/8a7025b3115a4a67d6a5-480.png",
+     "use": "light and colour reference: candlelit amber room, green glass, plants"
+    }
+   ]
+  },
+  {
+   "id": "worlds/annabel/bg_conservatory",
+   "prompt": "A Victorian glasshouse conservatory at night full of big tropical plants, palms and ferns, lit by hanging lanterns with candles inside; the glass roof shows a dark blue night sky; green leaves glowing in the warm light. Warm, readable candlelight: the room is clearly visible in amber light, rich browns and deep greens, soft shadows but not black. No people. Pixel art in the style of a late-16-bit / early-32-bit adventure game background (PC-98, Amiga): dense ordered dithering, hard pixel edges, no anti-aliasing, no outlines on scenery, light coming from within the scene. No text, no letters, no logos.",
+   "w": 512,
+   "h": 512,
+   "palette": "annabel",
+   "no_background": false,
+   "seed": 7324,
+   "refs": [
+    {
+     "path": "archive/data/intake/refs/8a7025b3115a4a67d6a5-480.png",
+     "use": "light and colour reference: candlelit amber room, green glass, plants"
+    }
+   ]
+  },
+  {
+   "id": "worlds/annabel/bg_dining",
+   "prompt": "A long dining table seen from one end, set with a white cloth, crystal glasses and a green glass bottle, a tall silver candelabra with five lit candles in the middle, high-backed chairs, a dark portrait on the far wall. Warm, readable candlelight: the room is clearly visible in amber light, rich browns and deep greens, soft shadows but not black. No people. Pixel art in the style of a late-16-bit / early-32-bit adventure game background (PC-98, Amiga): dense ordered dithering, hard pixel edges, no anti-aliasing, no outlines on scenery, light coming from within the scene. No text, no letters, no logos.",
+   "w": 512,
+   "h": 512,
+   "palette": "annabel",
+   "no_background": false,
+   "seed": 7325,
+   "refs": [
+    {
+     "path": "archive/data/intake/refs/8a7025b3115a4a67d6a5-480.png",
+     "use": "light and colour reference: candlelit amber room, green glass, plants"
+    }
+   ]
+  },
+  {
+   "id": "worlds/annabel/bg_garden",
+   "prompt": "A walled garden at night: a still round pond with floating candles in small paper boats, lily pads, a stone bench, tall ivy on the wall, lanterns hanging in a tree; warm reflections on the water. Warm, readable candlelight: the room is clearly visible in amber light, rich browns and deep greens, soft shadows but not black. No people. Pixel art in the style of a late-16-bit / early-32-bit adventure game background (PC-98, Amiga): dense ordered dithering, hard pixel edges, no anti-aliasing, no outlines on scenery, light coming from within the scene. No text, no letters, no logos.",
+   "w": 512,
+   "h": 512,
+   "palette": "annabel",
+   "no_background": false,
+   "seed": 7326,
+   "refs": [
+    {
+     "path": "archive/data/intake/refs/8a7025b3115a4a67d6a5-480.png",
+     "use": "light and colour reference: candlelit amber room, green glass, plants"
+    }
+   ]
+  },
+  {
+   "id": "worlds/annabel/bg_hall",
+   "prompt": "A long hallway of an old house at night lined with candle sconces on both walls, a patterned runner carpet, closed doors, a tall clock; the far end glows warm where a door stands ajar. Warm, readable candlelight: the room is clearly visible in amber light, rich browns and deep greens, soft shadows but not black. No people. Pixel art in the style of a late-16-bit / early-32-bit adventure game background (PC-98, Amiga): dense ordered dithering, hard pixel edges, no anti-aliasing, no outlines on scenery, light coming from within the scene. No text, no letters, no logos.",
+   "w": 512,
+   "h": 512,
+   "palette": "annabel",
+   "no_background": false,
+   "seed": 7327,
+   "refs": [
+    {
+     "path": "archive/data/intake/refs/8a7025b3115a4a67d6a5-480.png",
+     "use": "light and colour reference: candlelit amber room, green glass, plants"
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,16 @@
+{
+ "id": "worlds/showroom/sc_backroom",
+ "prompt": "The cramped back storeroom of a jewellery shop at night: rows of white plaster jewellery-display busts (an elegant sculpted woman's head, neck and shoulders, the top of the skull sliced off flat, smooth white plaster) standing on shelves and on the floor, most of them covered with pale dust sheets draped over them like ghosts, one uncovered bust in the middle catching the light, a single bare tungsten bulb hanging from the ceiling throwing warm amber light, cardboard boxes, a stepladder, dust in the air, deep brown shadows. Pixel art in the style of a late-16-bit / early-32-bit adventure game background (PC-98, Amiga): dense ordered dithering, hard pixel edges, no anti-aliasing, no outlines on scenery, light coming from within the scene. No people. No text, no letters, no logos.",
+ "w": 512,
+ "h": 288,
+ "seed": 9101,
+ "refs": [
+  {
+   "path": "site/static/art/hero/bust.png",
+   "use": "subject reference only: the white plaster jewellery-display bust with the top of its head cut off flat and a thin chain necklace"
+  }
+ ],
+ "endpoint": "generate-image-v2",
+ "images": 1,
+ "seconds": 135
+}

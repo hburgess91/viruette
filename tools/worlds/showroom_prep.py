@@ -143,3 +143,87 @@ if walk: strip(walk, 'walk.png')
 else: strip([raw('walker.png')], 'walk.png')
 strip([raw('car.png'), raw('car.2.png')], 'car.png')
 tot = sum(os.path.getsize(os.path.join(OUT, f)) for f in os.listdir(OUT)); print('total', tot // 1024, 'KB')
+
+
+# === the places: the busts' life away from the window (rework) =================================================
+# Each sc_<name>.png (512 x 288) is a whole picture. They are held to one shared palette: the window's own ramp and
+# gold first (so the song's tone still recolours the window), then colours gathered from all the places together,
+# which keep each place its own light (tungsten back room, sodium van, red bus stop, pink mirrors, green tiles).
+# Printed: the extra palette for worlds/showroom.ts, and per place its lamps (bright blobs) and glints (bright specks).
+from scipy.cluster.vq import kmeans2
+PLACES = ['backroom', 'van', 'workshop', 'escalator', 'skip', 'sink', 'bench', 'busstop', 'mirrors', 'dressing', 'pawn',
+          'lostprop', 'studio', 'train', 'gallery']
+PLACES = [p for p in PLACES if os.path.exists(raw(f'sc_{p}.png'))]
+BASE = ['#04060f', '#0a1230', '#10205a', '#1a3290', '#2747c4', '#3f66e0', '#7894ec', '#b8c8f4', '#e6ecfb', '#f7f8fc',
+        '#c9a64a', '#f3dd8a', '#8a8f9a', '#d8dbe0']
+hx = lambda h: [int(h[i:i + 2], 16) for i in (1, 3, 5)]
+W8 = np.array([0.3, 0.59, 0.11])
+
+
+def place(p):
+    a = rgba(raw(f'sc_{p}.png'))
+    hole = a[..., 3] < 128
+    if hole.any():
+        # the back room came with its back wall left open: a dark plaster wall, a little lighter round the bulb
+        yy, xx = np.mgrid[0:a.shape[0], 0:a.shape[1]]
+        d = np.sqrt((xx - 252) ** 2 + (yy - 40) ** 2 * 1.6)
+        k = np.clip(1 - d / 220, 0, 1) ** 1.6
+        wall = np.stack([28 + 70 * k, 20 + 48 * k, 14 + 28 * k], -1)
+        bayer = np.array([[0, 8, 2, 10], [12, 4, 14, 6], [3, 11, 1, 9], [15, 7, 13, 5]]) / 16 - 0.5
+        wall = wall + bayer[yy % 4, xx % 4][..., None] * 18
+        a[..., :3] = np.where(hole[..., None], wall, a[..., :3]); a[..., 3] = 255
+    return a
+
+
+pics = {p: place(p) for p in PLACES}
+px = np.concatenate([pics[p][..., :3].reshape(-1, 3) for p in PLACES]).astype(float)
+rs = np.random.default_rng(5); sample = px[rs.choice(len(px), 60000, replace=False)]
+cent, _ = kmeans2(sample * np.sqrt(W8), 40, seed=7, minit='++')
+cent = np.clip(cent / np.sqrt(W8), 0, 255)
+base = np.array([hx(h) for h in BASE], float)
+ext = []
+for c in sorted(cent.tolist(), key=lambda c: c[0] * .3 + c[1] * .59 + c[2] * .11):
+    near = np.min((((np.array(ext + base.tolist()) - c) ** 2) * W8).sum(1))
+    if near > 60: ext.append(c)
+EXT = ['#%02x%02x%02x' % tuple(int(round(v)) for v in c) for c in ext]
+FULL = np.array([hx(h) for h in BASE + EXT], float)
+print('EXT', len(EXT), str(EXT))
+
+
+def hold(a):
+    """every pixel to its nearest palette colour (the engine's own measure)"""
+    f = a[..., :3].reshape(-1, 3).astype(float)
+    idx = np.empty(len(f), int)
+    for i in range(0, len(f), 40000):
+        d = (((f[i:i + 40000, None, :] - FULL[None]) ** 2) * W8).sum(2); idx[i:i + 40000] = d.argmin(1)
+    return idx.reshape(a.shape[:2])
+
+
+for p in PLACES:
+    a = pics[p]; idx = hold(a)
+    im = Image.fromarray(idx.astype('uint8'), 'P'); im.putpalette([int(v) for v in FULL.flatten()] + [0] * (768 - FULL.size))
+    im.save(os.path.join(OUT, f'p_{p}.png'), optimize=True)
+    # lamps and glints, from the picture's brightest pixels
+    lum = (a[..., :3] * W8).sum(2)
+    lab, n = ndimage.label(lum > 222)
+    lamps, glints = [], []
+    for j, sl in enumerate(ndimage.find_objects(lab)):
+        m = lab[sl] == j + 1; area = int(m.sum())
+        cy, cx = ndimage.center_of_mass(m); x, y = sl[1].start + cx, sl[0].start + cy
+        if area >= 14: lamps.append((round(x), round(y), max(3, round(np.sqrt(area)))))
+        elif area >= 1: glints.append((round(x), round(y), area))
+    lamps.sort(key=lambda l: -l[2]); lamps = lamps[:14]
+    # glints spread out: keep one every 14 px
+    keep = []
+    for g in sorted(glints, key=lambda g: -g[2]):
+        if all(abs(g[0] - k[0]) + abs(g[1] - k[1]) > 14 for k in keep): keep.append(g)
+    keep = keep[:18]
+    print(f"\t{p}: {{ lamps: {[list(l) for l in lamps]}, glints: {[[g[0], g[1]] for g in keep]} }},")
+tot = sum(os.path.getsize(os.path.join(OUT, f)) for f in os.listdir(OUT)); print('total', tot // 1024, 'KB')
+
+# the home page's own picture, in its weathers (rain, a clear night, dawn, snow, the storm's flash): one strip
+HOME = ['bust', 'bust_clear', 'bust_dawn', 'bust_snow', 'bust_storm_flash']
+hs = Image.new('RGBA', (212 * len(HOME), 308))
+for i, h in enumerate(HOME): hs.paste(Image.open(os.path.join(HERO, h + '.png')).convert('RGBA'), (i * 212, 0))
+hs.save(os.path.join(OUT, 'home.png'), optimize=True)
+tot = sum(os.path.getsize(os.path.join(OUT, f)) for f in os.listdir(OUT)); print('total with home', tot // 1024, 'KB')

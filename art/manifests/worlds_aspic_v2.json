@@ -1,0 +1,124 @@
+{
+ "assets": [
+  {
+   "id": "worlds/aspic/bg_kitchen",
+   "prompt": "The tavern's kitchen: a big iron range with pots steaming, copper pans on hooks, a long wooden table covered in jelly moulds and wobbling aspic puddings and pies, shelves of jars, a small window; seen from the doorway. Drawn as a scratchboard woodcut illustration: heavy black ink with bone-white scratched highlights and warm amber lamp light. No people. Pixel art in the style of a late-16-bit / early-32-bit adventure game background (PC-98, Amiga): dense ordered dithering, hard pixel edges, no anti-aliasing, no outlines on scenery, light coming from within the scene. No text, no letters, no logos.",
+   "w": 512,
+   "h": 512,
+   "palette": "aspic",
+   "no_background": false,
+   "seed": 7340,
+   "refs": [
+    {
+     "path": "archive/data/intake/refs/19c22e9e1e6900d0777c-480.png",
+     "use": "style reference: scratchboard woodcut, heavy black ink with bone-white scratched lines"
+    }
+   ]
+  },
+  {
+   "id": "worlds/aspic/bg_cellar",
+   "prompt": "The tavern cellar: rows of big wooden barrels on racks under a low brick vault, a lantern on a hook, a steep wooden stair coming down from a trapdoor, bottles in racks, cobwebs. Drawn as a scratchboard woodcut illustration: heavy black ink with bone-white scratched highlights and warm amber lamp light. No people. Pixel art in the style of a late-16-bit / early-32-bit adventure game background (PC-98, Amiga): dense ordered dithering, hard pixel edges, no anti-aliasing, no outlines on scenery, light coming from within the scene. No text, no letters, no logos.",
+   "w": 512,
+   "h": 512,
+   "palette": "aspic",
+   "no_background": false,
+   "seed": 7341,
+   "refs": [
+    {
+     "path": "archive/data/intake/refs/19c22e9e1e6900d0777c-480.png",
+     "use": "style reference: scratchboard woodcut, heavy black ink with bone-white scratched lines"
+    }
+   ]
+  },
+  {
+   "id": "worlds/aspic/bg_cards",
+   "prompt": "Looking down on a tavern table in the middle of a card game: scattered playing cards, coins, pewter tankards with foam, a candle stuck in a bottle, a pipe in a dish, a pair of spectacles; worn wooden boards. Drawn as a scratchboard woodcut illustration: heavy black ink with bone-white scratched highlights and warm amber lamp light. No people. Pixel art in the style of a late-16-bit / early-32-bit adventure game background (PC-98, Amiga): dense ordered dithering, hard pixel edges, no anti-aliasing, no outlines on scenery, light coming from within the scene. No text, no letters, no logos.",
+   "w": 512,
+   "h": 512,
+   "palette": "aspic",
+   "no_background": false,
+   "seed": 7342,
+   "refs": [
+    {
+     "path": "archive/data/intake/refs/19c22e9e1e6900d0777c-480.png",
+     "use": "style reference: scratchboard woodcut, heavy black ink with bone-white scratched lines"
+    }
+   ]
+  },
+  {
+   "id": "worlds/aspic/bg_hearth",
+   "prompt": "A big stone fireplace in a tavern with a roaring fire, two worn armchairs drawn up to it, a sleeping dog's basket, a kettle on a hook, a rifle and horseshoes on the chimney breast, a rug; seen straight on. Drawn as a scratchboard woodcut illustration: heavy black ink with bone-white scratched highlights and warm amber lamp light. No people. Pixel art in the style of a late-16-bit / early-32-bit adventure game background (PC-98, Amiga): dense ordered dithering, hard pixel edges, no anti-aliasing, no outlines on scenery, light coming from within the scene. No text, no letters, no logos.",
+   "w": 512,
+   "h": 512,
+   "palette": "aspic",
+   "no_background": false,
+   "seed": 7343,
+   "refs": [
+    {
+     "path": "archive/data/intake/refs/19c22e9e1e6900d0777c-480.png",
+     "use": "style reference: scratchboard woodcut, heavy black ink with bone-white scratched lines"
+    }
+   ]
+  },
+  {
+   "id": "worlds/aspic/bg_room",
+   "prompt": "A small guest room upstairs in an old inn: a sagging bed with a patchwork quilt, a washstand with a jug and bowl, a candle on a chair, a low beamed ceiling, a small window with the moon. Drawn as a scratchboard woodcut illustration: heavy black ink with bone-white scratched highlights and warm amber lamp light. No people. Pixel art in the style of a late-16-bit / early-32-bit adventure game background (PC-98, Amiga): dense ordered dithering, hard pixel edges, no anti-aliasing, no outlines on scenery, light coming from within the scene. No text, no letters, no logos.",
+   "w": 512,
+   "h": 512,
+   "palette": "aspic",
+   "no_background": false,
+   "seed": 7344,
+   "refs": [
+    {
+     "path": "archive/data/intake/refs/19c22e9e1e6900d0777c-480.png",
+     "use": "style reference: scratchboard woodcut, heavy black ink with bone-white scratched lines"
+    }
+   ]
+  },
+  {
+   "id": "worlds/aspic/bg_canal",
+   "prompt": "A canal beside the tavern at night: narrow boats moored along the stone quay, the tavern's lit windows and hanging sign reflected in the black water, a humpback bridge, lamps on posts. Drawn as a scratchboard woodcut illustration: heavy black ink with bone-white scratched highlights and warm amber lamp light. No people. Pixel art in the style of a late-16-bit / early-32-bit adventure game background (PC-98, Amiga): dense ordered dithering, hard pixel edges, no anti-aliasing, no outlines on scenery, light coming from within the scene. No text, no letters, no logos.",
+   "w": 512,
+   "h": 512,
+   "palette": "aspic",
+   "no_background": false,
+   "seed": 7345,
+   "refs": [
+    {
+     "path": "archive/data/intake/refs/19c22e9e1e6900d0777c-480.png",
+     "use": "style reference: scratchboard woodcut, heavy black ink with bone-white scratched lines"
+    }
+   ]
+  },
+  {
+   "id": "worlds/aspic/bg_taps",
+   "prompt": "Close-up of the tavern's bar counter: three brass beer taps, a row of pewter tankards hanging from hooks, a big jar of pickled eggs, a jelly mould on a plate, a cloth; shelves of bottles blurred behind. Drawn as a scratchboard woodcut illustration: heavy black ink with bone-white scratched highlights and warm amber lamp light. No people. Pixel art in the style of a late-16-bit / early-32-bit adventure game background (PC-98, Amiga): dense ordered dithering, hard pixel edges, no anti-aliasing, no outlines on scenery, light coming from within the scene. No text, no letters, no logos.",
+   "w": 512,
+   "h": 512,
+   "palette": "aspic",
+   "no_background": false,
+   "seed": 7346,
+   "refs": [
+    {
+     "path": "archive/data/intake/refs/19c22e9e1e6900d0777c-480.png",
+     "use": "style reference: scratchboard woodcut, heavy black ink with bone-white scratched lines"
+    }
+   ]
+  },
+  {
+   "id": "worlds/aspic/bg_alley",
+   "prompt": "The back alley behind the tavern at night: wet cobbles, stacked crates and empty barrels, a back door with light spilling out, washing strung between the leaning houses overhead, a cat on a wall, the moon between the roofs. Drawn as a scratchboard woodcut illustration: heavy black ink with bone-white scratched highlights and warm amber lamp light. No people. Pixel art in the style of a late-16-bit / early-32-bit adventure game background (PC-98, Amiga): dense ordered dithering, hard pixel edges, no anti-aliasing, no outlines on scenery, light coming from within the scene. No text, no letters, no logos.",
+   "w": 512,
+   "h": 512,
+   "palette": "aspic",
+   "no_background": false,
+   "seed": 7350,
+   "refs": [
+    {
+     "path": "archive/data/intake/refs/19c22e9e1e6900d0777c-480.png",
+     "use": "style reference: scratchboard woodcut, heavy black ink with bone-white scratched lines"
+    }
+   ]
+  }
+ ]
+}

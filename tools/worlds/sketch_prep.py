@@ -130,4 +130,23 @@ save(strip([clean(load('pencil', i), True) for i in PENCILS]), 'pencils.png')
 for name, pick in (('eraser', [0, 3, 19]), ('clip', [1, 4, 14, 47, 36, 9])):
     if os.path.exists(os.path.join(RAW, name + '.png')):
         save(strip([crop_pad(clean(load(name, i), True), 32) for i in pick if os.path.exists(os.path.join(RAW, f'{name}.png' if i == 0 else f'{name}.{i}.png'))]), name + 's.png')
+
+# ---- the rework: whole pencil drawings of places and things (rooms, streets, hands, objects, a bus stop, a window,
+# a park, a cafe table), four takes of each, lines only (the paper shows through).
+# The world reveals them stroke by stroke itself.
+DRAWS = ['sk_room', 'sk_street', 'sk_hands', 'sk_things', 'sk_busstop', 'sk_window', 'sk_park', 'sk_table']
+RED = np.array([200, 70, 58])
+dl = []
+for name in DRAWS:
+    for i in range(4):
+        if not os.path.exists(os.path.join(RAW, f'{name}.png' if i == 0 else f'{name}.{i}.png')): continue
+        a = load(name, i)
+        if name not in ('sk_things', 'sk_hands'):  # stray red specks the generator left on some of them
+            near = np.abs(a[..., :3].astype(int) - RED).sum(-1) < 60; a[near, 3] = 0
+        if name == 'sk_table' and i == 0: a[:26, :10, 3] = 0  # the generator's colour swatches
+        a = clean(a, True)
+        ln, sil = lines(a, 0.86)
+        dl.append(ln)
+save(strip(dl), 'draws.png')
+print('drawings', len(dl), 'of', [d.shape for d in dl[:1]])
 tot = sum(os.path.getsize(os.path.join(OUT, f)) for f in os.listdir(OUT)); print('total KB', tot // 1024)

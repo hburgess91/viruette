@@ -1,0 +1,11 @@
+{
+ "id": "worlds/windows/sc_tv",
+ "endpoint": "generate-image-v2",
+ "w": 512,
+ "h": 288,
+ "palette": "windows",
+ "seed": 5116,
+ "prompt": "A dark living room at night: an old CRT television glowing blue on a low cabinet, a person asleep on a couch under a blanket, a cat on the arm of the couch, a lamp switched off, a window behind showing the lit windows of the apartment block across the street. Cinematic shot. Pixel art in the style of a late-16-bit / early-32-bit adventure game background (PC-98, Amiga): dense ordered dithering, hard pixel edges, no anti-aliasing, light coming from within the scene. No text, no letters, no logos.",
+ "images": 1,
+ "seconds": 148
+}

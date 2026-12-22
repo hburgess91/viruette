@@ -1,0 +1,11 @@
+{
+ "id": "worlds/windows/sc_laundromat",
+ "endpoint": "generate-image-v2",
+ "w": 512,
+ "h": 288,
+ "palette": "windows",
+ "seed": 5101,
+ "prompt": "Inside an all-night laundromat at 2am seen from the street through its big front window: a long row of round-door washing machines and dryers along the back wall, two of them spinning with clothes, flickering fluorescent tube lights, plastic chairs, a folding table with a laundry basket, a vending machine glowing, a wall clock, posters on a corkboard, rain streaks on the glass. One tired person in a hoodie sits on a plastic chair reading a paperback, waiting. Wide cinematic shot, deep space. Pixel art in the style of a late-16-bit / early-32-bit adventure game background (PC-98, Amiga): dense ordered dithering, hard pixel edges, no anti-aliasing, light coming from within the scene. No text, no letters, no logos.",
+ "images": 1,
+ "seconds": 74
+}

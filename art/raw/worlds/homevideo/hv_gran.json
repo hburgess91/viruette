@@ -1,0 +1,12 @@
+{
+ "id": "worlds/homevideo/hv_gran",
+ "prompt": "A grandmother's front room on a quiet afternoon: floral wallpaper, a glass cabinet of china, a carriage clock on the mantelpiece over a gas fire, lace doilies, a grandma knitting in a high-backed armchair, a small boy on the carpet playing with toy cars, net curtains and soft daylight. Pixel art like a still frame from a faded 1990s VHS camcorder home movie: soft warm faded colours, a slight magenta-green colour cast, dense ordered dithering, hard pixel edges, no anti-aliasing, no outlines on scenery. Ordinary candid family life, nobody posing, nobody dancing. No text, no letters, no numbers, no date stamp, no logos, no musical instruments.",
+ "w": 512,
+ "h": 288,
+ "palette": "homevideo",
+ "no_background": false,
+ "seed": 32007,
+ "endpoint": "generate-image-v2",
+ "images": 1,
+ "seconds": 129
+}

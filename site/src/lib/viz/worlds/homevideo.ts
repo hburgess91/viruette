@@ -1,18 +1,23 @@
-// HOME VIDEO: the demos as a family's camcorder tape. Not a stage, not a band: a backyard with the sprinkler going, a
-// kitchen party, the drive home at dusk, the beach, a snow day, a birthday table, the swings, sparklers in the yard,
-// the TV glowing in the living room, the lake dock, a campfire, the driveway. Someone edited the tape together, so the
-// picture cuts when the song changes section, sometimes with the fast-forward streaks of whoever was looking for the
-// good bit. Verses are the ordinary minutes; choruses are the bits everyone remembers (people dancing, sparklers,
-// a jump off the dock, candles blown out, confetti) shot brighter and warmer by someone who is dancing too.
+// HOME VIDEO: the demos as a family's camcorder tape. Not a stage show, not a band: ordinary days. The backyard with
+// the sprinkler going, the garden from the deck, the beach, two parks, a snow day and a snowball fight in the street,
+// the driveway, the drive home through the windscreen, the lake and the cabin, a birthday table, kids eating cake,
+// Christmas morning, gran's front room, the TV in the living room, the front hall with its coats, the washing-up,
+// a barbecue, a school hall before the play, a fairground at dusk, lanterns in the yard, a campfire.
 //
-// Every song gets its own tape (see `version`): which clips and in what order, the season (the foliage changes colour
-// with it), what part of the day the tape covers, how worn the tape is (tracking noise, colour cast, how washed out),
-// what the camcorder shows in its viewfinder, how shaky the hands are, how the clips are joined, and what the
-// celebrations throw. The record a demo belongs to tints the whole tape toward that record's colours.
+// Someone edited the tape together in camera: a new clip every 2-4 bars in the verses and every 1-2 bars in the
+// choruses, joined with what a camcorder does (the picture rolling in as REC starts, fast-forward streaks, a cut
+// with a tracking glitch, a hand over the lens), each song walking its own order through the places and never
+// back to one within ~40 s. Choruses are shot brighter and warmer, the camera shakier, and the places busier
+// (the sprinkler turned up, fireworks over the roof, sparklers, confetti thrown at the lens); nobody dances.
+//
+// Every song gets its own tape (see `version`): the order of the clips, the season (the foliage changes colour
+// with it, and some places only happen in their season), how worn the tape is, what the viewfinder shows, how
+// shaky the hands are, how the clips are joined, and what the celebrations throw. The record a demo belongs to
+// tints the whole tape toward that record's colours.
 //
 // No dates or years appear anywhere: the counter is a tape counter.
 import type { WorldDef, WG, Ctx } from '../world.ts';
-import { clamp, glow, hash, lerp, smooth, spr, frameAt, TAU, particles, rng, hex, flat, type Img } from '../kit.ts';
+import { clamp, glow, hash, lerp, smooth, spr, frameAt, TAU, particles, rng, hex, flat, beam, type Img } from '../kit.ts';
 import { text, textWidth } from '../font.ts';
 
 const PAL = ['#0e0a10', '#1d1620', '#2f2530', '#45363f', '#604b4f', '#806660', '#a38672', '#c5a68b', '#dfc8a9', '#f4e8cf', '#c4566c', '#e9998c', '#f1c463', '#5c8768', '#9fc189', '#4d7290', '#97b9c6', '#2d4b48'];
@@ -41,7 +46,8 @@ const SEASON: Record<string, Record<number, string>> = {
 	winter: { 13: '#64766e', 14: '#a9b8ab', 17: '#33433f', 16: '#a9c3cf' },
 };
 
-type ClipId = 'backyard' | 'kitchen' | 'car' | 'beach' | 'snow' | 'birthday' | 'park' | 'yard' | 'living' | 'lake' | 'campfire' | 'driveway';
+type ClipId = 'backyard' | 'garden' | 'beach' | 'park' | 'park2' | 'snow' | 'snowstreet' | 'driveway' | 'car' | 'lake' | 'cabin' | 'birthday' | 'living' | 'yard' | 'campfire'
+	| 'stage' | 'bbq' | 'fair' | 'hall' | 'sink' | 'presents' | 'gran' | 'cake';
 type Trans = 'intro' | 'cut' | 'rec' | 'ff' | 'rew' | 'hand';
 
 /** The song's own tape, chosen once from its number. */
@@ -50,8 +56,8 @@ function version(n: number) {
 	const season = pick(['summer', 'summer', 'summer', 'autumn', 'winter', 'spring'] as const);
 	return {
 		season,
-		/** what part of the day the tape covers: one long day into night, a day out, or just the evening */
-		day: pick(['allday', 'allday', 'day', 'evening', 'shuffle'] as const),
+		/** the order of the clips: one long day into night, or all over the place */
+		day: pick(['allday', 'allday', 'shuffle'] as const),
 		/** how shaky the hands are */
 		shake: pick([0.35, 0.6, 0.8, 1, 1, 1.3, 1.7]),
 		/** how worn the tape is */
@@ -66,7 +72,6 @@ function version(n: number) {
 		bridge: pick(['slow', 'slow', 'pause', 'plain'] as const),
 		zoomy: pick([0.25, 0.5, 0.8, 1.1]),
 		intro: pick(['blue', 'lens', 'waver', 'tracking', 'blue'] as const),
-		cutBars: pick([8, 8, 16]),
 		shy: r() < 0.5, bye: r() < 0.6,
 		wob: pick([0, 0.3, 0.5, 0.8]),
 		seed: Math.floor(r() * 1e6),
@@ -104,19 +109,30 @@ interface ClipDef {
 	/** framings: centre x, centre y (backdrop pixels), zoom */
 	shots: [number, number, number][];
 }
-const BGW = 512, BGH = 384;
+const ANY = 'summer spring autumn winter';
 const CLIPS: Record<ClipId, ClipDef> = {
-	backyard: { bg: 'backyard', light: 0, seasons: 'summer spring autumn', calm: true, party: true, out: true, shots: [[256, 200, 1], [270, 210, 1.5], [120, 200, 1.4], [400, 200, 1.4]] },
+	backyard: { bg: 'backyard', light: 0, seasons: 'summer spring', calm: true, party: true, out: true, shots: [[256, 200, 1], [270, 210, 1.5], [120, 200, 1.4], [400, 200, 1.4]] },
+	garden: { bg: 'garden', light: 0, seasons: 'summer spring', calm: true, party: true, out: true, shots: [[256, 220, 1], [220, 240, 1.5], [400, 230, 1.4]] },
 	beach: { bg: 'beach', light: 0, seasons: 'summer', calm: true, party: true, out: true, shots: [[256, 200, 1], [200, 230, 1.4], [330, 220, 1.4]] },
-	park: { bg: 'park', light: 0, seasons: 'autumn spring summer', calm: true, party: true, out: true, shots: [[256, 200, 1], [256, 210, 1.5], [180, 220, 1.3]] },
+	park: { bg: 'park', light: 0, seasons: 'autumn spring', calm: true, party: true, out: true, shots: [[256, 200, 1], [256, 210, 1.5], [180, 220, 1.3]] },
+	park2: { bg: 'park2', light: 0, seasons: 'autumn', calm: true, party: true, out: true, shots: [[256, 220, 1], [240, 200, 1.4], [420, 250, 1.5]] },
 	snow: { bg: 'snow', light: 0, seasons: 'winter', calm: true, party: true, out: true, shots: [[256, 230, 1], [160, 260, 1.4], [380, 250, 1.4]] },
+	snowstreet: { bg: 'snowstreet', light: 0, seasons: 'winter', calm: true, party: true, out: true, shots: [[256, 240, 1], [180, 280, 1.4], [380, 220, 1.4]] },
 	driveway: { bg: 'driveway', light: 0, seasons: 'summer spring autumn', calm: true, party: true, out: true, shots: [[256, 220, 1], [200, 220, 1.4], [400, 240, 1.4]] },
-	car: { bg: 'car', light: 1, seasons: 'summer spring autumn winter', calm: true, party: false, out: false, shots: [[256, 170, 1], [250, 180, 1.4], [330, 160, 1.3]] },
+	car: { bg: 'car', light: 1, seasons: ANY, calm: true, party: true, out: false, shots: [[256, 170, 1], [250, 180, 1.4], [330, 160, 1.3]] },
 	lake: { bg: 'lake', light: 1, seasons: 'summer', calm: true, party: true, out: true, shots: [[200, 240, 1], [150, 275, 1.4], [230, 235, 1.25]] },
-	kitchen: { bg: 'kitchen', light: 2, seasons: 'summer spring autumn winter', calm: false, party: true, out: false, shots: [[256, 240, 1], [240, 280, 1.35], [300, 260, 1.5]] },
-	birthday: { bg: 'birthday', light: 2, seasons: 'summer spring autumn winter', calm: true, party: true, out: false, shots: [[258, 220, 1], [262, 205, 1.7], [256, 240, 1.3]] },
+	cabin: { bg: 'cabin', light: 1, seasons: 'summer autumn', calm: true, party: true, out: true, shots: [[256, 220, 1], [150, 170, 1.5], [330, 200, 1.4]] },
+	bbq: { bg: 'bbq', light: 1, seasons: 'summer spring', calm: true, party: true, out: true, shots: [[256, 144, 1], [180, 140, 1.5], [400, 160, 1.4]] },
+	fair: { bg: 'fair', light: 1, seasons: 'summer spring autumn winter', calm: true, party: true, out: true, shots: [[256, 144, 1], [200, 100, 1.4], [420, 150, 1.4], [90, 140, 1.5]] },
+	birthday: { bg: 'birthday', light: 2, seasons: ANY, calm: true, party: true, out: false, shots: [[258, 220, 1], [262, 205, 1.7], [256, 240, 1.3]] },
+	cake: { bg: 'cake', light: 2, seasons: ANY, calm: true, party: true, out: false, shots: [[247, 142, 1], [200, 170, 1.5], [330, 160, 1.4]] },
+	presents: { bg: 'presents', light: 2, seasons: 'winter', calm: true, party: true, out: false, shots: [[256, 144, 1], [200, 160, 1.5], [400, 150, 1.4]] },
+	gran: { bg: 'gran', light: 2, seasons: ANY, calm: true, party: true, out: false, shots: [[256, 144, 1], [190, 160, 1.5], [280, 170, 1.4]] },
+	hall: { bg: 'hall', light: 2, seasons: ANY, calm: true, party: true, out: false, shots: [[256, 144, 1], [265, 120, 1.5], [120, 150, 1.4]] },
+	sink: { bg: 'sink', light: 2, seasons: ANY, calm: true, party: true, out: false, shots: [[256, 144, 1], [230, 160, 1.5], [360, 140, 1.4]] },
+	stage: { bg: 'stage', light: 2, seasons: ANY, calm: true, party: true, out: false, shots: [[256, 144, 1], [270, 110, 1.5], [256, 180, 1.3]] },
 	living: { bg: 'living', light: 2, seasons: 'autumn winter spring summer', calm: true, party: true, out: false, shots: [[200, 220, 1], [110, 175, 1.6], [180, 260, 1.3]] },
-	yard: { bg: 'yard', light: 3, seasons: 'summer spring autumn winter', calm: true, party: true, out: true, shots: [[256, 230, 1], [200, 260, 1.4], [330, 210, 1.4]] },
+	yard: { bg: 'yard', light: 3, seasons: ANY, calm: true, party: true, out: true, shots: [[256, 230, 1], [200, 260, 1.4], [330, 210, 1.4]] },
 	campfire: { bg: 'campfire', light: 3, seasons: 'summer autumn spring', calm: true, party: true, out: true, shots: [[256, 230, 1], [256, 245, 1.5], [180, 240, 1.3]] },
 };
 
@@ -130,84 +146,59 @@ function create(x: Ctx) {
 	const A = (n: string) => anim[n] ?? [];
 	const isCh = (k: string) => k === 'chorus' || k === 'peak';
 
-	// ---- the tape's clips: the season's, chosen and put in the order of the day -----------------------------------
+	// ---- the tape's clips: the season's, in the order of the day (or shuffled)
 	const r = rng(v.seed + 7);
 	let pool = (Object.keys(CLIPS) as ClipId[]).filter((k) => CLIPS[k].seasons.includes(v.season) && img[CLIPS[k].bg]);
-	if (v.day === 'day') pool = pool.filter((k) => CLIPS[k].light < 2 || k === 'yard' || k === 'birthday');
-	if (v.day === 'evening') pool = pool.filter((k) => CLIPS[k].light >= 1);
-	if (!pool.length) pool = (Object.keys(CLIPS) as ClipId[]).filter((k) => img[CLIPS[k].bg]);
+	if (pool.length < 4) pool = (Object.keys(CLIPS) as ClipId[]).filter((k) => img[CLIPS[k].bg]);
 	if (!pool.length) pool = ['backyard'];
 	for (let i = pool.length - 1; i > 0; i--) { const j = Math.floor(r() * (i + 1)); [pool[i], pool[j]] = [pool[j], pool[i]]; }
-	// no more than two rooms indoors: the tape is mostly outside
-	let rooms = 0;
-	pool = pool.filter((k) => CLIPS[k].out || k === 'car' || rooms++ < (pool.length > 5 ? 2 : 3));
-	const chosen = pool.slice(0, Math.min(pool.length, 5 + Math.floor(r() * 3)));
-	const byDay = (xs: ClipId[]) => (v.day === 'shuffle' ? xs : [...xs].sort((p, q) => CLIPS[p].light - CLIPS[q].light + (hash(p.length, v.seed) - 0.5) * 0.1));
-	const calm = byDay(chosen.filter((k) => CLIPS[k].calm));
-	const party = byDay(chosen.filter((k) => CLIPS[k].party));
-	if (!calm.length) calm.push(chosen[0]);
-	if (!party.length) party.push(chosen[chosen.length - 1]);
-	// the big finish: the night's own celebration if the tape has one
-	const grand = [...party].sort((p, q) => CLIPS[q].light - CLIPS[p].light + (['yard', 'campfire', 'kitchen', 'lake'].includes(q) ? 0.5 : 0) - (['yard', 'campfire', 'kitchen', 'lake'].includes(p) ? 0.5 : 0))[0];
+	if (v.day === 'allday') pool.sort((p, q) => CLIPS[p].light - CLIPS[q].light);
 
-	// ---- the edit: one clip a section, long sections cut every few bars, the last chorus a montage ------------------
-	const beats = a.b.length ? a.b : Array.from({ length: Math.ceil(a.d / 0.5) }, (_, i) => i * 0.5);
-	const bars: number[] = []; for (let i = Math.max(0, a.bar); i < beats.length; i += 4) bars.push(beats[i]);
+	// ---- the edit: cuts on bar lines, a new clip every 2-4 bars in a verse and every 1-2 in a chorus ------------------
+	const beats = a.b.length > 8 ? a.b : Array.from({ length: Math.ceil(a.d / 0.5) }, (_, i) => i * 0.5);
+	const bars: number[] = []; for (let i = Math.max(0, a.bar | 0); i < beats.length; i += 4) bars.push(beats[i]);
 	const beatAt = (t: number) => { let lo = 0, hi = beats.length; while (lo < hi) { const m = (lo + hi) >> 1; if (beats[m] <= t) lo = m + 1; else hi = m; } const i = Math.max(0, lo - 1), b0 = beats[i] ?? 0, b1 = beats[i + 1] ?? b0 + 0.5; return i + clamp((t - b0) / Math.max(0.05, b1 - b0), 0, 1); };
-	const barsIn = (s0: number, s1: number) => bars.filter((b) => b > s0 + 0.2 && b < s1 - 0.2);
 	const secs = a.s.length ? a.s : [[0, a.d, 'verse', 50] as [number, number, string, number]];
 	const nCh = secs.filter((s) => isCh(s[2])).length;
 	const segs: Seg[] = [];
-	let chSeen = 0, calmI = 0, partyI = 0, grandAt = Infinity;
-	const partyOff = Math.floor(r() * 7);
-	const nextFrom = (list: ClipId[], p: number, prev: ClipId | undefined, which: 'c' | 'p', j: number) => {
-		let k: ClipId;
-		if (v.day === 'shuffle') { k = list[(which === 'c' ? calmI++ : partyI++) % list.length]; }
-		else k = list[(Math.min(list.length - 1, Math.floor(p * list.length)) + j + (which === 'p' ? (v.day === 'allday' ? partyOff % 2 : partyOff) : 0)) % list.length];
-		// not the clip we just saw, nor the one before it if there is anything else
-		const recent = segs.slice(-2).map((q) => q.clip);
-		for (let i = 0; i < list.length && (k === prev || (recent.includes(k) && list.length > 2)); i++) k = list[(list.indexOf(k) + 1) % list.length];
-		return k;
+	const used = new Map<ClipId, number>(); let ptr = 0, chSeen = 0;
+	/** the next clip along the song's order that hasn't been seen for 40 s (else the longest unseen) */
+	const take = (t0: number, prev: ClipId | undefined) => {
+		const L = pool.length;
+		for (let k = 0; k < L; k++) { const q = pool[(ptr + k) % L]; if (q !== prev && t0 - (used.get(q) ?? -99) >= 40) { ptr += k + 1; return q; } }
+		let best = pool[0], bt = 1e9; for (const q of pool) { const u = used.get(q) ?? -99; if (q !== prev && u < bt) { bt = u; best = q; } }
+		return best;
 	};
-	secs.forEach(([s0, s1, kind], si) => {
+	secs.forEach(([s0, s1, kind]) => {
 		const ch = isCh(kind), last = ch && chSeen === nCh - 1 && nCh > 1; if (ch) chSeen++;
-		const inner = barsIn(s0, s1);
-		let cuts: number[] = [];
-		if (last) {
-			// the montage: every two bars for the first eight, then the grand finish, re-shot every eight
-			const m = Math.min(7, Math.max(1, Math.floor(inner.length / 2) | 1));
-			inner.forEach((b, i) => { if ((i < m && i % 2 === 1) || (i >= m && (i - m) % 8 === 0 && inner.length - i > 2)) cuts.push(b); });
-			grandAt = inner[m] ?? s1;
-		} else {
-			// a new clip every so many seconds, counted in whole bars
-			const barLen = bars.length > 2 ? (bars[bars.length - 1] - bars[0]) / (bars.length - 1) : 2;
-			const every = Math.max(4, Math.min(16, Math.round((ch ? 14 : kind === 'bridge' ? 24 : v.cutBars * 2) / barLen)));
-			inner.forEach((b, i) => { if ((i + 1) % every === 0 && inner.length - i > 4) cuts.push(b); });
-		}
-		const edges = [s0, ...cuts, s1];
+		const inner = bars.filter((b) => b > s0 + 0.3 && b < s1 - 0.3);
+		const barLen = inner.length > 1 ? (inner[inner.length - 1] - inner[0]) / (inner.length - 1) : 2;
+		const nb = ch ? clamp(Math.round((last ? 3 : 4) / barLen), 1, 3) : clamp(Math.round((kind === 'bridge' ? 8 : 6.5) / barLen), 2, 4);
+		const edges = [s0];
+		if (inner.length) inner.forEach((b, i) => { if ((i + 1) % nb === 0 && s1 - b > barLen * 0.9) edges.push(b); });
+		else for (let t = s0 + 6; t < s1 - 3; t += 6) edges.push(t);
+		edges.push(s1);
+		// where no beats were found (a free intro, a held chord) the camera still moves on: no piece longer than ~8 s
+		for (let j = edges.length - 1; j > 0; j--) { const len = edges[j] - edges[j - 1], n = Math.ceil(len / 8); for (let q = n - 1; q > 0; q--) edges.splice(j, 0, edges[j - 1] + (len * q) / n); }
 		for (let j = 0; j < edges.length - 1; j++) {
-			const t0 = edges[j], t1 = edges[j + 1], p = clamp(t0 / Math.max(1, a.d)), prev = segs[segs.length - 1]?.clip;
-			let clip: ClipId;
-			const best = party.length > 1 ? party.filter((k) => k !== grand) : party;
-			if (last && t0 < grandAt - 0.1) clip = best[(j + partyI) % best.length] === prev ? best[(j + partyI + 1) % best.length] : best[(j + partyI) % best.length];
-			else if (last) clip = segs.filter((q) => q.finale && q.t0 >= grandAt - 0.1).length % 2 === 0 || party.length < 2 ? grand : party.find((k) => k !== grand) ?? grand;
-			else clip = nextFrom(ch ? party : calm, clamp(s0 / Math.max(1, a.d)), prev, ch ? 'p' : 'c', j);
+			const t0 = edges[j], t1 = edges[j + 1], prev = segs[segs.length - 1]?.clip;
+			const clip = take(t0, prev); used.set(clip, t0);
 			const seed = Math.floor(hash(segs.length, v.seed) * 1e6);
-			const sh = CLIPS[clip].shots, wide = last && t0 >= grandAt - 0.1, s1_ = wide ? sh[0] : sh[seed % sh.length], s2_ = wide ? sh[0] : sh[(seed >> 3) % sh.length];
+			const sh = CLIPS[clip].shots, s1_ = sh[seed % sh.length], s2_ = sh[(seed >> 3) % sh.length];
 			const mode = hash(seed, 3), zoom = v.zoomy;
 			let z0 = s1_[2], z1 = s1_[2], f0: [number, number] = [s1_[0], s1_[1]], f1: [number, number] = [s1_[0], s1_[1]];
-			if (mode < 0.3 * zoom + 0.15) z1 = z0 + 0.25 + zoom * 0.3; // a slow push in
-			else if (mode < 0.5 * zoom + 0.3) { z0 = s1_[2] + 0.2 + zoom * 0.3; z1 = s1_[2]; } // pulling back to see everyone
+			if (mode < 0.3 * zoom + 0.15) z1 = z0 + 0.2 + zoom * 0.25; // a slow push in
+			else if (mode < 0.5 * zoom + 0.3) { z0 = s1_[2] + 0.2 + zoom * 0.25; z1 = s1_[2]; } // pulling back to see everyone
 			else if (mode < 0.85) { f1 = [s2_[0], s2_[1]]; z1 = s2_[2]; } // a pan to something else
 			let trans: Trans = 'cut';
 			const fresh = j === 0, h = hash(seed, 5);
 			if (segs.length === 0) trans = 'intro';
-			else if (!fresh) trans = v.shy && h < 0.15 && !ch ? 'hand' : h < 0.6 ? 'rec' : 'cut';
+			else if (!fresh) trans = ch ? (h < 0.25 ? 'rec' : 'cut') : v.shy && h < 0.12 ? 'hand' : h < 0.55 ? 'rec' : 'cut';
 			else if (ch && v.joins === 'cuts') trans = 'cut';
 			else if (ch) trans = h < (v.joins === 'ff' ? 0.5 : 0.3) ? 'ff' : h < 0.4 ? 'rew' : 'cut';
 			else if (v.joins === 'ff') trans = h < 0.55 ? 'ff' : h < 0.75 ? 'rew' : 'cut';
 			else if (v.joins === 'mixed') trans = h < 0.25 ? 'ff' : h < 0.4 ? 'rew' : h < 0.65 ? 'rec' : 'cut';
-			else trans = h < 0.2 ? 'rec' : 'cut';
+			else trans = h < 0.3 ? 'rec' : 'cut';
 			segs.push({ t0, t1, b0: beatAt(t0), s0, clip, kind, chorus: ch, finale: last, first: fresh, drop: ch && fresh, trans, f0, f1, z0, z1, snap: ch && fresh, seed });
 		}
 	});
@@ -226,9 +217,6 @@ function create(x: Ctx) {
 
 	// ---- people and things ------------------------------------------------------------------------------------------
 	const who = (c: CanvasRenderingContext2D, im: Img | undefined, px: number, py: number, s = 1, flip = false, a = 1) => spr(c, im, px, py, { s, flip, a, snap: false });
-	// how many frames a set moves on each beat: single poses jump on the beat, animated loops run through theirs
-	const RATE: Record<string, number> = { poses_a: 3, poses_kid: 2, dance_b: 4 };
-	const pose = (name: string, b: number, off = 0) => { const P = A(name); return P.length ? P[((Math.floor(b * (RATE[name] ?? 1)) + off) % P.length + P.length) % P.length] : undefined; };
 	/** A firework: a ring of sparks thrown out, falling and fading. */
 	function burst(c: CanvasRenderingContext2D, bx: number, by: number, age: number, col: string, n: number, rad: number) {
 		if (age < 0 || age > 1.8) return;
@@ -274,6 +262,17 @@ function create(x: Ctx) {
 		}
 		c.strokeStyle = K.sky; c.globalAlpha = Math.max(0, 1 - age / 1.6); c.lineWidth = 1;
 		for (const k of [0.6, 1]) { c.beginPath(); c.ellipse(sx, sy, 4 + age * 30 * k, 1.5 + age * 7 * k, 0, 0, TAU); c.stroke(); }
+		c.globalAlpha = 1;
+	}
+	/** A lawn sprinkler sweeping over two bars from its head at (hx, hy); turned up in the choruses. */
+	function sprinkle(c: CanvasRenderingContext2D, T: T, hx: number, hy: number, sc: number) {
+		const up = (1 + T.ch * 0.35) * sc, sweep = (b: number) => Math.sin((b / 8) * TAU) * 0.95;
+		particles(110, 7, T.t, 1.0, (i, age, r1, r2) => {
+			const born = T.beat - age / T.spb, an = sweep(born) + (r1 - 0.5) * 0.12, sp = (58 + r2 * 14) * up;
+			const px = hx + Math.sin(an) * sp * age * 1.4, py = hy - Math.cos(an) * sp * age * 1.6 + 70 * age * age;
+			if (py > hy + 4) return;
+			c.fillStyle = r2 < 0.15 && T.ch > 0.3 ? K.gold : r2 < 0.6 ? K.bone : K.sky; c.globalAlpha = 0.85; c.fillRect(Math.round(px), Math.round(py), 1, 2);
+		});
 		c.globalAlpha = 1;
 	}
 	const crossing = (tt: number, period: number, phase: number, x0: number, x1: number) => { const k = ((tt / period + phase) % 1 + 1) % 1; return lerp(x0, x1, k); };
@@ -366,7 +365,6 @@ function create(x: Ctx) {
 			if (T.ch > 0.05) {
 				who(c, frameAt(A('run_a'), T.beat), crossing(T.t, T.spb * 8, 0.3, -40, 560), 282, 0.9);
 				who(c, frameAt(A('run_b'), T.beat + 0.4), crossing(T.t, T.spb * 12, 0.7, 560, -40), 288, 0.95, true);
-				const D = A('poses_b'); who(c, pose('poses_b', T.beat, 3), 470, 258, 1.1, true); void D;
 			}
 		},
 		car(c, T, g) {
@@ -407,20 +405,6 @@ function create(x: Ctx) {
 				else splash(c, wx, wy, (k - 0.7) * per);
 			}
 		},
-		kitchen(c, T) {
-			glow(c, 256, 24, 110, K.gold, 0.35 + T.ch * 0.15 + (T.chorus ? T.kick * 0.08 : 0));
-			// who is dancing: two in the verses, everyone in the choruses
-			const spots = KITCHEN.spots, n = T.ch > 0.05 ? spots.length : 2;
-			const sets = ['poses_b', 'poses_a', 'poses_kid', 'poses_gran', 'dance_b', 'poses_kid2'];
-			for (let i = 0; i < n; i++) {
-				const [px, py, s] = spots[i], set = sets[(i + T.seed) % sets.length];
-				const rate = T.ch > 0.05 ? 1 : 0.5, hop = T.ch > 0.05 && T.drop > 0.5 ? Math.sin(T.dropAge * 10) * 6 : 0;
-				who(c, pose(set, T.beat * rate, i * 3), px, py - Math.abs(hop) - (T.chorus && (Math.floor(T.beat) + i) % 2 ? 1 : 0), s, (i + Math.floor(T.beat / 4)) % 2 === 1);
-			}
-			// streamers swinging from the ceiling
-			c.strokeStyle = K.salmon; c.lineWidth = 1;
-			for (let k = 0; k < 5; k++) { const sx = 90 + k * 80, sw = Math.sin(T.beat * Math.PI * 0.5 + k) * (3 + T.ch * 5); c.beginPath(); c.moveTo(sx, 60); c.quadraticCurveTo(sx + sw, 80, sx + sw * 1.5, 100 + (k % 2) * 10); c.stroke(); }
-		},
 		birthday(c, T) {
 			// the candles; blown out the moment a chorus lands, the smoke drifting off
 			const out = T.chorus && T.drop >= 0 && T.dropAge > 0.15 && T.dropAge < T.len + 1 && T.age >= T.dropAge - 0.01;
@@ -437,11 +421,8 @@ function create(x: Ctx) {
 			c.globalAlpha = 1;
 			if (lit) glow(c, BIRTHDAY.cake[0], BIRTHDAY.cake[1] - 20, 46, K.gold, 0.45 + 0.08 * Math.sin(T.time * 9));
 			glow(c, BIRTHDAY.lamp[0], BIRTHDAY.lamp[1], 40, K.gold, 0.25);
-			if (T.ch > 0.05) {
-				const C = A('clapper');
-				who(c, C[T.seed % Math.max(1, C.length)], 120, 352 - (Math.floor(T.beat) % 2) * 3, 1.5, false);
-				who(c, C[(T.seed + 3) % Math.max(1, C.length)], 400, 356 - ((Math.floor(T.beat) + 1) % 2) * 3, 1.45, true);
-			}
+			// the balloons tied to the chairs knock about when a chorus starts
+			if (T.ch > 0.05) for (let k = 0; k < 3; k++) glow(c, 70 + k * 190, 60 + k * 10, 30, [K.red, K.gold, K.sky][k], 0.08 + (T.chorus ? T.kick * 0.08 : 0));
 		},
 		living(c, T, g) {
 			// the TV shows the tape itself, a tape inside the tape
@@ -450,11 +431,8 @@ function create(x: Ctx) {
 			c.fillStyle = K.sky; c.globalAlpha = 0.25 + 0.1 * hash(Math.floor(g.time * 8), 2); c.fillRect(tx, ty, tw, th); c.globalAlpha = 1;
 			glow(c, tx + tw / 2, ty + th / 2, 120, K.sky, 0.18 + 0.06 * hash(Math.floor(g.time * 6), 1) + (T.chorus ? T.kick * 0.1 : 0));
 			glow(c, LIVING.lamp[0], LIVING.lamp[1], 50, K.gold, 0.35);
-			if (T.ch > 0.05) {
-				who(c, pose('poses_kid', T.beat, 0), 120, 380, 1.3, false);
-				who(c, pose('poses_kid2', T.beat, 1), 205, 384, 1.35, true);
-				who(c, pose('poses_gran', T.beat * 0.5, 1), 330, 318, 1.25, true);
-			} else if (hash(T.seed, 9) < 0.6) who(c, pose('poses_gran', T.beat * 0.25, 0), 330, 318, 1.25, true);
+			// the TV's picture jumps brighter on the chorus kicks; the lamp
+			if (T.chorus) glow(c, tx + tw / 2, ty + th / 2, 50, K.bone, T.kick * 0.12);
 		},
 		yard(c, T) {
 			// the paper lanterns breathe; one after another on the beat in the choruses
@@ -493,16 +471,128 @@ function create(x: Ctx) {
 			particles(18 + Math.round(T.ch * 20), 6, T.t, 1.6, (i, age, r1, r2) => { c.fillStyle = r2 < 0.5 ? K.gold : K.salmon; c.globalAlpha = 1 - age; c.fillRect(Math.round(fx + (r1 - 0.5) * 40 + Math.sin(age * 6 + r2 * 9) * 5), Math.round(fy - 20 - age * 90 * (0.6 + r2)), 1, 1); });
 			c.globalAlpha = 1;
 			if (T.ch > 0.05) {
-				// people dancing round the fire, dark against it with the firelight on their edges
-				CAMP.dancers.forEach(([dx, dy, s], i) => {
-					const im = pose(['poses_b', 'poses_a', 'poses_gran', 'poses_kid'][i % 4], T.beat, i * 2); if (!im) return;
-					const side = dx < fx ? 1 : -1;
-					spr(c, flat(im, K.gold), dx + side, dy, { s, snap: false, flip: side < 0, a: 0.7 });
-					spr(c, im, dx, dy, { s, snap: false, flip: side < 0 });
-					spr(c, flat(im, K.night), dx, dy, { s, snap: false, flip: side < 0, a: 0.55 });
-				});
 				const KS = A('spark_kids'); if (KS.length) { const im = KS[(T.seed + 1) % KS.length]; who(c, im, 440, 330, 1.1, true); const tip = TIPS[(T.seed + 1) % KS.length] ?? [44, 16]; sparkler(c, 440 + (32 - tip[0]) * 1.1, 330 - (64 - tip[1]) * 1.1, T.t, T.beat, T.ch, 5); }
 			}
+		},
+		garden(c, T) {
+			// the sprinkler on the lawn, from up on the deck; kids run through it in the choruses, the dog after them
+			sprinkle(c, T, 212, 238, 0.85);
+			const dx = crossing(T.t, T.spb * (T.ch > 0.1 ? 10 : 28), hash(T.seed, 4), -60, 580);
+			who(c, frameAt(A('dog'), T.beat), dx, 322, 0.75);
+			if (T.ch > 0.05) {
+				who(c, frameAt(A('run_a'), T.beat), crossing(T.t, T.spb * 12, 0.15, -40, 560), 300, 0.95);
+				who(c, frameAt(A('run_b'), T.beat + 0.4), crossing(T.t, T.spb * 14, 0.6, 560, -40), 312, 1.0, true);
+			}
+		},
+		park2(c, T) {
+			// leaves coming down through the low sun; the dog off after a stick
+			glow(c, 300, 120, 90, K.gold, 0.18 + T.ch * 0.12 + (T.chorus ? T.kick * 0.06 : 0));
+			particles(18 + Math.round(T.ch * 14), 13, T.t, 5, (i, age, r1, r2, r3) => { const px = r1 * 520 + age * 60 + Math.sin(age * 6 + r3 * 7) * 12, py = -4 + age * 380, sp = Math.sin(age * 11 + r3 * 5); c.fillStyle = [K.gold, K.salmon, K.clay][Math.floor(r2 * 3)]; c.fillRect(Math.round(px) % 512, Math.round(py), sp > 0 ? 2 : 1, sp > 0 ? 1 : 2); });
+			const dx = crossing(T.t, T.spb * (T.ch > 0.1 ? 8 : 20), hash(T.seed, 2), 580, -60);
+			who(c, frameAt(A('dog'), T.beat), dx, 340, 0.85, true);
+			if (T.ch > 0.05) who(c, frameAt(A('run_a'), T.beat), crossing(T.t, T.spb * 12, 0.3, -40, 560), 352, 1.0);
+		},
+		snowstreet(c, T) {
+			// a snowball fight in the street: one thrown every other beat (every beat in a chorus)
+			const K2 = A('snow_kid'), rate = T.ch > 0.3 ? 1 : 0.5;
+			who(c, K2[T.seed % Math.max(1, K2.length)], 70, 362, 1.25);
+			who(c, K2[(T.seed + 2) % Math.max(1, K2.length)], 440, 352, 1.2, true);
+			const b = T.beat * rate, k = b % 1, from = Math.floor(b) % 2;
+			const x0 = from ? 430 : 90, x1 = from ? 95 : 425, bx = lerp(x0, x1, k), by = 318 - Math.sin(k * Math.PI) * 60;
+			c.fillStyle = K.bone; c.fillRect(Math.round(bx) - 1, Math.round(by) - 1, 3, 3); c.fillStyle = K.sky; c.fillRect(Math.round(bx), Math.round(by) + 1, 2, 1);
+			if (k > 0.9) particles(10, Math.floor(b), k * 3, 0.5, (i, age, r1, r2) => { c.fillStyle = K.bone; c.fillRect(Math.round(x1 + (r1 - 0.5) * 18), Math.round(312 + (r2 - 0.7) * 14), 1, 1); });
+			const dx = crossing(T.t, T.spb * 16, hash(T.seed, 2), -60, 580);
+			who(c, frameAt(A('dog'), T.beat), dx, 330 - Math.abs(Math.sin(T.beat * Math.PI)) * 5, 0.8);
+		},
+		cabin(c, T) {
+			// the low sun on the water, a light on in the cabin, fish rising on the kicks
+			particles(26, 19, T.t, 0.6, (i, age, r1, r2) => { const tw = Math.sin(age * Math.PI); if (tw < 0.3) return; c.fillStyle = r2 < 0.5 ? K.bone : K.gold; c.globalAlpha = tw; c.fillRect(Math.round(230 + r1 * 160), Math.round(160 + r2 * 70), r2 < 0.2 ? 2 : 1, 1); });
+			c.globalAlpha = 1;
+			glow(c, 145, 160, 18, K.gold, 0.35 + 0.08 * Math.sin(T.time * 5));
+			const rb = Math.floor(T.beat), age = (T.beat - rb) * T.spb;
+			for (let k = 0; k < (T.ch > 0.3 ? 2 : 1); k++) { const bb = rb - k, rx = 250 + hash(bb, 4) * 200, ry = 190 + hash(bb, 5) * 50, ag = age + k * T.spb; if (hash(bb, 6) < 0.6) { c.strokeStyle = K.bone; c.globalAlpha = Math.max(0, 1 - ag / 1.4); c.beginPath(); c.ellipse(rx, ry, 2 + ag * 10, 1 + ag * 2.5, 0, 0, TAU); c.stroke(); c.globalAlpha = 1; } }
+			const G = A('gull'); for (let i = 0; i < 2; i++) who(c, frameAt(G, T.beat * 0.5 + i * 0.4), crossing(T.t, 18 + i * 5, hash(i, T.seed + 3), -20, 540), 50 + i * 22, 0.7, false);
+			particles(12, 8, T.t, 3, (i, age, r1, r2) => { if (Math.sin(age * Math.PI * 3) < 0.4) return; c.fillStyle = K.leaf; c.fillRect(Math.round(10 + r1 * 150), Math.round(220 + r2 * 60 - age * 8), 1, 1); });
+		},
+		bbq(c, T) {
+			// smoke off the grill, thicker in a chorus; sparks on the kicks; the low sun
+			glow(c, 470, 20, 90, K.gold, 0.2);
+			particles(16 + Math.round(T.ch * 16), 5, T.t, 3, (i, age, r1, r2) => { c.fillStyle = r2 < 0.5 ? K.cream : K.sand; c.globalAlpha = (1 - age) * 0.45; const sz = 2 + age * 8; c.fillRect(Math.round(150 + r1 * 30 - age * 40 + Math.sin(age * 4 + r2 * 6) * 6), Math.round(170 - age * 120), Math.round(sz), Math.round(sz * 0.7)); });
+			c.globalAlpha = 1;
+			if (T.kick > 0.3) particles(6 + Math.round(T.ch * 8), 23, T.t, 0.6, (i, age, r1, r2) => { c.fillStyle = r2 < 0.5 ? K.gold : K.salmon; c.globalAlpha = T.kick * (1 - age); c.fillRect(Math.round(140 + r1 * 50), Math.round(176 - age * 30 * (0.5 + r2)), 1, 1); });
+			c.globalAlpha = 1;
+			glow(c, 165, 178, 24, K.salmon, 0.15 + (T.chorus ? T.kick * 0.12 : 0));
+			const dx = crossing(T.t, T.spb * (T.ch > 0.1 ? 10 : 24), hash(T.seed, 2), -60, 580);
+			who(c, frameAt(A('dog'), T.beat), dx, 282, 0.7);
+		},
+		fair(c, T) {
+			// the big wheel turning, its bulbs chasing on the beat; the carousel's bulbs; the stall's; fireworks in a chorus
+			const [wx, wy, wr] = FAIR.wheel, rot = T.t * 0.12, beat = Math.floor(T.beat), cols = [K.gold, K.salmon, K.bone, K.sky];
+			for (let k = 0; k < 16; k++) { const an = rot + (k * TAU) / 16, on = T.ch > 0.3 ? (k + beat) % 4 === 0 : (k + beat) % 2 === 0; const px = wx + Math.cos(an) * wr, py = wy + Math.sin(an) * wr; glow(c, px, py, on ? 7 : 4, cols[k % 4], on ? 0.6 : 0.25); c.fillStyle = on ? K.bone : cols[k % 4]; c.fillRect(Math.round(px), Math.round(py), 1, 1); }
+			for (let k = 0; k < 18; k++) { const px = 6 + k * 9.5, py = 96 + Math.sin((k / 17) * Math.PI) * -4, on = (k + Math.floor(T.beat * 2)) % 3 === 0; glow(c, px, py, on ? 6 : 3, K.gold, on ? 0.55 : 0.2); }
+			for (let k = 0; k < 12; k++) { const px = 372 + k * 11, on = (k + beat) % 2 === 0; glow(c, px, 54, on ? 5 : 3, k % 2 ? K.gold : K.salmon, on ? 0.5 : 0.2); }
+			glow(c, 90, 170, 70, K.gold, 0.15 + (T.chorus ? T.kick * 0.1 : 0));
+			if (T.ch > 0.05) { const b = Math.floor(T.beat / 2); for (let k = 0; k < 2; k++) { const bb = b - k, age = (T.beat / 2 - bb) * T.spb * 2; burst(c, 300 + hash(bb, 1) * 190, 18 + hash(bb, 2) * 30, age, [K.gold, K.salmon, K.sky, K.bone][bb & 3], 22, 14 + hash(bb, 3) * 10); } }
+		},
+		hall(c, T) {
+			// daylight through the front door's glass, dust in it; the dog comes trotting up the hall now and then
+			glow(c, 265, 45, 50 + (T.chorus ? T.kick * 14 : 0), K.bone, 0.3 + T.ch * 0.15);
+			c.save(); c.globalCompositeOperation = 'lighter'; c.globalAlpha = 0.08 + T.ch * 0.05; c.fillStyle = K.cream; c.beginPath(); c.moveTo(240, 60); c.lineTo(292, 60); c.lineTo(330, 288); c.lineTo(205, 288); c.closePath(); c.fill(); c.restore();
+			particles(14, 17, T.t, 6, (i, age, r1, r2) => { c.fillStyle = K.bone; c.globalAlpha = Math.sin(age * Math.PI) * 0.7; c.fillRect(Math.round(235 + r1 * 70 + Math.sin(age * 3 + r2 * 9) * 5), Math.round(70 + r2 * 190 - age * 14), 1, 1); });
+			c.globalAlpha = 1;
+			const per = T.spb * 8, k = (T.age % per) / per;
+			if (hash(Math.floor(T.age / per), T.seed) < 0.6 || T.ch > 0.3) who(c, frameAt(A('dog'), T.beat), 265 + Math.sin(k * 3) * 6, lerp(205, 300, k), lerp(0.45, 1.3, k * k), hash(T.seed, 1) < 0.5);
+		},
+		sink(c, T) {
+			// the washing-up: suds and bubbles rising off the bowl, the tap dripping on the beat, the window black and shiny
+			particles(10 + Math.round(T.ch * 14), 27, T.t, 2.6, (i, age, r1, r2, r3) => { const px = 212 + r1 * 50 + Math.sin(age * 5 + r3 * 9) * 4, py = 196 - age * 90 * (0.5 + r2 * 0.6), rr = 1 + r2 * 2.5; if (age > 0.9) return; c.strokeStyle = r3 < 0.5 ? K.sky : K.bone; c.globalAlpha = 0.8; c.beginPath(); c.arc(Math.round(px), Math.round(py), rr, 0, TAU); c.stroke(); c.fillStyle = K.bone; c.fillRect(Math.round(px - rr * 0.4), Math.round(py - rr * 0.5), 1, 1); });
+			c.globalAlpha = 1;
+			const dq = T.beat % 1; c.fillStyle = K.sky; c.fillRect(214, Math.round(172 + dq * 22), 1, 2);
+			particles(8, 9, T.t, 3, (i, age, r1) => { c.fillStyle = K.bone; c.globalAlpha = (1 - age) * 0.3; c.fillRect(Math.round(215 + r1 * 40 + Math.sin(age * 4) * 4), Math.round(190 - age * 50), 2, 2); });
+			c.globalAlpha = 1;
+			glow(c, 256, 30, 80, K.gold, 0.15 + (T.chorus ? T.kick * 0.08 : 0));
+		},
+		presents(c, T) {
+			// the tree's lights twinkling, chasing on the beat in a chorus; paper flying when the presents are torn open
+			const beat = Math.floor(T.beat), cols = [K.red, K.gold, K.sky, K.leaf, K.salmon];
+			for (let k = 0; k < 30; k++) {
+				const yy = 12 + hash(k, 1) * 130, half = 8 + (yy / 145) * 70, xx = 195 + (hash(k, 2) * 2 - 1) * half;
+				const on = T.ch > 0.3 ? (k + beat) % 3 === 0 : Math.sin(T.time * (1 + hash(k, 3)) + k) > 0;
+				glow(c, xx, yy, on ? 6 : 3, cols[k % 5], on ? 0.55 : 0.2); if (on) { c.fillStyle = K.bone; c.fillRect(Math.round(xx), Math.round(yy), 1, 1); }
+			}
+			if (T.ch > 0.05 || hash(Math.floor(T.beat / 4), 3) < 0.4) particles(10 + Math.round(T.ch * 10), 33, T.t, 1.2, (i, age, r1, r2, r3) => { const from = i % 2 ? 175 : 255, px = from + (r1 - 0.5) * 60 * age, py = 210 - Math.sin(age * Math.PI) * 50 * (0.5 + r2); c.fillStyle = cols[i % 5]; c.fillRect(Math.round(px), Math.round(py), r3 < 0.5 ? 3 : 2, 2); });
+			particles(6, 12, T.t, 3, (i, age, r1) => { c.fillStyle = K.bone; c.globalAlpha = (1 - age) * 0.35; c.fillRect(Math.round(410 + r1 * 6 + Math.sin(age * 5) * 3), Math.round(134 - age * 30), 1, 2); });
+			c.globalAlpha = 1;
+			glow(c, 350, 40, 90, K.bone, 0.12);
+		},
+		gran(c, T) {
+			// the gas fire flickering, gran's needles clicking on the beat, steam off the teapot, the afternoon in the nets
+			glow(c, 256, 186, 40 + (T.chorus ? T.kick * 12 : 0), K.salmon, 0.3 + 0.08 * hash(Math.floor(T.time * 8), 2) + T.ch * 0.1);
+			glow(c, 380, 50, 80, K.bone, 0.15);
+			const nk = Math.floor(T.beat * (T.ch > 0.3 ? 2 : 1)) % 2;
+			c.fillStyle = K.bone; c.fillRect(150 + nk, 158 - nk * 2, 1, 6); c.fillRect(158 - nk, 158 - (1 - nk) * 2, 1, 6);
+			particles(6, 14, T.t, 3, (i, age, r1) => { c.fillStyle = K.bone; c.globalAlpha = (1 - age) * 0.4; c.fillRect(Math.round(180 + r1 * 4 + Math.sin(age * 5) * 3), Math.round(160 - age * 30), 1, 2); });
+			c.globalAlpha = 1;
+			// the carriage clock catches the fire's light on each bar
+			glow(c, 256, 75, 10, K.gold, 0.15 + (T.beat % 4 < 0.3 ? 0.25 : 0));
+		},
+		cake(c, T) {
+			// juice poured into a cup, the window's light, the balloons swaying; crumbs off the table on the kicks
+			const [jx, jy] = CAKE.spout; c.fillStyle = K.gold;
+			for (let y = 0; y < 12; y++) if ((y + Math.floor(T.t * 30)) % 3) c.fillRect(jx + Math.round(Math.sin(y * 0.6) * 0.5), jy + y, 1, 1);
+			glow(c, 420, 60, 100, K.bone, 0.18 + (T.chorus ? T.kick * 0.06 : 0));
+			CAKE.balloons.forEach(([bx, by], i) => glow(c, bx + Math.sin(T.time * 0.9 + i) * 4, by + Math.sin(T.time * 1.3 + i * 2) * 3, 20, [K.red, K.leaf, K.sky, K.blue][i % 4], 0.12 + (T.chorus && (Math.floor(T.beat) + i) % 2 ? T.kick * 0.12 : 0)));
+		},
+		stage(c, T) {
+			// before the play: the stage lights warming the empty set, changing on the bars; in a chorus a follow-spot
+			// wanders the empty boards and the colours change on the beat
+			const bar = Math.floor(T.beat / 4), beat = Math.floor(T.beat), cols = [K.salmon, K.gold, K.sky, K.leaf, K.red];
+			const cl = cols[(bar + (T.ch > 0.3 ? beat : 0)) % cols.length], cr = cols[(bar + 2 + (T.ch > 0.3 ? beat : 0)) % cols.length];
+			beam(c, 160, 40, -0.55, 150, 90, cl, 0.12 + T.ch * 0.08); beam(c, 365, 40, 0.55, 150, 90, cr, 0.12 + T.ch * 0.08);
+			glow(c, 160, 40, 10, cl, 0.6); glow(c, 365, 40, 10, cr, 0.6);
+			glow(c, 283, 90, 18, K.bone, 0.25 + (T.chorus ? T.kick * 0.15 : 0));
+			if (T.ch > 0.05) { const sx = 270 + Math.sin(T.beat * 0.4) * 80; glow(c, sx, 150, 34, K.bone, 0.25 + T.kick * 0.15); beam(c, sx, 0, 0, 150, 60, K.bone, 0.06); }
+			glow(c, 60, 140, 60, cl, 0.08); glow(c, 460, 140, 60, cr, 0.08);
 		},
 	};
 
@@ -660,6 +750,7 @@ function create(x: Ctx) {
 		draw(g: WG) {
 			const { c, W, H, f, post } = g;
 			const si = segAt(f.t), seg = segs[si], next = segs[si + 1];
+			post.shot = seg.clip;
 			const age = f.t - seg.t0, len = seg.t1 - seg.t0, left = seg.t1 - f.t;
 			// how the tape is being played: forward, fast-forwarding to the next clip, slowly through the bridge, paused
 			const ffLen = Math.min(0.9, f.spb * 2, len * 0.4);
@@ -685,7 +776,7 @@ function create(x: Ctx) {
 			if (seg.snap) z += 0.45 * (1 - smooth(0, 0.7, age)); // the crash zoom when a chorus lands
 			if (f.runup > 0) z += f.runup * 0.3 * (0.5 + v.zoomy);
 			if (seg.kind === 'outro') z = lerp(z, 1, smooth(0, 1, age / Math.max(1, len)));
-			const portrait = H > W, fill = Math.max(W / BGW, H / BGH) * 1.03;
+			const BGW = im?.width ?? 512, BGH = im?.height ?? 384, portrait = H > W, fill = Math.max(W / BGW, H / BGH) * 1.03;
 			const s = fill * (1 + (z - 1) * (portrait ? 0.3 : 1));
 			shakeT += (f.dt || 0.016) * (1 + (f.chorus ? 0.6 : 0));
 			const sh = v.shake * (1 + ch * 0.8 + (seg.finale ? 0.4 : 0)) * (slowBridge ? 0.5 : 1);
@@ -779,22 +870,26 @@ const BEACH = { sea0: 136, sea1: 206, x1: 430, kid: [330, 336] as [number, numbe
 const PARK = { swing: [226, 112, 106] as [number, number, number], ground: 296 };
 const CAR = { vp: [252, 194] as [number, number], line: [318, 258] as [number, number], pole: [392, 176, 205] as [number, number, number], sun: [200, 178] as [number, number] };
 const LAKE = { glit: [190, 150, 150, 50] as [number, number, number, number], runFrom: [330, 300] as [number, number], edge: [95, 262] as [number, number], water: [40, 318] as [number, number] };
-const KITCHEN = { spots: [[215, 345, 1.35], [300, 340, 1.3], [255, 305, 1.1], [150, 372, 1.5], [365, 375, 1.5]] as [number, number, number][] };
 const BIRTHDAY = { candles: [[235, 196], [240, 193], [246, 190], [249, 199], [252, 189], [256, 196], [259, 188], [262, 198], [266, 189], [271, 191], [276, 192], [280, 198], [283, 194]] as [number, number][], out: [232, 178] as [number, number], cake: [262, 215] as [number, number], lamp: [378, 128] as [number, number] };
 const LIVING = { tv: [62, 126, 92, 82] as [number, number, number, number], lamp: [312, 165] as [number, number] };
 const YARD = { lanterns: [[132, 181], [167, 188], [200, 191], [230, 187], [260, 174]] as [number, number][], porch: [360, 176] as [number, number], kids: [[150, 330, 0], [330, 320, 1], [250, 352, 0]] as [number, number, number][] };
-const CAMP = { fire: [256, 262] as [number, number], dancers: [[192, 258, 1.0], [326, 256, 1.0], [200, 352, 1.2], [318, 354, 1.2]] as [number, number, number][] };
+const CAMP = { fire: [256, 262] as [number, number] };
+const FAIR = { wheel: [202, 78, 72] as [number, number, number] };
+const CAKE = { spout: [167, 177] as [number, number], balloons: [[31, 77], [56, 42], [252, 20], [466, 95]] as [number, number][] };
 // where each sparkler kid's sparkler burns (sprite pixels)
 const TIPS: [number, number][] = [[56, 16], [49, 4], [50, 15], [53, 4], [54, 4]];
 
 const world: WorldDef = {
 	id: 'homevideo', pal: PAL, short: 180,
-	img: { backyard: 'backyard.png', kitchen: 'kitchen.png', car: 'car.png', beach: 'beach.png', snow: 'snow.png', birthday: 'birthday.png', birthday_out: 'birthday_out.png', park: 'park.png', yard: 'yard.png', living: 'living.png', lake: 'lake.png', campfire: 'campfire.png', driveway: 'driveway.png' },
+	img: {
+		backyard: 'backyard.png', garden: 'garden.png', car: 'car.png', beach: 'beach.png', snow: 'snow.png', snowstreet: 'snowstreet.png', birthday: 'birthday.png', birthday_out: 'birthday_out.png',
+		park: 'park.png', park2: 'park2.png', yard: 'yard.png', living: 'living.png', lake: 'lake.png', cabin: 'cabin.png', campfire: 'campfire.png', driveway: 'driveway.png',
+		stage: 'stage.png', bbq: 'bbq.png', fair: 'fair.png', hall: 'hall.png', sink: 'sink.png', presents: 'presents.png', gran: 'gran.png', cake: 'cake.png',
+	},
 	anim: {
 		dog: ['dog.png', -64], run_a: ['run_a.png', -64], run_b: ['run_b.png', -64], wave_a: ['wave_a.png', -64], wave_b: ['wave_b.png', -64],
-		poses_a: ['poses_a.png', -64], poses_b: ['poses_b.png', -64], dance_b: ['dance_b.png', -64], poses_kid: ['poses_kid.png', -64], poses_kid2: ['poses_kid2.png', -64], poses_gran: ['poses_gran.png', -64],
 		spark_kids: ['spark_kids.png', -64], swing: ['swing.png', -48], jumper: ['jumper.png', -48], car: ['cars.png', -128], gull: ['gull.png', -32],
-		snow_kid: ['snow_kid.png', -64], sledder: ['sledder.png', -64], clapper: ['clapper.png', -64], digger: ['digger.png', -64], hand: ['hand2.png', -128],
+		snow_kid: ['snow_kid.png', -64], sledder: ['sledder.png', -64], digger: ['digger.png', -64], hand: ['hand2.png', -128],
 	},
 	create,
 };

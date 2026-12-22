@@ -1,0 +1,11 @@
+{
+ "id": "worlds/windows/sc_diner",
+ "endpoint": "generate-image-v2",
+ "w": 512,
+ "h": 288,
+ "palette": "windows",
+ "seed": 5104,
+ "prompt": "Inside a 24-hour diner at 3am: a long counter with chrome stools, a coffee pot on a warmer, a glass pie case lit from within, a short-order cook at the grill behind the pass-through window with steam rising, a waitress leaning on the counter, one customer in a coat hunched over a cup of coffee, big dark windows behind showing the night street with a red neon glow. Wide cinematic shot. Pixel art in the style of a late-16-bit / early-32-bit adventure game background (PC-98, Amiga): dense ordered dithering, hard pixel edges, no anti-aliasing, light coming from within the scene. No text, no letters, no logos.",
+ "images": 1,
+ "seconds": 69
+}

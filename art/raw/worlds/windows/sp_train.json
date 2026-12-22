@@ -1,0 +1,12 @@
+{
+ "id": "worlds/windows/sp_train",
+ "endpoint": "generate-image-v2",
+ "w": 512,
+ "h": 128,
+ "palette": "windows",
+ "seed": 5120,
+ "no_background": true,
+ "prompt": "Side view of one long silver subway train car, flat orthographic side-on view filling the width: brushed steel body with ribbed panels, a row of lit windows with warm interior light and a few passengers sitting inside reading, sliding doors, a coloured stripe along the side, wheels and undercarriage at the bottom. Pixel art in the style of a late-16-bit / early-32-bit adventure game background (PC-98, Amiga): dense ordered dithering, hard pixel edges, no anti-aliasing, light coming from within the scene. No text, no letters, no logos.",
+ "images": 1,
+ "seconds": 50
+}

@@ -1,0 +1,214 @@
+{
+ "assets": [
+  {
+   "id": "worlds/showroom/sc_backroom",
+   "prompt": "The cramped back storeroom of a jewellery shop at night: rows of white plaster jewellery-display busts (an elegant sculpted woman's head, neck and shoulders, the top of the skull sliced off flat, smooth white plaster) standing on shelves and on the floor, most of them covered with pale dust sheets draped over them like ghosts, one uncovered bust in the middle catching the light, a single bare tungsten bulb hanging from the ceiling throwing warm amber light, cardboard boxes, a stepladder, dust in the air, deep brown shadows. Pixel art in the style of a late-16-bit / early-32-bit adventure game background (PC-98, Amiga): dense ordered dithering, hard pixel edges, no anti-aliasing, no outlines on scenery, light coming from within the scene. No people. No text, no letters, no logos.",
+   "w": 512,
+   "h": 288,
+   "seed": 9101,
+   "refs": [
+    {
+     "path": "site/static/art/hero/bust.png",
+     "use": "subject reference only: the white plaster jewellery-display bust with the top of its head cut off flat and a thin chain necklace"
+    }
+   ],
+   "no_background": false
+  },
+  {
+   "id": "worlds/showroom/sc_van",
+   "prompt": "Inside the back of a delivery van at night, looking out through the open rear doors onto a wet street lit by orange sodium streetlights: white plaster jewellery-display busts (an elegant sculpted woman's head, neck and shoulders, the top of the skull sliced off flat, smooth white plaster) strapped upright to the van wall with yellow ratchet straps, bubble wrap, blankets on the floor, rain outside, cold blue shadows inside the van. Pixel art in the style of a late-16-bit / early-32-bit adventure game background (PC-98, Amiga): dense ordered dithering, hard pixel edges, no anti-aliasing, no outlines on scenery, light coming from within the scene. No people. No text, no letters, no logos.",
+   "w": 512,
+   "h": 288,
+   "seed": 9102,
+   "refs": [
+    {
+     "path": "site/static/art/hero/bust.png",
+     "use": "subject reference only: the white plaster jewellery-display bust with the top of its head cut off flat and a thin chain necklace"
+    }
+   ],
+   "no_background": false
+  },
+  {
+   "id": "worlds/showroom/sc_workshop",
+   "prompt": "A plaster-casting workshop in grey early morning light from a big dusty skylight: long wooden shelves of freshly cast white plaster jewellery-display busts (an elegant sculpted woman's head, neck and shoulders, the top of the skull sliced off flat, smooth white plaster) drying in rows, rubber moulds hanging on the wall, buckets of plaster, a workbench with tools, white plaster dust over everything, cool pale blue-grey light. Pixel art in the style of a late-16-bit / early-32-bit adventure game background (PC-98, Amiga): dense ordered dithering, hard pixel edges, no anti-aliasing, no outlines on scenery, light coming from within the scene. No people. No text, no letters, no logos.",
+   "w": 512,
+   "h": 288,
+   "seed": 9103,
+   "refs": [
+    {
+     "path": "site/static/art/hero/bust.png",
+     "use": "subject reference only: the white plaster jewellery-display bust with the top of its head cut off flat and a thin chain necklace"
+    }
+   ],
+   "no_background": false
+  },
+  {
+   "id": "worlds/showroom/sc_escalator",
+   "prompt": "A department store at closing time seen from the bottom of a long escalator rising diagonally up to the next floor: at the top a row of white plaster jewellery-display busts (an elegant sculpted woman's head, neck and shoulders, the top of the skull sliced off flat, smooth white plaster) on tall display stands wearing necklaces, half the ceiling lights already off, marble floor reflecting, chrome handrails, a deep teal and magenta night-time glow. Pixel art in the style of a late-16-bit / early-32-bit adventure game background (PC-98, Amiga): dense ordered dithering, hard pixel edges, no anti-aliasing, no outlines on scenery, light coming from within the scene. No people. No text, no letters, no logos.",
+   "w": 512,
+   "h": 288,
+   "seed": 9104,
+   "refs": [
+    {
+     "path": "site/static/art/hero/bust.png",
+     "use": "subject reference only: the white plaster jewellery-display bust with the top of its head cut off flat and a thin chain necklace"
+    }
+   ],
+   "no_background": false
+  },
+  {
+   "id": "worlds/showroom/sc_skip",
+   "prompt": "A rain-soaked back alley behind a shop at night: a big rusty yellow skip full of discarded broken white plaster jewellery-display busts (an elegant sculpted woman's head, neck and shoulders, the top of the skull sliced off flat, smooth white plaster), cracked plaster heads and arms of old mannequins piled up, a back door with a single caged light above it, puddles, brick walls, drainpipes, cold blue rain light and one warm door light. Pixel art in the style of a late-16-bit / early-32-bit adventure game background (PC-98, Amiga): dense ordered dithering, hard pixel edges, no anti-aliasing, no outlines on scenery, light coming from within the scene. No people. No text, no letters, no logos.",
+   "w": 512,
+   "h": 288,
+   "seed": 9105,
+   "refs": [
+    {
+     "path": "site/static/art/hero/bust.png",
+     "use": "subject reference only: the white plaster jewellery-display bust with the top of its head cut off flat and a thin chain necklace"
+    }
+   ],
+   "no_background": false
+  },
+  {
+   "id": "worlds/showroom/sc_sink",
+   "prompt": "Close-up of a sculptor's deep stone sink splashed with white plaster dust: a single white plaster head bust lying in the basin under an old brass tap, wet, a dripping tap, cracked green tiles behind, a small window with blue-green morning light, rags and a scrubbing brush on the edge. Pixel art in the style of a late-16-bit / early-32-bit adventure game background (PC-98, Amiga): dense ordered dithering, hard pixel edges, no anti-aliasing, no outlines on scenery, light coming from within the scene. No people. No text, no letters, no logos.",
+   "w": 512,
+   "h": 288,
+   "seed": 9106,
+   "refs": [
+    {
+     "path": "site/static/art/hero/bust.png",
+     "use": "subject reference only: the white plaster jewellery-display bust with the top of its head cut off flat and a thin chain necklace"
+    }
+   ],
+   "no_background": false
+  },
+  {
+   "id": "worlds/showroom/sc_bench",
+   "prompt": "Close-up of a jeweller's workbench under a warm angled work lamp: a small white plaster jewellery-display busts (an elegant sculpted woman's head, neck and shoulders, the top of the skull sliced off flat, smooth white plaster) wearing layered gold and silver necklaces with pendants, loose chains, rings in a tray, a loupe, tweezers, pliers, a leather bench skin, dark wood, glinting gold, warm amber light and deep shadows. Pixel art in the style of a late-16-bit / early-32-bit adventure game background (PC-98, Amiga): dense ordered dithering, hard pixel edges, no anti-aliasing, no outlines on scenery, light coming from within the scene. No people. No text, no letters, no logos.",
+   "w": 512,
+   "h": 288,
+   "seed": 9107,
+   "refs": [
+    {
+     "path": "site/static/art/hero/bust.png",
+     "use": "subject reference only: the white plaster jewellery-display bust with the top of its head cut off flat and a thin chain necklace"
+    }
+   ],
+   "no_background": false
+  },
+  {
+   "id": "worlds/showroom/sc_busstop",
+   "prompt": "A rainy city bus stop at night: a glass bus shelter with a bench, inside it a big brightly backlit advertising poster showing one huge white plaster jewellery-display busts (an elegant sculpted woman's head, neck and shoulders, the top of the skull sliced off flat, smooth white plaster) on a plain deep red background, wet pavement reflecting the glowing poster, a street lamp, a dark street with blurred car tail lights, falling rain. Pixel art in the style of a late-16-bit / early-32-bit adventure game background (PC-98, Amiga): dense ordered dithering, hard pixel edges, no anti-aliasing, no outlines on scenery, light coming from within the scene. No people. No text, no letters, no logos.",
+   "w": 512,
+   "h": 288,
+   "seed": 9108,
+   "refs": [
+    {
+     "path": "site/static/art/hero/bust.png",
+     "use": "subject reference only: the white plaster jewellery-display bust with the top of its head cut off flat and a thin chain necklace"
+    }
+   ],
+   "no_background": false
+  },
+  {
+   "id": "worlds/showroom/sc_mirrors",
+   "prompt": "A hall of mirrors in a closed funfair at night: many tall mirrors at angles reflecting a single white plaster jewellery-display busts (an elegant sculpted woman's head, neck and shoulders, the top of the skull sliced off flat, smooth white plaster) on a pedestal again and again into the distance, coloured violet and pink lights, a patterned floor, endless repeating reflections. Pixel art in the style of a late-16-bit / early-32-bit adventure game background (PC-98, Amiga): dense ordered dithering, hard pixel edges, no anti-aliasing, no outlines on scenery, light coming from within the scene. No people. No text, no letters, no logos.",
+   "w": 512,
+   "h": 288,
+   "seed": 9109,
+   "refs": [
+    {
+     "path": "site/static/art/hero/bust.png",
+     "use": "subject reference only: the white plaster jewellery-display bust with the top of its head cut off flat and a thin chain necklace"
+    }
+   ],
+   "no_background": false
+  },
+  {
+   "id": "worlds/showroom/sc_dressing",
+   "prompt": "A theatre dressing room: a big mirror framed by round glowing light bulbs, on the dressing table in front of it a white plaster jewellery-display busts (an elegant sculpted woman's head, neck and shoulders, the top of the skull sliced off flat, smooth white plaster) wearing a pearl necklace, make-up brushes, wig stands, a coat on a hook, warm golden bulb light, dark red walls. Pixel art in the style of a late-16-bit / early-32-bit adventure game background (PC-98, Amiga): dense ordered dithering, hard pixel edges, no anti-aliasing, no outlines on scenery, light coming from within the scene. No people. No text, no letters, no logos.",
+   "w": 512,
+   "h": 288,
+   "seed": 9110,
+   "refs": [
+    {
+     "path": "site/static/art/hero/bust.png",
+     "use": "subject reference only: the white plaster jewellery-display bust with the top of its head cut off flat and a thin chain necklace"
+    }
+   ],
+   "no_background": false
+  },
+  {
+   "id": "worlds/showroom/sc_pawn",
+   "prompt": "A pawn shop window at night seen from the street: a cluttered display of old cameras, watches, radios, a typewriter, gold chains and, in the middle, a white plaster jewellery-display busts (an elegant sculpted woman's head, neck and shoulders, the top of the skull sliced off flat, smooth white plaster) wearing a gold chain, a buzzing green neon sign glow and a red neon glow, metal security grille half pulled down, rain on the glass. Pixel art in the style of a late-16-bit / early-32-bit adventure game background (PC-98, Amiga): dense ordered dithering, hard pixel edges, no anti-aliasing, no outlines on scenery, light coming from within the scene. No people. No text, no letters, no logos.",
+   "w": 512,
+   "h": 288,
+   "seed": 9111,
+   "refs": [
+    {
+     "path": "site/static/art/hero/bust.png",
+     "use": "subject reference only: the white plaster jewellery-display bust with the top of its head cut off flat and a thin chain necklace"
+    }
+   ],
+   "no_background": false
+  },
+  {
+   "id": "worlds/showroom/sc_lostprop",
+   "prompt": "A lost property office: tall grey metal shelves holding rows of white plaster jewellery-display busts (an elegant sculpted woman's head, neck and shoulders, the top of the skull sliced off flat, smooth white plaster) each with a brown paper luggage tag tied around its neck, umbrellas and suitcases on the lower shelves, cold flickering fluorescent tube light, green-grey walls, a counter in front. Pixel art in the style of a late-16-bit / early-32-bit adventure game background (PC-98, Amiga): dense ordered dithering, hard pixel edges, no anti-aliasing, no outlines on scenery, light coming from within the scene. No people. No text, no letters, no logos.",
+   "w": 512,
+   "h": 288,
+   "seed": 9112,
+   "refs": [
+    {
+     "path": "site/static/art/hero/bust.png",
+     "use": "subject reference only: the white plaster jewellery-display bust with the top of its head cut off flat and a thin chain necklace"
+    }
+   ],
+   "no_background": false
+  },
+  {
+   "id": "worlds/showroom/sc_studio",
+   "prompt": "A small photographer's studio: one white plaster jewellery-display bust wearing a long necklace on a stool in front of a seamless pale grey paper backdrop, two big studio flash lights with white umbrellas and a softbox on stands either side, cables on the floor, a camera on a tripod in the foreground seen from behind, cool clean light with deep shadows at the edges of the room. Pixel art in the style of a late-16-bit / early-32-bit adventure game background (PC-98, Amiga): dense ordered dithering, hard pixel edges, no anti-aliasing, no outlines on scenery, light coming from within the scene. No people. No text, no letters, no logos.",
+   "w": 512,
+   "h": 288,
+   "seed": 9113,
+   "refs": [
+    {
+     "path": "site/static/art/hero/bust.png",
+     "use": "subject reference only: the white plaster jewellery-display bust with the top of its head cut off flat and a thin chain necklace"
+    }
+   ],
+   "no_background": false
+  },
+  {
+   "id": "worlds/showroom/sc_train",
+   "prompt": "Inside an empty night train carriage: on the overhead luggage rack and on the seats several white plaster jewellery-display busts (an elegant sculpted woman's head, neck and shoulders, the top of the skull sliced off flat, smooth white plaster) wrapped in clear plastic, rows of seats, dim yellow interior lights, big windows on the right showing a dark city at night with streaks of passing lights, reflections in the glass. Pixel art in the style of a late-16-bit / early-32-bit adventure game background (PC-98, Amiga): dense ordered dithering, hard pixel edges, no anti-aliasing, no outlines on scenery, light coming from within the scene. No people. No text, no letters, no logos.",
+   "w": 512,
+   "h": 288,
+   "seed": 9114,
+   "refs": [
+    {
+     "path": "site/static/art/hero/bust.png",
+     "use": "subject reference only: the white plaster jewellery-display bust with the top of its head cut off flat and a thin chain necklace"
+    }
+   ],
+   "no_background": false
+  },
+  {
+   "id": "worlds/showroom/sc_gallery",
+   "prompt": "A museum sculpture gallery at night, lights off: rows of white plaster jewellery-display busts (an elegant sculpted woman's head, neck and shoulders, the top of the skull sliced off flat, smooth white plaster) on white pedestals inside glass cases along a long polished parquet corridor, tall arched windows with pale moonlight falling across the floor in stripes, green exit-sign glow in the distance, deep blue shadows. Pixel art in the style of a late-16-bit / early-32-bit adventure game background (PC-98, Amiga): dense ordered dithering, hard pixel edges, no anti-aliasing, no outlines on scenery, light coming from within the scene. No people. No text, no letters, no logos.",
+   "w": 512,
+   "h": 288,
+   "seed": 9115,
+   "refs": [
+    {
+     "path": "site/static/art/hero/bust.png",
+     "use": "subject reference only: the white plaster jewellery-display bust with the top of its head cut off flat and a thin chain necklace"
+    }
+   ],
+   "no_background": false
+  }
+ ]
+}

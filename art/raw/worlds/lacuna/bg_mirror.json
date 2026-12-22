@@ -1,0 +1,22 @@
+{
+ "id": "worlds/lacuna/bg_mirror",
+ "prompt": "A bedroom wall with a large oval mirror in a carved wooden frame hanging above a plain wooden dresser; on the dresser a hairbrush, a water jug and a candlestick; a lace curtain at one side; the mirror's glass is blank and pale, catching window light. Black ink on off-white paper, fine hatching and stipple shading, like an old steel engraving. Pixel art in the style of a late-16-bit / early-32-bit adventure game background (PC-98, Amiga): dense ordered dithering, hard pixel edges, no anti-aliasing, no outlines on scenery, light coming from within the scene. No people. No text, no letters, no logos.",
+ "w": 512,
+ "h": 512,
+ "palette": "lacuna",
+ "no_background": false,
+ "seed": 7301,
+ "refs": [
+  {
+   "path": "art/work/lacuna_cover.png",
+   "use": "style reference: black stipple and engraving lines on off-white paper, like a banknote portrait"
+  }
+ ],
+ "endpoint": "generate-image-v2",
+ "images": 1,
+ "seconds": 228,
+ "usage": {
+  "type": "usd",
+  "usd": 0.15
+ }
+}

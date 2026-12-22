@@ -1,0 +1,17 @@
+{
+ "id": "worlds/warp/sc_waiting",
+ "prompt": "A dentist's waiting room: a row of plastic chairs, a glowing fish tank, a rubber plant, a low table with magazines, a reception hatch, a wall clock, one man sitting on a chair reading a magazine. Wide shot. Gritty black and white photocopy xerox look, high contrast, toner speckle, a few dark red accents. Pixel art in the style of a late-16-bit / early-32-bit adventure game background (PC-98, Amiga): dense ordered dithering, hard pixel edges, no anti-aliasing, no outlines on scenery, light coming from within the scene. No text, no letters, no logos.",
+ "w": 512,
+ "h": 288,
+ "palette": "warp",
+ "seed": 9313,
+ "refs": [
+  {
+   "path": "archive/data/intake/refs/6d70fb608694729dc87c-480.png",
+   "use": "style reference: gritty grey-white photocopy texture on black"
+  }
+ ],
+ "endpoint": "generate-image-v2",
+ "images": 1,
+ "seconds": 130
+}

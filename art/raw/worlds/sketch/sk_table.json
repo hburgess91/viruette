@@ -1,0 +1,18 @@
+{
+ "id": "worlds/sketch/sk_table",
+ "prompt": "A loose graphite pencil sketch of a cafe table seen from above at an angle: two cups, a saucer, a folded newspaper with no words, a spoon and a pair of glasses. Quick confident graphite pencil lines, construction lines still visible, light hatching in the shadows, as drawn in a sketchbook; the paper itself is not drawn. Pixel art sprite, late-16-bit era, hard 1-bit alpha edges, no anti-aliasing, whole subject inside the canvas, nothing cropped. No text, no letters, no people playing music.",
+ "w": 160,
+ "h": 112,
+ "palette": "sketch",
+ "no_background": true,
+ "seed": 33008,
+ "refs": [
+  {
+   "path": "site/static/art/eras/later.png",
+   "use": "style reference: loose pencil sketches on cream paper"
+  }
+ ],
+ "endpoint": "generate-image-v2",
+ "images": 4,
+ "seconds": 68
+}

@@ -1,0 +1,22 @@
+{
+ "id": "worlds/aspic/bg_hearth",
+ "prompt": "A big stone fireplace in a tavern with a roaring fire, two worn armchairs drawn up to it, a sleeping dog's basket, a kettle on a hook, a rifle and horseshoes on the chimney breast, a rug; seen straight on. Drawn as a scratchboard woodcut illustration: heavy black ink with bone-white scratched highlights and warm amber lamp light. No people. Pixel art in the style of a late-16-bit / early-32-bit adventure game background (PC-98, Amiga): dense ordered dithering, hard pixel edges, no anti-aliasing, no outlines on scenery, light coming from within the scene. No text, no letters, no logos.",
+ "w": 512,
+ "h": 512,
+ "palette": "aspic",
+ "no_background": false,
+ "seed": 7343,
+ "refs": [
+  {
+   "path": "archive/data/intake/refs/19c22e9e1e6900d0777c-480.png",
+   "use": "style reference: scratchboard woodcut, heavy black ink with bone-white scratched lines"
+  }
+ ],
+ "endpoint": "generate-image-v2",
+ "images": 1,
+ "seconds": 199,
+ "usage": {
+  "type": "usd",
+  "usd": 0.15
+ }
+}
