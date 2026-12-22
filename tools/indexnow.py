@@ -16,7 +16,7 @@ for u in re.findall(r'<loc>([^<]+)</loc>', open(os.path.join(build, 'sitemap.xml
     if not f:
         continue
     # the page minus build hashes in script and style names, so a rebuild alone does not count as a change
-    body = re.sub(rb'/_app/immutable/[^"\']+', b'', open(f, 'rb').read())
+    body = re.sub(rb'/_app/immutable/[^"\']+|__sveltekit_[a-z0-9]+|version: "[0-9]+"', b'', open(f, 'rb').read())
     now[u] = hashlib.sha256(body).hexdigest()
     if seen.get(u) != now[u]:
         urls.append(u)

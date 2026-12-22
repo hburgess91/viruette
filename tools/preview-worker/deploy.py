@@ -60,10 +60,15 @@ for d, _, fs in os.walk(build):
     for f in fs:
         p = os.path.join(d, f); k = os.path.relpath(p, build).replace(os.sep, '/')
         (now if k.startswith('media/') else inner)[k] = p
+        # the site's scripts and styles go inside the Worker and into storage too: while a new version rolls out, Cloudflare
+        # runs old and new side by side for a minute, and a page from one asks for files only the other has. Each finds
+        # them in storage, and none is deleted, so a page from any earlier version still gets its own (the names never repeat).
+        if k.startswith('_app/immutable/'):
+            now[k] = p
 now = {k: hashlib.sha256(open(p, 'rb').read()).hexdigest() for k, p in now.items()}
 changed = sorted(k for k in now if before.get(k) != now[k])
-gone = sorted(k for k in before if k not in now)
-print(f'{len(inner)} files inside the Worker; {len(now)} media files: {len(changed)} to write, {len(gone)} to delete, {len(now) - len(changed)} unchanged')
+gone = sorted(k for k in before if k not in now and not k.startswith('_app/immutable/'))
+print(f'{len(inner)} files inside the Worker; {len(now)} stored files (media, and scripts kept for rollouts): {len(changed)} to write, {len(gone)} to delete, {len(now) - len(changed)} unchanged')
 
 import base64
 batch, size, unwritten = [], 0, []

@@ -353,3 +353,4 @@ was inferred from the folder they came in are marked provisional in the grant ev
 - Search data: the band (founded December 2021 in Boston, members, genre, albums) on the home page; each record page describes its record and tracks.
 - /llms.txt: a plain summary of the band for AI tools, written from the archive at build time.
 - IndexNow: after each deploy, changed pages are sent to Bing and the other IndexNow engines (key file in site/static).
+- Deploys keep every build's scripts and styles in storage, so a page loaded mid-rollout never misses its files.
