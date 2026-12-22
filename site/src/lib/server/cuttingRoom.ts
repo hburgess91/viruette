@@ -79,12 +79,12 @@ export function floorShelves(): { label: string; shelves: FloorShelf[] }[] {
 	const years = (e: Era) => (e.from === e.to ? e.from ?? '' : [e.from, e.to].filter(Boolean).join('–'));
 	const unreleased: FloorShelf[] = eras.map((e) => {
 		const list = songs.filter((s) => s.shelf === 'outtakes' && s.era === e.key).sort((a, b) => firstDate(a).localeCompare(firstDate(b)) || a.title.localeCompare(b.title)).map((s) => songView(s));
-		return { key: `unreleased-${e.key}`, kind: 'era' as const, title: e.label, sub: [years(e), plural(list.length, 'song')].filter(Boolean).join(' / '), arts: [], meta: [years(e), plural(list.length, 'song'), e.provisional ? 'filed provisionally' : ''].filter(Boolean).join(' / '), href: null, songs: list.map((s) => ({ ...s, aside: s.takes.find((t) => t.tag)?.tag ?? null })) };
+		return { key: `unreleased-${e.key}`, kind: 'era' as const, title: e.label, sub: [years(e), plural(list.length, 'song')].filter(Boolean).join(' / '), arts: [`/art/eras/${e.key}.png`], meta: [years(e), plural(list.length, 'song'), e.provisional ? 'filed provisionally' : ''].filter(Boolean).join(' / '), href: null, songs: list.map((s) => ({ ...s, aside: s.takes.find((t) => t.tag)?.tag ?? null })) };
 	}).filter((x) => x.songs.length).reverse();
 	const old = songs.filter((s) => s.shelf === 'before').sort((a, b) => firstDate(a, true).localeCompare(firstDate(b, true)) || a.title.localeCompare(b.title)).map((s) => songView(s));
 	if (old.length) {
 		const ys = old.map((s) => s.lead.when.match(/\d{4}/)?.[0]).filter(Boolean) as string[], span = ys.length ? (ys[0] === ys[ys.length - 1] ? ys[0] : `${ys[0]}–${ys[ys.length - 1]}`) : '';
-		unreleased.push({ key: 'before-the-band', kind: 'before', title: 'Before the band', sub: [span, plural(old.length, 'song')].filter(Boolean).join(' / '), arts: [], meta: [span, plural(old.length, 'song')].filter(Boolean).join(' / '), href: null, songs: old });
+		unreleased.push({ key: 'before-the-band', kind: 'before', title: 'Before the band', sub: [span, plural(old.length, 'song')].filter(Boolean).join(' / '), arts: ['/art/eras/before.png'], meta: [span, plural(old.length, 'song')].filter(Boolean).join(' / '), href: null, songs: old });
 	}
 	return [{ label: 'Records', shelves: records }, { label: 'Unreleased', shelves: unreleased }];
 }

@@ -1,0 +1,127 @@
+{
+ "assets": [
+  {
+   "id": "eras/lacuna_0",
+   "endpoint": "edit-images-v2",
+   "prompt": "Pixel art remake of this album cover as an unfinished demo-tape version: the same composition and the same staring eyes, redrawn roughly in pixel art on a scuffed cassette J-card, faded ink, a strip of masking tape with handwritten scribbles, pencil marks, coffee stain. Muted cream, black and teal.",
+   "w": 128,
+   "h": 128,
+   "seed": 2300,
+   "edit": [
+    "/tmp/claude-0/s/619368829551/scratchpad/eras/lacuna.png"
+   ]
+  },
+  {
+   "id": "eras/lacuna_1",
+   "endpoint": "edit-images-v2",
+   "prompt": "Pixel art remake of this album cover as an unfinished demo-tape version: the same composition and the same staring eyes, redrawn roughly in pixel art on a scuffed cassette J-card, faded ink, a strip of masking tape with handwritten scribbles, pencil marks, coffee stain. Muted cream, black and teal.",
+   "w": 128,
+   "h": 128,
+   "seed": 2301,
+   "edit": [
+    "/tmp/claude-0/s/619368829551/scratchpad/eras/lacuna.png"
+   ]
+  },
+  {
+   "id": "eras/lacuna_2",
+   "endpoint": "edit-images-v2",
+   "prompt": "Pixel art remake of this album cover as an unfinished demo-tape version: the same composition and the same staring eyes, redrawn roughly in pixel art on a scuffed cassette J-card, faded ink, a strip of masking tape with handwritten scribbles, pencil marks, coffee stain. Muted cream, black and teal.",
+   "w": 128,
+   "h": 128,
+   "seed": 2302,
+   "edit": [
+    "/tmp/claude-0/s/619368829551/scratchpad/eras/lacuna.png"
+   ]
+  },
+  {
+   "id": "eras/meridian_0",
+   "endpoint": "edit-images-v2",
+   "prompt": "Pixel art remake of this album cover as an unfinished demo-tape version: the same grid of band portraits and the cyan round sticker, redrawn roughly in pixel art on a scuffed cassette J-card, some faces only pencil-sketched, a strip of masking tape, faded colours, scribbled notes.",
+   "w": 128,
+   "h": 128,
+   "seed": 2310,
+   "edit": [
+    "/tmp/claude-0/s/619368829551/scratchpad/eras/meridian.png"
+   ]
+  },
+  {
+   "id": "eras/meridian_1",
+   "endpoint": "edit-images-v2",
+   "prompt": "Pixel art remake of this album cover as an unfinished demo-tape version: the same grid of band portraits and the cyan round sticker, redrawn roughly in pixel art on a scuffed cassette J-card, some faces only pencil-sketched, a strip of masking tape, faded colours, scribbled notes.",
+   "w": 128,
+   "h": 128,
+   "seed": 2311,
+   "edit": [
+    "/tmp/claude-0/s/619368829551/scratchpad/eras/meridian.png"
+   ]
+  },
+  {
+   "id": "eras/meridian_2",
+   "endpoint": "edit-images-v2",
+   "prompt": "Pixel art remake of this album cover as an unfinished demo-tape version: the same grid of band portraits and the cyan round sticker, redrawn roughly in pixel art on a scuffed cassette J-card, some faces only pencil-sketched, a strip of masking tape, faded colours, scribbled notes.",
+   "w": 128,
+   "h": 128,
+   "seed": 2312,
+   "edit": [
+    "/tmp/claude-0/s/619368829551/scratchpad/eras/meridian.png"
+   ]
+  },
+  {
+   "id": "eras/later_0",
+   "endpoint": "edit-images-v2",
+   "prompt": "Pixel art of a blank work-in-progress record sleeve that follows this album: the grid of portraits is only faint pencil outlines and empty boxes, most squares left blank, a few test colour swatches, a strip of masking tape with a question mark, scribbled notes, dusty paper. Mostly cream and grey with one cyan dot.",
+   "w": 128,
+   "h": 128,
+   "seed": 2320,
+   "edit": [
+    "/tmp/claude-0/s/619368829551/scratchpad/eras/meridian.png"
+   ]
+  },
+  {
+   "id": "eras/later_1",
+   "endpoint": "edit-images-v2",
+   "prompt": "Pixel art of a blank work-in-progress record sleeve that follows this album: the grid of portraits is only faint pencil outlines and empty boxes, most squares left blank, a few test colour swatches, a strip of masking tape with a question mark, scribbled notes, dusty paper. Mostly cream and grey with one cyan dot.",
+   "w": 128,
+   "h": 128,
+   "seed": 2321,
+   "edit": [
+    "/tmp/claude-0/s/619368829551/scratchpad/eras/meridian.png"
+   ]
+  },
+  {
+   "id": "eras/later_2",
+   "endpoint": "edit-images-v2",
+   "prompt": "Pixel art of a blank work-in-progress record sleeve that follows this album: the grid of portraits is only faint pencil outlines and empty boxes, most squares left blank, a few test colour swatches, a strip of masking tape with a question mark, scribbled notes, dusty paper. Mostly cream and grey with one cyan dot.",
+   "w": 128,
+   "h": 128,
+   "seed": 2322,
+   "edit": [
+    "/tmp/claude-0/s/619368829551/scratchpad/eras/meridian.png"
+   ]
+  },
+  {
+   "id": "eras/before_0",
+   "prompt": "Pixel art of an old home-recorded cassette tape in a cracked clear plastic case, seen straight on, filling the square: a handwritten paper insert with scribbled song titles crossed out, a strip of masking tape, faded felt-tip, a little dust. Muted cream, rust and teal, dark background.",
+   "w": 128,
+   "h": 128,
+   "seed": 2340,
+   "palette": true
+  },
+  {
+   "id": "eras/before_1",
+   "prompt": "Pixel art of an old home-recorded cassette tape in a cracked clear plastic case, seen straight on, filling the square: a handwritten paper insert with scribbled song titles crossed out, a strip of masking tape, faded felt-tip, a little dust. Muted cream, rust and teal, dark background.",
+   "w": 128,
+   "h": 128,
+   "seed": 2341,
+   "palette": true
+  },
+  {
+   "id": "eras/before_2",
+   "prompt": "Pixel art of an old home-recorded cassette tape in a cracked clear plastic case, seen straight on, filling the square: a handwritten paper insert with scribbled song titles crossed out, a strip of masking tape, faded felt-tip, a little dust. Muted cream, rust and teal, dark background.",
+   "w": 128,
+   "h": 128,
+   "seed": 2342,
+   "palette": true
+  }
+ ]
+}

@@ -95,7 +95,7 @@ def build(e):
         body["inpainting_image"] = img(os.path.join(ROOT, e["inpaint"]["image"]))
         body["mask_image"] = img(os.path.join(ROOT, e["inpaint"]["mask"]))
     if e.get("edit"):
-        body["edit_images"] = [img(os.path.join(ROOT, p)) for p in e["edit"]]
+        body["edit_images"] = [{"image": img(os.path.join(ROOT, p))["image"], "width": png_size(os.path.join(ROOT, p))[0], "height": png_size(os.path.join(ROOT, p))[1]} for p in e["edit"]]
     return ep, body
 
 

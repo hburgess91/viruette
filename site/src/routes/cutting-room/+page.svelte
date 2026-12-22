@@ -45,7 +45,7 @@
 		{#each shelves as x (x.key)}
 			<section class={['shelf', x.kind === 'record' ? 'records' : x.kind === 'era' ? 'outtakes' : 'before']} aria-labelledby="h-{x.key}" id={x.key} hidden={!shown(x.key)}>
 				<header class="record-head">
-					{#if x.kind === 'record' && x.arts.length === 1}{#if x.href}<a class="head-art" href={x.href} aria-label="{x.title}, the record as released"><img src={x.arts[0]} alt="" width="96" height="96" style:view-transition-name={vtName('cover', x.href.split('/').pop()!)} /></a>{:else}<img class="head-art" src={x.arts[0]} alt="" width="96" height="96" />{/if}{/if}
+					{#if x.arts.length === 1}{#if x.href}<a class="head-art" href={x.href} aria-label="{x.title}, the record as released"><img src={x.arts[0]} alt="" width="96" height="96" style:view-transition-name={vtName('cover', x.href.split('/').pop()!)} /></a>{:else}<img class="head-art" src={x.arts[0]} alt="" width="96" height="96" />{/if}{/if}
 					<div class="head-text"><h2 id="h-{x.key}">{x.title}</h2><p>{x.sub}</p></div>
 					{#if x.songs.length > 1}<button type="button" class="head-play" onclick={() => player.playFrom(run, at(x.songs[0].slug))}><Icon /> Play all</button>{/if}
 				</header>

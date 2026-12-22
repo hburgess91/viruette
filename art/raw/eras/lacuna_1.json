@@ -1,0 +1,13 @@
+{
+ "id": "eras/lacuna_1",
+ "endpoint": "edit-images-v2",
+ "prompt": "Pixel art remake of this album cover as an unfinished demo-tape version: the same composition and the same staring eyes, redrawn roughly in pixel art on a scuffed cassette J-card, faded ink, a strip of masking tape with handwritten scribbles, pencil marks, coffee stain. Muted cream, black and teal.",
+ "w": 128,
+ "h": 128,
+ "seed": 2301,
+ "edit": [
+  "/tmp/claude-0/s/619368829551/scratchpad/eras/lacuna.png"
+ ],
+ "images": 2,
+ "seconds": 32
+}

@@ -1,0 +1,13 @@
+{
+ "id": "eras/meridian_1",
+ "endpoint": "edit-images-v2",
+ "prompt": "Pixel art remake of this album cover as an unfinished demo-tape version: the same grid of band portraits and the cyan round sticker, redrawn roughly in pixel art on a scuffed cassette J-card, some faces only pencil-sketched, a strip of masking tape, faded colours, scribbled notes.",
+ "w": 128,
+ "h": 128,
+ "seed": 2311,
+ "edit": [
+  "/tmp/claude-0/s/619368829551/scratchpad/eras/meridian.png"
+ ],
+ "images": 2,
+ "seconds": 51
+}

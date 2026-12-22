@@ -1,0 +1,11 @@
+{
+ "id": "eras/before_1",
+ "prompt": "Pixel art of an old home-recorded cassette tape in a cracked clear plastic case, seen straight on, filling the square: a handwritten paper insert with scribbled song titles crossed out, a strip of masking tape, faded felt-tip, a little dust. Muted cream, rust and teal, dark background.",
+ "w": 128,
+ "h": 128,
+ "seed": 2341,
+ "palette": true,
+ "endpoint": "generate-image-v2",
+ "images": 4,
+ "seconds": 130
+}

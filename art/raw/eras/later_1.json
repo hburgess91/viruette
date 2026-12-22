@@ -1,0 +1,13 @@
+{
+ "id": "eras/later_1",
+ "endpoint": "edit-images-v2",
+ "prompt": "Pixel art of a blank work-in-progress record sleeve that follows this album: the grid of portraits is only faint pencil outlines and empty boxes, most squares left blank, a few test colour swatches, a strip of masking tape with a question mark, scribbled notes, dusty paper. Mostly cream and grey with one cyan dot.",
+ "w": 128,
+ "h": 128,
+ "seed": 2321,
+ "edit": [
+  "/tmp/claude-0/s/619368829551/scratchpad/eras/meridian.png"
+ ],
+ "images": 2,
+ "seconds": 44
+}
