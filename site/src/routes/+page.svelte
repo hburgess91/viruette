@@ -22,7 +22,7 @@
 	<title>Viruette / Boston indie rock</title>
 	<meta name="description" content="Viruette, Boston indie rock. Music, shows, demos, lyrics and press kit." />
 	{@html ldJson({ '@context': 'https://schema.org', '@type': 'MusicGroup', name: 'Viruette', url: data.origin + '/', logo: data.origin + '/art/logo/logo.png',
-		...(data.contact ? { email: data.contact } : {}), sameAs: data.social.map((l) => l.url) })}
+		...(data.contact ? { email: data.contact } : {}), ...(data.bio ? { description: data.bio } : {}), sameAs: data.social.map((l) => l.url) })}
 </svelte:head>
 
 <section class="home-screen" aria-labelledby="h-name">

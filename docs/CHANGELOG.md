@@ -345,3 +345,5 @@ was inferred from the folder they came in are marked provisional in the grant ev
 ## 22 December 2026: press kit removed
 - The owner asked for the press kit to come off the Press page; Press is back to nominations and coverage.
 - Press opens with the booking address, then the nominations and honours.
+- Call Me Annabel and VIRUETTE play on the site (listening copies of the masters the owner put in Dropbox), with Watch.
+- Press opens with the band bio, as the owner wrote it; the home page gives it to search engines.
