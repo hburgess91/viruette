@@ -8,10 +8,18 @@ let last = 0;
 const KEYS = '.plate, .btn, .tag-key, .year-tabs button, .elsewhere a, .elsewhere button';
 
 const audio = () => (ctx ??= new AudioContext());
+// iPhones stop a page's sound when anything interrupts it (music starting, the screen locking) and only let it start again
+// inside a tap: so every press wakes it, whatever state it is in, before anything else happens
+const wake = () => { const c = audio(); if (c.state !== 'running') c.resume().catch(() => {}); };
+let unlocked = false;
+function unlock() {
+	if (unlocked) return; unlocked = true;
+	const c = audio(), src = c.createBufferSource(); src.buffer = c.createBuffer(1, 1, 22050); src.connect(c.destination); src.start(0);
+}
 /** Any short sound, fetched once and kept. Starts only after a press, as browsers require. */
 export function playFile(url: string, volume = 0.5) {
 	const c = audio();
-	if (c.state === 'suspended') c.resume();
+	wake();
 	if (!bufs.has(url)) bufs.set(url, fetch(url).then((r) => r.arrayBuffer()).then((d) => c.decodeAudioData(d)).catch(() => null));
 	bufs.get(url)!.then((b) => {
 		if (!b) return;
@@ -31,7 +39,7 @@ async function load() {
 
 function pop() {
 	if (!ctx || !buf) return;
-	if (ctx.state === 'suspended') ctx.resume();
+	wake();
 	let step = last;
 	while (step === last) step = Math.floor(Math.random() * 9) - 4; // -4..+4 quarter tones, never the same twice running
 	last = step;
@@ -44,12 +52,17 @@ function pop() {
 }
 
 export function keySounds() {
+	// any touch wakes the sound, so the first key pressed after an interruption is heard
+	const any = () => { wake(); unlock(); if (!loading) loading = load().catch(() => {}); };
+	document.addEventListener('touchend', any, { passive: true });
+	document.addEventListener('click', any, { passive: true });
 	const on = (e: PointerEvent) => {
+		wake();
 		const el = (e.target as Element | null)?.closest?.(KEYS);
 		if (!el || el.closest('.dock, .trk') || (el as HTMLButtonElement).disabled) return;
 		if (!loading) loading = load().catch(() => {});
 		if (buf) pop(); else loading.then(pop);
 	};
 	document.addEventListener('pointerdown', on, { passive: true });
-	return () => document.removeEventListener('pointerdown', on);
+	return () => { document.removeEventListener('pointerdown', on); document.removeEventListener('touchend', any); document.removeEventListener('click', any); };
 }

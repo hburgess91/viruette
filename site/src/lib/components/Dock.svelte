@@ -77,15 +77,16 @@
 	.dock-text { flex: 1 1 0; }
 	.tv-slot { position: relative; flex: none; }
 	.dock-tv { display: block; padding: 0; border: 0; background: none; color: inherit; cursor: pointer; }
-	.tv-set { display: grid; justify-items: center; width: calc(40 * var(--t)); padding: calc(2 * var(--t)) calc(2 * var(--t)) 0; border-radius: calc(3 * var(--t)); background: linear-gradient(#22383a, #101c1d); box-shadow: 0 0 0 var(--t) #000, inset 0 var(--t) 0 color-mix(in srgb, var(--rain) 45%, transparent), var(--t) var(--t) 0 var(--t) #000; }
-	.tv-glass { position: relative; display: block; width: calc(36 * var(--t)); height: calc(24 * var(--t)); border-radius: calc(4 * var(--t)) / calc(5 * var(--t)); background: #0c1514 center / cover no-repeat; box-shadow: 0 0 0 var(--t) #000; overflow: hidden; filter: saturate(.6) brightness(.6); transition: filter .2s steps(3); }
+	.tv-set { display: grid; justify-items: stretch; width: calc(46 * var(--t)); padding: calc(2 * var(--t)) calc(2 * var(--t)) 0; border-radius: calc(3 * var(--t)); background: linear-gradient(#22383a, #101c1d); box-shadow: 0 0 0 var(--t) #000, inset 0 var(--t) 0 color-mix(in srgb, var(--rain) 45%, transparent), var(--t) var(--t) 0 var(--t) #000; }
+	.tv-glass { position: relative; display: block; width: calc(42 * var(--t)); height: calc(28 * var(--t)); border-radius: calc(4 * var(--t)) / calc(5 * var(--t)); background: #0c1514 center / cover no-repeat; box-shadow: 0 0 0 var(--t) #000; overflow: hidden; filter: saturate(.6) brightness(.6); transition: filter .2s steps(3); }
 	.tv-set.on .tv-glass, .dock-tv:hover .tv-glass, .dock-tv:focus-visible .tv-glass { filter: none; }
+	.dock-tv:hover .tv-word { filter: brightness(1.08); }
 	.tv-set.on { animation: tv-glow 1.6s steps(4) infinite; }
 	.tv-glass i { position: absolute; inset: 0; background: repeating-linear-gradient(#0000 0 1px, #0005 1px 2px), radial-gradient(ellipse at center, #0000 55%, #0008); }
 	.tv-set.on .tv-glass i::after { content: ''; position: absolute; left: 0; right: 0; height: 30%; background: linear-gradient(#fff0, #fff3, #fff0); animation: tv-roll 2.4s linear infinite; }
 	@keyframes tv-roll { from { top: -30%; } to { top: 100%; } }
 	@keyframes tv-glow { 0%, 100% { box-shadow: 0 0 0 var(--t) #000, inset 0 var(--t) 0 color-mix(in srgb, var(--rain) 45%, transparent), var(--t) var(--t) 0 var(--t) #000; } 50% { box-shadow: 0 0 0 var(--t) var(--lamp), inset 0 var(--t) 0 color-mix(in srgb, var(--rain) 45%, transparent), var(--t) var(--t) 0 var(--t) #000, 0 0 calc(6 * var(--t)) var(--t) color-mix(in srgb, var(--lamp) 40%, transparent); } }
-	.tv-word { display: block; font: calc(5.5 * var(--t)) / calc(8 * var(--t)) var(--typed); letter-spacing: .14em; text-transform: uppercase; color: var(--lamp); white-space: nowrap; }
+	.tv-word { display: block; margin: calc(2 * var(--t)) calc(-2 * var(--t)) 0; padding: var(--t) 0; border-radius: 0 0 calc(3 * var(--t)) calc(3 * var(--t)); background: var(--lamp); box-shadow: inset 0 var(--t) 0 #fff6; color: var(--ink); text-align: center; font: calc(7 * var(--t)) / calc(9 * var(--t)) var(--sign); letter-spacing: .08em; text-transform: uppercase; white-space: nowrap; }
 	.tv-word b { font-weight: normal; }
 	.dock-tv:hover .tv-set { box-shadow: 0 0 0 var(--t) var(--lamp), inset 0 var(--t) 0 color-mix(in srgb, var(--rain) 45%, transparent), var(--t) var(--t) 0 var(--t) #000; }
 	.dock-tv:focus-visible { outline: calc(2 * var(--t)) solid var(--lamp); outline-offset: calc(2 * var(--t)); }
@@ -93,9 +94,9 @@
 	.tv-hint::after { content: ''; position: absolute; right: calc(16 * var(--t) - 6px); top: 100%; border: 6px solid transparent; border-top-color: #000; }
 	/* on a computer the set is bigger: the dock has room */
 	@media (min-width: 760px) {
-		.tv-set { width: calc(50 * var(--t)); }
-		.tv-glass { width: calc(45 * var(--t)); height: calc(30 * var(--t)); }
-		.tv-word { font-size: calc(6 * var(--t)); }
+		.tv-set { width: calc(58 * var(--t)); }
+		.tv-glass { width: calc(54 * var(--t)); height: calc(36 * var(--t)); }
+		.tv-word { font-size: calc(8 * var(--t)); line-height: calc(11 * var(--t)); }
 	}
 	@keyframes tv-hint { 0% { opacity: 0; } 4% { opacity: 1; } 94% { opacity: 1; } 100% { opacity: 0; } }
 	@keyframes tv-bob { 50% { translate: 0 -3px; } }

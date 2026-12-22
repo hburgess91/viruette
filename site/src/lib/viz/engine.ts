@@ -85,13 +85,20 @@ export class Viz {
 		const m: Meta = { ...(meta ?? { t: '', g: null, y: null, look: ['vhs', 'saver'], pal: ['#14100c', '#2b3a3a', '#5d7a72', '#a9bfb9', '#e9c46a', '#fbf7ec'], art: null, pics: [] }), ...(force.world ? { world: force.world } : {}), ...(force.v != null ? { v: force.v } : {}) };
 		const [art, ...pics] = await Promise.all([m.art ? load(m.art) : Promise.resolve(null), ...m.pics.map(load)]);
 		if (this.#loading !== key) return;
-		this.#song = { key, a: a ?? stand(durationS || 240), meta: m, art, pics: pics.filter(Boolean) as HTMLImageElement[] };
+		const song = { key, a: a ?? stand(durationS || 240), meta: m, art, pics: pics.filter(Boolean) as HTMLImageElement[] };
+		// the old song's picture stays up until the new one's world is wholly ready, then the set cuts over through static:
+		// never a frame of anything in between
+		const world = m.world && WORLDS[m.world] ? await this.#buildWorld(m.world, song) : null;
+		if (this.#loading !== key) return;
+		const had = !!this.#song, old = document.createElement('canvas');
+		if (had) { old.width = this.#pic.width; old.height = this.#pic.height; old.getContext('2d')!.drawImage(this.#pic, 0, 0); }
+		this.#song = song; this.#world = world; this.#worldKey = world ? key : ''; if (world) this.#short = world.def.short ?? 180;
 		this.#state = {}; this.#secI = -1; this.#lookName = '';
-		this.#world = null; this.#worldKey = '';
-		if (m.world && WORLDS[m.world]) await this.#loadWorld(m.world, key);
 		this.resize();
+		if (had) { const pc = this.#prev.getContext('2d')!; pc.imageSmoothingEnabled = false; pc.drawImage(old, 0, 0, this.#prev.width, this.#prev.height); this.#tear = 1; }
 	}
-	async #loadWorld(id: string, key: string) {
+	async #buildWorld(id: string, song: { key: string; a: Analysis; meta: Meta }) {
+		const key = song.key;
 		const def = (await WORLDS[id]()).default, base = `/art/worlds/${id}/`;
 		const img: Record<string, HTMLImageElement> = {}, anim: Record<string, HTMLCanvasElement[]> = {};
 		await Promise.all([
@@ -102,15 +109,13 @@ export class Viz {
 				anim[n] = Array.from({ length: count }, (_, k) => { const cv = document.createElement('canvas'); cv.width = w; cv.height = i.height; cv.getContext('2d')!.drawImage(i, -k * w, 0); return cv; });
 			}),
 		]);
-		const song = this.#song; if (!song || song.key !== key) return;
 		const seed = (Math.random() * 1e9) | 0;
 		let h = 2166136261; for (const ch of key) h = Math.imul(h ^ ch.charCodeAt(0), 16777619);
 		const inst = def.create({ img, anim, meta: song.meta, a: song.a, pal: def.pal, seed, rand: rng(seed), variant: song.meta.v ?? ((h >>> 0) % 1000) });
 		const table = lut(def.pal);
 		// a world may colour the song its own way: same picture, each palette slot shown in another colour
 		if (inst.pal) inst.pal.forEach((c, i) => { if (i < table.P.length) table.P[i] = hex(c); });
-		this.#world = { id, def, lut: table, inst };
-		this.#worldKey = key; this.#short = def.short ?? 180;
+		return { id, def, lut: table, inst };
 	}
 	/** The channels this song has: its world first if it has one, then the looks. */
 	channels() { return [...(this.#world ? ['world'] : []), 'mix', ...LOOK_NAMES]; }

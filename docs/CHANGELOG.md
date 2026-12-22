@@ -14,6 +14,10 @@ setting, no bucket and no DNS record has been changed.
 - Demos have three lo-fi themes besides their era's own world, each coloured by the era: a bedroom four-track late at night, a notebook of boiling pencil faces and doodles, and a VHS home movie of ordinary days. Each demo is dealt one of the four, fixed to it; singles keep their own world.
 - On-screen camcorder and tape words show only a running counter: never a calendar date.
 - Watch is easier to find: the player's right-hand end is now a little lit television showing a still of the playing song's world, and every record page has a WATCH key beside PLAY that starts the record and opens its world.
+- Skipping a song no longer flashes a photograph: the old song's picture holds until the next song's world is wholly loaded, then the set cuts over through static.
+- The Watch television in the player is bigger, with WATCH on a lit plate under the screen.
+- The channel key in Watch is now a lit dial with the channel's number; a swipe up or down on the picture also changes channel, and a pointer shows the dial the first few times.
+- Key sounds wake again after anything interrupts them (music starting, the phone locking), and the first tap unlocks sound on phones.
 - The words on a song page are headed just "Words": the notes saying where the words came from are gone, from the page and its data.
 - Generated art for the worlds is kept under `art/raw/worlds/` with its prompts; prepared images under `site/static/art/worlds/`.
 
