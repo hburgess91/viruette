@@ -19,8 +19,8 @@ export const load = () => {
 	// the header: a few plain words, the same on every page and every screen
 	const nav = [
 		{ text: 'Listen', href: '/music', show: true, lead: true },
-		{ text: 'Shows', href: '/shows', show: true },
 		{ text: 'Demos', href: '/cutting-room', show: floor.recordings > 0 },
+		{ text: 'Shows', href: '/shows', show: true },
 		{ text: 'Videos', href: '/videos', show: all('films').some((f) => f.embedOk) },
 		{ text: 'Photos', href: '/photos', show: all('shoots').length > 0 },
 		{ text: 'Lyrics', href: '/lyrics', show: rooms.some((r) => r.href === '/lyrics') },
