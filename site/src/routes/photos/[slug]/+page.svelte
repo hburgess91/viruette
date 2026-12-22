@@ -41,7 +41,7 @@
 	<ol class="contact" aria-label="Contact sheet">
 		{#each data.frames as p, i (p.uid)}
 			<li>
-				<button type="button" class="frame" onclick={(e) => show(i, e.currentTarget)} aria-label="Frame {i + 1}: {p.alt}">
+				<button type="button" class="frame" onclick={(e) => show(i, e.currentTarget)} aria-label="Open photo {i + 1}">
 					<img src={p.thumb} alt="" loading="lazy" width={p.width} height={p.height} style:view-transition-name={open == null && last === i ? 'vt-photo' : undefined} />
 					<span class="frame-n" aria-hidden="true">{i + 1}</span>
 				</button>
