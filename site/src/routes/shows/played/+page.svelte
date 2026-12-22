@@ -1,4 +1,6 @@
 <script lang="ts">
+	let coarse = $state(false);
+	$effect(() => { coarse = window.matchMedia('(pointer: coarse)').matches; });
 	let { data } = $props();
 	const n = $derived(data.cols.length);
 	let tip: { text: string; x: number; y: number } | null = $state(null);
@@ -22,7 +24,8 @@
 				<span class="song" role="rowheader">{#if r.href}<a href={r.href}>{r.title}</a>{:else}{r.title}{/if}{#if r.cover}<small> / {r.cover}</small>{/if}</span>
 				<span class="count" role="cell" aria-label="{r.on.length} shows">{r.on.length}</span>
 				{#each data.cols as c, i}
-					{#if r.on.includes(i)}
+					{#if r.on.includes(i) && coarse}<span class="hole on" role="cell" aria-label="{c.venue}, {c.when}"></span>
+					{:else if r.on.includes(i)}
 						<span class="cell" role="cell"><a class="hole on" href={c.href} aria-label="{r.title}, {c.venue}, {c.when}"
 							onpointerenter={(e) => show(e, `${c.venue}, ${c.when}`)} onpointerleave={() => (tip = null)}
 							onfocus={(e) => show(e, `${c.venue}, ${c.when}`)} onblur={() => (tip = null)}></a></span>
@@ -36,7 +39,9 @@
 <style>
 	.meta { margin: 0 0 calc(10 * var(--t)); font-family: var(--typed); color: var(--mist); text-transform: uppercase; letter-spacing: .04em; }
 	.punch { display: grid; gap: 2px; padding: calc(6 * var(--t)); background: var(--night); border: 2px solid var(--petrol-2); box-shadow: inset 0 0 0 2px var(--night), 4px 4px 0 rgba(0,0,0,.35); max-width: 100%; width: fit-content; }
-	.prow { display: grid; grid-template-columns: 13em 2.4em repeat(var(--n), 16px); gap: 2px; align-items: center; }
+	.prow { display: grid; grid-template-columns: 13em 2.4em repeat(var(--n), 20px); gap: 4px; align-items: center; }
+	.prow:not(.years) { min-height: 24px; }
+	.song a { display: inline-flex; align-items: center; min-height: 24px; }
 	.prow:not(.years):hover { background: rgba(241, 201, 103, .07); }
 	.years { margin-bottom: 4px; }
 	.cell { display: contents; }
@@ -47,7 +52,7 @@
 	.song a:hover, .song a:focus-visible { color: var(--lamp); }
 	.song small { color: var(--rain); font-size: .72rem; }
 	.count { line-height: 1.15; font-family: var(--typed); font-size: .86rem; color: var(--lamp); text-align: right; padding-right: 6px; }
-	.hole { display: block; height: 16px; background: var(--petrol); box-shadow: inset 1px 1px 0 rgba(0,0,0,.45); }
+	.hole { display: block; height: 20px; background: var(--petrol); box-shadow: inset 1px 1px 0 rgba(0,0,0,.45); }
 	.hole.on { background: var(--lamp); box-shadow: inset -1px -1px 0 var(--lamp-dark), inset 1px 1px 0 var(--lamp-light); transition: transform .12s steps(2); }
 	.hole.on:hover, .hole.on:focus-visible { transform: scale(1.5); outline: 2px solid var(--night); z-index: 2; position: relative; }
 	.ptip { position: fixed; transform: translate(-50%, calc(-100% - 8px)); background: var(--paper); color: var(--ink); font-family: var(--typed); font-size: .8rem; padding: 3px 7px; border: 2px solid var(--ink); box-shadow: 3px 3px 0 rgba(0,0,0,.4); pointer-events: none; white-space: nowrap; z-index: 40; }
