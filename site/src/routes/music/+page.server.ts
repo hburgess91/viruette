@@ -1,4 +1,4 @@
-import { listenLinks, photo, releases, tracksOf } from '#lib/server/archive.ts';
+import { bandLinks, listenLinks, photo, releases, tracksOf } from '#lib/server/archive.ts';
 import { recordRun, recordShelf } from '#lib/server/cuttingRoom.ts';
 import { when } from '#lib/format.ts';
 export const load = () => {
@@ -13,5 +13,5 @@ export const load = () => {
 		};
 	});
 	const og = list[0] ? { title: 'Music / Viruette', description: `Latest: ${list[0].title}`, image: `/media/og/${list[0].href.split('/').pop()}.png` } : undefined;
-	return { og, list };
+	return { streams: bandLinks().filter((l) => ['spotify', 'apple-music', 'bandcamp', 'youtube'].includes(l.service)).map((l) => ({ ...l, text: l.service === 'apple-music' ? 'Apple Music' : l.service === 'youtube' ? 'YouTube' : l.service === 'bandcamp' ? 'Bandcamp' : 'Spotify' })), og, list };
 };

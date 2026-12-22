@@ -1157,3 +1157,37 @@ a.tl-title:hover b { text-decoration: underline; text-decoration-thickness: var(
 .floor-side[hidden] { display: none; }
 .floor-main.wide { grid-column: 1 / -1; }
 .shelf.by-date + .shelf.by-date { margin-top: calc(8 * var(--t)); }
+/* Demos on phones: the lit Demos key already says where you are, so the heading, count and tape art step aside
+   (still there for screen readers) and the two actions sit on one short row */
+@media (max-width: 759px), (max-aspect-ratio: 1/1) {
+  .floor-index > .floor-head { display: block; margin-bottom: calc(4 * var(--t)); }
+  .floor-index > .floor-head .floor-art { display: none; }
+  .floor-index > .floor-head .floor-title { display: block; padding: 0; }
+  .floor-index > .floor-head :is(.title, .floor-count) { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  .floor-index > .floor-head .floor-actions { flex-wrap: nowrap; }
+  .floor-index > .floor-head .floor-actions button { flex: 1 1 0; justify-content: center; white-space: nowrap; text-align: center; }
+  .wide-only { display: none; }
+}
+/* Listen: the first thing anyone looks for, so it is the biggest key, lit, with a play mark, everywhere */
+.plate.plate-lead { --piece: url("/art/hero/key_lit.png"); gap: calc(4 * var(--t)); }
+.plate.plate-lead .ico { width: .8em; height: .8em; flex: none; margin-top: -.1em; }
+.home-listen { justify-self: center; width: min(100%, calc(170 * var(--t))); min-height: max(52px, calc(32 * var(--t))); font-size: calc(var(--f) * 1.35); letter-spacing: .06em; }
+@media (max-width: 759px), (max-aspect-ratio: 1/1) { .home-listen { width: min(62vw, calc(200 * var(--t))); font-size: min(calc(var(--f) * 1.35), 5.6vw); } }
+/* streaming: labelled buttons with each service's own mark */
+.stream-btns { display: flex; flex-wrap: wrap; gap: calc(4 * var(--t)); margin: calc(4 * var(--t)) 0; }
+.stream-btns .btn { display: inline-flex; align-items: center; gap: calc(4 * var(--t)); }
+.stream-btns .btn img { width: calc(11 * var(--t)); height: auto; image-rendering: pixelated; flex: none; }
+.listen-on { justify-content: center; gap: calc(10 * var(--t)); margin: 0 0 calc(10 * var(--t)); }
+.listen-on a { display: inline-flex; align-items: center; gap: calc(3 * var(--t)); min-height: 44px; font-family: var(--typed); text-transform: uppercase; color: var(--rain); text-decoration: none; }
+.listen-on a:hover, .listen-on a:focus-visible { color: var(--page); }
+.listen-on img { width: calc(10 * var(--t)); height: auto; image-rendering: pixelated; }
+/* the play mark sits beside the word, never above it */
+.plate.plate-lead { display: inline-flex; flex-direction: row; flex-wrap: nowrap; align-items: center; justify-content: center; white-space: nowrap; }
+@media (max-width: 759px), (max-aspect-ratio: 1/1) {
+  .home-listen { min-height: max(44px, calc(26 * var(--t))); width: min(56vw, calc(180 * var(--t))); }
+  .home-brand { gap: calc(4 * var(--t)); }
+  .listen-on { display: grid; grid-template-columns: repeat(2, max-content); justify-content: center; column-gap: calc(14 * var(--t)); row-gap: 0; }
+  .stream-btns .btn { font-size: calc(var(--f) * .9); letter-spacing: 0; }
+}
+.keys .plate.plate-lead { letter-spacing: 0; gap: calc(2 * var(--t)); padding-left: 0; padding-right: 0; }
+.keys .plate.plate-lead .ico { width: .6em; height: .6em; }

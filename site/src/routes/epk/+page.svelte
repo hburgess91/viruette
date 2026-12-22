@@ -9,7 +9,7 @@
 <div class="page">
 	<h1 class="title">Press</h1>
 	{#if data.awards.length}<section class="awards" aria-labelledby="h-awards">
-		<h2 id="h-awards" class="label">{outlets.length === 1 ? `${outlets[0]} nominations` : 'Nominations'}</h2>
+		<h2 id="h-awards" class="label">{data.awards.some((a) => a.honour) ? 'Nominations and honours' : outlets.length === 1 ? `${outlets[0]} nominations` : 'Nominations'}</h2>
 		<ul class="rosettes">{#each data.awards as a}<li class="rosette">
 			<span class="ros-badge" aria-hidden="true">’{a.year.slice(2)}</span>
 			<span class="ros-text"><b>{a.title.split(/, for /)[0]}</b>{#if a.title.includes(', for ')}<small>{a.title.split(/, for /)[1]}</small>{/if}{#if outlets.length > 1}<small>{a.outlet}</small>{/if}<span class="vh">, {a.outlet} {a.year}</span></span>

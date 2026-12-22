@@ -1,4 +1,5 @@
 <script lang="ts">
+	import Icon from '#lib/components/Icon.svelte';
 	import '../app.css';
 	import { onMount } from 'svelte';
 	import { page } from '$app/state';
@@ -55,7 +56,7 @@
 {#if !home}<header class="keys-bar">
 	<a class="brand" href="/" aria-label="Viruette, home"><img class="brand-logo" src="/art/logo/logo_small.png" alt="" width="76" height="44" style:view-transition-name="vt-logo" /></a>
 	<nav class="keys" aria-label="Main">
-		{#each data.nav as n}<a class="plate key-s" href={n.href} aria-current={here(n.href) ? 'page' : undefined} style:view-transition-name={keyName(n.href)}>{n.text}</a>{/each}
+		{#each data.nav as n}<a class={['plate key-s', n.lead && 'plate-lead']} href={n.href} aria-current={here(n.href) ? 'page' : undefined} style:view-transition-name={keyName(n.href)}>{#if n.lead}<Icon />{/if}{n.text}</a>{/each}
 	</nav>
 </header>{/if}
 

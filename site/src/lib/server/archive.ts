@@ -60,7 +60,7 @@ export const creditGroup = (uid: string, title: string | null = null, link: stri
 export const notesOf = (uid: string) => all('notes').filter((n) => n.subject?.uid === uid);
 export const linksOf = (uid: string) => all('connections').filter((c) => c.entity?.uid === uid);
 // the band's own pages elsewhere (Bandcamp first: it pays the band best), linked from every page
-const SERVICES = ['bandcamp', 'spotify', 'youtube', 'instagram'];
+const SERVICES = ['bandcamp', 'spotify', 'apple-music', 'youtube', 'instagram'];
 export const bandLinks = () => linksOf(desk?.homeAct?.uid ?? 'act_viruette').filter((c) => c.linkStatus !== 'dead' && SERVICES.includes(c.service))
 	.sort((a, b) => SERVICES.indexOf(a.service) - SERVICES.indexOf(b.service)).map((c) => ({ service: c.service as string, text: c.linkText as string, url: c.canonicalUrl as string }));
 /** Where to hear or buy a release: albums go to Bandcamp for the vinyl, then streaming; everything else to streaming only. */
@@ -68,6 +68,17 @@ export const listenLinks = (r: Rec) => {
 	const album = r.releaseType === 'album', order = album ? ['bandcamp', 'spotify', 'apple-music'] : ['spotify', 'apple-music'];
 	return linksOf(r.uid).filter((l) => l.linkStatus !== 'dead' && order.includes(l.service)).sort((a, b) => order.indexOf(a.service) - order.indexOf(b.service))
 		.map((l) => ({ service: l.service as string, text: l.service === 'bandcamp' ? 'Vinyl on Bandcamp' : l.service === 'spotify' ? 'Spotify' : 'Apple Music', url: l.canonicalUrl as string }));
+};
+/** Where to stream one song: its released track's own Spotify and Apple Music pages (the earliest release that has them). */
+export const songStreams = (work: string) => {
+	const order = ['spotify', 'apple-music'];
+	const tracks = all('tracks').filter((t) => t.recording && worksOf(t.recording.uid).some((w) => w.uid === work))
+		.sort((a, b) => String(get(a.release?.uid)?.issued?.value ?? '9').localeCompare(String(get(b.release?.uid)?.issued?.value ?? '9')));
+	for (const t of tracks) {
+		const l = linksOf(t.recording.uid).filter((c) => c.linkStatus !== 'dead' && order.includes(c.service)).sort((a, b) => order.indexOf(a.service) - order.indexOf(b.service));
+		if (l.length) return l.map((c) => ({ service: c.service as string, text: c.service === 'spotify' ? 'Spotify' : 'Apple Music', url: c.canonicalUrl as string }));
+	}
+	return [] as { service: string; text: string; url: string }[];
 };
 export const lyricsOf = (work: string) => all('lyric-versions').filter((l) => l.work?.uid === work);
 export const cuePairsOf = (recording: string) => all('cue-pairs').filter((c) => c.recordingA?.uid === recording || c.recordingB?.uid === recording);

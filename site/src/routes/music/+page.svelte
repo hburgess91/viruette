@@ -8,9 +8,10 @@
 	let { data } = $props();
 	const on = (run: { uid: string }[]) => run.some((t) => player.is(t.uid));
 </script>
-<svelte:head><title>Music / Viruette</title><meta name="description" content="Releases by Viruette, newest first." /></svelte:head>
+<svelte:head><title>Listen / Viruette</title><meta name="description" content="Releases by Viruette, newest first." /></svelte:head>
 <div class="page music-page">
-	<h1 class="vh">Music</h1>
+	<h1 class="vh">Listen</h1>
+	{#if data.streams.length}<p class="listen-on">{#each data.streams as l}<a href={l.url} target="_blank" rel="noopener"><img src="/art/social/{l.service}.png" alt="" width="15" height="16" />{l.text}</a>{/each}</p>{/if}
 	<ul class="shelf-covers">
 		{#each data.list as r, i (r.href)}
 			<li class={{ playing: on(r.run) }}>

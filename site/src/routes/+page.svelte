@@ -1,4 +1,5 @@
 <script lang="ts">
+	import Icon from '#lib/components/Icon.svelte';
 	import Hero from '#lib/components/Hero.svelte';
 	import Elsewhere from '#lib/components/Elsewhere.svelte';
 	import MailingList from '#lib/components/MailingList.svelte';
@@ -21,6 +22,7 @@
 <section class="home-screen" aria-labelledby="h-name">
 	<div class="home-brand">
 		<h1 id="h-name" class="home-name"><span class="vh">Viruette</span><span class="logo-wave" aria-hidden="true" style:view-transition-name="vt-logo"></span></h1>
+		{#each data.nav.filter((n) => n.lead) as n}<a class="plate plate-lead home-listen" href={n.href} style:view-transition-name={keyName(n.href)}><Icon />{n.text}</a>{/each}
 		<Elsewhere links={data.social} list="list-card" />
 		{#if data.contact}<p class="home-contact"><span>Press and booking</span><a href="mailto:{data.contact}">{data.contact}</a></p>{/if}
 	</div>
@@ -30,7 +32,7 @@
 	</div>
 	<div class="home-side">
 		<nav class="plates home-plates" aria-label="Main">
-			{#each data.nav as n}<a class="plate" href={n.href} style:view-transition-name={keyName(n.href)}>{n.text}{#if n.href === '/shows' && nextShort}<span class="plate-tag"><span class="vh">, next show </span>{nextShort}</span>{/if}</a>{/each}
+			{#each data.nav.filter((n) => !n.lead) as n}<a class="plate" href={n.href} style:view-transition-name={keyName(n.href)}>{n.text}{#if n.href === '/shows' && nextShort}<span class="plate-tag"><span class="vh">, next show </span>{nextShort}</span>{/if}</a>{/each}
 		</nav>
 	</div>
 </section>
