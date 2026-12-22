@@ -1,0 +1,12 @@
+{
+ "id": "worlds/warp/fan",
+ "prompt": "An old electric desk fan seen from the front, metal cage, blades blurred. Gritty black and white photocopy xerox look, high contrast, toner speckle. Pixel art sprite, late-16-bit era, hard 1-bit alpha edges, no anti-aliasing, no shadow on the ground, whole subject inside the canvas, nothing cropped. No text.",
+ "w": 64,
+ "h": 64,
+ "palette": "warp",
+ "no_background": true,
+ "seed": 9212,
+ "endpoint": "generate-image-v2",
+ "images": 16,
+ "seconds": 161
+}

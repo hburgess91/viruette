@@ -1,0 +1,12 @@
+{
+ "id": "worlds/homevideo/bg_driveway",
+ "prompt": "A sunny suburban front yard and driveway on a summer afternoon seen from across the street: a two-storey house with a garage and a basketball hoop, a station wagon parked in the driveway, a kid's bicycle lying on the lawn, flower beds, a mailbox, the empty street in the foreground. No people. Pixel art like a still frame from a faded 1990s VHS camcorder home movie: soft warm faded colours, a slight magenta-green colour cast, dense ordered dithering, hard pixel edges, no anti-aliasing, no outlines on scenery. Ordinary candid family life, nobody posing. No text, no letters, no numbers, no date stamp, no logos, no musical instruments.",
+ "w": 512,
+ "h": 384,
+ "palette": "homevideo",
+ "no_background": false,
+ "seed": 52110,
+ "endpoint": "generate-image-v2",
+ "images": 1,
+ "seconds": 126
+}

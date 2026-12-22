@@ -1,0 +1,12 @@
+{
+ "id": "worlds/sketch/clip",
+ "prompt": "A silver paper clip and a strip of torn yellow masking tape. Pixel art sprite, late-16-bit era, hard 1-bit alpha edges, no anti-aliasing, no shadow on the ground, whole subject inside the canvas, nothing cropped. No text.",
+ "w": 32,
+ "h": 32,
+ "palette": "sketch",
+ "no_background": true,
+ "seed": 11221,
+ "endpoint": "generate-image-v2",
+ "images": 64,
+ "seconds": 132
+}

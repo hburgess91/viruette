@@ -1,0 +1,13 @@
+{
+ "id": "worlds/homevideo/anim_dancer_b",
+ "endpoint": "animate-with-text-v3",
+ "prompt": "does a goofy dad dance, bouncing knees, elbows swinging side to side",
+ "first_frame": "art/raw/worlds/homevideo/dancer_b.png",
+ "extra": {
+  "frame_count": 8,
+  "no_background": true
+ },
+ "seed": 53206,
+ "images": 9,
+ "seconds": 32
+}

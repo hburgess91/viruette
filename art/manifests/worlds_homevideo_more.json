@@ -1,0 +1,470 @@
+{
+ "assets": [
+  {
+   "id": "worlds/homevideo/bg_backyard",
+   "prompt": "A suburban backyard on a hot summer afternoon seen from the back porch: a wide green lawn with a lawn sprinkler throwing an arc of water in the middle, a wooden plank fence, a blue kiddie paddling pool, a picnic table with a striped umbrella, a garden hose, tall leafy trees and a hazy pale blue sky with soft clouds. No people. Pixel art like a still frame from a faded 1990s VHS camcorder home movie: soft warm faded colours, a slight magenta-green colour cast, dense ordered dithering, hard pixel edges, no anti-aliasing, no outlines on scenery. Ordinary candid family life, nobody posing. No text, no letters, no numbers, no date stamp, no logos, no musical instruments.",
+   "w": 512,
+   "h": 384,
+   "palette": "homevideo",
+   "no_background": false,
+   "seed": 52000
+  },
+  {
+   "id": "worlds/homevideo/bg_backyard_b",
+   "prompt": "A suburban backyard on a hot summer afternoon seen from the back porch: a wide green lawn with a lawn sprinkler throwing an arc of water in the middle, a wooden plank fence, a blue kiddie paddling pool, a picnic table with a striped umbrella, a garden hose, tall leafy trees and a hazy pale blue sky with soft clouds. No people. Pixel art like a still frame from a faded 1990s VHS camcorder home movie: soft warm faded colours, a slight magenta-green colour cast, dense ordered dithering, hard pixel edges, no anti-aliasing, no outlines on scenery. Ordinary candid family life, nobody posing. No text, no letters, no numbers, no date stamp, no logos, no musical instruments.",
+   "w": 512,
+   "h": 384,
+   "palette": "homevideo",
+   "no_background": false,
+   "seed": 52001
+  },
+  {
+   "id": "worlds/homevideo/bg_kitchen",
+   "prompt": "A cosy family kitchen at night during a house party, seen from the doorway: warm yellow ceiling light, wooden cabinets, a fridge covered in magnets and children's drawings, a counter with bowls of chips, bottles and paper cups, crepe paper streamers and balloons hanging from the ceiling, a wide empty patch of checkered linoleum floor in the middle for dancing. No people. Pixel art like a still frame from a faded 1990s VHS camcorder home movie: soft warm faded colours, a slight magenta-green colour cast, dense ordered dithering, hard pixel edges, no anti-aliasing, no outlines on scenery. Ordinary candid family life, nobody posing. No text, no letters, no numbers, no date stamp, no logos, no musical instruments.",
+   "w": 512,
+   "h": 384,
+   "palette": "homevideo",
+   "no_background": false,
+   "seed": 52010
+  },
+  {
+   "id": "worlds/homevideo/bg_kitchen_b",
+   "prompt": "A cosy family kitchen at night during a house party, seen from the doorway: warm yellow ceiling light, wooden cabinets, a fridge covered in magnets and children's drawings, a counter with bowls of chips, bottles and paper cups, crepe paper streamers and balloons hanging from the ceiling, a wide empty patch of checkered linoleum floor in the middle for dancing. No people. Pixel art like a still frame from a faded 1990s VHS camcorder home movie: soft warm faded colours, a slight magenta-green colour cast, dense ordered dithering, hard pixel edges, no anti-aliasing, no outlines on scenery. Ordinary candid family life, nobody posing. No text, no letters, no numbers, no date stamp, no logos, no musical instruments.",
+   "w": 512,
+   "h": 384,
+   "palette": "homevideo",
+   "no_background": false,
+   "seed": 52011
+  },
+  {
+   "id": "worlds/homevideo/bg_car",
+   "prompt": "The view from the passenger seat of a car driving along a highway at dusk: the dashboard across the bottom, the windshield showing a big sunset sky in orange, pink and violet over a flat landscape with power lines, trees and far hills, the empty road ahead, the rear-view mirror hanging at the top. No people. Pixel art like a still frame from a faded 1990s VHS camcorder home movie: soft warm faded colours, a slight magenta-green colour cast, dense ordered dithering, hard pixel edges, no anti-aliasing, no outlines on scenery. Ordinary candid family life, nobody posing. No text, no letters, no numbers, no date stamp, no logos, no musical instruments.",
+   "w": 512,
+   "h": 384,
+   "palette": "homevideo",
+   "no_background": false,
+   "seed": 52020
+  },
+  {
+   "id": "worlds/homevideo/bg_car_b",
+   "prompt": "The view from the passenger seat of a car driving along a highway at dusk: the dashboard across the bottom, the windshield showing a big sunset sky in orange, pink and violet over a flat landscape with power lines, trees and far hills, the empty road ahead, the rear-view mirror hanging at the top. No people. Pixel art like a still frame from a faded 1990s VHS camcorder home movie: soft warm faded colours, a slight magenta-green colour cast, dense ordered dithering, hard pixel edges, no anti-aliasing, no outlines on scenery. Ordinary candid family life, nobody posing. No text, no letters, no numbers, no date stamp, no logos, no musical instruments.",
+   "w": 512,
+   "h": 384,
+   "palette": "homevideo",
+   "no_background": false,
+   "seed": 52021
+  },
+  {
+   "id": "worlds/homevideo/bg_beach",
+   "prompt": "A sandy beach on a bright summer day seen from the sand: blue sea with white breaking waves across the middle, a striped beach umbrella and towels, a plastic bucket and spade, a sandcastle, a wooden lifeguard tower in the distance, a pale hazy sky. No people. Pixel art like a still frame from a faded 1990s VHS camcorder home movie: soft warm faded colours, a slight magenta-green colour cast, dense ordered dithering, hard pixel edges, no anti-aliasing, no outlines on scenery. Ordinary candid family life, nobody posing. No text, no letters, no numbers, no date stamp, no logos, no musical instruments.",
+   "w": 512,
+   "h": 384,
+   "palette": "homevideo",
+   "no_background": false,
+   "seed": 52030
+  },
+  {
+   "id": "worlds/homevideo/bg_beach_b",
+   "prompt": "A sandy beach on a bright summer day seen from the sand: blue sea with white breaking waves across the middle, a striped beach umbrella and towels, a plastic bucket and spade, a sandcastle, a wooden lifeguard tower in the distance, a pale hazy sky. No people. Pixel art like a still frame from a faded 1990s VHS camcorder home movie: soft warm faded colours, a slight magenta-green colour cast, dense ordered dithering, hard pixel edges, no anti-aliasing, no outlines on scenery. Ordinary candid family life, nobody posing. No text, no letters, no numbers, no date stamp, no logos, no musical instruments.",
+   "w": 512,
+   "h": 384,
+   "palette": "homevideo",
+   "no_background": false,
+   "seed": 52031
+  },
+  {
+   "id": "worlds/homevideo/bg_snow",
+   "prompt": "A quiet suburban street on a snow day: deep white snow covering front lawns, hedges and parked cars, wooden houses with snowy roofs and warm lit windows, a snowman in a front yard, bare trees, a soft grey-white sky. No people. Pixel art like a still frame from a faded 1990s VHS camcorder home movie: soft warm faded colours, a slight magenta-green colour cast, dense ordered dithering, hard pixel edges, no anti-aliasing, no outlines on scenery. Ordinary candid family life, nobody posing. No text, no letters, no numbers, no date stamp, no logos, no musical instruments.",
+   "w": 512,
+   "h": 384,
+   "palette": "homevideo",
+   "no_background": false,
+   "seed": 52040
+  },
+  {
+   "id": "worlds/homevideo/bg_snow_b",
+   "prompt": "A quiet suburban street on a snow day: deep white snow covering front lawns, hedges and parked cars, wooden houses with snowy roofs and warm lit windows, a snowman in a front yard, bare trees, a soft grey-white sky. No people. Pixel art like a still frame from a faded 1990s VHS camcorder home movie: soft warm faded colours, a slight magenta-green colour cast, dense ordered dithering, hard pixel edges, no anti-aliasing, no outlines on scenery. Ordinary candid family life, nobody posing. No text, no letters, no numbers, no date stamp, no logos, no musical instruments.",
+   "w": 512,
+   "h": 384,
+   "palette": "homevideo",
+   "no_background": false,
+   "seed": 52041
+  },
+  {
+   "id": "worlds/homevideo/bg_birthday",
+   "prompt": "A dining room table set for a child's birthday party at evening, seen across the table: a big frosted birthday cake with lit candles in the middle, paper party hats, paper plates and cups, balloons tied to the chairs, a crepe paper garland on the wall behind, a dim warm lamp, the room dark enough that the candles glow. No people. Pixel art like a still frame from a faded 1990s VHS camcorder home movie: soft warm faded colours, a slight magenta-green colour cast, dense ordered dithering, hard pixel edges, no anti-aliasing, no outlines on scenery. Ordinary candid family life, nobody posing. No text, no letters, no numbers, no date stamp, no logos, no musical instruments.",
+   "w": 512,
+   "h": 384,
+   "palette": "homevideo",
+   "no_background": false,
+   "seed": 52050
+  },
+  {
+   "id": "worlds/homevideo/bg_birthday_b",
+   "prompt": "A dining room table set for a child's birthday party at evening, seen across the table: a big frosted birthday cake with lit candles in the middle, paper party hats, paper plates and cups, balloons tied to the chairs, a crepe paper garland on the wall behind, a dim warm lamp, the room dark enough that the candles glow. No people. Pixel art like a still frame from a faded 1990s VHS camcorder home movie: soft warm faded colours, a slight magenta-green colour cast, dense ordered dithering, hard pixel edges, no anti-aliasing, no outlines on scenery. Ordinary candid family life, nobody posing. No text, no letters, no numbers, no date stamp, no logos, no musical instruments.",
+   "w": 512,
+   "h": 384,
+   "palette": "homevideo",
+   "no_background": false,
+   "seed": 52051
+  },
+  {
+   "id": "worlds/homevideo/bg_park",
+   "prompt": "A small town park playground on an autumn afternoon: a tall metal swing set with two empty swings in the middle of the picture, a slide, a sandbox, a path with a bench, big trees with golden leaves, soft low sunlight and long shadows. No people. Pixel art like a still frame from a faded 1990s VHS camcorder home movie: soft warm faded colours, a slight magenta-green colour cast, dense ordered dithering, hard pixel edges, no anti-aliasing, no outlines on scenery. Ordinary candid family life, nobody posing. No text, no letters, no numbers, no date stamp, no logos, no musical instruments.",
+   "w": 512,
+   "h": 384,
+   "palette": "homevideo",
+   "no_background": false,
+   "seed": 52060
+  },
+  {
+   "id": "worlds/homevideo/bg_park_b",
+   "prompt": "A small town park playground on an autumn afternoon: a tall metal swing set with two empty swings in the middle of the picture, a slide, a sandbox, a path with a bench, big trees with golden leaves, soft low sunlight and long shadows. No people. Pixel art like a still frame from a faded 1990s VHS camcorder home movie: soft warm faded colours, a slight magenta-green colour cast, dense ordered dithering, hard pixel edges, no anti-aliasing, no outlines on scenery. Ordinary candid family life, nobody posing. No text, no letters, no numbers, no date stamp, no logos, no musical instruments.",
+   "w": 512,
+   "h": 384,
+   "palette": "homevideo",
+   "no_background": false,
+   "seed": 52061
+  },
+  {
+   "id": "worlds/homevideo/bg_yard_night",
+   "prompt": "A suburban backyard on a warm summer night: deep blue night sky with a few stars, the back of a house with warm lit windows and a glowing porch light, a picnic table with paper lanterns, a dark lawn, fence and tree silhouettes, fireflies. No people. Pixel art like a still frame from a faded 1990s VHS camcorder home movie: soft warm faded colours, a slight magenta-green colour cast, dense ordered dithering, hard pixel edges, no anti-aliasing, no outlines on scenery. Ordinary candid family life, nobody posing. No text, no letters, no numbers, no date stamp, no logos, no musical instruments.",
+   "w": 512,
+   "h": 384,
+   "palette": "homevideo",
+   "no_background": false,
+   "seed": 52070
+  },
+  {
+   "id": "worlds/homevideo/bg_yard_night_b",
+   "prompt": "A suburban backyard on a warm summer night: deep blue night sky with a few stars, the back of a house with warm lit windows and a glowing porch light, a picnic table with paper lanterns, a dark lawn, fence and tree silhouettes, fireflies. No people. Pixel art like a still frame from a faded 1990s VHS camcorder home movie: soft warm faded colours, a slight magenta-green colour cast, dense ordered dithering, hard pixel edges, no anti-aliasing, no outlines on scenery. Ordinary candid family life, nobody posing. No text, no letters, no numbers, no date stamp, no logos, no musical instruments.",
+   "w": 512,
+   "h": 384,
+   "palette": "homevideo",
+   "no_background": false,
+   "seed": 52071
+  },
+  {
+   "id": "worlds/homevideo/bg_living",
+   "prompt": "A cosy living room at night lit by the glow of a big old CRT television on a wooden stand with a VCR underneath, a patterned sofa with cushions and a knitted blanket, a dim table lamp, a rug, houseplants, framed photos on the wall. No people. Pixel art like a still frame from a faded 1990s VHS camcorder home movie: soft warm faded colours, a slight magenta-green colour cast, dense ordered dithering, hard pixel edges, no anti-aliasing, no outlines on scenery. Ordinary candid family life, nobody posing. No text, no letters, no numbers, no date stamp, no logos, no musical instruments.",
+   "w": 512,
+   "h": 384,
+   "palette": "homevideo",
+   "no_background": false,
+   "seed": 52080
+  },
+  {
+   "id": "worlds/homevideo/bg_living_b",
+   "prompt": "A cosy living room at night lit by the glow of a big old CRT television on a wooden stand with a VCR underneath, a patterned sofa with cushions and a knitted blanket, a dim table lamp, a rug, houseplants, framed photos on the wall. No people. Pixel art like a still frame from a faded 1990s VHS camcorder home movie: soft warm faded colours, a slight magenta-green colour cast, dense ordered dithering, hard pixel edges, no anti-aliasing, no outlines on scenery. Ordinary candid family life, nobody posing. No text, no letters, no numbers, no date stamp, no logos, no musical instruments.",
+   "w": 512,
+   "h": 384,
+   "palette": "homevideo",
+   "no_background": false,
+   "seed": 52081
+  },
+  {
+   "id": "worlds/homevideo/bg_lake",
+   "prompt": "A wooden dock reaching out into a calm lake on a summer evening: pine trees on the far shore, golden sunset light glittering on the water, an inner tube and towels on the dock boards, a canoe tied up beside it, a small cabin at the edge. No people. Pixel art like a still frame from a faded 1990s VHS camcorder home movie: soft warm faded colours, a slight magenta-green colour cast, dense ordered dithering, hard pixel edges, no anti-aliasing, no outlines on scenery. Ordinary candid family life, nobody posing. No text, no letters, no numbers, no date stamp, no logos, no musical instruments.",
+   "w": 512,
+   "h": 384,
+   "palette": "homevideo",
+   "no_background": false,
+   "seed": 52090
+  },
+  {
+   "id": "worlds/homevideo/bg_lake_b",
+   "prompt": "A wooden dock reaching out into a calm lake on a summer evening: pine trees on the far shore, golden sunset light glittering on the water, an inner tube and towels on the dock boards, a canoe tied up beside it, a small cabin at the edge. No people. Pixel art like a still frame from a faded 1990s VHS camcorder home movie: soft warm faded colours, a slight magenta-green colour cast, dense ordered dithering, hard pixel edges, no anti-aliasing, no outlines on scenery. Ordinary candid family life, nobody posing. No text, no letters, no numbers, no date stamp, no logos, no musical instruments.",
+   "w": 512,
+   "h": 384,
+   "palette": "homevideo",
+   "no_background": false,
+   "seed": 52091
+  },
+  {
+   "id": "worlds/homevideo/bg_campfire",
+   "prompt": "A campfire at night beside a lake: a crackling fire in a ring of stones in the middle, folding camp chairs around it, a cooler, a tent glowing faintly behind, dark pine trees and a starry sky, the fire lighting everything orange. No people. Pixel art like a still frame from a faded 1990s VHS camcorder home movie: soft warm faded colours, a slight magenta-green colour cast, dense ordered dithering, hard pixel edges, no anti-aliasing, no outlines on scenery. Ordinary candid family life, nobody posing. No text, no letters, no numbers, no date stamp, no logos, no musical instruments.",
+   "w": 512,
+   "h": 384,
+   "palette": "homevideo",
+   "no_background": false,
+   "seed": 52100
+  },
+  {
+   "id": "worlds/homevideo/bg_campfire_b",
+   "prompt": "A campfire at night beside a lake: a crackling fire in a ring of stones in the middle, folding camp chairs around it, a cooler, a tent glowing faintly behind, dark pine trees and a starry sky, the fire lighting everything orange. No people. Pixel art like a still frame from a faded 1990s VHS camcorder home movie: soft warm faded colours, a slight magenta-green colour cast, dense ordered dithering, hard pixel edges, no anti-aliasing, no outlines on scenery. Ordinary candid family life, nobody posing. No text, no letters, no numbers, no date stamp, no logos, no musical instruments.",
+   "w": 512,
+   "h": 384,
+   "palette": "homevideo",
+   "no_background": false,
+   "seed": 52101
+  },
+  {
+   "id": "worlds/homevideo/bg_driveway",
+   "prompt": "A sunny suburban front yard and driveway on a summer afternoon seen from across the street: a two-storey house with a garage and a basketball hoop, a station wagon parked in the driveway, a kid's bicycle lying on the lawn, flower beds, a mailbox, the empty street in the foreground. No people. Pixel art like a still frame from a faded 1990s VHS camcorder home movie: soft warm faded colours, a slight magenta-green colour cast, dense ordered dithering, hard pixel edges, no anti-aliasing, no outlines on scenery. Ordinary candid family life, nobody posing. No text, no letters, no numbers, no date stamp, no logos, no musical instruments.",
+   "w": 512,
+   "h": 384,
+   "palette": "homevideo",
+   "no_background": false,
+   "seed": 52110
+  },
+  {
+   "id": "worlds/homevideo/bg_driveway_b",
+   "prompt": "A sunny suburban front yard and driveway on a summer afternoon seen from across the street: a two-storey house with a garage and a basketball hoop, a station wagon parked in the driveway, a kid's bicycle lying on the lawn, flower beds, a mailbox, the empty street in the foreground. No people. Pixel art like a still frame from a faded 1990s VHS camcorder home movie: soft warm faded colours, a slight magenta-green colour cast, dense ordered dithering, hard pixel edges, no anti-aliasing, no outlines on scenery. Ordinary candid family life, nobody posing. No text, no letters, no numbers, no date stamp, no logos, no musical instruments.",
+   "w": 512,
+   "h": 384,
+   "palette": "homevideo",
+   "no_background": false,
+   "seed": 52111
+  },
+  {
+   "id": "worlds/homevideo/dog",
+   "prompt": "A golden retriever dog running, side view facing right, fluffy tail up, mid-stride, happy. Pixel art sprite with soft faded home-video colours, hard 1-bit alpha edges, no anti-aliasing, no shadow on the ground, whole subject inside the canvas, nothing cropped. Small simple face with no detail. No text, no musical instruments.",
+   "w": 64,
+   "h": 64,
+   "palette": "homevideo",
+   "no_background": true,
+   "seed": 53000
+  },
+  {
+   "id": "worlds/homevideo/dancer_a",
+   "prompt": "A woman with big curly hair in a loose patterned shirt and jeans dancing at a house party, full body standing, arms up, three-quarter view. Pixel art sprite with soft faded home-video colours, hard 1-bit alpha edges, no anti-aliasing, no shadow on the ground, whole subject inside the canvas, nothing cropped. Small simple face with no detail. No text, no musical instruments.",
+   "w": 64,
+   "h": 64,
+   "palette": "homevideo",
+   "no_background": true,
+   "seed": 53001
+  },
+  {
+   "id": "worlds/homevideo/dancer_b",
+   "prompt": "A man in a short-sleeved button-up shirt and khaki trousers doing a goofy dance, full body standing, three-quarter view. Pixel art sprite with soft faded home-video colours, hard 1-bit alpha edges, no anti-aliasing, no shadow on the ground, whole subject inside the canvas, nothing cropped. Small simple face with no detail. No text, no musical instruments.",
+   "w": 64,
+   "h": 64,
+   "palette": "homevideo",
+   "no_background": true,
+   "seed": 53002
+  },
+  {
+   "id": "worlds/homevideo/dancer_c",
+   "prompt": "A kid in pyjamas dancing and bouncing, full body standing, arms out. Pixel art sprite with soft faded home-video colours, hard 1-bit alpha edges, no anti-aliasing, no shadow on the ground, whole subject inside the canvas, nothing cropped. Small simple face with no detail. No text, no musical instruments.",
+   "w": 64,
+   "h": 64,
+   "palette": "homevideo",
+   "no_background": true,
+   "seed": 53003
+  },
+  {
+   "id": "worlds/homevideo/dancer_d",
+   "prompt": "An older woman in a cardigan and skirt swaying and clapping, full body standing. Pixel art sprite with soft faded home-video colours, hard 1-bit alpha edges, no anti-aliasing, no shadow on the ground, whole subject inside the canvas, nothing cropped. Small simple face with no detail. No text, no musical instruments.",
+   "w": 64,
+   "h": 64,
+   "palette": "homevideo",
+   "no_background": true,
+   "seed": 53004
+  },
+  {
+   "id": "worlds/homevideo/swing_kid",
+   "prompt": "A small child sitting on a playground swing seat holding both chains, legs kicked forward, side view facing right; the two chains reach straight up to the top edge of the picture. Pixel art sprite with soft faded home-video colours, hard 1-bit alpha edges, no anti-aliasing, no shadow on the ground, whole subject inside the canvas, nothing cropped. Small simple face with no detail. No text, no musical instruments.",
+   "w": 48,
+   "h": 64,
+   "palette": "homevideo",
+   "no_background": true,
+   "seed": 53005
+  },
+  {
+   "id": "worlds/homevideo/sparkler_kid",
+   "prompt": "A child at night holding up a lit sparkler, full body standing, side view, dark clothes lit warmly by the sparkler. Pixel art sprite with soft faded home-video colours, hard 1-bit alpha edges, no anti-aliasing, no shadow on the ground, whole subject inside the canvas, nothing cropped. Small simple face with no detail. No text, no musical instruments.",
+   "w": 64,
+   "h": 64,
+   "palette": "homevideo",
+   "no_background": true,
+   "seed": 53006
+  },
+  {
+   "id": "worlds/homevideo/waver",
+   "prompt": "A smiling person in a t-shirt waving at the camera, waist-up, front view. Pixel art sprite with soft faded home-video colours, hard 1-bit alpha edges, no anti-aliasing, no shadow on the ground, whole subject inside the canvas, nothing cropped. Small simple face with no detail. No text, no musical instruments.",
+   "w": 64,
+   "h": 64,
+   "palette": "homevideo",
+   "no_background": true,
+   "seed": 53007
+  },
+  {
+   "id": "worlds/homevideo/runner",
+   "prompt": "A kid in a swimsuit running and laughing, side view facing right, full body, mid-stride. Pixel art sprite with soft faded home-video colours, hard 1-bit alpha edges, no anti-aliasing, no shadow on the ground, whole subject inside the canvas, nothing cropped. Small simple face with no detail. No text, no musical instruments.",
+   "w": 64,
+   "h": 64,
+   "palette": "homevideo",
+   "no_background": true,
+   "seed": 53008
+  },
+  {
+   "id": "worlds/homevideo/jumper",
+   "prompt": "A kid in swim trunks jumping through the air doing a cannonball, knees hugged to the chest, side view. Pixel art sprite with soft faded home-video colours, hard 1-bit alpha edges, no anti-aliasing, no shadow on the ground, whole subject inside the canvas, nothing cropped. Small simple face with no detail. No text, no musical instruments.",
+   "w": 48,
+   "h": 48,
+   "palette": "homevideo",
+   "no_background": true,
+   "seed": 53009
+  },
+  {
+   "id": "worlds/homevideo/car",
+   "prompt": "A boxy 1980s station wagon with wood panel sides, side view facing right, whole car. Pixel art sprite with soft faded home-video colours, hard 1-bit alpha edges, no anti-aliasing, no shadow on the ground, whole subject inside the canvas, nothing cropped. Small simple face with no detail. No text, no musical instruments.",
+   "w": 128,
+   "h": 64,
+   "palette": "homevideo",
+   "no_background": true,
+   "seed": 53010
+  },
+  {
+   "id": "worlds/homevideo/gull",
+   "prompt": "A white seagull flying with wings spread, side view facing right. Pixel art sprite with soft faded home-video colours, hard 1-bit alpha edges, no anti-aliasing, no shadow on the ground, whole subject inside the canvas, nothing cropped. Small simple face with no detail. No text, no musical instruments.",
+   "w": 32,
+   "h": 32,
+   "palette": "homevideo",
+   "no_background": true,
+   "seed": 53011
+  },
+  {
+   "id": "worlds/homevideo/snow_kid",
+   "prompt": "A kid in a puffy snowsuit, mittens and a woolly bobble hat throwing a snowball, full body, side view facing right. Pixel art sprite with soft faded home-video colours, hard 1-bit alpha edges, no anti-aliasing, no shadow on the ground, whole subject inside the canvas, nothing cropped. Small simple face with no detail. No text, no musical instruments.",
+   "w": 64,
+   "h": 64,
+   "palette": "homevideo",
+   "no_background": true,
+   "seed": 53101
+  },
+  {
+   "id": "worlds/homevideo/sledder",
+   "prompt": "A kid in a winter coat and hat riding a red plastic sled, sitting with legs forward, side view facing right. Pixel art sprite with soft faded home-video colours, hard 1-bit alpha edges, no anti-aliasing, no shadow on the ground, whole subject inside the canvas, nothing cropped. Small simple face with no detail. No text, no musical instruments.",
+   "w": 64,
+   "h": 64,
+   "palette": "homevideo",
+   "no_background": true,
+   "seed": 53102
+  },
+  {
+   "id": "worlds/homevideo/clapper",
+   "prompt": "A child wearing a cone paper party hat, clapping hands and cheering, waist-up, front view. Pixel art sprite with soft faded home-video colours, hard 1-bit alpha edges, no anti-aliasing, no shadow on the ground, whole subject inside the canvas, nothing cropped. Small simple face with no detail. No text, no musical instruments.",
+   "w": 64,
+   "h": 64,
+   "palette": "homevideo",
+   "no_background": true,
+   "seed": 53103
+  },
+  {
+   "id": "worlds/homevideo/digger",
+   "prompt": "A small kid in a sun hat and swimsuit sitting in the sand digging with a plastic spade, side view facing right. Pixel art sprite with soft faded home-video colours, hard 1-bit alpha edges, no anti-aliasing, no shadow on the ground, whole subject inside the canvas, nothing cropped. Small simple face with no detail. No text, no musical instruments.",
+   "w": 64,
+   "h": 64,
+   "palette": "homevideo",
+   "no_background": true,
+   "seed": 53104
+  },
+  {
+   "id": "worlds/homevideo/hand",
+   "prompt": "A big open hand reaching towards the camera to cover the lens, palm facing us, fingers spread, close up, warm skin tones, soft focus. Pixel art sprite with soft faded home-video colours, hard 1-bit alpha edges, no anti-aliasing, no shadow on the ground, whole subject inside the canvas, nothing cropped. Small simple face with no detail. No text, no musical instruments.",
+   "w": 128,
+   "h": 128,
+   "palette": "homevideo",
+   "no_background": true,
+   "seed": 53105
+  },
+  {
+   "id": "worlds/homevideo/anim_dog",
+   "endpoint": "animate-with-text-v3",
+   "prompt": "the dog runs happily, galloping, legs stretching and tucking, ears flapping",
+   "first_frame": "art/raw/worlds/homevideo/dog.png",
+   "extra": {
+    "frame_count": 8,
+    "no_background": true
+   },
+   "seed": 53201
+  },
+  {
+   "id": "worlds/homevideo/anim_runner_a",
+   "endpoint": "animate-with-text-v3",
+   "prompt": "the kid runs, arms and legs pumping in a running cycle",
+   "first_frame": "art/raw/worlds/homevideo/runner.png",
+   "extra": {
+    "frame_count": 8,
+    "no_background": true
+   },
+   "seed": 53202
+  },
+  {
+   "id": "worlds/homevideo/anim_runner_b",
+   "endpoint": "animate-with-text-v3",
+   "prompt": "the kid runs, arms and legs pumping in a running cycle, ponytail bouncing",
+   "first_frame": "art/raw/worlds/homevideo/runner.7.png",
+   "extra": {
+    "frame_count": 8,
+    "no_background": true
+   },
+   "seed": 53203
+  },
+  {
+   "id": "worlds/homevideo/anim_waver_a",
+   "endpoint": "animate-with-text-v3",
+   "prompt": "waves the raised hand side to side at the camera, smiling, head tilting a little",
+   "first_frame": "art/raw/worlds/homevideo/waver.3.png",
+   "extra": {
+    "frame_count": 8,
+    "no_background": true
+   },
+   "seed": 53204
+  },
+  {
+   "id": "worlds/homevideo/anim_waver_b",
+   "endpoint": "animate-with-text-v3",
+   "prompt": "waves the raised hand side to side at the camera, laughing",
+   "first_frame": "art/raw/worlds/homevideo/waver.10.png",
+   "extra": {
+    "frame_count": 8,
+    "no_background": true
+   },
+   "seed": 53205
+  },
+  {
+   "id": "worlds/homevideo/anim_dancer_b",
+   "endpoint": "animate-with-text-v3",
+   "prompt": "does a goofy dad dance, bouncing knees, elbows swinging side to side",
+   "first_frame": "art/raw/worlds/homevideo/dancer_b.png",
+   "extra": {
+    "frame_count": 8,
+    "no_background": true
+   },
+   "seed": 53206
+  },
+  {
+   "id": "worlds/homevideo/anim_dancer_a",
+   "endpoint": "animate-with-text-v3",
+   "prompt": "dances with arms up, hips swaying, bouncing to the music",
+   "first_frame": "art/raw/worlds/homevideo/dancer_a.png",
+   "extra": {
+    "frame_count": 8,
+    "no_background": true
+   },
+   "seed": 53207
+  },
+  {
+   "id": "worlds/homevideo/anim_dancer_c",
+   "endpoint": "animate-with-text-v3",
+   "prompt": "the kid jumps up and down excitedly, arms flapping",
+   "first_frame": "art/raw/worlds/homevideo/dancer_c.png",
+   "extra": {
+    "frame_count": 8,
+    "no_background": true
+   },
+   "seed": 53208
+  },
+  {
+   "id": "worlds/homevideo/hand2",
+   "prompt": "The back of a big open adult hand reaching towards the camera to block the lens, seen from the camera, fingers spread, close up, warm skin tones, slightly out of focus. Just a hand and wrist, nothing drawn on it. Pixel art sprite with soft faded home-video colours, hard 1-bit alpha edges, no anti-aliasing, whole hand inside the canvas. No text.",
+   "w": 128,
+   "h": 128,
+   "palette": "homevideo",
+   "no_background": true,
+   "seed": 53106
+  }
+ ]
+}

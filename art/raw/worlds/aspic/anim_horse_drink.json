@@ -1,0 +1,13 @@
+{
+ "id": "worlds/aspic/anim_horse_drink",
+ "endpoint": "animate-with-text-v3",
+ "prompt": "the horse-headed man slowly lifts the glass of beer to his mouth, drinks, then lowers it again. He stays in place.",
+ "first_frame": "art/raw/worlds/aspic/pat_horse.png",
+ "extra": {
+  "frame_count": 8,
+  "no_background": true
+ },
+ "seed": 6601,
+ "images": 9,
+ "seconds": 93
+}

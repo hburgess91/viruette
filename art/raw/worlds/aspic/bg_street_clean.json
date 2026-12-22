@@ -1,0 +1,12 @@
+{
+ "id": "worlds/aspic/bg_street_clean",
+ "endpoint": "inpaint-v3",
+ "prompt": "Keep the same scratchboard woodcut pixel-art style, palette and lighting. Where the hanging pub sign and the lantern were there is now only the bone-white plastered wall with dark timber beams of the leaning house and the iron bracket. No sign board, no lantern.",
+ "seed": 6402,
+ "inpaint": {
+  "image": "art/raw/worlds/aspic/bg_street.png",
+  "mask": "art/work/aspic_street_signmask.png"
+ },
+ "images": 2,
+ "seconds": 57
+}

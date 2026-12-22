@@ -1,0 +1,91 @@
+{
+ "assets": [
+  {
+   "id": "worlds/showroom/bg_street",
+   "prompt": "A rainy city street at night seen from across the road: in the middle a wide boutique shopfront with one big plate-glass display window glowing deep cobalt blue (the window interior is plain flat dark blue and empty), gold lettering-free trim, a dark doorway beside it, brick and stone shopfronts either side with closed shutters, a lamp post, wet black pavement in the foreground reflecting the blue glow in long streaks, puddles. Night, no people, no cars. Pixel art in the style of a late-16-bit / early-32-bit adventure game background (PC-98, Amiga): dense ordered dithering, hard pixel edges, no anti-aliasing, no outlines on scenery, light coming from within the scene. No text, no letters, no logos.",
+   "w": 688,
+   "h": 384,
+   "palette": "showroom",
+   "seed": 7201,
+   "refs": [
+    {
+     "path": "archive/data/intake/refs/152cb7945ae68053ff75-480.png",
+     "use": "colour reference only: deep cobalt blue, white plaster, thin gold"
+    }
+   ]
+  },
+  {
+   "id": "worlds/showroom/bg_street_tall",
+   "prompt": "A narrow rainy city street at night seen from across the road, tall portrait view: a boutique shopfront with one big plate-glass display window glowing deep cobalt blue in the lower middle (window interior plain flat dark blue and empty), an awning above it, upper floors of an old stone building with dark windows above, a lamp post, wet black pavement at the bottom reflecting the blue glow in long streaks. Night, no people, no cars. Pixel art in the style of a late-16-bit / early-32-bit adventure game background (PC-98, Amiga): dense ordered dithering, hard pixel edges, no anti-aliasing, no outlines on scenery, light coming from within the scene. No text, no letters, no logos.",
+   "w": 384,
+   "h": 688,
+   "palette": "showroom",
+   "seed": 7202,
+   "refs": [
+    {
+     "path": "archive/data/intake/refs/152cb7945ae68053ff75-480.png",
+     "use": "colour reference only: deep cobalt blue, white plaster, thin gold"
+    }
+   ]
+  },
+  {
+   "id": "worlds/showroom/curtain",
+   "prompt": "The inside back wall of a luxury shop window display seen straight on: heavy deep cobalt-blue velvet curtains hanging in tall soft folds filling the whole picture, a thin gold rail at the very top, a polished dark blue floor strip at the bottom. Empty, nothing on display. Pixel art in the style of a late-16-bit / early-32-bit adventure game background (PC-98, Amiga): dense ordered dithering, hard pixel edges, no anti-aliasing, no outlines on scenery, light coming from within the scene. No text, no letters, no logos.",
+   "w": 512,
+   "h": 384,
+   "palette": "showroom",
+   "seed": 7203,
+   "refs": [
+    {
+     "path": "archive/data/intake/refs/152cb7945ae68053ff75-480.png",
+     "use": "colour reference only: deep cobalt blue, white plaster, thin gold"
+    }
+   ]
+  },
+  {
+   "id": "worlds/showroom/walker",
+   "prompt": "A person in a long coat walking to the right holding an open umbrella, side view, full body, dark silhouette lit from behind by blue light. Pixel art sprite, late-16-bit era, hard 1-bit alpha edges, no anti-aliasing, no shadow on the ground, whole subject inside the canvas, nothing cropped. No text.",
+   "w": 64,
+   "h": 64,
+   "palette": "showroom",
+   "no_background": true,
+   "seed": 7210
+  },
+  {
+   "id": "worlds/showroom/walker2",
+   "prompt": "A person walking a small dog on a lead, walking to the right, side view, full body, wearing a hooded rain jacket, dark silhouette lit from behind by blue light. Pixel art sprite, late-16-bit era, hard 1-bit alpha edges, no anti-aliasing, no shadow on the ground, whole subject inside the canvas, nothing cropped. No text.",
+   "w": 64,
+   "h": 64,
+   "palette": "showroom",
+   "no_background": true,
+   "seed": 7211
+  },
+  {
+   "id": "worlds/showroom/hat",
+   "prompt": "One elegant fashion hat on its own for a mannequin display: a wide-brim felt hat, a pillbox hat, a cloche, a beret or a veiled fascinator, cream white, black and gold, seen from the front. Pixel art sprite, late-16-bit era, hard 1-bit alpha edges, no anti-aliasing, no shadow on the ground, whole subject inside the canvas, nothing cropped. No text.",
+   "w": 48,
+   "h": 48,
+   "palette": "showroom",
+   "no_background": true,
+   "seed": 7220
+  },
+  {
+   "id": "worlds/showroom/specs",
+   "prompt": "One pair of fashionable sunglasses on its own, seen from the front: cat-eye, round, square or oval frames in black, white or gold. Pixel art sprite, late-16-bit era, hard 1-bit alpha edges, no anti-aliasing, no shadow on the ground, whole subject inside the canvas, nothing cropped. No text.",
+   "w": 40,
+   "h": 24,
+   "palette": "showroom",
+   "no_background": true,
+   "seed": 7221
+  },
+  {
+   "id": "worlds/showroom/car",
+   "prompt": "A long low 1980s saloon car seen exactly from the side driving to the right at night, dark body with chrome trim catching blue light, headlights on. Pixel art sprite, late-16-bit era, hard 1-bit alpha edges, no anti-aliasing, no shadow on the ground, whole subject inside the canvas, nothing cropped. No text.",
+   "w": 160,
+   "h": 64,
+   "palette": "showroom",
+   "no_background": true,
+   "seed": 7230
+  }
+ ]
+}

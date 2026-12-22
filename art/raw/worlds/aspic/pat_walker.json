@@ -1,0 +1,12 @@
+{
+ "id": "worlds/aspic/pat_walker",
+ "prompt": "a figure with a crow's head in a long coat and hat staggering home along a street, walking, side view, full body, drawn as a scratchboard woodcut illustration: black ink with bone-white scratched highlights and a touch of amber. Pixel art sprite, late-16-bit era, hard 1-bit alpha edges, no anti-aliasing, no shadow on the ground, whole subject inside the canvas, nothing cropped. No text.",
+ "w": 96,
+ "h": 96,
+ "palette": "aspic",
+ "no_background": true,
+ "seed": 6508,
+ "endpoint": "generate-image-v2",
+ "images": 4,
+ "seconds": 151
+}

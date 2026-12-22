@@ -1,0 +1,12 @@
+{
+ "id": "worlds/homevideo/bg_backyard_b",
+ "prompt": "A suburban backyard on a hot summer afternoon seen from the back porch: a wide green lawn with a lawn sprinkler throwing an arc of water in the middle, a wooden plank fence, a blue kiddie paddling pool, a picnic table with a striped umbrella, a garden hose, tall leafy trees and a hazy pale blue sky with soft clouds. No people. Pixel art like a still frame from a faded 1990s VHS camcorder home movie: soft warm faded colours, a slight magenta-green colour cast, dense ordered dithering, hard pixel edges, no anti-aliasing, no outlines on scenery. Ordinary candid family life, nobody posing. No text, no letters, no numbers, no date stamp, no logos, no musical instruments.",
+ "w": 512,
+ "h": 384,
+ "palette": "homevideo",
+ "no_background": false,
+ "seed": 52001,
+ "endpoint": "generate-image-v2",
+ "images": 1,
+ "seconds": 276
+}

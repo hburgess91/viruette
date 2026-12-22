@@ -1,0 +1,12 @@
+{
+ "id": "worlds/showroom/specs",
+ "prompt": "One pair of fashionable sunglasses on its own, seen from the front: cat-eye, round, square or oval frames in black, white or gold. Pixel art sprite, late-16-bit era, hard 1-bit alpha edges, no anti-aliasing, no shadow on the ground, whole subject inside the canvas, nothing cropped. No text.",
+ "w": 40,
+ "h": 24,
+ "palette": "showroom",
+ "no_background": true,
+ "seed": 7221,
+ "endpoint": "generate-image-v2",
+ "images": 64,
+ "seconds": 150
+}

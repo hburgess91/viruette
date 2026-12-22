@@ -1,0 +1,13 @@
+{
+ "id": "worlds/homevideo/anim_runner_a",
+ "endpoint": "animate-with-text-v3",
+ "prompt": "the kid runs, arms and legs pumping in a running cycle",
+ "first_frame": "art/raw/worlds/homevideo/runner.png",
+ "extra": {
+  "frame_count": 8,
+  "no_background": true
+ },
+ "seed": 53202,
+ "images": 9,
+ "seconds": 32
+}

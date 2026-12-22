@@ -1,0 +1,141 @@
+{
+ "assets": [
+  {
+   "id": "worlds/annabel/bg_table_clean",
+   "endpoint": "inpaint-v3",
+   "prompt": "Keep the same pixel-art style, palette and candlelight. Where the hand was there is now only dark ornate damask wallpaper in deep shadow and the dark carved wooden back of a chair. No hand, no arm, no person.",
+   "seed": 8401,
+   "inpaint": {
+    "image": "art/raw/worlds/annabel/bg_table.png",
+    "mask": "art/work/annabel_table_handmask.png"
+   }
+  },
+  {
+   "id": "worlds/annabel/bg_candle",
+   "prompt": "An extreme close-up of a single tall white wax candle burning in a brass candlestick at night, the flame tall and bright, wax drips running down the side and pooling on the brass, a curl of smoke, dark damask wallpaper behind falling into deep shadow, warm amber light. Pixel art in the style of a late-16-bit / early-32-bit adventure game background (PC-98, Amiga): dense ordered dithering, hard pixel edges, no anti-aliasing, no outlines on scenery, light coming from within the scene. No text, no letters, no logos.",
+   "w": 512,
+   "h": 512,
+   "palette": "annabel",
+   "no_background": false,
+   "seed": 8411
+  },
+  {
+   "id": "worlds/annabel/bg_window",
+   "prompt": "A tall old sash window at night seen from inside a dark room, rain running down the glass, a few pale moths pressed against the outside of the pane, a thin moon behind clouds, the reflection of a candle flame in the glass, a heavy velvet curtain drawn half open on one side, a wooden sill with a dying plant. No people. Pixel art in the style of a late-16-bit / early-32-bit adventure game background (PC-98, Amiga): dense ordered dithering, hard pixel edges, no anti-aliasing, no outlines on scenery, light coming from within the scene. No text, no letters, no logos.",
+   "w": 512,
+   "h": 512,
+   "palette": "annabel",
+   "no_background": false,
+   "seed": 8412
+  },
+  {
+   "id": "worlds/annabel/bg_mirror",
+   "prompt": "An ornate oval gilt-framed mirror hanging on dark damask wallpaper at night, the mirror glass dark and smoky reflecting only the faint glow of a candle, below it a small wooden side table with a brass candlestick, a string of pearls and a folded letter, deep shadows, warm amber candlelight. No people, no faces. Pixel art in the style of a late-16-bit / early-32-bit adventure game background (PC-98, Amiga): dense ordered dithering, hard pixel edges, no anti-aliasing, no outlines on scenery, light coming from within the scene. No text, no letters, no logos.",
+   "w": 512,
+   "h": 512,
+   "palette": "annabel",
+   "no_background": false,
+   "seed": 8413
+  },
+  {
+   "id": "worlds/annabel/bg_glass",
+   "prompt": "A close-up of a cut-crystal whisky tumbler with a little amber liquor in it on a dark wooden table at night, candlelight sparkling in its diamond facets, a glowing green glass bottle out of focus behind, ivy leaves at the edge, deep warm shadows. Pixel art in the style of a late-16-bit / early-32-bit adventure game background (PC-98, Amiga): dense ordered dithering, hard pixel edges, no anti-aliasing, no outlines on scenery, light coming from within the scene. No text, no letters, no logos.",
+   "w": 512,
+   "h": 512,
+   "palette": "annabel",
+   "no_background": false,
+   "seed": 8414
+  },
+  {
+   "id": "worlds/annabel/hand_rest",
+   "prompt": "A woman's hand with several silver rings resting palm-down flat on a dark wooden table, fingers relaxed and slightly spread, seen from above at an angle, warm candlelight. Pixel art sprite, late-16-bit era, hard 1-bit alpha edges, no anti-aliasing, no shadow on the ground, whole subject inside the canvas, nothing cropped. No text.",
+   "w": 128,
+   "h": 96,
+   "palette": "annabel",
+   "no_background": true,
+   "seed": 8501
+  },
+  {
+   "id": "worlds/annabel/hand_glass",
+   "prompt": "A woman's hand with several silver rings holding a cut-crystal tumbler from the side, warm candlelight. Pixel art sprite, late-16-bit era, hard 1-bit alpha edges, no anti-aliasing, no shadow on the ground, whole subject inside the canvas, nothing cropped. No text.",
+   "w": 128,
+   "h": 96,
+   "palette": "annabel",
+   "no_background": true,
+   "seed": 8502
+  },
+  {
+   "id": "worlds/annabel/hand_open",
+   "prompt": "A woman's hand with several silver rings held palm up and open, fingers gently curled, a small pale moth resting on the palm, warm candlelight. Pixel art sprite, late-16-bit era, hard 1-bit alpha edges, no anti-aliasing, no shadow on the ground, whole subject inside the canvas, nothing cropped. No text.",
+   "w": 128,
+   "h": 96,
+   "palette": "annabel",
+   "no_background": true,
+   "seed": 8503
+  },
+  {
+   "id": "worlds/annabel/moth_big",
+   "prompt": "A large pale moth with feathery antennae and a soft furry body, wings spread wide, seen from above. Pixel art sprite, late-16-bit era, hard 1-bit alpha edges, no anti-aliasing, no shadow on the ground, whole subject inside the canvas, nothing cropped. No text.",
+   "w": 64,
+   "h": 64,
+   "palette": "annabel",
+   "no_background": true,
+   "seed": 8504
+  },
+  {
+   "id": "worlds/annabel/anim_hand_curl",
+   "endpoint": "animate-with-text-v3",
+   "prompt": "the fingers slowly curl closed into a loose fist and then open again, the rings glinting. The hand stays in place.",
+   "first_frame": "art/raw/worlds/annabel/hand.png",
+   "extra": {
+    "frame_count": 8,
+    "no_background": true
+   },
+   "seed": 8601
+  },
+  {
+   "id": "worlds/annabel/anim_hand_reach",
+   "endpoint": "animate-with-text-v3",
+   "prompt": "the hand slowly reaches forward, fingers stretching out, then hesitates and draws back a little. The hand stays the same size.",
+   "first_frame": "art/raw/worlds/annabel/hand.3.png",
+   "extra": {
+    "frame_count": 8,
+    "no_background": true
+   },
+   "seed": 8602
+  },
+  {
+   "id": "worlds/annabel/anim_moth_a",
+   "endpoint": "animate-with-text-v3",
+   "prompt": "the moth flaps its wings up and down, hovering in place.",
+   "first_frame": "art/raw/worlds/annabel/moth.png",
+   "extra": {
+    "frame_count": 6,
+    "no_background": true
+   },
+   "seed": 8603
+  },
+  {
+   "id": "worlds/annabel/anim_moth_b",
+   "endpoint": "animate-with-text-v3",
+   "prompt": "the moth flaps its wings up and down, hovering in place.",
+   "first_frame": "art/raw/worlds/annabel/moth.6.png",
+   "extra": {
+    "frame_count": 6,
+    "no_background": true
+   },
+   "seed": 8604
+  },
+  {
+   "id": "worlds/annabel/anim_moth_c",
+   "endpoint": "animate-with-text-v3",
+   "prompt": "the moth flaps its wings up and down, hovering in place.",
+   "first_frame": "art/raw/worlds/annabel/moth.29.png",
+   "extra": {
+    "frame_count": 6,
+    "no_background": true
+   },
+   "seed": 8605
+  }
+ ]
+}

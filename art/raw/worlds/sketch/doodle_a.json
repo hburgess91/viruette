@@ -1,0 +1,12 @@
+{
+ "id": "worlds/sketch/doodle_a",
+ "prompt": "One tiny loose graphite pencil doodle from a sketchbook margin, simple dark lines only, no fill: a star, a spiral, an eye, a lightning bolt, a little house, a flower, a cube, a crescent moon, a heart, an arrow, a cloud or a cat face; the paper itself is not drawn. Pixel art sprite, late-16-bit era, hard 1-bit alpha edges, no anti-aliasing, no shadow on the ground, whole subject inside the canvas, nothing cropped. No text.",
+ "w": 32,
+ "h": 32,
+ "palette": "sketch",
+ "no_background": true,
+ "seed": 11201,
+ "endpoint": "generate-image-v2",
+ "images": 64,
+ "seconds": 111
+}

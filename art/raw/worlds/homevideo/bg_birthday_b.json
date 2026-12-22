@@ -1,0 +1,12 @@
+{
+ "id": "worlds/homevideo/bg_birthday_b",
+ "prompt": "A dining room table set for a child's birthday party at evening, seen across the table: a big frosted birthday cake with lit candles in the middle, paper party hats, paper plates and cups, balloons tied to the chairs, a crepe paper garland on the wall behind, a dim warm lamp, the room dark enough that the candles glow. No people. Pixel art like a still frame from a faded 1990s VHS camcorder home movie: soft warm faded colours, a slight magenta-green colour cast, dense ordered dithering, hard pixel edges, no anti-aliasing, no outlines on scenery. Ordinary candid family life, nobody posing. No text, no letters, no numbers, no date stamp, no logos, no musical instruments.",
+ "w": 512,
+ "h": 384,
+ "palette": "homevideo",
+ "no_background": false,
+ "seed": 52051,
+ "endpoint": "generate-image-v2",
+ "images": 1,
+ "seconds": 325
+}

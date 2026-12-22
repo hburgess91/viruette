@@ -1,0 +1,12 @@
+{
+ "id": "worlds/aspic/bg_window",
+ "prompt": "The front of an old tavern at night seen from across a narrow cobbled street, drawn as a scratchboard woodcut illustration: a wide low bay window of many small square leaded panes filling the middle of the picture, every pane plain glowing warm amber with nothing visible inside, a heavy timber frame and sill, crooked half-timbered wall around it, a wet cobbled pavement in front catching the light, a drainpipe and a boot scraper, heavy black ink with bone-white scratched lines. No people. Pixel art in the style of a late-16-bit / early-32-bit adventure game background (PC-98, Amiga): dense ordered dithering, hard pixel edges, no anti-aliasing, no outlines on scenery, light coming from within the scene. No text, no letters, no logos.",
+ "w": 512,
+ "h": 512,
+ "palette": "aspic",
+ "no_background": false,
+ "seed": 6413,
+ "endpoint": "generate-image-v2",
+ "images": 1,
+ "seconds": 279
+}

@@ -1,0 +1,17 @@
+{
+ "id": "worlds/warp/xray",
+ "prompt": "A dental panoramic x-ray of a full set of human teeth and jaw, glowing white teeth on a black background, grainy film. Pixel art in the style of a late-16-bit / early-32-bit adventure game background (PC-98, Amiga): dense ordered dithering, hard pixel edges, no anti-aliasing, no outlines on scenery, light coming from within the scene. No text, no letters, no logos.",
+ "w": 688,
+ "h": 384,
+ "palette": "warp",
+ "seed": 9201,
+ "refs": [
+  {
+   "path": "archive/data/intake/refs/6d70fb608694729dc87c-480.png",
+   "use": "style reference: gritty grey-white photocopy texture on black"
+  }
+ ],
+ "endpoint": "generate-image-v2",
+ "images": 1,
+ "seconds": 120
+}

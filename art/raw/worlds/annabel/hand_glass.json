@@ -1,0 +1,12 @@
+{
+ "id": "worlds/annabel/hand_glass",
+ "prompt": "A woman's hand with several silver rings holding a cut-crystal tumbler from the side, warm candlelight. Pixel art sprite, late-16-bit era, hard 1-bit alpha edges, no anti-aliasing, no shadow on the ground, whole subject inside the canvas, nothing cropped. No text.",
+ "w": 128,
+ "h": 96,
+ "palette": "annabel",
+ "no_background": true,
+ "seed": 8502,
+ "endpoint": "generate-image-v2",
+ "images": 4,
+ "seconds": 125
+}

@@ -1,0 +1,54 @@
+{
+ "assets": [
+  {
+   "id": "worlds/showroom/anim_turn0",
+   "endpoint": "animate-with-text-v3",
+   "prompt": "The white plaster mannequin bust slowly rotates on its base, turning its head and shoulders round to face straight toward the viewer and then on to show its other side. It stays a rigid featureless plaster object with no eyes and no arms; the gold chain stays on its neck.",
+   "seed": 7301,
+   "first_frame": "art/raw/worlds/showroom/bust.png",
+   "extra": {
+    "frame_count": 8
+   }
+  },
+  {
+   "id": "worlds/showroom/anim_turn1",
+   "endpoint": "animate-with-text-v3",
+   "prompt": "The white plaster mannequin bust slowly rotates on its base, turning its head and shoulders round to face straight toward the viewer and then on to show its other side. It stays a rigid featureless plaster object with no eyes and no arms; the gold chain stays on its neck.",
+   "seed": 7302,
+   "first_frame": "art/raw/worlds/showroom/bust.2.png",
+   "extra": {
+    "frame_count": 8
+   }
+  },
+  {
+   "id": "worlds/showroom/anim_tilt",
+   "endpoint": "animate-with-text-v3",
+   "prompt": "The white plaster mannequin bust tilts its head back to look up, then tilts it down, then back, slowly, like posing. It stays a rigid featureless plaster object with no eyes and no arms.",
+   "seed": 7303,
+   "first_frame": "art/raw/worlds/showroom/bust_side.png",
+   "extra": {
+    "frame_count": 8
+   }
+  },
+  {
+   "id": "worlds/showroom/anim_walk0",
+   "endpoint": "animate-with-text-v3",
+   "prompt": "The person walks steadily to the right under the umbrella, one full smooth walking cycle with legs stepping and coat swaying; the umbrella stays up and level.",
+   "seed": 7311,
+   "first_frame": "art/raw/worlds/showroom/walker.png",
+   "extra": {
+    "frame_count": 8
+   }
+  },
+  {
+   "id": "worlds/showroom/anim_walk1",
+   "endpoint": "animate-with-text-v3",
+   "prompt": "The person walks steadily to the right under the umbrella, one full smooth walking cycle with legs stepping and coat swaying; the umbrella stays up and level.",
+   "seed": 7312,
+   "first_frame": "art/raw/worlds/showroom/walker.9.png",
+   "extra": {
+    "frame_count": 8
+   }
+  }
+ ]
+}

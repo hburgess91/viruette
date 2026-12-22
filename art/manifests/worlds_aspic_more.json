@@ -1,0 +1,315 @@
+{
+ "assets": [
+  {
+   "id": "worlds/aspic/bg_bar_clean",
+   "endpoint": "inpaint-v3",
+   "prompt": "Keep the same scratchboard woodcut pixel-art style, palette and lighting. Where the hanging oil lamps were there is now only what lies behind them: the dark wooden ceiling beams, the plank signboard's edge, shelves of bottles and tankards, stone wall. No lamps, no chains, no glow.",
+   "seed": 6401,
+   "inpaint": {
+    "image": "art/raw/worlds/aspic/bg_bar.png",
+    "mask": "art/work/aspic_bar_lampmask.png"
+   }
+  },
+  {
+   "id": "worlds/aspic/bg_booth",
+   "prompt": "A corner of an old tavern at night drawn as a scratchboard woodcut illustration: a heavy round wooden table in the middle ground with two empty wooden chairs and a settle bench, pewter tankards and a candle stuck in a bottle on the table, a small leaded window in the panelled back wall showing the night, coats hanging on pegs, a framed picture of a ship, heavy black ink with bone-white scratched highlights and warm amber candle light pooling on the table. No people. Pixel art in the style of a late-16-bit / early-32-bit adventure game background (PC-98, Amiga): dense ordered dithering, hard pixel edges, no anti-aliasing, no outlines on scenery, light coming from within the scene. No text, no letters, no logos.",
+   "w": 512,
+   "h": 512,
+   "palette": "aspic",
+   "no_background": false,
+   "seed": 6411
+  },
+  {
+   "id": "worlds/aspic/bg_floor",
+   "prompt": "The open floor of an old tavern at night drawn as a scratchboard woodcut illustration: a wide empty scrubbed plank floor strewn with sawdust filling the lower half, a big stone hearth with a roaring log fire in the middle of the back wall, barrels, benches and tables pushed back against the walls, heavy wooden beams and a mounted stag's head above the fire, heavy black ink with bone-white scratched highlights and warm amber firelight. No people, no stage, no musical instruments. Pixel art in the style of a late-16-bit / early-32-bit adventure game background (PC-98, Amiga): dense ordered dithering, hard pixel edges, no anti-aliasing, no outlines on scenery, light coming from within the scene. No text, no letters, no logos.",
+   "w": 512,
+   "h": 512,
+   "palette": "aspic",
+   "no_background": false,
+   "seed": 6412
+  },
+  {
+   "id": "worlds/aspic/bg_window",
+   "prompt": "The front of an old tavern at night seen from across a narrow cobbled street, drawn as a scratchboard woodcut illustration: a wide low bay window of many small square leaded panes filling the middle of the picture, every pane plain glowing warm amber with nothing visible inside, a heavy timber frame and sill, crooked half-timbered wall around it, a wet cobbled pavement in front catching the light, a drainpipe and a boot scraper, heavy black ink with bone-white scratched lines. No people. Pixel art in the style of a late-16-bit / early-32-bit adventure game background (PC-98, Amiga): dense ordered dithering, hard pixel edges, no anti-aliasing, no outlines on scenery, light coming from within the scene. No text, no letters, no logos.",
+   "w": 512,
+   "h": 512,
+   "palette": "aspic",
+   "no_background": false,
+   "seed": 6413
+  },
+  {
+   "id": "worlds/aspic/bg_yard",
+   "prompt": "The back yard of an old tavern before dawn drawn as a scratchboard woodcut illustration: stacked empty barrels and crates, a low brick wall, a water pump, a cart with a broken wheel, crooked rooftops and chimneys against a pale grey dawn sky with a fading moon, heavy black ink with bone-white scratched highlights. No people. Pixel art in the style of a late-16-bit / early-32-bit adventure game background (PC-98, Amiga): dense ordered dithering, hard pixel edges, no anti-aliasing, no outlines on scenery, light coming from within the scene. No text, no letters, no logos.",
+   "w": 512,
+   "h": 512,
+   "palette": "aspic",
+   "no_background": false,
+   "seed": 6414
+  },
+  {
+   "id": "worlds/aspic/pat_hare",
+   "prompt": "a figure with a hare's head in a waistcoat and shirtsleeves, holding a glass of red wine in one hand, the other hand in a pocket, swaying, full body, drawn as a scratchboard woodcut illustration: black ink with bone-white scratched highlights and a touch of amber. Pixel art sprite, late-16-bit era, hard 1-bit alpha edges, no anti-aliasing, no shadow on the ground, whole subject inside the canvas, nothing cropped. No text.",
+   "w": 96,
+   "h": 96,
+   "palette": "aspic",
+   "no_background": true,
+   "seed": 6501
+  },
+  {
+   "id": "worlds/aspic/pat_fox",
+   "prompt": "a figure with a fox's head in a long skirt and shawl, dancing with arms raised, full body, drawn as a scratchboard woodcut illustration: black ink with bone-white scratched highlights and a touch of amber. Pixel art sprite, late-16-bit era, hard 1-bit alpha edges, no anti-aliasing, no shadow on the ground, whole subject inside the canvas, nothing cropped. No text.",
+   "w": 96,
+   "h": 96,
+   "palette": "aspic",
+   "no_background": true,
+   "seed": 6502
+  },
+  {
+   "id": "worlds/aspic/pat_goat",
+   "prompt": "an old figure with a goat's head and a long beard in a patched coat, sitting slumped asleep on a wooden stool, full body, drawn as a scratchboard woodcut illustration: black ink with bone-white scratched highlights and a touch of amber. Pixel art sprite, late-16-bit era, hard 1-bit alpha edges, no anti-aliasing, no shadow on the ground, whole subject inside the canvas, nothing cropped. No text.",
+   "w": 96,
+   "h": 96,
+   "palette": "aspic",
+   "no_background": true,
+   "seed": 6503
+  },
+  {
+   "id": "worlds/aspic/pat_owl",
+   "prompt": "a figure with an owl's head in a tweed jacket, sitting at a small wooden table, head resting on folded arms, dozing, an empty tankard beside, full body, drawn as a scratchboard woodcut illustration: black ink with bone-white scratched highlights and a touch of amber. Pixel art sprite, late-16-bit era, hard 1-bit alpha edges, no anti-aliasing, no shadow on the ground, whole subject inside the canvas, nothing cropped. No text.",
+   "w": 96,
+   "h": 96,
+   "palette": "aspic",
+   "no_background": true,
+   "seed": 6504
+  },
+  {
+   "id": "worlds/aspic/pat_cat",
+   "prompt": "a slim figure with a cat's head in a striped dress, leaning back with elbows on a bar counter, holding a small glass, full body, drawn as a scratchboard woodcut illustration: black ink with bone-white scratched highlights and a touch of amber. Pixel art sprite, late-16-bit era, hard 1-bit alpha edges, no anti-aliasing, no shadow on the ground, whole subject inside the canvas, nothing cropped. No text.",
+   "w": 96,
+   "h": 96,
+   "palette": "aspic",
+   "no_background": true,
+   "seed": 6505
+  },
+  {
+   "id": "worlds/aspic/pat_couple",
+   "prompt": "two figures waltzing together, a woman with a fox's head in a long dress and a man with a stag's head in a suit, holding each other, full body, drawn as a scratchboard woodcut illustration: black ink with bone-white scratched highlights and a touch of amber. Pixel art sprite, late-16-bit era, hard 1-bit alpha edges, no anti-aliasing, no shadow on the ground, whole subject inside the canvas, nothing cropped. No text.",
+   "w": 128,
+   "h": 96,
+   "palette": "aspic",
+   "no_background": true,
+   "seed": 6506
+  },
+  {
+   "id": "worlds/aspic/pat_argue",
+   "prompt": "two figures arguing across a small round tavern table, a man with a badger's head pointing angrily and a man with a ram's head shouting back, tankards on the table, full body, drawn as a scratchboard woodcut illustration: black ink with bone-white scratched highlights and a touch of amber. Pixel art sprite, late-16-bit era, hard 1-bit alpha edges, no anti-aliasing, no shadow on the ground, whole subject inside the canvas, nothing cropped. No text.",
+   "w": 128,
+   "h": 96,
+   "palette": "aspic",
+   "no_background": true,
+   "seed": 6507
+  },
+  {
+   "id": "worlds/aspic/pat_walker",
+   "prompt": "a figure with a crow's head in a long coat and hat staggering home along a street, walking, side view, full body, drawn as a scratchboard woodcut illustration: black ink with bone-white scratched highlights and a touch of amber. Pixel art sprite, late-16-bit era, hard 1-bit alpha edges, no anti-aliasing, no shadow on the ground, whole subject inside the canvas, nothing cropped. No text.",
+   "w": 96,
+   "h": 96,
+   "palette": "aspic",
+   "no_background": true,
+   "seed": 6508
+  },
+  {
+   "id": "worlds/aspic/sign",
+   "prompt": "a blank dark wooden pub sign board hanging from an iron bracket by two short chains, no writing on it, drawn as a scratchboard woodcut illustration: black ink with bone-white scratched highlights and a touch of amber. Pixel art sprite, late-16-bit era, hard 1-bit alpha edges, no anti-aliasing, no shadow on the ground, whole subject inside the canvas, nothing cropped. No text.",
+   "w": 64,
+   "h": 64,
+   "palette": "aspic",
+   "no_background": true,
+   "seed": 6509
+  },
+  {
+   "id": "worlds/aspic/bits",
+   "prompt": "A single small item suspended in clear amber aspic jelly, one of: a slice of boiled egg, a green olive, three green peas, a sprig of parsley, a carrot slice cut like a star, a small pink prawn, a slice of gherkin, a cherry. Pixel art sprite, late-16-bit era, hard 1-bit alpha edges, no anti-aliasing, whole subject inside the canvas. No text.",
+   "w": 32,
+   "h": 32,
+   "palette": "aspic",
+   "no_background": true,
+   "seed": 6510
+  },
+  {
+   "id": "worlds/aspic/anim_horse_drink",
+   "endpoint": "animate-with-text-v3",
+   "prompt": "the horse-headed man slowly lifts the glass of beer to his mouth, drinks, then lowers it again. He stays in place.",
+   "first_frame": "art/raw/worlds/aspic/pat_horse.png",
+   "extra": {
+    "frame_count": 8,
+    "no_background": true
+   },
+   "seed": 6601
+  },
+  {
+   "id": "worlds/aspic/anim_horse_sway",
+   "endpoint": "animate-with-text-v3",
+   "prompt": "the horse-headed man sways drunkenly from side to side, holding his mug, nodding his head. He stays in place.",
+   "first_frame": "art/raw/worlds/aspic/pat_horse.3.png",
+   "extra": {
+    "frame_count": 8,
+    "no_background": true
+   },
+   "seed": 6602
+  },
+  {
+   "id": "worlds/aspic/anim_bird_drink",
+   "endpoint": "animate-with-text-v3",
+   "prompt": "the crow-headed man lifts his small glass to his beak and sips, then lowers it, leaning. He stays in place.",
+   "first_frame": "art/raw/worlds/aspic/pat_bird.png",
+   "extra": {
+    "frame_count": 8,
+    "no_background": true
+   },
+   "seed": 6603
+  },
+  {
+   "id": "worlds/aspic/anim_bird_sway",
+   "endpoint": "animate-with-text-v3",
+   "prompt": "the crow-headed man dances a little drunken jig on the spot, bobbing his head and kicking a leg, holding his drink. He stays in place.",
+   "first_frame": "art/raw/worlds/aspic/pat_bird.2.png",
+   "extra": {
+    "frame_count": 8,
+    "no_background": true
+   },
+   "seed": 6604
+  },
+  {
+   "id": "worlds/aspic/anim_bull_argue",
+   "endpoint": "animate-with-text-v3",
+   "prompt": "the bull-headed man argues angrily, jabbing a finger forward and shaking his head, shouting. He stays in place.",
+   "first_frame": "art/raw/worlds/aspic/pat_bull.1.png",
+   "extra": {
+    "frame_count": 8,
+    "no_background": true
+   },
+   "seed": 6605
+  },
+  {
+   "id": "worlds/aspic/anim_bull_laugh",
+   "endpoint": "animate-with-text-v3",
+   "prompt": "the bull-headed man throws his head back and shakes with big laughter, belly heaving. He stays in place.",
+   "first_frame": "art/raw/worlds/aspic/pat_bull.png",
+   "extra": {
+    "frame_count": 8,
+    "no_background": true
+   },
+   "seed": 6606
+  },
+  {
+   "id": "worlds/aspic/anim_dog_dance",
+   "endpoint": "animate-with-text-v3",
+   "prompt": "the dog-headed woman dances, twirling on the spot with her skirt swirling out around her, arms moving. She stays in place.",
+   "first_frame": "art/raw/worlds/aspic/pat_dog.1.png",
+   "extra": {
+    "frame_count": 8,
+    "no_background": true
+   },
+   "seed": 6607
+  },
+  {
+   "id": "worlds/aspic/anim_dog_dance2",
+   "endpoint": "animate-with-text-v3",
+   "prompt": "the dog-headed woman dances a lively stomping folk dance, skirt swinging, fists on hips then arms up. She stays in place.",
+   "first_frame": "art/raw/worlds/aspic/pat_dog.3.png",
+   "extra": {
+    "frame_count": 8,
+    "no_background": true
+   },
+   "seed": 6608
+  },
+  {
+   "id": "worlds/aspic/anim_pig_wipe",
+   "endpoint": "animate-with-text-v3",
+   "prompt": "the pig-headed barkeeper polishes the glass with a cloth, turning it round in his hands. He stays in place.",
+   "first_frame": "art/raw/worlds/aspic/pat_pig.png",
+   "extra": {
+    "frame_count": 8,
+    "no_background": true
+   },
+   "seed": 6609
+  },
+  {
+   "id": "worlds/aspic/anim_pig_toast",
+   "endpoint": "animate-with-text-v3",
+   "prompt": "the pig-headed barkeeper raises his mug high in a cheerful toast and laughs, then lowers it. He stays in place.",
+   "first_frame": "art/raw/worlds/aspic/pat_pig.1.png",
+   "extra": {
+    "frame_count": 8,
+    "no_background": true
+   },
+   "seed": 6610
+  },
+  {
+   "id": "worlds/aspic/bg_street_clean",
+   "endpoint": "inpaint-v3",
+   "prompt": "Keep the same scratchboard woodcut pixel-art style, palette and lighting. Where the hanging pub sign and the lantern were there is now only the bone-white plastered wall with dark timber beams of the leaning house and the iron bracket. No sign board, no lantern.",
+   "seed": 6402,
+   "inpaint": {
+    "image": "art/raw/worlds/aspic/bg_street.png",
+    "mask": "art/work/aspic_street_signmask.png"
+   }
+  },
+  {
+   "id": "worlds/aspic/anim_hare_drink",
+   "endpoint": "animate-with-text-v3",
+   "prompt": "the hare-headed man sways a little and lifts the wine glass to his mouth, sips, then lowers it. He stays in place.",
+   "first_frame": "art/raw/worlds/aspic/pat_hare.2.png",
+   "extra": {
+    "frame_count": 8,
+    "no_background": true
+   },
+   "seed": 6611
+  },
+  {
+   "id": "worlds/aspic/anim_hare_dance",
+   "endpoint": "animate-with-text-v3",
+   "prompt": "the hare-headed man dances a happy drunken jig on the spot, hopping from foot to foot, holding up his wine glass. He stays in place.",
+   "first_frame": "art/raw/worlds/aspic/pat_hare.3.png",
+   "extra": {
+    "frame_count": 8,
+    "no_background": true
+   },
+   "seed": 6612
+  },
+  {
+   "id": "worlds/aspic/anim_fox_dance",
+   "endpoint": "animate-with-text-v3",
+   "prompt": "the fox-headed woman dances, spinning on the spot with her skirt and shawl flaring out, arms raised. She stays in place.",
+   "first_frame": "art/raw/worlds/aspic/pat_fox.1.png",
+   "extra": {
+    "frame_count": 8,
+    "no_background": true
+   },
+   "seed": 6613
+  },
+  {
+   "id": "worlds/aspic/anim_fox_dance2",
+   "endpoint": "animate-with-text-v3",
+   "prompt": "the fox-headed woman dances a slow swaying dance, arms waving above her head, hips swinging. She stays in place.",
+   "first_frame": "art/raw/worlds/aspic/pat_fox.2.png",
+   "extra": {
+    "frame_count": 8,
+    "no_background": true
+   },
+   "seed": 6614
+  },
+  {
+   "id": "worlds/aspic/anim_walker_walk",
+   "endpoint": "animate-with-text-v3",
+   "prompt": "the crow-headed man in the long coat walks forward with a drunken stagger, a full walking cycle, coat flapping. He stays in the middle of the picture.",
+   "first_frame": "art/raw/worlds/aspic/pat_walker.3.png",
+   "extra": {
+    "frame_count": 8,
+    "no_background": true
+   },
+   "seed": 6615
+  }
+ ]
+}

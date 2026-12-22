@@ -1,0 +1,13 @@
+{
+ "id": "worlds/homevideo/anim_dancer_c",
+ "endpoint": "animate-with-text-v3",
+ "prompt": "the kid jumps up and down excitedly, arms flapping",
+ "first_frame": "art/raw/worlds/homevideo/dancer_c.png",
+ "extra": {
+  "frame_count": 8,
+  "no_background": true
+ },
+ "seed": 53208,
+ "images": 9,
+ "seconds": 40
+}

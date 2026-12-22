@@ -1,0 +1,12 @@
+{
+ "id": "worlds/homevideo/runner",
+ "prompt": "A kid in a swimsuit running and laughing, side view facing right, full body, mid-stride. Pixel art sprite with soft faded home-video colours, hard 1-bit alpha edges, no anti-aliasing, no shadow on the ground, whole subject inside the canvas, nothing cropped. Small simple face with no detail. No text, no musical instruments.",
+ "w": 64,
+ "h": 64,
+ "palette": "homevideo",
+ "no_background": true,
+ "seed": 53008,
+ "endpoint": "generate-image-v2",
+ "images": 16,
+ "seconds": 82
+}

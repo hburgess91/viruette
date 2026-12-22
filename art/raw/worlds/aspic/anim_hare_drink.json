@@ -1,0 +1,13 @@
+{
+ "id": "worlds/aspic/anim_hare_drink",
+ "endpoint": "animate-with-text-v3",
+ "prompt": "the hare-headed man sways a little and lifts the wine glass to his mouth, sips, then lowers it. He stays in place.",
+ "first_frame": "art/raw/worlds/aspic/pat_hare.2.png",
+ "extra": {
+  "frame_count": 8,
+  "no_background": true
+ },
+ "seed": 6611,
+ "images": 9,
+ "seconds": 31
+}

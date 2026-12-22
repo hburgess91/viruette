@@ -1,0 +1,12 @@
+{
+ "id": "worlds/aspic/bg_booth",
+ "prompt": "A corner of an old tavern at night drawn as a scratchboard woodcut illustration: a heavy round wooden table in the middle ground with two empty wooden chairs and a settle bench, pewter tankards and a candle stuck in a bottle on the table, a small leaded window in the panelled back wall showing the night, coats hanging on pegs, a framed picture of a ship, heavy black ink with bone-white scratched highlights and warm amber candle light pooling on the table. No people. Pixel art in the style of a late-16-bit / early-32-bit adventure game background (PC-98, Amiga): dense ordered dithering, hard pixel edges, no anti-aliasing, no outlines on scenery, light coming from within the scene. No text, no letters, no logos.",
+ "w": 512,
+ "h": 512,
+ "palette": "aspic",
+ "no_background": false,
+ "seed": 6411,
+ "endpoint": "generate-image-v2",
+ "images": 1,
+ "seconds": 276
+}

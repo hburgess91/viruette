@@ -1,0 +1,68 @@
+{
+ "assets": [
+  {
+   "id": "worlds/warp/xray",
+   "prompt": "A dental panoramic x-ray of a full set of human teeth and jaw, glowing white teeth on a black background, grainy film. Pixel art in the style of a late-16-bit / early-32-bit adventure game background (PC-98, Amiga): dense ordered dithering, hard pixel edges, no anti-aliasing, no outlines on scenery, light coming from within the scene. No text, no letters, no logos.",
+   "w": 688,
+   "h": 384,
+   "palette": "warp",
+   "seed": 9201,
+   "refs": [
+    {
+     "path": "archive/data/intake/refs/6d70fb608694729dc87c-480.png",
+     "use": "style reference: gritty grey-white photocopy texture on black"
+    }
+   ]
+  },
+  {
+   "id": "worlds/warp/tvs",
+   "prompt": "A wall of old stacked CRT television sets of different sizes in a dark basement, three rows, their screens all plain flat grey and blank, wooden and plastic cases, cables hanging, a concrete floor. Gritty black and white photocopy xerox look, high contrast, toner speckle. Pixel art in the style of a late-16-bit / early-32-bit adventure game background (PC-98, Amiga): dense ordered dithering, hard pixel edges, no anti-aliasing, no outlines on scenery, light coming from within the scene. No text, no letters, no logos.",
+   "w": 512,
+   "h": 512,
+   "palette": "warp",
+   "seed": 9202,
+   "refs": [
+    {
+     "path": "archive/data/intake/refs/6d70fb608694729dc87c-480.png",
+     "use": "style reference: gritty grey-white photocopy texture on black"
+    }
+   ]
+  },
+  {
+   "id": "worlds/warp/kid",
+   "prompt": "A skinny teenager in a baggy hoodie and ripped jeans dancing wildly, headbanging with hair flying, full body, front view. Gritty black and white photocopy xerox look, high contrast, toner speckle. Pixel art sprite, late-16-bit era, hard 1-bit alpha edges, no anti-aliasing, no shadow on the ground, whole subject inside the canvas, nothing cropped. No text.",
+   "w": 64,
+   "h": 64,
+   "palette": "warp",
+   "no_background": true,
+   "seed": 9210
+  },
+  {
+   "id": "worlds/warp/skater",
+   "prompt": "A teenager on a skateboard doing a jump, baggy clothes, full body, side view. Gritty black and white photocopy xerox look, high contrast, toner speckle. Pixel art sprite, late-16-bit era, hard 1-bit alpha edges, no anti-aliasing, no shadow on the ground, whole subject inside the canvas, nothing cropped. No text.",
+   "w": 64,
+   "h": 64,
+   "palette": "warp",
+   "no_background": true,
+   "seed": 9211
+  },
+  {
+   "id": "worlds/warp/fan",
+   "prompt": "An old electric desk fan seen from the front, metal cage, blades blurred. Gritty black and white photocopy xerox look, high contrast, toner speckle. Pixel art sprite, late-16-bit era, hard 1-bit alpha edges, no anti-aliasing, no shadow on the ground, whole subject inside the canvas, nothing cropped. No text.",
+   "w": 64,
+   "h": 64,
+   "palette": "warp",
+   "no_background": true,
+   "seed": 9212
+  },
+  {
+   "id": "worlds/warp/pliers",
+   "prompt": "A pair of steel dental pliers or forceps, open, seen from the side, on its own. Gritty black and white photocopy xerox look, high contrast, toner speckle. Pixel art sprite, late-16-bit era, hard 1-bit alpha edges, no anti-aliasing, no shadow on the ground, whole subject inside the canvas, nothing cropped. No text.",
+   "w": 96,
+   "h": 96,
+   "palette": "warp",
+   "no_background": true,
+   "seed": 9213
+  }
+ ]
+}

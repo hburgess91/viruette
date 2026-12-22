@@ -1,0 +1,12 @@
+{
+ "id": "worlds/homevideo/bg_park",
+ "prompt": "A small town park playground on an autumn afternoon: a tall metal swing set with two empty swings in the middle of the picture, a slide, a sandbox, a path with a bench, big trees with golden leaves, soft low sunlight and long shadows. No people. Pixel art like a still frame from a faded 1990s VHS camcorder home movie: soft warm faded colours, a slight magenta-green colour cast, dense ordered dithering, hard pixel edges, no anti-aliasing, no outlines on scenery. Ordinary candid family life, nobody posing. No text, no letters, no numbers, no date stamp, no logos, no musical instruments.",
+ "w": 512,
+ "h": 384,
+ "palette": "homevideo",
+ "no_background": false,
+ "seed": 52060,
+ "endpoint": "generate-image-v2",
+ "images": 1,
+ "seconds": 102
+}

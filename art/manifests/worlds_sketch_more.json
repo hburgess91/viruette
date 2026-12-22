@@ -1,0 +1,70 @@
+{
+ "assets": [
+  {
+   "id": "worlds/sketch/doodle_a",
+   "prompt": "One tiny loose graphite pencil doodle from a sketchbook margin, simple dark lines only, no fill: a star, a spiral, an eye, a lightning bolt, a little house, a flower, a cube, a crescent moon, a heart, an arrow, a cloud or a cat face; the paper itself is not drawn. Pixel art sprite, late-16-bit era, hard 1-bit alpha edges, no anti-aliasing, no shadow on the ground, whole subject inside the canvas, nothing cropped. No text.",
+   "w": 32,
+   "h": 32,
+   "palette": "sketch",
+   "no_background": true,
+   "seed": 11201
+  },
+  {
+   "id": "worlds/sketch/doodle_b",
+   "prompt": "One tiny loose graphite pencil doodle from a sketchbook margin, quick dark lines, light hatching: a hand, a paper plane, a sun, a little planet with a ring, a bird, a mushroom, a tree, a skull, a lightbulb, a teacup or a shoe; the paper itself is not drawn. Pixel art sprite, late-16-bit era, hard 1-bit alpha edges, no anti-aliasing, no shadow on the ground, whole subject inside the canvas, nothing cropped. No text.",
+   "w": 32,
+   "h": 32,
+   "palette": "sketch",
+   "no_background": true,
+   "seed": 11202
+  },
+  {
+   "id": "worlds/sketch/face_big",
+   "prompt": "A loose graphite pencil sketch of a young man's head and shoulders, three-quarter view, quick confident lines, construction lines still visible, light hatching in the shadows, as drawn in a sketchbook; the paper itself is not drawn. Pixel art sprite, late-16-bit era, hard 1-bit alpha edges, no anti-aliasing, no shadow on the ground, whole subject inside the canvas, nothing cropped. No text.",
+   "w": 128,
+   "h": 128,
+   "palette": "sketch",
+   "no_background": true,
+   "seed": 11210,
+   "refs": [
+    {
+     "path": "site/static/art/eras/later.png",
+     "use": "style reference: loose pencil sketches on cream paper"
+    }
+   ]
+  },
+  {
+   "id": "worlds/sketch/face_big2",
+   "prompt": "A loose graphite pencil sketch of a young man's face seen from the front, messy hair, quick confident outlines, light hatching, as drawn in a sketchbook; the paper itself is not drawn. Pixel art sprite, late-16-bit era, hard 1-bit alpha edges, no anti-aliasing, no shadow on the ground, whole subject inside the canvas, nothing cropped. No text.",
+   "w": 128,
+   "h": 128,
+   "palette": "sketch",
+   "no_background": true,
+   "seed": 11211,
+   "refs": [
+    {
+     "path": "site/static/art/eras/later.png",
+     "use": "style reference: loose pencil sketches on cream paper"
+    }
+   ]
+  },
+  {
+   "id": "worlds/sketch/eraser",
+   "prompt": "A worn pink rubber eraser, angled, seen from slightly above. Pixel art sprite, late-16-bit era, hard 1-bit alpha edges, no anti-aliasing, no shadow on the ground, whole subject inside the canvas, nothing cropped. No text.",
+   "w": 32,
+   "h": 32,
+   "palette": "sketch",
+   "no_background": true,
+   "seed": 11220
+  },
+  {
+   "id": "worlds/sketch/clip",
+   "prompt": "A silver paper clip and a strip of torn yellow masking tape. Pixel art sprite, late-16-bit era, hard 1-bit alpha edges, no anti-aliasing, no shadow on the ground, whole subject inside the canvas, nothing cropped. No text.",
+   "w": 32,
+   "h": 32,
+   "palette": "sketch",
+   "no_background": true,
+   "seed": 11221
+  }
+ ]
+}

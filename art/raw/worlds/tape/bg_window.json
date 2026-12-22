@@ -1,0 +1,18 @@
+{
+ "id": "worlds/tape/bg_window",
+ "prompt": "The view out of a teenager's bedroom window at night, seen from inside close up: the window frame and sill fill the picture edges, a string of small warm fairy-light bulbs along the frame, on the sill a small potted cactus and a jar; outside a quiet suburban street, a streetlight, dark pine trees, the rooftops of houses opposite with one lit window, telephone wires, and a big empty clear night sky filling the upper half. Pixel art in the style of a late-16-bit / early-32-bit adventure game background (PC-98, Amiga): dense ordered dithering, hard pixel edges, no anti-aliasing, no outlines on scenery, light coming from within the scene. No text, no letters, no logos.",
+ "w": 512,
+ "h": 512,
+ "palette": "tape",
+ "no_background": false,
+ "seed": 10201,
+ "refs": [
+  {
+   "path": "site/static/art/eras/before.png",
+   "use": "style and colour reference: pixel-art cassette, dark teal, cream labels, red"
+  }
+ ],
+ "endpoint": "generate-image-v2",
+ "images": 1,
+ "seconds": 273
+}

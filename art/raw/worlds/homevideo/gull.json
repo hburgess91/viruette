@@ -1,0 +1,12 @@
+{
+ "id": "worlds/homevideo/gull",
+ "prompt": "A white seagull flying with wings spread, side view facing right. Pixel art sprite with soft faded home-video colours, hard 1-bit alpha edges, no anti-aliasing, no shadow on the ground, whole subject inside the canvas, nothing cropped. Small simple face with no detail. No text, no musical instruments.",
+ "w": 32,
+ "h": 32,
+ "palette": "homevideo",
+ "no_background": true,
+ "seed": 53011,
+ "endpoint": "generate-image-v2",
+ "images": 64,
+ "seconds": 111
+}

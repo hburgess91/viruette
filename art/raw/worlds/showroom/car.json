@@ -1,0 +1,12 @@
+{
+ "id": "worlds/showroom/car",
+ "prompt": "A long low 1980s saloon car seen exactly from the side driving to the right at night, dark body with chrome trim catching blue light, headlights on. Pixel art sprite, late-16-bit era, hard 1-bit alpha edges, no anti-aliasing, no shadow on the ground, whole subject inside the canvas, nothing cropped. No text.",
+ "w": 160,
+ "h": 64,
+ "palette": "showroom",
+ "no_background": true,
+ "seed": 7230,
+ "endpoint": "generate-image-v2",
+ "images": 4,
+ "seconds": 102
+}

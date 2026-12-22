@@ -1,0 +1,13 @@
+{
+ "id": "worlds/lacuna/eye_blink",
+ "endpoint": "animate-with-text-v3",
+ "prompt": "the eye slowly closes completely and then opens again, blinking",
+ "first_frame": "art/raw/worlds/lacuna/eye.png",
+ "extra": {
+  "frame_count": 8,
+  "no_background": true
+ },
+ "seed": 5241,
+ "images": 9,
+ "seconds": 25
+}

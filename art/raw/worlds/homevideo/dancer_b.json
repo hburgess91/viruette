@@ -1,0 +1,12 @@
+{
+ "id": "worlds/homevideo/dancer_b",
+ "prompt": "A man in a short-sleeved button-up shirt and khaki trousers doing a goofy dance, full body standing, three-quarter view. Pixel art sprite with soft faded home-video colours, hard 1-bit alpha edges, no anti-aliasing, no shadow on the ground, whole subject inside the canvas, nothing cropped. Small simple face with no detail. No text, no musical instruments.",
+ "w": 64,
+ "h": 64,
+ "palette": "homevideo",
+ "no_background": true,
+ "seed": 53002,
+ "endpoint": "generate-image-v2",
+ "images": 16,
+ "seconds": 80
+}

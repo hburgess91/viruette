@@ -1,0 +1,12 @@
+{
+ "id": "worlds/warp/anim_spin",
+ "endpoint": "animate-with-text-v3",
+ "prompt": "The tooth spins slowly round on its vertical axis, a full turn, its roots dangling.",
+ "seed": 9302,
+ "first_frame": "art/raw/worlds/warp/tooth.1.png",
+ "extra": {
+  "frame_count": 8
+ },
+ "images": 9,
+ "seconds": 45
+}

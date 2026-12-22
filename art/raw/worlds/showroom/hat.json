@@ -1,0 +1,12 @@
+{
+ "id": "worlds/showroom/hat",
+ "prompt": "One elegant fashion hat on its own for a mannequin display: a wide-brim felt hat, a pillbox hat, a cloche, a beret or a veiled fascinator, cream white, black and gold, seen from the front. Pixel art sprite, late-16-bit era, hard 1-bit alpha edges, no anti-aliasing, no shadow on the ground, whole subject inside the canvas, nothing cropped. No text.",
+ "w": 48,
+ "h": 48,
+ "palette": "showroom",
+ "no_background": true,
+ "seed": 7220,
+ "endpoint": "generate-image-v2",
+ "images": 25,
+ "seconds": 76
+}

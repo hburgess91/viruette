@@ -1,0 +1,12 @@
+{
+ "id": "worlds/homevideo/bg_campfire_b",
+ "prompt": "A campfire at night beside a lake: a crackling fire in a ring of stones in the middle, folding camp chairs around it, a cooler, a tent glowing faintly behind, dark pine trees and a starry sky, the fire lighting everything orange. No people. Pixel art like a still frame from a faded 1990s VHS camcorder home movie: soft warm faded colours, a slight magenta-green colour cast, dense ordered dithering, hard pixel edges, no anti-aliasing, no outlines on scenery. Ordinary candid family life, nobody posing. No text, no letters, no numbers, no date stamp, no logos, no musical instruments.",
+ "w": 512,
+ "h": 384,
+ "palette": "homevideo",
+ "no_background": false,
+ "seed": 52101,
+ "endpoint": "generate-image-v2",
+ "images": 1,
+ "seconds": 168
+}

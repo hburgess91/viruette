@@ -1,0 +1,13 @@
+{
+ "id": "worlds/lacuna/eye_look",
+ "endpoint": "animate-with-text-v3",
+ "prompt": "the eye looks to the left, then to the right, then back to the middle",
+ "first_frame": "art/raw/worlds/lacuna/eye.png",
+ "extra": {
+  "frame_count": 8,
+  "no_background": true
+ },
+ "seed": 5242,
+ "images": 9,
+ "seconds": 25
+}

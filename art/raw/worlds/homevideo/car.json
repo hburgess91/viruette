@@ -1,0 +1,12 @@
+{
+ "id": "worlds/homevideo/car",
+ "prompt": "A boxy 1980s station wagon with wood panel sides, side view facing right, whole car. Pixel art sprite with soft faded home-video colours, hard 1-bit alpha edges, no anti-aliasing, no shadow on the ground, whole subject inside the canvas, nothing cropped. Small simple face with no detail. No text, no musical instruments.",
+ "w": 128,
+ "h": 64,
+ "palette": "homevideo",
+ "no_background": true,
+ "seed": 53010,
+ "endpoint": "generate-image-v2",
+ "images": 4,
+ "seconds": 75
+}

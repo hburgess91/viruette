@@ -1,0 +1,12 @@
+{
+ "id": "worlds/aspic/bits",
+ "prompt": "A single small item suspended in clear amber aspic jelly, one of: a slice of boiled egg, a green olive, three green peas, a sprig of parsley, a carrot slice cut like a star, a small pink prawn, a slice of gherkin, a cherry. Pixel art sprite, late-16-bit era, hard 1-bit alpha edges, no anti-aliasing, whole subject inside the canvas. No text.",
+ "w": 32,
+ "h": 32,
+ "palette": "aspic",
+ "no_background": true,
+ "seed": 6510,
+ "endpoint": "generate-image-v2",
+ "images": 64,
+ "seconds": 167
+}

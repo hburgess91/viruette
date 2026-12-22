@@ -1,0 +1,12 @@
+{
+ "id": "worlds/homevideo/bg_car",
+ "prompt": "The view from the passenger seat of a car driving along a highway at dusk: the dashboard across the bottom, the windshield showing a big sunset sky in orange, pink and violet over a flat landscape with power lines, trees and far hills, the empty road ahead, the rear-view mirror hanging at the top. No people. Pixel art like a still frame from a faded 1990s VHS camcorder home movie: soft warm faded colours, a slight magenta-green colour cast, dense ordered dithering, hard pixel edges, no anti-aliasing, no outlines on scenery. Ordinary candid family life, nobody posing. No text, no letters, no numbers, no date stamp, no logos, no musical instruments.",
+ "w": 512,
+ "h": 384,
+ "palette": "homevideo",
+ "no_background": false,
+ "seed": 52020,
+ "endpoint": "generate-image-v2",
+ "images": 1,
+ "seconds": 256
+}

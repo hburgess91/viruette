@@ -1,0 +1,12 @@
+{
+ "id": "worlds/annabel/bg_table_clean",
+ "endpoint": "inpaint-v3",
+ "prompt": "Keep the same pixel-art style, palette and candlelight. Where the hand was there is now only dark ornate damask wallpaper in deep shadow and the dark carved wooden back of a chair. No hand, no arm, no person.",
+ "seed": 8401,
+ "inpaint": {
+  "image": "art/raw/worlds/annabel/bg_table.png",
+  "mask": "art/work/annabel_table_handmask.png"
+ },
+ "images": 2,
+ "seconds": 57
+}

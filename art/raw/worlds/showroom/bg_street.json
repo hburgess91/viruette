@@ -1,0 +1,17 @@
+{
+ "id": "worlds/showroom/bg_street",
+ "prompt": "A rainy city street at night seen from across the road: in the middle a wide boutique shopfront with one big plate-glass display window glowing deep cobalt blue (the window interior is plain flat dark blue and empty), gold lettering-free trim, a dark doorway beside it, brick and stone shopfronts either side with closed shutters, a lamp post, wet black pavement in the foreground reflecting the blue glow in long streaks, puddles. Night, no people, no cars. Pixel art in the style of a late-16-bit / early-32-bit adventure game background (PC-98, Amiga): dense ordered dithering, hard pixel edges, no anti-aliasing, no outlines on scenery, light coming from within the scene. No text, no letters, no logos.",
+ "w": 688,
+ "h": 384,
+ "palette": "showroom",
+ "seed": 7201,
+ "refs": [
+  {
+   "path": "archive/data/intake/refs/152cb7945ae68053ff75-480.png",
+   "use": "colour reference only: deep cobalt blue, white plaster, thin gold"
+  }
+ ],
+ "endpoint": "generate-image-v2",
+ "images": 1,
+ "seconds": 158
+}

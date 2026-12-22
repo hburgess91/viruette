@@ -1,0 +1,12 @@
+{
+ "id": "worlds/aspic/bg_floor",
+ "prompt": "The open floor of an old tavern at night drawn as a scratchboard woodcut illustration: a wide empty scrubbed plank floor strewn with sawdust filling the lower half, a big stone hearth with a roaring log fire in the middle of the back wall, barrels, benches and tables pushed back against the walls, heavy wooden beams and a mounted stag's head above the fire, heavy black ink with bone-white scratched highlights and warm amber firelight. No people, no stage, no musical instruments. Pixel art in the style of a late-16-bit / early-32-bit adventure game background (PC-98, Amiga): dense ordered dithering, hard pixel edges, no anti-aliasing, no outlines on scenery, light coming from within the scene. No text, no letters, no logos.",
+ "w": 512,
+ "h": 512,
+ "palette": "aspic",
+ "no_background": false,
+ "seed": 6412,
+ "endpoint": "generate-image-v2",
+ "images": 1,
+ "seconds": 260
+}

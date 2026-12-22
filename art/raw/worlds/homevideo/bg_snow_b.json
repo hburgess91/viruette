@@ -1,0 +1,12 @@
+{
+ "id": "worlds/homevideo/bg_snow_b",
+ "prompt": "A quiet suburban street on a snow day: deep white snow covering front lawns, hedges and parked cars, wooden houses with snowy roofs and warm lit windows, a snowman in a front yard, bare trees, a soft grey-white sky. No people. Pixel art like a still frame from a faded 1990s VHS camcorder home movie: soft warm faded colours, a slight magenta-green colour cast, dense ordered dithering, hard pixel edges, no anti-aliasing, no outlines on scenery. Ordinary candid family life, nobody posing. No text, no letters, no numbers, no date stamp, no logos, no musical instruments.",
+ "w": 512,
+ "h": 384,
+ "palette": "homevideo",
+ "no_background": false,
+ "seed": 52041,
+ "endpoint": "generate-image-v2",
+ "images": 1,
+ "seconds": 106
+}

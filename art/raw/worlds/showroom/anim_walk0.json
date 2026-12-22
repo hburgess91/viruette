@@ -1,0 +1,12 @@
+{
+ "id": "worlds/showroom/anim_walk0",
+ "endpoint": "animate-with-text-v3",
+ "prompt": "The person walks steadily to the right under the umbrella, one full smooth walking cycle with legs stepping and coat swaying; the umbrella stays up and level.",
+ "seed": 7311,
+ "first_frame": "art/raw/worlds/showroom/walker.png",
+ "extra": {
+  "frame_count": 8
+ },
+ "images": 9,
+ "seconds": 99
+}

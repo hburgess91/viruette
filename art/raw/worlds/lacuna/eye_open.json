@@ -1,0 +1,13 @@
+{
+ "id": "worlds/lacuna/eye_open",
+ "endpoint": "animate-with-text-v3",
+ "prompt": "the eye opens wider and wider in astonishment, the pupil shrinking",
+ "first_frame": "art/raw/worlds/lacuna/eye.png",
+ "extra": {
+  "frame_count": 8,
+  "no_background": true
+ },
+ "seed": 5243,
+ "images": 9,
+ "seconds": 25
+}

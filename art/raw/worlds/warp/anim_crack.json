@@ -1,0 +1,12 @@
+{
+ "id": "worlds/warp/anim_crack",
+ "endpoint": "animate-with-text-v3",
+ "prompt": "Black cracks spread fast across the tooth and it splits apart, its pieces breaking away and flying outward.",
+ "seed": 9301,
+ "first_frame": "art/raw/worlds/warp/tooth.png",
+ "extra": {
+  "frame_count": 8
+ },
+ "images": 9,
+ "seconds": 59
+}

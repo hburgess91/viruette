@@ -1,0 +1,13 @@
+{
+ "id": "worlds/lacuna/moth_flap_b",
+ "endpoint": "animate-with-text-v3",
+ "prompt": "the moth flaps its wings up and down quickly",
+ "first_frame": "art/raw/worlds/lacuna/moth.24.png",
+ "extra": {
+  "frame_count": 4,
+  "no_background": true
+ },
+ "seed": 5245,
+ "images": 5,
+ "seconds": 37
+}

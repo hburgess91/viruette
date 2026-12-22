@@ -1,0 +1,13 @@
+{
+ "id": "worlds/aspic/anim_dog_dance2",
+ "endpoint": "animate-with-text-v3",
+ "prompt": "the dog-headed woman dances a lively stomping folk dance, skirt swinging, fists on hips then arms up. She stays in place.",
+ "first_frame": "art/raw/worlds/aspic/pat_dog.3.png",
+ "extra": {
+  "frame_count": 8,
+  "no_background": true
+ },
+ "seed": 6608,
+ "images": 9,
+ "seconds": 27
+}

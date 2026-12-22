@@ -1,0 +1,18 @@
+{
+ "id": "worlds/tape/fourtrack",
+ "prompt": "Seen from straight above, a 1980s portable four-track cassette multitrack recorder lying on a dark desk, filling the picture: on the left four channel strips each with a column of small round knobs and a long slider fader at the bottom; on the right a cassette well with a clear smoked plastic lid and an empty cassette compartment showing two white reel spindles; above it two small analogue VU meters with cream faces; below it a row of chunky silver piano-key transport buttons and a small mechanical three-digit tape counter. Dark grey and black plastic body, silver keys, cream meter faces, one red record button. Pixel art in the style of a late-16-bit / early-32-bit adventure game background (PC-98, Amiga): dense ordered dithering, hard pixel edges, no anti-aliasing, no outlines on scenery, light coming from within the scene. No text, no letters, no logos.",
+ "w": 320,
+ "h": 192,
+ "palette": "tape",
+ "no_background": false,
+ "seed": 10230,
+ "refs": [
+  {
+   "path": "site/static/art/eras/before.png",
+   "use": "style and colour reference: pixel-art cassette, dark teal, cream labels, red"
+  }
+ ],
+ "endpoint": "generate-image-v2",
+ "images": 1,
+ "seconds": 143
+}

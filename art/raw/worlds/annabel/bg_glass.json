@@ -1,0 +1,12 @@
+{
+ "id": "worlds/annabel/bg_glass",
+ "prompt": "A close-up of a cut-crystal whisky tumbler with a little amber liquor in it on a dark wooden table at night, candlelight sparkling in its diamond facets, a glowing green glass bottle out of focus behind, ivy leaves at the edge, deep warm shadows. Pixel art in the style of a late-16-bit / early-32-bit adventure game background (PC-98, Amiga): dense ordered dithering, hard pixel edges, no anti-aliasing, no outlines on scenery, light coming from within the scene. No text, no letters, no logos.",
+ "w": 512,
+ "h": 512,
+ "palette": "annabel",
+ "no_background": false,
+ "seed": 8414,
+ "endpoint": "generate-image-v2",
+ "images": 1,
+ "seconds": 345
+}

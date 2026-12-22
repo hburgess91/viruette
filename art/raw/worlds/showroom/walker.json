@@ -1,0 +1,12 @@
+{
+ "id": "worlds/showroom/walker",
+ "prompt": "A person in a long coat walking to the right holding an open umbrella, side view, full body, dark silhouette lit from behind by blue light. Pixel art sprite, late-16-bit era, hard 1-bit alpha edges, no anti-aliasing, no shadow on the ground, whole subject inside the canvas, nothing cropped. No text.",
+ "w": 64,
+ "h": 64,
+ "palette": "showroom",
+ "no_background": true,
+ "seed": 7210,
+ "endpoint": "generate-image-v2",
+ "images": 16,
+ "seconds": 156
+}

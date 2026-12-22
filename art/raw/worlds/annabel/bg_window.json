@@ -1,0 +1,12 @@
+{
+ "id": "worlds/annabel/bg_window",
+ "prompt": "A tall old sash window at night seen from inside a dark room, rain running down the glass, a few pale moths pressed against the outside of the pane, a thin moon behind clouds, the reflection of a candle flame in the glass, a heavy velvet curtain drawn half open on one side, a wooden sill with a dying plant. No people. Pixel art in the style of a late-16-bit / early-32-bit adventure game background (PC-98, Amiga): dense ordered dithering, hard pixel edges, no anti-aliasing, no outlines on scenery, light coming from within the scene. No text, no letters, no logos.",
+ "w": 512,
+ "h": 512,
+ "palette": "annabel",
+ "no_background": false,
+ "seed": 8412,
+ "endpoint": "generate-image-v2",
+ "images": 1,
+ "seconds": 341
+}

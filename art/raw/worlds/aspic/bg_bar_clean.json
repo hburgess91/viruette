@@ -1,0 +1,12 @@
+{
+ "id": "worlds/aspic/bg_bar_clean",
+ "endpoint": "inpaint-v3",
+ "prompt": "Keep the same scratchboard woodcut pixel-art style, palette and lighting. Where the hanging oil lamps were there is now only what lies behind them: the dark wooden ceiling beams, the plank signboard's edge, shelves of bottles and tankards, stone wall. No lamps, no chains, no glow.",
+ "seed": 6401,
+ "inpaint": {
+  "image": "art/raw/worlds/aspic/bg_bar.png",
+  "mask": "art/work/aspic_bar_lampmask.png"
+ },
+ "images": 2,
+ "seconds": 38
+}

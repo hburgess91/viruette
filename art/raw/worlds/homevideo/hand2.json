@@ -1,0 +1,12 @@
+{
+ "id": "worlds/homevideo/hand2",
+ "prompt": "The back of a big open adult hand reaching towards the camera to block the lens, seen from the camera, fingers spread, close up, warm skin tones, slightly out of focus. Just a hand and wrist, nothing drawn on it. Pixel art sprite with soft faded home-video colours, hard 1-bit alpha edges, no anti-aliasing, whole hand inside the canvas. No text.",
+ "w": 128,
+ "h": 128,
+ "palette": "homevideo",
+ "no_background": true,
+ "seed": 53106,
+ "endpoint": "generate-image-v2",
+ "images": 4,
+ "seconds": 88
+}

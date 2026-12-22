@@ -1,0 +1,565 @@
+{
+ "assets": [
+  {
+   "id": "worlds/lacuna/bg_well",
+   "prompt": "An old round stone well standing alone in the middle of a vast bare flat plain, seen close and slightly from above: its round mouth is pitch black and open, a wooden frame and crank with a rope over it. The low horizon is far behind it with a few tiny bare trees, and a huge empty pale sky fills the top half. Black ink on off-white paper, fine hatching and stipple shading, like an old steel engraving. Pixel art in the style of a late-16-bit / early-32-bit adventure game background (PC-98, Amiga): dense ordered dithering, hard pixel edges, no anti-aliasing, no outlines on scenery, light coming from within the scene. No text, no letters, no logos.",
+   "w": 512,
+   "h": 512,
+   "palette": "lacuna",
+   "no_background": false,
+   "seed": 5201,
+   "refs": [
+    {
+     "path": "archive/data/intake/refs/ad413982f9ace339ba5b-480.png",
+     "use": "style reference: black stipple and engraving lines on off-white paper, like a banknote portrait"
+    }
+   ]
+  },
+  {
+   "id": "worlds/lacuna/bg_hall",
+   "prompt": "A long narrow hallway of many identical closed doors on both sides, receding straight ahead to a single vanishing point; bare floorboards and wainscoting; at the very end one door stands open and white light pours out of it. Symmetrical, one-point perspective. Black ink on off-white paper, fine hatching and stipple shading, like an old steel engraving. Pixel art in the style of a late-16-bit / early-32-bit adventure game background (PC-98, Amiga): dense ordered dithering, hard pixel edges, no anti-aliasing, no outlines on scenery, light coming from within the scene. No text, no letters, no logos.",
+   "w": 512,
+   "h": 512,
+   "palette": "lacuna",
+   "no_background": false,
+   "seed": 5202,
+   "refs": [
+    {
+     "path": "archive/data/intake/refs/ad413982f9ace339ba5b-480.png",
+     "use": "style reference: black stipple and engraving lines on off-white paper, like a banknote portrait"
+    }
+   ]
+  },
+  {
+   "id": "worlds/lacuna/bg_lamp",
+   "prompt": "An empty dark attic room at night: a single bare light bulb hangs on a long cord from the ceiling in the middle of the picture, glowing white; its light falls on rough floorboards and a slanted beam ceiling, everything else fading into black darkness at the edges. Black ink on off-white paper, fine hatching and stipple shading, like an old steel engraving. Pixel art in the style of a late-16-bit / early-32-bit adventure game background (PC-98, Amiga): dense ordered dithering, hard pixel edges, no anti-aliasing, no outlines on scenery, light coming from within the scene. No text, no letters, no logos.",
+   "w": 512,
+   "h": 512,
+   "palette": "lacuna",
+   "no_background": false,
+   "seed": 5203,
+   "refs": [
+    {
+     "path": "archive/data/intake/refs/ad413982f9ace339ba5b-480.png",
+     "use": "style reference: black stipple and engraving lines on off-white paper, like a banknote portrait"
+    }
+   ]
+  },
+  {
+   "id": "worlds/lacuna/bg_stairs",
+   "prompt": "A narrow stone staircase with no walls rising from a flat bare plain straight up into a bank of clouds and disappearing into them, leading nowhere; the horizon low, a vast sky. Black ink on off-white paper, fine hatching and stipple shading, like an old steel engraving. Pixel art in the style of a late-16-bit / early-32-bit adventure game background (PC-98, Amiga): dense ordered dithering, hard pixel edges, no anti-aliasing, no outlines on scenery, light coming from within the scene. No text, no letters, no logos.",
+   "w": 512,
+   "h": 512,
+   "palette": "lacuna",
+   "no_background": false,
+   "seed": 5204,
+   "refs": [
+    {
+     "path": "archive/data/intake/refs/ad413982f9ace339ba5b-480.png",
+     "use": "style reference: black stipple and engraving lines on off-white paper, like a banknote portrait"
+    }
+   ]
+  },
+  {
+   "id": "worlds/lacuna/bg_lake",
+   "prompt": "A completely still black lake at night under a dark engraved sky, a small empty wooden rowing boat floating in the middle, a long white path of moonlight on the water, a low line of dark trees on the far shore. Black ink on off-white paper, fine hatching and stipple shading, like an old steel engraving. Pixel art in the style of a late-16-bit / early-32-bit adventure game background (PC-98, Amiga): dense ordered dithering, hard pixel edges, no anti-aliasing, no outlines on scenery, light coming from within the scene. No text, no letters, no logos.",
+   "w": 512,
+   "h": 512,
+   "palette": "lacuna",
+   "no_background": false,
+   "seed": 5205,
+   "refs": [
+    {
+     "path": "archive/data/intake/refs/ad413982f9ace339ba5b-480.png",
+     "use": "style reference: black stipple and engraving lines on off-white paper, like a banknote portrait"
+    }
+   ]
+  },
+  {
+   "id": "worlds/lacuna/home_porch",
+   "prompt": "The front porch of a small wooden house at night, seen from the dark lawn: one bare bulb glows beside the screen door, wooden steps, a rocking chair, a moth-screen, darkness all around. Seen like a still from a grainy 1990s home video camcorder tape: soft, low light, slightly washed out, but drawn with stipple and hatching. Pixel art in the style of a late-16-bit / early-32-bit adventure game background (PC-98, Amiga): dense ordered dithering, hard pixel edges, no anti-aliasing, no outlines on scenery, light coming from within the scene. No text, no letters, no logos.",
+   "w": 512,
+   "h": 512,
+   "palette": "lacuna",
+   "no_background": false,
+   "seed": 5211,
+   "refs": [
+    {
+     "path": "archive/data/intake/refs/ad413982f9ace339ba5b-480.png",
+     "use": "style reference: black stipple and engraving lines on off-white paper, like a banknote portrait"
+    }
+   ]
+  },
+  {
+   "id": "worlds/lacuna/home_tv",
+   "prompt": "A dark living room at night lit only by the glow of an old CRT television set on a low wooden cabinet; an empty armchair faces it, a standard lamp switched off, curtains drawn, a rug on the floor. Seen like a still from a grainy 1990s home video camcorder tape: soft, low light, slightly washed out, but drawn with stipple and hatching. Pixel art in the style of a late-16-bit / early-32-bit adventure game background (PC-98, Amiga): dense ordered dithering, hard pixel edges, no anti-aliasing, no outlines on scenery, light coming from within the scene. No text, no letters, no logos.",
+   "w": 512,
+   "h": 512,
+   "palette": "lacuna",
+   "no_background": false,
+   "seed": 5212,
+   "refs": [
+    {
+     "path": "archive/data/intake/refs/ad413982f9ace339ba5b-480.png",
+     "use": "style reference: black stipple and engraving lines on off-white paper, like a banknote portrait"
+    }
+   ]
+  },
+  {
+   "id": "worlds/lacuna/home_road",
+   "prompt": "The view through a car windscreen of a long straight empty road across a flat plain at dusk, telegraph poles and wires running along the roadside to the horizon, the curve of the dashboard across the bottom of the picture. Seen like a still from a grainy 1990s home video camcorder tape: soft, low light, slightly washed out, but drawn with stipple and hatching. Pixel art in the style of a late-16-bit / early-32-bit adventure game background (PC-98, Amiga): dense ordered dithering, hard pixel edges, no anti-aliasing, no outlines on scenery, light coming from within the scene. No text, no letters, no logos.",
+   "w": 512,
+   "h": 512,
+   "palette": "lacuna",
+   "no_background": false,
+   "seed": 5213,
+   "refs": [
+    {
+     "path": "archive/data/intake/refs/ad413982f9ace339ba5b-480.png",
+     "use": "style reference: black stipple and engraving lines on off-white paper, like a banknote portrait"
+    }
+   ]
+  },
+  {
+   "id": "worlds/lacuna/home_yard",
+   "prompt": "A backyard at dusk: a washing line with white bed sheets hanging still, a wooden fence, one bare tree, a child's swing hanging empty, long grass, the back wall of the house with a lit window. Seen like a still from a grainy 1990s home video camcorder tape: soft, low light, slightly washed out, but drawn with stipple and hatching. Pixel art in the style of a late-16-bit / early-32-bit adventure game background (PC-98, Amiga): dense ordered dithering, hard pixel edges, no anti-aliasing, no outlines on scenery, light coming from within the scene. No text, no letters, no logos.",
+   "w": 512,
+   "h": 512,
+   "palette": "lacuna",
+   "no_background": false,
+   "seed": 5214,
+   "refs": [
+    {
+     "path": "archive/data/intake/refs/ad413982f9ace339ba5b-480.png",
+     "use": "style reference: black stipple and engraving lines on off-white paper, like a banknote portrait"
+    }
+   ]
+  },
+  {
+   "id": "worlds/lacuna/home_table",
+   "prompt": "A kitchen at night: a wooden table with a cloth by a dark window, a low lamp hanging over the table making a pool of light, two empty chairs, a cup on the table, everything else in shadow. Seen like a still from a grainy 1990s home video camcorder tape: soft, low light, slightly washed out, but drawn with stipple and hatching. Pixel art in the style of a late-16-bit / early-32-bit adventure game background (PC-98, Amiga): dense ordered dithering, hard pixel edges, no anti-aliasing, no outlines on scenery, light coming from within the scene. No text, no letters, no logos.",
+   "w": 512,
+   "h": 512,
+   "palette": "lacuna",
+   "no_background": false,
+   "seed": 5215,
+   "refs": [
+    {
+     "path": "archive/data/intake/refs/ad413982f9ace339ba5b-480.png",
+     "use": "style reference: black stipple and engraving lines on off-white paper, like a banknote portrait"
+    }
+   ]
+  },
+  {
+   "id": "worlds/lacuna/cloud",
+   "prompt": "A single puffy cumulus cloud drawn as a steel engraving with fine horizontal hatching lines, white highlights and grey shaded underside, isolated. Black ink on off-white paper, fine hatching and stipple shading, like an old steel engraving. Pixel art sprite, late-16-bit era, hard 1-bit alpha edges, no anti-aliasing, no shadow on the ground, whole subject inside the canvas, nothing cropped. No text.",
+   "w": 128,
+   "h": 64,
+   "palette": "lacuna",
+   "no_background": true,
+   "seed": 5221,
+   "refs": [
+    {
+     "path": "archive/data/intake/refs/ad413982f9ace339ba5b-480.png",
+     "use": "style reference: black stipple and engraving lines on off-white paper, like a banknote portrait"
+    }
+   ]
+  },
+  {
+   "id": "worlds/lacuna/cloud_b",
+   "prompt": "A long flat stretched cloud bank drawn as an old engraving with fine parallel hatching, isolated. Black ink on off-white paper, fine hatching and stipple shading, like an old steel engraving. Pixel art sprite, late-16-bit era, hard 1-bit alpha edges, no anti-aliasing, no shadow on the ground, whole subject inside the canvas, nothing cropped. No text.",
+   "w": 160,
+   "h": 64,
+   "palette": "lacuna",
+   "no_background": true,
+   "seed": 5222,
+   "refs": [
+    {
+     "path": "archive/data/intake/refs/ad413982f9ace339ba5b-480.png",
+     "use": "style reference: black stipple and engraving lines on off-white paper, like a banknote portrait"
+    }
+   ]
+  },
+  {
+   "id": "worlds/lacuna/eye_half",
+   "prompt": "A single huge human eye half closed and looking down, heavy upper eyelid, lashes, an eyebrow above, drawn as fine black stipple and engraving lines on off-white paper exactly like a banknote portrait. Isolated eye, no face outline. Black ink on off-white paper, fine hatching and stipple shading, like an old steel engraving. Pixel art sprite, late-16-bit era, hard 1-bit alpha edges, no anti-aliasing, no shadow on the ground, whole subject inside the canvas, nothing cropped. No text.",
+   "w": 256,
+   "h": 128,
+   "palette": "lacuna",
+   "no_background": true,
+   "seed": 5223,
+   "refs": [
+    {
+     "path": "archive/data/intake/refs/ad413982f9ace339ba5b-480.png",
+     "use": "style reference: black stipple and engraving lines on off-white paper, like a banknote portrait"
+    }
+   ]
+  },
+  {
+   "id": "worlds/lacuna/eye_shut",
+   "prompt": "A single human eye gently closed, the lashes resting down, the eyelid crease and an eyebrow above, drawn as fine black stipple and engraving lines on off-white paper exactly like a banknote portrait. Isolated eye, no face outline. Black ink on off-white paper, fine hatching and stipple shading, like an old steel engraving. Pixel art sprite, late-16-bit era, hard 1-bit alpha edges, no anti-aliasing, no shadow on the ground, whole subject inside the canvas, nothing cropped. No text.",
+   "w": 256,
+   "h": 128,
+   "palette": "lacuna",
+   "no_background": true,
+   "seed": 5224,
+   "refs": [
+    {
+     "path": "archive/data/intake/refs/ad413982f9ace339ba5b-480.png",
+     "use": "style reference: black stipple and engraving lines on off-white paper, like a banknote portrait"
+    }
+   ]
+  },
+  {
+   "id": "worlds/lacuna/eye_wide",
+   "prompt": "A single huge human eye opened very wide in wonder, the whole round iris showing with a tiny pupil and a bright catchlight, lashes and an eyebrow raised above, drawn as fine black stipple and engraving lines on off-white paper exactly like a banknote portrait. Isolated eye, no face outline. Black ink on off-white paper, fine hatching and stipple shading, like an old steel engraving. Pixel art sprite, late-16-bit era, hard 1-bit alpha edges, no anti-aliasing, no shadow on the ground, whole subject inside the canvas, nothing cropped. No text.",
+   "w": 256,
+   "h": 128,
+   "palette": "lacuna",
+   "no_background": true,
+   "seed": 5225,
+   "refs": [
+    {
+     "path": "archive/data/intake/refs/ad413982f9ace339ba5b-480.png",
+     "use": "style reference: black stipple and engraving lines on off-white paper, like a banknote portrait"
+    }
+   ]
+  },
+  {
+   "id": "worlds/lacuna/face_strip",
+   "prompt": "An extreme close-up of a young woman's face cropped to a wide strip: both eyes, the eyebrows and the bridge of the nose only, looking straight at the viewer, drawn as a high-contrast black stipple portrait on white paper, heavy black shadows, grainy like a photocopied photograph. Pixel art in the style of a late-16-bit / early-32-bit adventure game background (PC-98, Amiga): dense ordered dithering, hard pixel edges, no anti-aliasing, no outlines on scenery, light coming from within the scene. No text, no letters, no logos.",
+   "w": 512,
+   "h": 224,
+   "palette": "lacuna",
+   "no_background": false,
+   "seed": 5226,
+   "refs": [
+    {
+     "path": "archive/data/intake/refs/ad413982f9ace339ba5b-480.png",
+     "use": "style reference: black stipple and engraving lines on off-white paper, like a banknote portrait"
+    }
+   ]
+  },
+  {
+   "id": "worlds/lacuna/figure",
+   "prompt": "A small lone person in a long dark coat standing still in a field, seen from behind, arms at the sides, drawn as an engraving. Black ink on off-white paper, fine hatching and stipple shading, like an old steel engraving. Pixel art sprite, late-16-bit era, hard 1-bit alpha edges, no anti-aliasing, no shadow on the ground, whole subject inside the canvas, nothing cropped. No text.",
+   "w": 48,
+   "h": 96,
+   "palette": "lacuna",
+   "no_background": true,
+   "seed": 5227,
+   "refs": [
+    {
+     "path": "archive/data/intake/refs/ad413982f9ace339ba5b-480.png",
+     "use": "style reference: black stipple and engraving lines on off-white paper, like a banknote portrait"
+    }
+   ]
+  },
+  {
+   "id": "worlds/lacuna/figure_walk",
+   "prompt": "A small lone person in a long coat and hat walking slowly to the right, side view, drawn as an engraving. Black ink on off-white paper, fine hatching and stipple shading, like an old steel engraving. Pixel art sprite, late-16-bit era, hard 1-bit alpha edges, no anti-aliasing, no shadow on the ground, whole subject inside the canvas, nothing cropped. No text.",
+   "w": 48,
+   "h": 96,
+   "palette": "lacuna",
+   "no_background": true,
+   "seed": 5228,
+   "refs": [
+    {
+     "path": "archive/data/intake/refs/ad413982f9ace339ba5b-480.png",
+     "use": "style reference: black stipple and engraving lines on off-white paper, like a banknote portrait"
+    }
+   ]
+  },
+  {
+   "id": "worlds/lacuna/faller",
+   "prompt": "A person falling through the air seen from above, arms and legs spread out wide, coat and hair flying upward, drawn as an engraving. Black ink on off-white paper, fine hatching and stipple shading, like an old steel engraving. Pixel art sprite, late-16-bit era, hard 1-bit alpha edges, no anti-aliasing, no shadow on the ground, whole subject inside the canvas, nothing cropped. No text.",
+   "w": 64,
+   "h": 64,
+   "palette": "lacuna",
+   "no_background": true,
+   "seed": 5229,
+   "refs": [
+    {
+     "path": "archive/data/intake/refs/ad413982f9ace339ba5b-480.png",
+     "use": "style reference: black stipple and engraving lines on off-white paper, like a banknote portrait"
+    }
+   ]
+  },
+  {
+   "id": "worlds/lacuna/thing_b",
+   "prompt": "A small floating object drawn as a black ink engraving on nothing, one of: a birdcage, an umbrella, a bowler hat, a light bulb, a fish, an apple, a candle, a ladder, a small door, a rose, a stone, a spoon, a pair of spectacles, a bell, a book, a doll's shoe. Black ink on off-white paper, fine hatching and stipple shading, like an old steel engraving. Pixel art sprite, late-16-bit era, hard 1-bit alpha edges, no anti-aliasing, no shadow on the ground, whole subject inside the canvas, nothing cropped. No text.",
+   "w": 64,
+   "h": 64,
+   "palette": "lacuna",
+   "no_background": true,
+   "seed": 5230,
+   "refs": [
+    {
+     "path": "archive/data/intake/refs/ad413982f9ace339ba5b-480.png",
+     "use": "style reference: black stipple and engraving lines on off-white paper, like a banknote portrait"
+    }
+   ]
+  },
+  {
+   "id": "worlds/lacuna/thing_c",
+   "prompt": "A small floating object drawn as a black ink engraving on nothing, one of: a little wooden house, a bed, a lamp, a hourglass, a bird, a mirror, a comb, a glass of water, a ribbon, a coat on a hanger, a candle holder, an egg, a shell, a leaf, a telephone receiver, a photograph. Black ink on off-white paper, fine hatching and stipple shading, like an old steel engraving. Pixel art sprite, late-16-bit era, hard 1-bit alpha edges, no anti-aliasing, no shadow on the ground, whole subject inside the canvas, nothing cropped. No text.",
+   "w": 64,
+   "h": 64,
+   "palette": "lacuna",
+   "no_background": true,
+   "seed": 5231,
+   "refs": [
+    {
+     "path": "archive/data/intake/refs/ad413982f9ace339ba5b-480.png",
+     "use": "style reference: black stipple and engraving lines on off-white paper, like a banknote portrait"
+    }
+   ]
+  },
+  {
+   "id": "worlds/lacuna/moth_big",
+   "prompt": "A large night moth with wings spread wide, big eye-spots on its hind wings, furry body and feathered antennae, drawn as a black ink engraving with fine hatching. Black ink on off-white paper, fine hatching and stipple shading, like an old steel engraving. Pixel art sprite, late-16-bit era, hard 1-bit alpha edges, no anti-aliasing, no shadow on the ground, whole subject inside the canvas, nothing cropped. No text.",
+   "w": 64,
+   "h": 64,
+   "palette": "lacuna",
+   "no_background": true,
+   "seed": 5232,
+   "refs": [
+    {
+     "path": "archive/data/intake/refs/ad413982f9ace339ba5b-480.png",
+     "use": "style reference: black stipple and engraving lines on off-white paper, like a banknote portrait"
+    }
+   ]
+  },
+  {
+   "id": "worlds/lacuna/bulb",
+   "prompt": "A bare old light bulb hanging from a short twisted cord, glowing, drawn as an engraving. Black ink on off-white paper, fine hatching and stipple shading, like an old steel engraving. Pixel art sprite, late-16-bit era, hard 1-bit alpha edges, no anti-aliasing, no shadow on the ground, whole subject inside the canvas, nothing cropped. No text.",
+   "w": 32,
+   "h": 64,
+   "palette": "lacuna",
+   "no_background": true,
+   "seed": 5233,
+   "refs": [
+    {
+     "path": "archive/data/intake/refs/ad413982f9ace339ba5b-480.png",
+     "use": "style reference: black stipple and engraving lines on off-white paper, like a banknote portrait"
+    }
+   ]
+  },
+  {
+   "id": "worlds/lacuna/eye_blink",
+   "endpoint": "animate-with-text-v3",
+   "prompt": "the eye slowly closes completely and then opens again, blinking",
+   "first_frame": "art/raw/worlds/lacuna/eye.png",
+   "extra": {
+    "frame_count": 8,
+    "no_background": true
+   },
+   "seed": 5241
+  },
+  {
+   "id": "worlds/lacuna/eye_look",
+   "endpoint": "animate-with-text-v3",
+   "prompt": "the eye looks to the left, then to the right, then back to the middle",
+   "first_frame": "art/raw/worlds/lacuna/eye.png",
+   "extra": {
+    "frame_count": 8,
+    "no_background": true
+   },
+   "seed": 5242
+  },
+  {
+   "id": "worlds/lacuna/eye_open",
+   "endpoint": "animate-with-text-v3",
+   "prompt": "the eye opens wider and wider in astonishment, the pupil shrinking",
+   "first_frame": "art/raw/worlds/lacuna/eye.png",
+   "extra": {
+    "frame_count": 8,
+    "no_background": true
+   },
+   "seed": 5243
+  },
+  {
+   "id": "worlds/lacuna/moth_flap",
+   "endpoint": "animate-with-text-v3",
+   "prompt": "the moth flaps its wings up and down quickly",
+   "first_frame": "art/raw/worlds/lacuna/moth.3.png",
+   "extra": {
+    "frame_count": 4,
+    "no_background": true
+   },
+   "seed": 5244
+  },
+  {
+   "id": "worlds/lacuna/moth_flap_b",
+   "endpoint": "animate-with-text-v3",
+   "prompt": "the moth flaps its wings up and down quickly",
+   "first_frame": "art/raw/worlds/lacuna/moth.24.png",
+   "extra": {
+    "frame_count": 4,
+    "no_background": true
+   },
+   "seed": 5245
+  },
+  {
+   "id": "worlds/lacuna/moth_flap_c",
+   "endpoint": "animate-with-text-v3",
+   "prompt": "the moth flaps its wings up and down quickly",
+   "first_frame": "art/raw/worlds/lacuna/moth.30.png",
+   "extra": {
+    "frame_count": 4,
+    "no_background": true
+   },
+   "seed": 5246
+  },
+  {
+   "id": "worlds/lacuna/obj_umbrella",
+   "prompt": "A single open black umbrella floating in the air. Black ink on off-white paper, fine hatching and stipple shading, like an old steel engraving. Pixel art sprite, late-16-bit era, hard 1-bit alpha edges, no anti-aliasing, no shadow on the ground, whole subject inside the canvas, nothing cropped. No text.",
+   "w": 64,
+   "h": 64,
+   "palette": "lacuna",
+   "no_background": true,
+   "seed": 5300,
+   "refs": [
+    {
+     "path": "archive/data/intake/refs/ad413982f9ace339ba5b-480.png",
+     "use": "style reference: black stipple and engraving lines on off-white paper, like a banknote portrait"
+    }
+   ]
+  },
+  {
+   "id": "worlds/lacuna/obj_hat",
+   "prompt": "A single bowler hat floating in the air. Black ink on off-white paper, fine hatching and stipple shading, like an old steel engraving. Pixel art sprite, late-16-bit era, hard 1-bit alpha edges, no anti-aliasing, no shadow on the ground, whole subject inside the canvas, nothing cropped. No text.",
+   "w": 64,
+   "h": 64,
+   "palette": "lacuna",
+   "no_background": true,
+   "seed": 5301,
+   "refs": [
+    {
+     "path": "archive/data/intake/refs/ad413982f9ace339ba5b-480.png",
+     "use": "style reference: black stipple and engraving lines on off-white paper, like a banknote portrait"
+    }
+   ]
+  },
+  {
+   "id": "worlds/lacuna/obj_bulb",
+   "prompt": "A single bare light bulb, unlit, floating. Black ink on off-white paper, fine hatching and stipple shading, like an old steel engraving. Pixel art sprite, late-16-bit era, hard 1-bit alpha edges, no anti-aliasing, no shadow on the ground, whole subject inside the canvas, nothing cropped. No text.",
+   "w": 64,
+   "h": 64,
+   "palette": "lacuna",
+   "no_background": true,
+   "seed": 5302,
+   "refs": [
+    {
+     "path": "archive/data/intake/refs/ad413982f9ace339ba5b-480.png",
+     "use": "style reference: black stipple and engraving lines on off-white paper, like a banknote portrait"
+    }
+   ]
+  },
+  {
+   "id": "worlds/lacuna/obj_fish",
+   "prompt": "A single fish floating in the air, side view. Black ink on off-white paper, fine hatching and stipple shading, like an old steel engraving. Pixel art sprite, late-16-bit era, hard 1-bit alpha edges, no anti-aliasing, no shadow on the ground, whole subject inside the canvas, nothing cropped. No text.",
+   "w": 64,
+   "h": 64,
+   "palette": "lacuna",
+   "no_background": true,
+   "seed": 5303,
+   "refs": [
+    {
+     "path": "archive/data/intake/refs/ad413982f9ace339ba5b-480.png",
+     "use": "style reference: black stipple and engraving lines on off-white paper, like a banknote portrait"
+    }
+   ]
+  },
+  {
+   "id": "worlds/lacuna/obj_apple",
+   "prompt": "A single green apple with a leaf. Black ink on off-white paper, fine hatching and stipple shading, like an old steel engraving. Pixel art sprite, late-16-bit era, hard 1-bit alpha edges, no anti-aliasing, no shadow on the ground, whole subject inside the canvas, nothing cropped. No text.",
+   "w": 64,
+   "h": 64,
+   "palette": "lacuna",
+   "no_background": true,
+   "seed": 5304,
+   "refs": [
+    {
+     "path": "archive/data/intake/refs/ad413982f9ace339ba5b-480.png",
+     "use": "style reference: black stipple and engraving lines on off-white paper, like a banknote portrait"
+    }
+   ]
+  },
+  {
+   "id": "worlds/lacuna/obj_ladder",
+   "prompt": "A single short wooden ladder floating, tilted. Black ink on off-white paper, fine hatching and stipple shading, like an old steel engraving. Pixel art sprite, late-16-bit era, hard 1-bit alpha edges, no anti-aliasing, no shadow on the ground, whole subject inside the canvas, nothing cropped. No text.",
+   "w": 64,
+   "h": 64,
+   "palette": "lacuna",
+   "no_background": true,
+   "seed": 5305,
+   "refs": [
+    {
+     "path": "archive/data/intake/refs/ad413982f9ace339ba5b-480.png",
+     "use": "style reference: black stipple and engraving lines on off-white paper, like a banknote portrait"
+    }
+   ]
+  },
+  {
+   "id": "worlds/lacuna/obj_door",
+   "prompt": "A single small wooden door standing alone, closed, in its frame. Black ink on off-white paper, fine hatching and stipple shading, like an old steel engraving. Pixel art sprite, late-16-bit era, hard 1-bit alpha edges, no anti-aliasing, no shadow on the ground, whole subject inside the canvas, nothing cropped. No text.",
+   "w": 64,
+   "h": 64,
+   "palette": "lacuna",
+   "no_background": true,
+   "seed": 5306,
+   "refs": [
+    {
+     "path": "archive/data/intake/refs/ad413982f9ace339ba5b-480.png",
+     "use": "style reference: black stipple and engraving lines on off-white paper, like a banknote portrait"
+    }
+   ]
+  },
+  {
+   "id": "worlds/lacuna/obj_bird",
+   "prompt": "A single small bird in flight, wings spread. Black ink on off-white paper, fine hatching and stipple shading, like an old steel engraving. Pixel art sprite, late-16-bit era, hard 1-bit alpha edges, no anti-aliasing, no shadow on the ground, whole subject inside the canvas, nothing cropped. No text.",
+   "w": 64,
+   "h": 64,
+   "palette": "lacuna",
+   "no_background": true,
+   "seed": 5307,
+   "refs": [
+    {
+     "path": "archive/data/intake/refs/ad413982f9ace339ba5b-480.png",
+     "use": "style reference: black stipple and engraving lines on off-white paper, like a banknote portrait"
+    }
+   ]
+  },
+  {
+   "id": "worlds/lacuna/obj_candle",
+   "prompt": "A single lit candle in a brass holder. Black ink on off-white paper, fine hatching and stipple shading, like an old steel engraving. Pixel art sprite, late-16-bit era, hard 1-bit alpha edges, no anti-aliasing, no shadow on the ground, whole subject inside the canvas, nothing cropped. No text.",
+   "w": 64,
+   "h": 64,
+   "palette": "lacuna",
+   "no_background": true,
+   "seed": 5308,
+   "refs": [
+    {
+     "path": "archive/data/intake/refs/ad413982f9ace339ba5b-480.png",
+     "use": "style reference: black stipple and engraving lines on off-white paper, like a banknote portrait"
+    }
+   ]
+  },
+  {
+   "id": "worlds/lacuna/obj_phone",
+   "prompt": "A single old telephone receiver with its curly cord. Black ink on off-white paper, fine hatching and stipple shading, like an old steel engraving. Pixel art sprite, late-16-bit era, hard 1-bit alpha edges, no anti-aliasing, no shadow on the ground, whole subject inside the canvas, nothing cropped. No text.",
+   "w": 64,
+   "h": 64,
+   "palette": "lacuna",
+   "no_background": true,
+   "seed": 5309,
+   "refs": [
+    {
+     "path": "archive/data/intake/refs/ad413982f9ace339ba5b-480.png",
+     "use": "style reference: black stipple and engraving lines on off-white paper, like a banknote portrait"
+    }
+   ]
+  }
+ ]
+}

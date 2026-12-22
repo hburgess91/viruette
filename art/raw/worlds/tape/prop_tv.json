@@ -1,0 +1,12 @@
+{
+ "id": "worlds/tape/prop_tv",
+ "prompt": "A small old portable television set with a rounded grey glass screen, a dial and rabbit-ear antenna. Pixel art sprite, late-16-bit era, hard 1-bit alpha edges, no anti-aliasing, no shadow on the ground, whole subject inside the canvas, nothing cropped. No text.",
+ "w": 48,
+ "h": 48,
+ "palette": "tape",
+ "no_background": true,
+ "seed": 10225,
+ "endpoint": "generate-image-v2",
+ "images": 25,
+ "seconds": 130
+}

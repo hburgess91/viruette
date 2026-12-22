@@ -1,0 +1,12 @@
+{
+ "id": "worlds/sketch/doodle_b",
+ "prompt": "One tiny loose graphite pencil doodle from a sketchbook margin, quick dark lines, light hatching: a hand, a paper plane, a sun, a little planet with a ring, a bird, a mushroom, a tree, a skull, a lightbulb, a teacup or a shoe; the paper itself is not drawn. Pixel art sprite, late-16-bit era, hard 1-bit alpha edges, no anti-aliasing, no shadow on the ground, whole subject inside the canvas, nothing cropped. No text.",
+ "w": 32,
+ "h": 32,
+ "palette": "sketch",
+ "no_background": true,
+ "seed": 11202,
+ "endpoint": "generate-image-v2",
+ "images": 64,
+ "seconds": 107
+}

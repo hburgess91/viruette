@@ -1,0 +1,13 @@
+{
+ "id": "worlds/aspic/anim_fox_dance",
+ "endpoint": "animate-with-text-v3",
+ "prompt": "the fox-headed woman dances, spinning on the spot with her skirt and shawl flaring out, arms raised. She stays in place.",
+ "first_frame": "art/raw/worlds/aspic/pat_fox.1.png",
+ "extra": {
+  "frame_count": 8,
+  "no_background": true
+ },
+ "seed": 6613,
+ "images": 9,
+ "seconds": 25
+}

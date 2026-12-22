@@ -1,0 +1,12 @@
+{
+ "id": "worlds/homevideo/bg_beach_b",
+ "prompt": "A sandy beach on a bright summer day seen from the sand: blue sea with white breaking waves across the middle, a striped beach umbrella and towels, a plastic bucket and spade, a sandcastle, a wooden lifeguard tower in the distance, a pale hazy sky. No people. Pixel art like a still frame from a faded 1990s VHS camcorder home movie: soft warm faded colours, a slight magenta-green colour cast, dense ordered dithering, hard pixel edges, no anti-aliasing, no outlines on scenery. Ordinary candid family life, nobody posing. No text, no letters, no numbers, no date stamp, no logos, no musical instruments.",
+ "w": 512,
+ "h": 384,
+ "palette": "homevideo",
+ "no_background": false,
+ "seed": 52031,
+ "endpoint": "generate-image-v2",
+ "images": 1,
+ "seconds": 193
+}

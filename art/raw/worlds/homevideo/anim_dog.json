@@ -1,0 +1,13 @@
+{
+ "id": "worlds/homevideo/anim_dog",
+ "endpoint": "animate-with-text-v3",
+ "prompt": "the dog runs happily, galloping, legs stretching and tucking, ears flapping",
+ "first_frame": "art/raw/worlds/homevideo/dog.png",
+ "extra": {
+  "frame_count": 8,
+  "no_background": true
+ },
+ "seed": 53201,
+ "images": 9,
+ "seconds": 56
+}

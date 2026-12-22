@@ -1,0 +1,12 @@
+{
+ "id": "worlds/aspic/bg_yard",
+ "prompt": "The back yard of an old tavern before dawn drawn as a scratchboard woodcut illustration: stacked empty barrels and crates, a low brick wall, a water pump, a cart with a broken wheel, crooked rooftops and chimneys against a pale grey dawn sky with a fading moon, heavy black ink with bone-white scratched highlights. No people. Pixel art in the style of a late-16-bit / early-32-bit adventure game background (PC-98, Amiga): dense ordered dithering, hard pixel edges, no anti-aliasing, no outlines on scenery, light coming from within the scene. No text, no letters, no logos.",
+ "w": 512,
+ "h": 512,
+ "palette": "aspic",
+ "no_background": false,
+ "seed": 6414,
+ "endpoint": "generate-image-v2",
+ "images": 1,
+ "seconds": 130
+}

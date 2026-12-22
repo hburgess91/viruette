@@ -1,0 +1,18 @@
+{
+ "id": "worlds/lacuna/home_porch",
+ "prompt": "The front porch of a small wooden house at night, seen from the dark lawn: one bare bulb glows beside the screen door, wooden steps, a rocking chair, a moth-screen, darkness all around. Seen like a still from a grainy 1990s home video camcorder tape: soft, low light, slightly washed out, but drawn with stipple and hatching. Pixel art in the style of a late-16-bit / early-32-bit adventure game background (PC-98, Amiga): dense ordered dithering, hard pixel edges, no anti-aliasing, no outlines on scenery, light coming from within the scene. No text, no letters, no logos.",
+ "w": 512,
+ "h": 512,
+ "palette": "lacuna",
+ "no_background": false,
+ "seed": 5211,
+ "refs": [
+  {
+   "path": "archive/data/intake/refs/ad413982f9ace339ba5b-480.png",
+   "use": "style reference: black stipple and engraving lines on off-white paper, like a banknote portrait"
+  }
+ ],
+ "endpoint": "generate-image-v2",
+ "images": 1,
+ "seconds": 514
+}

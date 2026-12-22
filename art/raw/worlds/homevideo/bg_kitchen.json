@@ -1,0 +1,12 @@
+{
+ "id": "worlds/homevideo/bg_kitchen",
+ "prompt": "A cosy family kitchen at night during a house party, seen from the doorway: warm yellow ceiling light, wooden cabinets, a fridge covered in magnets and children's drawings, a counter with bowls of chips, bottles and paper cups, crepe paper streamers and balloons hanging from the ceiling, a wide empty patch of checkered linoleum floor in the middle for dancing. No people. Pixel art like a still frame from a faded 1990s VHS camcorder home movie: soft warm faded colours, a slight magenta-green colour cast, dense ordered dithering, hard pixel edges, no anti-aliasing, no outlines on scenery. Ordinary candid family life, nobody posing. No text, no letters, no numbers, no date stamp, no logos, no musical instruments.",
+ "w": 512,
+ "h": 384,
+ "palette": "homevideo",
+ "no_background": false,
+ "seed": 52010,
+ "endpoint": "generate-image-v2",
+ "images": 1,
+ "seconds": 209
+}

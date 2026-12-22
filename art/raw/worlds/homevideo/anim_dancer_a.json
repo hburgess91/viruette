@@ -1,0 +1,13 @@
+{
+ "id": "worlds/homevideo/anim_dancer_a",
+ "endpoint": "animate-with-text-v3",
+ "prompt": "dances with arms up, hips swaying, bouncing to the music",
+ "first_frame": "art/raw/worlds/homevideo/dancer_a.png",
+ "extra": {
+  "frame_count": 8,
+  "no_background": true
+ },
+ "seed": 53207,
+ "images": 9,
+ "seconds": 31
+}

@@ -1,0 +1,12 @@
+{
+ "id": "worlds/annabel/bg_mirror",
+ "prompt": "An ornate oval gilt-framed mirror hanging on dark damask wallpaper at night, the mirror glass dark and smoky reflecting only the faint glow of a candle, below it a small wooden side table with a brass candlestick, a string of pearls and a folded letter, deep shadows, warm amber candlelight. No people, no faces. Pixel art in the style of a late-16-bit / early-32-bit adventure game background (PC-98, Amiga): dense ordered dithering, hard pixel edges, no anti-aliasing, no outlines on scenery, light coming from within the scene. No text, no letters, no logos.",
+ "w": 512,
+ "h": 512,
+ "palette": "annabel",
+ "no_background": false,
+ "seed": 8413,
+ "endpoint": "generate-image-v2",
+ "images": 1,
+ "seconds": 485
+}

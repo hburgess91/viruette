@@ -1,0 +1,13 @@
+{
+ "id": "worlds/aspic/anim_walker_walk",
+ "endpoint": "animate-with-text-v3",
+ "prompt": "the crow-headed man in the long coat walks forward with a drunken stagger, a full walking cycle, coat flapping. He stays in the middle of the picture.",
+ "first_frame": "art/raw/worlds/aspic/pat_walker.3.png",
+ "extra": {
+  "frame_count": 8,
+  "no_background": true
+ },
+ "seed": 6615,
+ "images": 9,
+ "seconds": 38
+}

@@ -1,0 +1,13 @@
+{
+ "id": "worlds/aspic/anim_dog_dance",
+ "endpoint": "animate-with-text-v3",
+ "prompt": "the dog-headed woman dances, twirling on the spot with her skirt swirling out around her, arms moving. She stays in place.",
+ "first_frame": "art/raw/worlds/aspic/pat_dog.1.png",
+ "extra": {
+  "frame_count": 8,
+  "no_background": true
+ },
+ "seed": 6607,
+ "images": 9,
+ "seconds": 38
+}

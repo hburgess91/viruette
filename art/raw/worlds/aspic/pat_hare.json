@@ -1,0 +1,12 @@
+{
+ "id": "worlds/aspic/pat_hare",
+ "prompt": "a figure with a hare's head in a waistcoat and shirtsleeves, holding a glass of red wine in one hand, the other hand in a pocket, swaying, full body, drawn as a scratchboard woodcut illustration: black ink with bone-white scratched highlights and a touch of amber. Pixel art sprite, late-16-bit era, hard 1-bit alpha edges, no anti-aliasing, no shadow on the ground, whole subject inside the canvas, nothing cropped. No text.",
+ "w": 96,
+ "h": 96,
+ "palette": "aspic",
+ "no_background": true,
+ "seed": 6501,
+ "endpoint": "generate-image-v2",
+ "images": 4,
+ "seconds": 117
+}

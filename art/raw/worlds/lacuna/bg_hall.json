@@ -1,0 +1,18 @@
+{
+ "id": "worlds/lacuna/bg_hall",
+ "prompt": "A long narrow hallway of many identical closed doors on both sides, receding straight ahead to a single vanishing point; bare floorboards and wainscoting; at the very end one door stands open and white light pours out of it. Symmetrical, one-point perspective. Black ink on off-white paper, fine hatching and stipple shading, like an old steel engraving. Pixel art in the style of a late-16-bit / early-32-bit adventure game background (PC-98, Amiga): dense ordered dithering, hard pixel edges, no anti-aliasing, no outlines on scenery, light coming from within the scene. No text, no letters, no logos.",
+ "w": 512,
+ "h": 512,
+ "palette": "lacuna",
+ "no_background": false,
+ "seed": 5202,
+ "refs": [
+  {
+   "path": "archive/data/intake/refs/ad413982f9ace339ba5b-480.png",
+   "use": "style reference: black stipple and engraving lines on off-white paper, like a banknote portrait"
+  }
+ ],
+ "endpoint": "generate-image-v2",
+ "images": 1,
+ "seconds": 268
+}

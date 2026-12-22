@@ -1,0 +1,12 @@
+{
+ "id": "worlds/tape/cat_sit",
+ "prompt": "A small black and white tuxedo cat sitting upright, seen from the side, ears up, looking up, tail wrapped round its paws. Pixel art sprite, late-16-bit era, hard 1-bit alpha edges, no anti-aliasing, no shadow on the ground, whole subject inside the canvas, nothing cropped. No text.",
+ "w": 64,
+ "h": 64,
+ "palette": "tape",
+ "no_background": true,
+ "seed": 10211,
+ "endpoint": "generate-image-v2",
+ "images": 16,
+ "seconds": 100
+}

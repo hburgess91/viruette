@@ -1,0 +1,17 @@
+{
+ "id": "worlds/warp/tvs",
+ "prompt": "A wall of old stacked CRT television sets of different sizes in a dark basement, three rows, their screens all plain flat grey and blank, wooden and plastic cases, cables hanging, a concrete floor. Gritty black and white photocopy xerox look, high contrast, toner speckle. Pixel art in the style of a late-16-bit / early-32-bit adventure game background (PC-98, Amiga): dense ordered dithering, hard pixel edges, no anti-aliasing, no outlines on scenery, light coming from within the scene. No text, no letters, no logos.",
+ "w": 512,
+ "h": 512,
+ "palette": "warp",
+ "seed": 9202,
+ "refs": [
+  {
+   "path": "archive/data/intake/refs/6d70fb608694729dc87c-480.png",
+   "use": "style reference: gritty grey-white photocopy texture on black"
+  }
+ ],
+ "endpoint": "generate-image-v2",
+ "images": 1,
+ "seconds": 132
+}

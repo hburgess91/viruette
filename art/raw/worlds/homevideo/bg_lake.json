@@ -1,0 +1,12 @@
+{
+ "id": "worlds/homevideo/bg_lake",
+ "prompt": "A wooden dock reaching out into a calm lake on a summer evening: pine trees on the far shore, golden sunset light glittering on the water, an inner tube and towels on the dock boards, a canoe tied up beside it, a small cabin at the edge. No people. Pixel art like a still frame from a faded 1990s VHS camcorder home movie: soft warm faded colours, a slight magenta-green colour cast, dense ordered dithering, hard pixel edges, no anti-aliasing, no outlines on scenery. Ordinary candid family life, nobody posing. No text, no letters, no numbers, no date stamp, no logos, no musical instruments.",
+ "w": 512,
+ "h": 384,
+ "palette": "homevideo",
+ "no_background": false,
+ "seed": 52090,
+ "endpoint": "generate-image-v2",
+ "images": 1,
+ "seconds": 221
+}

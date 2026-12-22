@@ -1,0 +1,13 @@
+{
+ "id": "worlds/homevideo/anim_waver_a",
+ "endpoint": "animate-with-text-v3",
+ "prompt": "waves the raised hand side to side at the camera, smiling, head tilting a little",
+ "first_frame": "art/raw/worlds/homevideo/waver.3.png",
+ "extra": {
+  "frame_count": 8,
+  "no_background": true
+ },
+ "seed": 53204,
+ "images": 9,
+ "seconds": 25
+}

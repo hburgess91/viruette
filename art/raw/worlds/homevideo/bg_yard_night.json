@@ -1,0 +1,12 @@
+{
+ "id": "worlds/homevideo/bg_yard_night",
+ "prompt": "A suburban backyard on a warm summer night: deep blue night sky with a few stars, the back of a house with warm lit windows and a glowing porch light, a picnic table with paper lanterns, a dark lawn, fence and tree silhouettes, fireflies. No people. Pixel art like a still frame from a faded 1990s VHS camcorder home movie: soft warm faded colours, a slight magenta-green colour cast, dense ordered dithering, hard pixel edges, no anti-aliasing, no outlines on scenery. Ordinary candid family life, nobody posing. No text, no letters, no numbers, no date stamp, no logos, no musical instruments.",
+ "w": 512,
+ "h": 384,
+ "palette": "homevideo",
+ "no_background": false,
+ "seed": 52070,
+ "endpoint": "generate-image-v2",
+ "images": 1,
+ "seconds": 88
+}

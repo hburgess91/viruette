@@ -1,0 +1,12 @@
+{
+ "id": "worlds/tape/prop_lava",
+ "prompt": "A small lava lamp with glowing orange-red blobs in a tapered glass bottle on a silver base. Pixel art sprite, late-16-bit era, hard 1-bit alpha edges, no anti-aliasing, no shadow on the ground, whole subject inside the canvas, nothing cropped. No text.",
+ "w": 32,
+ "h": 48,
+ "palette": "tape",
+ "no_background": true,
+ "seed": 10220,
+ "endpoint": "generate-image-v2",
+ "images": 36,
+ "seconds": 56
+}

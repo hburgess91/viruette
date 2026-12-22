@@ -1,0 +1,12 @@
+{
+ "id": "worlds/homevideo/bg_living_b",
+ "prompt": "A cosy living room at night lit by the glow of a big old CRT television on a wooden stand with a VCR underneath, a patterned sofa with cushions and a knitted blanket, a dim table lamp, a rug, houseplants, framed photos on the wall. No people. Pixel art like a still frame from a faded 1990s VHS camcorder home movie: soft warm faded colours, a slight magenta-green colour cast, dense ordered dithering, hard pixel edges, no anti-aliasing, no outlines on scenery. Ordinary candid family life, nobody posing. No text, no letters, no numbers, no date stamp, no logos, no musical instruments.",
+ "w": 512,
+ "h": 384,
+ "palette": "homevideo",
+ "no_background": false,
+ "seed": 52081,
+ "endpoint": "generate-image-v2",
+ "images": 1,
+ "seconds": 242
+}

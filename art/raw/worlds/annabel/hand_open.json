@@ -1,0 +1,12 @@
+{
+ "id": "worlds/annabel/hand_open",
+ "prompt": "A woman's hand with several silver rings held palm up and open, fingers gently curled, a small pale moth resting on the palm, warm candlelight. Pixel art sprite, late-16-bit era, hard 1-bit alpha edges, no anti-aliasing, no shadow on the ground, whole subject inside the canvas, nothing cropped. No text.",
+ "w": 128,
+ "h": 96,
+ "palette": "annabel",
+ "no_background": true,
+ "seed": 8503,
+ "endpoint": "generate-image-v2",
+ "images": 4,
+ "seconds": 267
+}

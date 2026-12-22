@@ -1,0 +1,130 @@
+{
+ "assets": [
+  {
+   "id": "worlds/tape/bg_window",
+   "prompt": "The view out of a teenager's bedroom window at night, seen from inside close up: the window frame and sill fill the picture edges, a string of small warm fairy-light bulbs along the frame, on the sill a small potted cactus and a jar; outside a quiet suburban street, a streetlight, dark pine trees, the rooftops of houses opposite with one lit window, telephone wires, and a big empty clear night sky filling the upper half. Pixel art in the style of a late-16-bit / early-32-bit adventure game background (PC-98, Amiga): dense ordered dithering, hard pixel edges, no anti-aliasing, no outlines on scenery, light coming from within the scene. No text, no letters, no logos.",
+   "w": 512,
+   "h": 512,
+   "palette": "tape",
+   "no_background": false,
+   "seed": 10201,
+   "refs": [
+    {
+     "path": "site/static/art/eras/before.png",
+     "use": "style and colour reference: pixel-art cassette, dark teal, cream labels, red"
+    }
+   ]
+  },
+  {
+   "id": "worlds/tape/bg_desk",
+   "prompt": "Close view of a cluttered desk top at night against a dark bedroom wall, lit warm amber by a desk lamp off to the left: scattered cassette tapes and their cases, a spiral notebook, tangled black cables, a coffee mug, a small digital clock radio, polaroids and a band-less abstract poster taped to the wall behind; a wide clear empty space in the middle of the desk. Pixel art in the style of a late-16-bit / early-32-bit adventure game background (PC-98, Amiga): dense ordered dithering, hard pixel edges, no anti-aliasing, no outlines on scenery, light coming from within the scene. No text, no letters, no logos.",
+   "w": 688,
+   "h": 384,
+   "palette": "tape",
+   "no_background": false,
+   "seed": 10202,
+   "refs": [
+    {
+     "path": "site/static/art/eras/before.png",
+     "use": "style and colour reference: pixel-art cassette, dark teal, cream labels, red"
+    }
+   ]
+  },
+  {
+   "id": "worlds/tape/cat_sleep",
+   "prompt": "A small black and white tuxedo cat curled up asleep in a round ball, seen from the side. Pixel art sprite, late-16-bit era, hard 1-bit alpha edges, no anti-aliasing, no shadow on the ground, whole subject inside the canvas, nothing cropped. No text.",
+   "w": 64,
+   "h": 64,
+   "palette": "tape",
+   "no_background": true,
+   "seed": 10210
+  },
+  {
+   "id": "worlds/tape/cat_sit",
+   "prompt": "A small black and white tuxedo cat sitting upright, seen from the side, ears up, looking up, tail wrapped round its paws. Pixel art sprite, late-16-bit era, hard 1-bit alpha edges, no anti-aliasing, no shadow on the ground, whole subject inside the canvas, nothing cropped. No text.",
+   "w": 64,
+   "h": 64,
+   "palette": "tape",
+   "no_background": true,
+   "seed": 10211
+  },
+  {
+   "id": "worlds/tape/prop_lava",
+   "prompt": "A small lava lamp with glowing orange-red blobs in a tapered glass bottle on a silver base. Pixel art sprite, late-16-bit era, hard 1-bit alpha edges, no anti-aliasing, no shadow on the ground, whole subject inside the canvas, nothing cropped. No text.",
+   "w": 32,
+   "h": 48,
+   "palette": "tape",
+   "no_background": true,
+   "seed": 10220
+  },
+  {
+   "id": "worlds/tape/prop_toy",
+   "prompt": "A small retro tin toy robot standing, boxy, with round eyes and antenna. Pixel art sprite, late-16-bit era, hard 1-bit alpha edges, no anti-aliasing, no shadow on the ground, whole subject inside the canvas, nothing cropped. No text.",
+   "w": 32,
+   "h": 32,
+   "palette": "tape",
+   "no_background": true,
+   "seed": 10221
+  },
+  {
+   "id": "worlds/tape/prop_globe",
+   "prompt": "A small snow globe with a tiny house inside on a dark wooden base. Pixel art sprite, late-16-bit era, hard 1-bit alpha edges, no anti-aliasing, no shadow on the ground, whole subject inside the canvas, nothing cropped. No text.",
+   "w": 32,
+   "h": 32,
+   "palette": "tape",
+   "no_background": true,
+   "seed": 10222
+  },
+  {
+   "id": "worlds/tape/prop_walkman",
+   "prompt": "A small portable cassette player (walkman) with foam headphones lying beside it. Pixel art sprite, late-16-bit era, hard 1-bit alpha edges, no anti-aliasing, no shadow on the ground, whole subject inside the canvas, nothing cropped. No text.",
+   "w": 32,
+   "h": 32,
+   "palette": "tape",
+   "no_background": true,
+   "seed": 10223
+  },
+  {
+   "id": "worlds/tape/prop_plant",
+   "prompt": "A small potted houseplant with trailing leaves in a terracotta pot. Pixel art sprite, late-16-bit era, hard 1-bit alpha edges, no anti-aliasing, no shadow on the ground, whole subject inside the canvas, nothing cropped. No text.",
+   "w": 32,
+   "h": 32,
+   "palette": "tape",
+   "no_background": true,
+   "seed": 10224
+  },
+  {
+   "id": "worlds/tape/prop_tv",
+   "prompt": "A small old portable television set with a rounded grey glass screen, a dial and rabbit-ear antenna. Pixel art sprite, late-16-bit era, hard 1-bit alpha edges, no anti-aliasing, no shadow on the ground, whole subject inside the canvas, nothing cropped. No text.",
+   "w": 48,
+   "h": 48,
+   "palette": "tape",
+   "no_background": true,
+   "seed": 10225
+  },
+  {
+   "id": "worlds/tape/moth",
+   "prompt": "A small pale moth with open wings seen from above. Pixel art sprite, late-16-bit era, hard 1-bit alpha edges, no anti-aliasing, no shadow on the ground, whole subject inside the canvas, nothing cropped. No text.",
+   "w": 16,
+   "h": 16,
+   "palette": "tape",
+   "no_background": true,
+   "seed": 10226
+  },
+  {
+   "id": "worlds/tape/fourtrack",
+   "prompt": "Seen from straight above, a 1980s portable four-track cassette multitrack recorder lying on a dark desk, filling the picture: on the left four channel strips each with a column of small round knobs and a long slider fader at the bottom; on the right a cassette well with a clear smoked plastic lid and an empty cassette compartment showing two white reel spindles; above it two small analogue VU meters with cream faces; below it a row of chunky silver piano-key transport buttons and a small mechanical three-digit tape counter. Dark grey and black plastic body, silver keys, cream meter faces, one red record button. Pixel art in the style of a late-16-bit / early-32-bit adventure game background (PC-98, Amiga): dense ordered dithering, hard pixel edges, no anti-aliasing, no outlines on scenery, light coming from within the scene. No text, no letters, no logos.",
+   "w": 320,
+   "h": 192,
+   "palette": "tape",
+   "no_background": false,
+   "seed": 10230,
+   "refs": [
+    {
+     "path": "site/static/art/eras/before.png",
+     "use": "style and colour reference: pixel-art cassette, dark teal, cream labels, red"
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,18 @@
+{
+ "id": "worlds/sketch/face_big2",
+ "prompt": "A loose graphite pencil sketch of a young man's face seen from the front, messy hair, quick confident outlines, light hatching, as drawn in a sketchbook; the paper itself is not drawn. Pixel art sprite, late-16-bit era, hard 1-bit alpha edges, no anti-aliasing, no shadow on the ground, whole subject inside the canvas, nothing cropped. No text.",
+ "w": 128,
+ "h": 128,
+ "palette": "sketch",
+ "no_background": true,
+ "seed": 11211,
+ "refs": [
+  {
+   "path": "site/static/art/eras/later.png",
+   "use": "style reference: loose pencil sketches on cream paper"
+  }
+ ],
+ "endpoint": "generate-image-v2",
+ "images": 4,
+ "seconds": 87
+}

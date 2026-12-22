@@ -1,0 +1,12 @@
+{
+ "id": "worlds/showroom/anim_tilt",
+ "endpoint": "animate-with-text-v3",
+ "prompt": "The white plaster mannequin bust tilts its head back to look up, then tilts it down, then back, slowly, like posing. It stays a rigid featureless plaster object with no eyes and no arms.",
+ "seed": 7303,
+ "first_frame": "art/raw/worlds/showroom/bust_side.png",
+ "extra": {
+  "frame_count": 8
+ },
+ "images": 9,
+ "seconds": 44
+}

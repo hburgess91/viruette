@@ -1,0 +1,13 @@
+{
+ "id": "worlds/annabel/anim_hand_reach",
+ "endpoint": "animate-with-text-v3",
+ "prompt": "the hand slowly reaches forward, fingers stretching out, then hesitates and draws back a little. The hand stays the same size.",
+ "first_frame": "art/raw/worlds/annabel/hand.3.png",
+ "extra": {
+  "frame_count": 8,
+  "no_background": true
+ },
+ "seed": 8602,
+ "images": 9,
+ "seconds": 54
+}

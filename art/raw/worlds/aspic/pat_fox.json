@@ -1,0 +1,12 @@
+{
+ "id": "worlds/aspic/pat_fox",
+ "prompt": "a figure with a fox's head in a long skirt and shawl, dancing with arms raised, full body, drawn as a scratchboard woodcut illustration: black ink with bone-white scratched highlights and a touch of amber. Pixel art sprite, late-16-bit era, hard 1-bit alpha edges, no anti-aliasing, no shadow on the ground, whole subject inside the canvas, nothing cropped. No text.",
+ "w": 96,
+ "h": 96,
+ "palette": "aspic",
+ "no_background": true,
+ "seed": 6502,
+ "endpoint": "generate-image-v2",
+ "images": 4,
+ "seconds": 93
+}

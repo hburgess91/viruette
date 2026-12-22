@@ -1,0 +1,13 @@
+{
+ "id": "worlds/annabel/anim_moth_a",
+ "endpoint": "animate-with-text-v3",
+ "prompt": "the moth flaps its wings up and down, hovering in place.",
+ "first_frame": "art/raw/worlds/annabel/moth.png",
+ "extra": {
+  "frame_count": 6,
+  "no_background": true
+ },
+ "seed": 8603,
+ "images": 7,
+ "seconds": 69
+}

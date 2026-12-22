@@ -1,0 +1,13 @@
+{
+ "id": "worlds/annabel/anim_hand_curl",
+ "endpoint": "animate-with-text-v3",
+ "prompt": "the fingers slowly curl closed into a loose fist and then open again, the rings glinting. The hand stays in place.",
+ "first_frame": "art/raw/worlds/annabel/hand.png",
+ "extra": {
+  "frame_count": 8,
+  "no_background": true
+ },
+ "seed": 8601,
+ "images": 9,
+ "seconds": 100
+}

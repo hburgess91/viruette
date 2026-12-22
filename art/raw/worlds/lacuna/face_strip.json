@@ -1,0 +1,18 @@
+{
+ "id": "worlds/lacuna/face_strip",
+ "prompt": "An extreme close-up of a young woman's face cropped to a wide strip: both eyes, the eyebrows and the bridge of the nose only, looking straight at the viewer, drawn as a high-contrast black stipple portrait on white paper, heavy black shadows, grainy like a photocopied photograph. Pixel art in the style of a late-16-bit / early-32-bit adventure game background (PC-98, Amiga): dense ordered dithering, hard pixel edges, no anti-aliasing, no outlines on scenery, light coming from within the scene. No text, no letters, no logos.",
+ "w": 512,
+ "h": 224,
+ "palette": "lacuna",
+ "no_background": false,
+ "seed": 5226,
+ "refs": [
+  {
+   "path": "archive/data/intake/refs/ad413982f9ace339ba5b-480.png",
+   "use": "style reference: black stipple and engraving lines on off-white paper, like a banknote portrait"
+  }
+ ],
+ "endpoint": "generate-image-v2",
+ "images": 1,
+ "seconds": 281
+}

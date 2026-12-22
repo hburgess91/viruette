@@ -1,0 +1,18 @@
+{
+ "id": "worlds/lacuna/eye_wide",
+ "prompt": "A single huge human eye opened very wide in wonder, the whole round iris showing with a tiny pupil and a bright catchlight, lashes and an eyebrow raised above, drawn as fine black stipple and engraving lines on off-white paper exactly like a banknote portrait. Isolated eye, no face outline. Black ink on off-white paper, fine hatching and stipple shading, like an old steel engraving. Pixel art sprite, late-16-bit era, hard 1-bit alpha edges, no anti-aliasing, no shadow on the ground, whole subject inside the canvas, nothing cropped. No text.",
+ "w": 256,
+ "h": 128,
+ "palette": "lacuna",
+ "no_background": true,
+ "seed": 5225,
+ "refs": [
+  {
+   "path": "archive/data/intake/refs/ad413982f9ace339ba5b-480.png",
+   "use": "style reference: black stipple and engraving lines on off-white paper, like a banknote portrait"
+  }
+ ],
+ "endpoint": "generate-image-v2",
+ "images": 1,
+ "seconds": 69
+}

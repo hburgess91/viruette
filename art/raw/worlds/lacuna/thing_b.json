@@ -1,0 +1,18 @@
+{
+ "id": "worlds/lacuna/thing_b",
+ "prompt": "A small floating object drawn as a black ink engraving on nothing, one of: a birdcage, an umbrella, a bowler hat, a light bulb, a fish, an apple, a candle, a ladder, a small door, a rose, a stone, a spoon, a pair of spectacles, a bell, a book, a doll's shoe. Black ink on off-white paper, fine hatching and stipple shading, like an old steel engraving. Pixel art sprite, late-16-bit era, hard 1-bit alpha edges, no anti-aliasing, no shadow on the ground, whole subject inside the canvas, nothing cropped. No text.",
+ "w": 64,
+ "h": 64,
+ "palette": "lacuna",
+ "no_background": true,
+ "seed": 5230,
+ "refs": [
+  {
+   "path": "archive/data/intake/refs/ad413982f9ace339ba5b-480.png",
+   "use": "style reference: black stipple and engraving lines on off-white paper, like a banknote portrait"
+  }
+ ],
+ "endpoint": "generate-image-v2",
+ "images": 16,
+ "seconds": 206
+}
