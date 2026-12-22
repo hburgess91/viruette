@@ -1,0 +1,12 @@
+{
+ "id": "worlds/windows/blot",
+ "prompt": "A splat of thick wet paint with drips, flat colour, either hot pink, lime green or red. Pixel art sprite, late-16-bit era, hard 1-bit alpha edges, no anti-aliasing, no shadow on the ground, whole subject inside the canvas, nothing cropped. No text.",
+ "w": 64,
+ "h": 64,
+ "palette": "windows",
+ "no_background": true,
+ "seed": 4300,
+ "endpoint": "generate-image-v2",
+ "images": 16,
+ "seconds": 94
+}

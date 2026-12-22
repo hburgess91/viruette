@@ -1,0 +1,12 @@
+{
+ "id": "heads/shaggy_2",
+ "endpoint": "inpaint-v3",
+ "prompt": "Keep the same pixel-art style, palette, lighting, rainy arched window behind, neck, shoulders, necklace and pedestal. The pale cream plaster mannequin bust now has a complete sculpted head, all in the same pale cream plaster including the hair: a thick shaggy mop of hair with a heavy fringe falling over the brow, heavy-lidded eyes, a sly half smile.",
+ "seed": 3132,
+ "inpaint": {
+  "image": "art/work/weather_src.png",
+  "mask": "art/work/mask_head.png"
+ },
+ "images": 2,
+ "seconds": 49
+}

@@ -1,0 +1,18 @@
+{
+ "id": "worlds/windows/fig_singer",
+ "prompt": "a young man singing into a microphone on a stand, eyes closed, waist-up, seen through a lit apartment window from across the street, backlit silhouette with soft teal-green duotone colours and warm yellow room light behind. Pixel art sprite, late-16-bit era, hard 1-bit alpha edges, no anti-aliasing, no shadow on the ground, whole subject inside the canvas, nothing cropped. No text.",
+ "w": 64,
+ "h": 64,
+ "palette": "windows",
+ "no_background": true,
+ "seed": 4200,
+ "refs": [
+  {
+   "path": "archive/data/intake/refs/df68312089f1ea1fcc58-480.png",
+   "use": "colour and mood reference only: teal-green duotone, paint blots in pink, lime and red"
+  }
+ ],
+ "endpoint": "generate-image-v2",
+ "images": 16,
+ "seconds": 94
+}

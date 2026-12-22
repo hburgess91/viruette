@@ -1,0 +1,184 @@
+{
+ "assets": [
+  {
+   "id": "heads/lacuna_0",
+   "endpoint": "inpaint-v3",
+   "prompt": "Keep the same pixel-art style, palette, lighting, rainy arched window behind, neck, shoulders, necklace and pedestal. The pale cream plaster mannequin bust now has a complete head: smooth round bald plaster skull, and the face is drawn like a stark black ink stipple etching on the white plaster: large intense staring eyes with heavy dark eyelids and thick dark eyebrows, the nose and lips in fine black ink hatching.",
+   "seed": 3100,
+   "inpaint": {
+    "image": "art/work/weather_src.png",
+    "mask": "art/work/mask_head.png"
+   }
+  },
+  {
+   "id": "heads/lacuna_1",
+   "endpoint": "inpaint-v3",
+   "prompt": "Keep the same pixel-art style, palette, lighting, rainy arched window behind, neck, shoulders, necklace and pedestal. The pale cream plaster mannequin bust now has a complete head: smooth round bald plaster skull, and the face is drawn like a stark black ink stipple etching on the white plaster: large intense staring eyes with heavy dark eyelids and thick dark eyebrows, the nose and lips in fine black ink hatching.",
+   "seed": 3101,
+   "inpaint": {
+    "image": "art/work/weather_src.png",
+    "mask": "art/work/mask_head.png"
+   }
+  },
+  {
+   "id": "heads/lacuna_2",
+   "endpoint": "inpaint-v3",
+   "prompt": "Keep the same pixel-art style, palette, lighting, rainy arched window behind, neck, shoulders, necklace and pedestal. The pale cream plaster mannequin bust now has a complete head: smooth round bald plaster skull, and the face is drawn like a stark black ink stipple etching on the white plaster: large intense staring eyes with heavy dark eyelids and thick dark eyebrows, the nose and lips in fine black ink hatching.",
+   "seed": 3102,
+   "inpaint": {
+    "image": "art/work/weather_src.png",
+    "mask": "art/work/mask_head.png"
+   }
+  },
+  {
+   "id": "heads/bald_0",
+   "endpoint": "inpaint-v3",
+   "prompt": "Keep the same pixel-art style, palette, lighting, rainy arched window behind, neck, shoulders, necklace and pedestal. The pale cream plaster mannequin bust now has a complete sculpted head, all in the same pale cream plaster: a bald smooth round head, thick black rectangular-framed glasses, a short trimmed beard, calm level gaze.",
+   "seed": 3110,
+   "inpaint": {
+    "image": "art/work/weather_src.png",
+    "mask": "art/work/mask_head.png"
+   }
+  },
+  {
+   "id": "heads/bald_1",
+   "endpoint": "inpaint-v3",
+   "prompt": "Keep the same pixel-art style, palette, lighting, rainy arched window behind, neck, shoulders, necklace and pedestal. The pale cream plaster mannequin bust now has a complete sculpted head, all in the same pale cream plaster: a bald smooth round head, thick black rectangular-framed glasses, a short trimmed beard, calm level gaze.",
+   "seed": 3111,
+   "inpaint": {
+    "image": "art/work/weather_src.png",
+    "mask": "art/work/mask_head.png"
+   }
+  },
+  {
+   "id": "heads/bald_2",
+   "endpoint": "inpaint-v3",
+   "prompt": "Keep the same pixel-art style, palette, lighting, rainy arched window behind, neck, shoulders, necklace and pedestal. The pale cream plaster mannequin bust now has a complete sculpted head, all in the same pale cream plaster: a bald smooth round head, thick black rectangular-framed glasses, a short trimmed beard, calm level gaze.",
+   "seed": 3112,
+   "inpaint": {
+    "image": "art/work/weather_src.png",
+    "mask": "art/work/mask_head.png"
+   }
+  },
+  {
+   "id": "heads/aviator_0",
+   "endpoint": "inpaint-v3",
+   "prompt": "Keep the same pixel-art style, palette, lighting, rainy arched window behind, neck, shoulders, necklace and pedestal. The pale cream plaster mannequin bust now has a complete sculpted head, all in the same pale cream plaster including the hair: tousled wavy hair swept up off the forehead, thin gold wire aviator glasses with large square lenses, a moustache, a serious stare.",
+   "seed": 3120,
+   "inpaint": {
+    "image": "art/work/weather_src.png",
+    "mask": "art/work/mask_head.png"
+   }
+  },
+  {
+   "id": "heads/aviator_1",
+   "endpoint": "inpaint-v3",
+   "prompt": "Keep the same pixel-art style, palette, lighting, rainy arched window behind, neck, shoulders, necklace and pedestal. The pale cream plaster mannequin bust now has a complete sculpted head, all in the same pale cream plaster including the hair: tousled wavy hair swept up off the forehead, thin gold wire aviator glasses with large square lenses, a moustache, a serious stare.",
+   "seed": 3121,
+   "inpaint": {
+    "image": "art/work/weather_src.png",
+    "mask": "art/work/mask_head.png"
+   }
+  },
+  {
+   "id": "heads/aviator_2",
+   "endpoint": "inpaint-v3",
+   "prompt": "Keep the same pixel-art style, palette, lighting, rainy arched window behind, neck, shoulders, necklace and pedestal. The pale cream plaster mannequin bust now has a complete sculpted head, all in the same pale cream plaster including the hair: tousled wavy hair swept up off the forehead, thin gold wire aviator glasses with large square lenses, a moustache, a serious stare.",
+   "seed": 3122,
+   "inpaint": {
+    "image": "art/work/weather_src.png",
+    "mask": "art/work/mask_head.png"
+   }
+  },
+  {
+   "id": "heads/shaggy_0",
+   "endpoint": "inpaint-v3",
+   "prompt": "Keep the same pixel-art style, palette, lighting, rainy arched window behind, neck, shoulders, necklace and pedestal. The pale cream plaster mannequin bust now has a complete sculpted head, all in the same pale cream plaster including the hair: a thick shaggy mop of hair with a heavy fringe falling over the brow, heavy-lidded eyes, a sly half smile.",
+   "seed": 3130,
+   "inpaint": {
+    "image": "art/work/weather_src.png",
+    "mask": "art/work/mask_head.png"
+   }
+  },
+  {
+   "id": "heads/shaggy_1",
+   "endpoint": "inpaint-v3",
+   "prompt": "Keep the same pixel-art style, palette, lighting, rainy arched window behind, neck, shoulders, necklace and pedestal. The pale cream plaster mannequin bust now has a complete sculpted head, all in the same pale cream plaster including the hair: a thick shaggy mop of hair with a heavy fringe falling over the brow, heavy-lidded eyes, a sly half smile.",
+   "seed": 3131,
+   "inpaint": {
+    "image": "art/work/weather_src.png",
+    "mask": "art/work/mask_head.png"
+   }
+  },
+  {
+   "id": "heads/shaggy_2",
+   "endpoint": "inpaint-v3",
+   "prompt": "Keep the same pixel-art style, palette, lighting, rainy arched window behind, neck, shoulders, necklace and pedestal. The pale cream plaster mannequin bust now has a complete sculpted head, all in the same pale cream plaster including the hair: a thick shaggy mop of hair with a heavy fringe falling over the brow, heavy-lidded eyes, a sly half smile.",
+   "seed": 3132,
+   "inpaint": {
+    "image": "art/work/weather_src.png",
+    "mask": "art/work/mask_head.png"
+   }
+  },
+  {
+   "id": "heads/swept_0",
+   "endpoint": "inpaint-v3",
+   "prompt": "Keep the same pixel-art style, palette, lighting, rainy arched window behind, neck, shoulders, necklace and pedestal. The pale cream plaster mannequin bust now has a complete sculpted head, all in the same pale cream plaster including the hair: soft wavy hair swept back and to the side, a youthful round face, wide startled eyes looking upward, lips slightly parted.",
+   "seed": 3140,
+   "inpaint": {
+    "image": "art/work/weather_src.png",
+    "mask": "art/work/mask_head.png"
+   }
+  },
+  {
+   "id": "heads/swept_1",
+   "endpoint": "inpaint-v3",
+   "prompt": "Keep the same pixel-art style, palette, lighting, rainy arched window behind, neck, shoulders, necklace and pedestal. The pale cream plaster mannequin bust now has a complete sculpted head, all in the same pale cream plaster including the hair: soft wavy hair swept back and to the side, a youthful round face, wide startled eyes looking upward, lips slightly parted.",
+   "seed": 3141,
+   "inpaint": {
+    "image": "art/work/weather_src.png",
+    "mask": "art/work/mask_head.png"
+   }
+  },
+  {
+   "id": "heads/swept_2",
+   "endpoint": "inpaint-v3",
+   "prompt": "Keep the same pixel-art style, palette, lighting, rainy arched window behind, neck, shoulders, necklace and pedestal. The pale cream plaster mannequin bust now has a complete sculpted head, all in the same pale cream plaster including the hair: soft wavy hair swept back and to the side, a youthful round face, wide startled eyes looking upward, lips slightly parted.",
+   "seed": 3142,
+   "inpaint": {
+    "image": "art/work/weather_src.png",
+    "mask": "art/work/mask_head.png"
+   }
+  },
+  {
+   "id": "heads/meridian_0",
+   "endpoint": "inpaint-v3",
+   "prompt": "Keep the same pixel-art style, palette, lighting, rainy arched window behind, neck, shoulders, necklace and pedestal. The pale cream plaster mannequin bust now has a complete sculpted head, a bald smooth round plaster head and face with closed eyes, splashed with bold blobs of wet paint in teal, hot pink and mustard yellow dripping across the face like a smeared painted portrait.",
+   "seed": 3150,
+   "inpaint": {
+    "image": "art/work/weather_src.png",
+    "mask": "art/work/mask_head.png"
+   }
+  },
+  {
+   "id": "heads/meridian_1",
+   "endpoint": "inpaint-v3",
+   "prompt": "Keep the same pixel-art style, palette, lighting, rainy arched window behind, neck, shoulders, necklace and pedestal. The pale cream plaster mannequin bust now has a complete sculpted head, a bald smooth round plaster head and face with closed eyes, splashed with bold blobs of wet paint in teal, hot pink and mustard yellow dripping across the face like a smeared painted portrait.",
+   "seed": 3151,
+   "inpaint": {
+    "image": "art/work/weather_src.png",
+    "mask": "art/work/mask_head.png"
+   }
+  },
+  {
+   "id": "heads/meridian_2",
+   "endpoint": "inpaint-v3",
+   "prompt": "Keep the same pixel-art style, palette, lighting, rainy arched window behind, neck, shoulders, necklace and pedestal. The pale cream plaster mannequin bust now has a complete sculpted head, a bald smooth round plaster head and face with closed eyes, splashed with bold blobs of wet paint in teal, hot pink and mustard yellow dripping across the face like a smeared painted portrait.",
+   "seed": 3152,
+   "inpaint": {
+    "image": "art/work/weather_src.png",
+    "mask": "art/work/mask_head.png"
+   }
+  }
+ ]
+}

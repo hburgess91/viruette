@@ -1,0 +1,18 @@
+{
+ "id": "worlds/tape/deck",
+ "prompt": "A front view of a silver 1980s portable dual cassette boombox: two empty cassette windows side by side in the middle with visible empty reel spindles, two round speaker grilles at the ends, a row of chunky piano-key buttons, two small VU meters with needles, a carry handle. Pixel art sprite, late-16-bit era, hard 1-bit alpha edges, no anti-aliasing, no shadow on the ground, whole subject inside the canvas, nothing cropped. No text.",
+ "w": 256,
+ "h": 128,
+ "palette": "tape",
+ "no_background": true,
+ "seed": 10102,
+ "refs": [
+  {
+   "path": "site/static/art/eras/before.png",
+   "use": "style and colour reference: pixel-art cassette, dark teal, cream labels, red"
+  }
+ ],
+ "endpoint": "generate-image-v2",
+ "images": 1,
+ "seconds": 79
+}

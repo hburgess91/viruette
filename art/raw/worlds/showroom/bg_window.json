@@ -1,0 +1,18 @@
+{
+ "id": "worlds/showroom/bg_window",
+ "prompt": "A boutique shop window at night seen from the pavement: a deep cobalt-blue lit interior with a velvet backdrop, three empty white display plinths of different heights in a row, a polished floor, small spotlights in the ceiling, gold trim around the window frame, raindrops on the glass. Empty, no mannequins, no people. Pixel art in the style of a late-16-bit / early-32-bit adventure game background (PC-98, Amiga): dense ordered dithering, hard pixel edges, no anti-aliasing, no outlines on scenery, light coming from within the scene. No text, no letters, no logos.",
+ "w": 512,
+ "h": 512,
+ "palette": "showroom",
+ "no_background": false,
+ "seed": 7101,
+ "refs": [
+  {
+   "path": "archive/data/intake/refs/152cb7945ae68053ff75-480.png",
+   "use": "subject and colour reference: a white featureless mannequin bust with a thin gold chain necklace against deep cobalt blue"
+  }
+ ],
+ "endpoint": "generate-image-v2",
+ "images": 1,
+ "seconds": 240
+}

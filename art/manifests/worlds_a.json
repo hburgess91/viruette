@@ -1,0 +1,631 @@
+{
+ "assets": [
+  {
+   "id": "worlds/windows/bg_facade",
+   "prompt": "A tall old five-storey brick apartment block facade seen straight on from across a street at dusk, filling the whole picture: a regular grid of four columns by four rows of tall dark empty sash windows with stone sills, black iron fire escapes zig-zagging down between the windows, a flat cornice roofline with a water tower against a teal dusk sky at the very top, a strip of street with two parked cars and a lamp post at the bottom. Faded teal-green duotone like a risograph print. The windows are plain dark glass with nothing inside; no people. Pixel art in the style of a late-16-bit / early-32-bit adventure game background (PC-98, Amiga): dense ordered dithering, hard pixel edges, no anti-aliasing, no outlines on scenery, light coming from within the scene. No text, no letters, no logos.",
+   "w": 512,
+   "h": 512,
+   "palette": "windows",
+   "no_background": false,
+   "seed": 4101
+  },
+  {
+   "id": "worlds/windows/bg_roof",
+   "prompt": "A flat city rooftop at dusk: tar paper, a wooden water tower on stilts on the right, TV antennas, chimney pots and a skylight, a low parapet wall in the foreground, a distant skyline of apartment blocks with a few lit windows along the lower third, and an enormous empty clear dusk sky filling the top half. Faded teal-green duotone. Pixel art in the style of a late-16-bit / early-32-bit adventure game background (PC-98, Amiga): dense ordered dithering, hard pixel edges, no anti-aliasing, no outlines on scenery, light coming from within the scene. No text, no letters, no logos.",
+   "w": 512,
+   "h": 512,
+   "palette": "windows",
+   "no_background": false,
+   "seed": 4102
+  },
+  {
+   "id": "worlds/windows/fig_singer",
+   "prompt": "a young man singing into a microphone on a stand, eyes closed, waist-up, seen through a lit apartment window from across the street, backlit silhouette with soft teal-green duotone colours and warm yellow room light behind. Pixel art sprite, late-16-bit era, hard 1-bit alpha edges, no anti-aliasing, no shadow on the ground, whole subject inside the canvas, nothing cropped. No text.",
+   "w": 64,
+   "h": 64,
+   "palette": "windows",
+   "no_background": true,
+   "seed": 4200,
+   "refs": [
+    {
+     "path": "archive/data/intake/refs/df68312089f1ea1fcc58-480.png",
+     "use": "colour and mood reference only: teal-green duotone, paint blots in pink, lime and red"
+    }
+   ]
+  },
+  {
+   "id": "worlds/windows/fig_guitar",
+   "prompt": "a young man playing electric guitar, waist-up, seen through a lit apartment window from across the street, backlit silhouette with soft teal-green duotone colours and warm yellow room light behind. Pixel art sprite, late-16-bit era, hard 1-bit alpha edges, no anti-aliasing, no shadow on the ground, whole subject inside the canvas, nothing cropped. No text.",
+   "w": 64,
+   "h": 64,
+   "palette": "windows",
+   "no_background": true,
+   "seed": 4201,
+   "refs": [
+    {
+     "path": "archive/data/intake/refs/df68312089f1ea1fcc58-480.png",
+     "use": "colour and mood reference only: teal-green duotone, paint blots in pink, lime and red"
+    }
+   ]
+  },
+  {
+   "id": "worlds/windows/fig_bass",
+   "prompt": "a young man with glasses playing bass guitar, waist-up, seen through a lit apartment window from across the street, backlit silhouette with soft teal-green duotone colours and warm yellow room light behind. Pixel art sprite, late-16-bit era, hard 1-bit alpha edges, no anti-aliasing, no shadow on the ground, whole subject inside the canvas, nothing cropped. No text.",
+   "w": 64,
+   "h": 64,
+   "palette": "windows",
+   "no_background": true,
+   "seed": 4202,
+   "refs": [
+    {
+     "path": "archive/data/intake/refs/df68312089f1ea1fcc58-480.png",
+     "use": "colour and mood reference only: teal-green duotone, paint blots in pink, lime and red"
+    }
+   ]
+  },
+  {
+   "id": "worlds/windows/fig_drums",
+   "prompt": "a drummer behind cymbals mid-hit, waist-up, seen through a lit apartment window from across the street, backlit silhouette with soft teal-green duotone colours and warm yellow room light behind. Pixel art sprite, late-16-bit era, hard 1-bit alpha edges, no anti-aliasing, no shadow on the ground, whole subject inside the canvas, nothing cropped. No text.",
+   "w": 64,
+   "h": 64,
+   "palette": "windows",
+   "no_background": true,
+   "seed": 4203,
+   "refs": [
+    {
+     "path": "archive/data/intake/refs/df68312089f1ea1fcc58-480.png",
+     "use": "colour and mood reference only: teal-green duotone, paint blots in pink, lime and red"
+    }
+   ]
+  },
+  {
+   "id": "worlds/windows/fig_dancer",
+   "prompt": "a person dancing with both arms raised, seen through a lit apartment window from across the street, backlit silhouette with soft teal-green duotone colours and warm yellow room light behind. Pixel art sprite, late-16-bit era, hard 1-bit alpha edges, no anti-aliasing, no shadow on the ground, whole subject inside the canvas, nothing cropped. No text.",
+   "w": 64,
+   "h": 64,
+   "palette": "windows",
+   "no_background": true,
+   "seed": 4204,
+   "refs": [
+    {
+     "path": "archive/data/intake/refs/df68312089f1ea1fcc58-480.png",
+     "use": "colour and mood reference only: teal-green duotone, paint blots in pink, lime and red"
+    }
+   ]
+  },
+  {
+   "id": "worlds/windows/fig_phones",
+   "prompt": "a person listening on big headphones, head bowed, seen through a lit apartment window from across the street, backlit silhouette with soft teal-green duotone colours and warm yellow room light behind. Pixel art sprite, late-16-bit era, hard 1-bit alpha edges, no anti-aliasing, no shadow on the ground, whole subject inside the canvas, nothing cropped. No text.",
+   "w": 64,
+   "h": 64,
+   "palette": "windows",
+   "no_background": true,
+   "seed": 4205,
+   "refs": [
+    {
+     "path": "archive/data/intake/refs/df68312089f1ea1fcc58-480.png",
+     "use": "colour and mood reference only: teal-green duotone, paint blots in pink, lime and red"
+    }
+   ]
+  },
+  {
+   "id": "worlds/windows/fig_smoker",
+   "prompt": "a person leaning out of an open window smoking, night, seen through a lit apartment window from across the street, backlit silhouette with soft teal-green duotone colours and warm yellow room light behind. Pixel art sprite, late-16-bit era, hard 1-bit alpha edges, no anti-aliasing, no shadow on the ground, whole subject inside the canvas, nothing cropped. No text.",
+   "w": 64,
+   "h": 64,
+   "palette": "windows",
+   "no_background": true,
+   "seed": 4206,
+   "refs": [
+    {
+     "path": "archive/data/intake/refs/df68312089f1ea1fcc58-480.png",
+     "use": "colour and mood reference only: teal-green duotone, paint blots in pink, lime and red"
+    }
+   ]
+  },
+  {
+   "id": "worlds/windows/fig_couple",
+   "prompt": "two people slow dancing, holding each other, seen through a lit apartment window from across the street, backlit silhouette with soft teal-green duotone colours and warm yellow room light behind. Pixel art sprite, late-16-bit era, hard 1-bit alpha edges, no anti-aliasing, no shadow on the ground, whole subject inside the canvas, nothing cropped. No text.",
+   "w": 64,
+   "h": 64,
+   "palette": "windows",
+   "no_background": true,
+   "seed": 4207,
+   "refs": [
+    {
+     "path": "archive/data/intake/refs/df68312089f1ea1fcc58-480.png",
+     "use": "colour and mood reference only: teal-green duotone, paint blots in pink, lime and red"
+    }
+   ]
+  },
+  {
+   "id": "worlds/windows/fig_cat",
+   "prompt": "a cat sitting on a window sill, seen through a lit apartment window from across the street, backlit silhouette with soft teal-green duotone colours and warm yellow room light behind. Pixel art sprite, late-16-bit era, hard 1-bit alpha edges, no anti-aliasing, no shadow on the ground, whole subject inside the canvas, nothing cropped. No text.",
+   "w": 64,
+   "h": 64,
+   "palette": "windows",
+   "no_background": true,
+   "seed": 4208,
+   "refs": [
+    {
+     "path": "archive/data/intake/refs/df68312089f1ea1fcc58-480.png",
+     "use": "colour and mood reference only: teal-green duotone, paint blots in pink, lime and red"
+    }
+   ]
+  },
+  {
+   "id": "worlds/windows/fig_piano",
+   "prompt": "a person playing an upright piano, side view, seen through a lit apartment window from across the street, backlit silhouette with soft teal-green duotone colours and warm yellow room light behind. Pixel art sprite, late-16-bit era, hard 1-bit alpha edges, no anti-aliasing, no shadow on the ground, whole subject inside the canvas, nothing cropped. No text.",
+   "w": 64,
+   "h": 64,
+   "palette": "windows",
+   "no_background": true,
+   "seed": 4209,
+   "refs": [
+    {
+     "path": "archive/data/intake/refs/df68312089f1ea1fcc58-480.png",
+     "use": "colour and mood reference only: teal-green duotone, paint blots in pink, lime and red"
+    }
+   ]
+  },
+  {
+   "id": "worlds/windows/blot",
+   "prompt": "A splat of thick wet paint with drips, flat colour, either hot pink, lime green or red. Pixel art sprite, late-16-bit era, hard 1-bit alpha edges, no anti-aliasing, no shadow on the ground, whole subject inside the canvas, nothing cropped. No text.",
+   "w": 64,
+   "h": 64,
+   "palette": "windows",
+   "no_background": true,
+   "seed": 4300
+  },
+  {
+   "id": "worlds/windows/pigeon",
+   "prompt": "A city pigeon standing, side view, teal grey. Pixel art sprite, late-16-bit era, hard 1-bit alpha edges, no anti-aliasing, no shadow on the ground, whole subject inside the canvas, nothing cropped. No text.",
+   "w": 32,
+   "h": 32,
+   "palette": "windows",
+   "no_background": true,
+   "seed": 4301
+  },
+  {
+   "id": "worlds/lacuna/bg_plain",
+   "prompt": "A vast empty flat plain drawn as an old steel engraving and stipple etching: a low horizon in the bottom third with a line of tiny bare trees and telegraph poles, a lone small house far away, and an enormous empty pale sky with a few engraved clouds filling the top two thirds. Black ink on off-white paper, fine hatching and stippling. Pixel art in the style of a late-16-bit / early-32-bit adventure game background (PC-98, Amiga): dense ordered dithering, hard pixel edges, no anti-aliasing, no outlines on scenery, light coming from within the scene. No text, no letters, no logos.",
+   "w": 512,
+   "h": 512,
+   "palette": "lacuna",
+   "no_background": false,
+   "seed": 5101,
+   "refs": [
+    {
+     "path": "archive/data/intake/refs/ad413982f9ace339ba5b-480.png",
+     "use": "style reference: black stipple and engraving lines on off-white paper, like a banknote portrait"
+    }
+   ]
+  },
+  {
+   "id": "worlds/lacuna/bg_shaft",
+   "prompt": "Looking straight down into a deep circular stone stairwell drawn as an engraving: concentric rings of spiral stone steps and an iron rail descending to a small black hole at the exact centre, small doorways in the walls. Black ink on off-white paper, stipple shading getting darker towards the centre. Pixel art in the style of a late-16-bit / early-32-bit adventure game background (PC-98, Amiga): dense ordered dithering, hard pixel edges, no anti-aliasing, no outlines on scenery, light coming from within the scene. No text, no letters, no logos.",
+   "w": 512,
+   "h": 512,
+   "palette": "lacuna",
+   "no_background": false,
+   "seed": 5102,
+   "refs": [
+    {
+     "path": "archive/data/intake/refs/ad413982f9ace339ba5b-480.png",
+     "use": "style reference: black stipple and engraving lines on off-white paper, like a banknote portrait"
+    }
+   ]
+  },
+  {
+   "id": "worlds/lacuna/bg_room",
+   "prompt": "An empty old room drawn as an engraving: a tall window with long pale curtains on the left letting in white light, a single wooden chair in the middle of bare floorboards, a door ajar on the right showing darkness, a picture frame on the wall that is empty. Black ink on off-white paper, fine cross-hatching. Pixel art in the style of a late-16-bit / early-32-bit adventure game background (PC-98, Amiga): dense ordered dithering, hard pixel edges, no anti-aliasing, no outlines on scenery, light coming from within the scene. No text, no letters, no logos.",
+   "w": 512,
+   "h": 512,
+   "palette": "lacuna",
+   "no_background": false,
+   "seed": 5103,
+   "refs": [
+    {
+     "path": "archive/data/intake/refs/ad413982f9ace339ba5b-480.png",
+     "use": "style reference: black stipple and engraving lines on off-white paper, like a banknote portrait"
+    }
+   ]
+  },
+  {
+   "id": "worlds/lacuna/eye",
+   "prompt": "A single huge human eye, wide open, looking straight ahead, with upper and lower eyelid, lashes and an eyebrow above, drawn as fine black stipple and engraving lines on off-white paper exactly like a banknote portrait. Isolated eye, no face outline. Pixel art sprite, late-16-bit era, hard 1-bit alpha edges, no anti-aliasing, no shadow on the ground, whole subject inside the canvas, nothing cropped. No text.",
+   "w": 256,
+   "h": 128,
+   "palette": "lacuna",
+   "no_background": true,
+   "seed": 5104,
+   "refs": [
+    {
+     "path": "archive/data/intake/refs/ad413982f9ace339ba5b-480.png",
+     "use": "style reference: black stipple and engraving lines on off-white paper, like a banknote portrait"
+    }
+   ]
+  },
+  {
+   "id": "worlds/lacuna/moth",
+   "prompt": "A moth with wings spread, drawn as a black ink engraving. Pixel art sprite, late-16-bit era, hard 1-bit alpha edges, no anti-aliasing, no shadow on the ground, whole subject inside the canvas, nothing cropped. No text.",
+   "w": 32,
+   "h": 32,
+   "palette": "lacuna",
+   "no_background": true,
+   "seed": 5105,
+   "refs": [
+    {
+     "path": "archive/data/intake/refs/ad413982f9ace339ba5b-480.png",
+     "use": "style reference: black stipple and engraving lines on off-white paper, like a banknote portrait"
+    }
+   ]
+  },
+  {
+   "id": "worlds/lacuna/thing",
+   "prompt": "A small floating object drawn as a black ink engraving on nothing: a key, a pocket watch, a feather, a teacup, a glove, a folded letter, an open hand or a small chair. Pixel art sprite, late-16-bit era, hard 1-bit alpha edges, no anti-aliasing, no shadow on the ground, whole subject inside the canvas, nothing cropped. No text.",
+   "w": 64,
+   "h": 64,
+   "palette": "lacuna",
+   "no_background": true,
+   "seed": 5106,
+   "refs": [
+    {
+     "path": "archive/data/intake/refs/ad413982f9ace339ba5b-480.png",
+     "use": "style reference: black stipple and engraving lines on off-white paper, like a banknote portrait"
+    }
+   ]
+  },
+  {
+   "id": "worlds/aspic/bg_bar",
+   "prompt": "The inside of a crowded old tavern drawn as a scratchboard woodcut illustration: a long wooden bar counter across the lower half, shelves of bottles behind it, three oil lamps hanging from chains, heavy wooden beams, a large blank signboard above the bar, stools; heavy black ink with bone-white scratched highlights and warm amber lamp light. No people. Pixel art in the style of a late-16-bit / early-32-bit adventure game background (PC-98, Amiga): dense ordered dithering, hard pixel edges, no anti-aliasing, no outlines on scenery, light coming from within the scene. No text, no letters, no logos.",
+   "w": 512,
+   "h": 512,
+   "palette": "aspic",
+   "no_background": false,
+   "seed": 6101,
+   "refs": [
+    {
+     "path": "archive/data/intake/refs/19c22e9e1e6900d0777c-480.png",
+     "use": "style reference: scratchboard woodcut, heavy black ink with bone-white scratched lines, animal-headed people in a bar"
+    }
+   ]
+  },
+  {
+   "id": "worlds/aspic/bg_street",
+   "prompt": "A narrow cobbled street at night outside an old tavern drawn as a scratchboard woodcut: a lit doorway and windows glowing amber on the right, a hanging lantern and a swinging blank pub sign on an iron bracket, wet cobbles with puddles reflecting the light, crooked houses leaning in, a thin moon. Heavy black ink with bone-white scratched lines. Pixel art in the style of a late-16-bit / early-32-bit adventure game background (PC-98, Amiga): dense ordered dithering, hard pixel edges, no anti-aliasing, no outlines on scenery, light coming from within the scene. No text, no letters, no logos.",
+   "w": 512,
+   "h": 512,
+   "palette": "aspic",
+   "no_background": false,
+   "seed": 6102,
+   "refs": [
+    {
+     "path": "archive/data/intake/refs/19c22e9e1e6900d0777c-480.png",
+     "use": "style reference: scratchboard woodcut, heavy black ink with bone-white scratched lines, animal-headed people in a bar"
+    }
+   ]
+  },
+  {
+   "id": "worlds/aspic/pat_horse",
+   "prompt": "a tall figure with a horse's head wearing a long coat, holding a glass of beer, standing, full body, drawn as a scratchboard woodcut illustration: black ink with bone-white scratched highlights and a touch of amber. Pixel art sprite, late-16-bit era, hard 1-bit alpha edges, no anti-aliasing, no shadow on the ground, whole subject inside the canvas, nothing cropped. No text.",
+   "w": 96,
+   "h": 96,
+   "palette": "aspic",
+   "no_background": true,
+   "seed": 6200,
+   "refs": [
+    {
+     "path": "archive/data/intake/refs/19c22e9e1e6900d0777c-480.png",
+     "use": "style reference: scratchboard woodcut, heavy black ink with bone-white scratched lines, animal-headed people in a bar"
+    }
+   ]
+  },
+  {
+   "id": "worlds/aspic/pat_bird",
+   "prompt": "a thin figure with a crow's head in a suit, leaning, holding a drink, full body, drawn as a scratchboard woodcut illustration: black ink with bone-white scratched highlights and a touch of amber. Pixel art sprite, late-16-bit era, hard 1-bit alpha edges, no anti-aliasing, no shadow on the ground, whole subject inside the canvas, nothing cropped. No text.",
+   "w": 96,
+   "h": 96,
+   "palette": "aspic",
+   "no_background": true,
+   "seed": 6201,
+   "refs": [
+    {
+     "path": "archive/data/intake/refs/19c22e9e1e6900d0777c-480.png",
+     "use": "style reference: scratchboard woodcut, heavy black ink with bone-white scratched lines, animal-headed people in a bar"
+    }
+   ]
+  },
+  {
+   "id": "worlds/aspic/pat_bull",
+   "prompt": "a heavy figure with a bull's head in a waistcoat and flat cap, standing, full body, drawn as a scratchboard woodcut illustration: black ink with bone-white scratched highlights and a touch of amber. Pixel art sprite, late-16-bit era, hard 1-bit alpha edges, no anti-aliasing, no shadow on the ground, whole subject inside the canvas, nothing cropped. No text.",
+   "w": 96,
+   "h": 96,
+   "palette": "aspic",
+   "no_background": true,
+   "seed": 6202,
+   "refs": [
+    {
+     "path": "archive/data/intake/refs/19c22e9e1e6900d0777c-480.png",
+     "use": "style reference: scratchboard woodcut, heavy black ink with bone-white scratched lines, animal-headed people in a bar"
+    }
+   ]
+  },
+  {
+   "id": "worlds/aspic/pat_dog",
+   "prompt": "a figure with a dog's head in a dress, dancing, full body, drawn as a scratchboard woodcut illustration: black ink with bone-white scratched highlights and a touch of amber. Pixel art sprite, late-16-bit era, hard 1-bit alpha edges, no anti-aliasing, no shadow on the ground, whole subject inside the canvas, nothing cropped. No text.",
+   "w": 96,
+   "h": 96,
+   "palette": "aspic",
+   "no_background": true,
+   "seed": 6203,
+   "refs": [
+    {
+     "path": "archive/data/intake/refs/19c22e9e1e6900d0777c-480.png",
+     "use": "style reference: scratchboard woodcut, heavy black ink with bone-white scratched lines, animal-headed people in a bar"
+    }
+   ]
+  },
+  {
+   "id": "worlds/aspic/pat_rabbit",
+   "prompt": "a figure with a hare's head in a long scarf, swaying with eyes closed, holding a glass, full body, drawn as a scratchboard woodcut illustration: black ink with bone-white scratched highlights and a touch of amber. Pixel art sprite, late-16-bit era, hard 1-bit alpha edges, no anti-aliasing, no shadow on the ground, whole subject inside the canvas, nothing cropped. No text.",
+   "w": 96,
+   "h": 96,
+   "palette": "aspic",
+   "no_background": true,
+   "seed": 6204,
+   "refs": [
+    {
+     "path": "archive/data/intake/refs/19c22e9e1e6900d0777c-480.png",
+     "use": "style reference: scratchboard woodcut, heavy black ink with bone-white scratched lines, animal-headed people in a bar"
+    }
+   ]
+  },
+  {
+   "id": "worlds/aspic/pat_pig",
+   "prompt": "a round figure with a pig's head in an apron, a barkeeper wiping a glass, full body, drawn as a scratchboard woodcut illustration: black ink with bone-white scratched highlights and a touch of amber. Pixel art sprite, late-16-bit era, hard 1-bit alpha edges, no anti-aliasing, no shadow on the ground, whole subject inside the canvas, nothing cropped. No text.",
+   "w": 96,
+   "h": 96,
+   "palette": "aspic",
+   "no_background": true,
+   "seed": 6205,
+   "refs": [
+    {
+     "path": "archive/data/intake/refs/19c22e9e1e6900d0777c-480.png",
+     "use": "style reference: scratchboard woodcut, heavy black ink with bone-white scratched lines, animal-headed people in a bar"
+    }
+   ]
+  },
+  {
+   "id": "worlds/aspic/lamp",
+   "prompt": "An old oil lamp hanging from a short chain, glowing amber, woodcut style. Pixel art sprite, late-16-bit era, hard 1-bit alpha edges, no anti-aliasing, no shadow on the ground, whole subject inside the canvas, nothing cropped. No text.",
+   "w": 64,
+   "h": 64,
+   "palette": "aspic",
+   "no_background": true,
+   "seed": 6301,
+   "refs": [
+    {
+     "path": "archive/data/intake/refs/19c22e9e1e6900d0777c-480.png",
+     "use": "style reference: scratchboard woodcut, heavy black ink with bone-white scratched lines, animal-headed people in a bar"
+    }
+   ]
+  },
+  {
+   "id": "worlds/showroom/bg_window",
+   "prompt": "A boutique shop window at night seen from the pavement: a deep cobalt-blue lit interior with a velvet backdrop, three empty white display plinths of different heights in a row, a polished floor, small spotlights in the ceiling, gold trim around the window frame, raindrops on the glass. Empty, no mannequins, no people. Pixel art in the style of a late-16-bit / early-32-bit adventure game background (PC-98, Amiga): dense ordered dithering, hard pixel edges, no anti-aliasing, no outlines on scenery, light coming from within the scene. No text, no letters, no logos.",
+   "w": 512,
+   "h": 512,
+   "palette": "showroom",
+   "no_background": false,
+   "seed": 7101,
+   "refs": [
+    {
+     "path": "archive/data/intake/refs/152cb7945ae68053ff75-480.png",
+     "use": "subject and colour reference: a white featureless mannequin bust with a thin gold chain necklace against deep cobalt blue"
+    }
+   ]
+  },
+  {
+   "id": "worlds/showroom/bust",
+   "prompt": "A white featureless mannequin bust with a long neck and a thin gold chain necklace with a pendant, three-quarter view, cobalt blue light on one side. Pixel art sprite, late-16-bit era, hard 1-bit alpha edges, no anti-aliasing, no shadow on the ground, whole subject inside the canvas, nothing cropped. No text.",
+   "w": 96,
+   "h": 128,
+   "palette": "showroom",
+   "no_background": true,
+   "seed": 7102,
+   "refs": [
+    {
+     "path": "archive/data/intake/refs/152cb7945ae68053ff75-480.png",
+     "use": "subject and colour reference: a white featureless mannequin bust with a thin gold chain necklace against deep cobalt blue"
+    }
+   ]
+  },
+  {
+   "id": "worlds/showroom/bust_side",
+   "prompt": "A white featureless mannequin bust with a long neck, seen in profile facing left, a thin gold chain necklace, cobalt blue rim light. Pixel art sprite, late-16-bit era, hard 1-bit alpha edges, no anti-aliasing, no shadow on the ground, whole subject inside the canvas, nothing cropped. No text.",
+   "w": 96,
+   "h": 128,
+   "palette": "showroom",
+   "no_background": true,
+   "seed": 7103,
+   "refs": [
+    {
+     "path": "archive/data/intake/refs/152cb7945ae68053ff75-480.png",
+     "use": "subject and colour reference: a white featureless mannequin bust with a thin gold chain necklace against deep cobalt blue"
+    }
+   ]
+  },
+  {
+   "id": "worlds/annabel/bg_table",
+   "prompt": "A dark wooden table at night seen close up, lit only by candles: two lit candles in brass holders, a cut-crystal tumbler, a green glass bottle glowing, a small potted plant with big leaves and trailing ivy behind, dark ornate wallpaper, warm amber pools of light and deep shadows. Pixel art in the style of a late-16-bit / early-32-bit adventure game background (PC-98, Amiga): dense ordered dithering, hard pixel edges, no anti-aliasing, no outlines on scenery, light coming from within the scene. No text, no letters, no logos.",
+   "w": 512,
+   "h": 512,
+   "palette": "annabel",
+   "no_background": false,
+   "seed": 8101,
+   "refs": [
+    {
+     "path": "archive/data/intake/refs/8a7025b3115a4a67d6a5-480.png",
+     "use": "subject, light and colour reference: candlelit dark table, cut-crystal glass, green glass bottle, plants, a hand with rings"
+    }
+   ]
+  },
+  {
+   "id": "worlds/annabel/hand",
+   "prompt": "A woman's hand with several silver rings, reaching forward with fingers relaxed, warm candlelight. Pixel art sprite, late-16-bit era, hard 1-bit alpha edges, no anti-aliasing, no shadow on the ground, whole subject inside the canvas, nothing cropped. No text.",
+   "w": 128,
+   "h": 96,
+   "palette": "annabel",
+   "no_background": true,
+   "seed": 8102,
+   "refs": [
+    {
+     "path": "archive/data/intake/refs/8a7025b3115a4a67d6a5-480.png",
+     "use": "subject, light and colour reference: candlelit dark table, cut-crystal glass, green glass bottle, plants, a hand with rings"
+    }
+   ]
+  },
+  {
+   "id": "worlds/annabel/moth",
+   "prompt": "A small pale moth flying, wings spread. Pixel art sprite, late-16-bit era, hard 1-bit alpha edges, no anti-aliasing, no shadow on the ground, whole subject inside the canvas, nothing cropped. No text.",
+   "w": 32,
+   "h": 32,
+   "palette": "annabel",
+   "no_background": true,
+   "seed": 8103
+  },
+  {
+   "id": "worlds/warp/tooth",
+   "prompt": "A single huge cracked human molar tooth with long roots, grey photocopy xerox texture, gritty, monochrome. Pixel art sprite, late-16-bit era, hard 1-bit alpha edges, no anti-aliasing, no shadow on the ground, whole subject inside the canvas, nothing cropped. No text.",
+   "w": 128,
+   "h": 128,
+   "palette": "warp",
+   "no_background": true,
+   "seed": 9101,
+   "refs": [
+    {
+     "path": "archive/data/intake/refs/6d70fb608694729dc87c-480.png",
+     "use": "style reference: gritty grey-white photocopy texture on black"
+    }
+   ]
+  },
+  {
+   "id": "worlds/warp/shard",
+   "prompt": "A small jagged broken piece of white enamel, gritty photocopy texture. Pixel art sprite, late-16-bit era, hard 1-bit alpha edges, no anti-aliasing, no shadow on the ground, whole subject inside the canvas, nothing cropped. No text.",
+   "w": 32,
+   "h": 32,
+   "palette": "warp",
+   "no_background": true,
+   "seed": 9102
+  },
+  {
+   "id": "worlds/tape/bg_room",
+   "prompt": "A teenager's small bedroom at night: a desk against the wall under a window with blue night and a streetlight outside, a cassette boombox on the desk, band posters and polaroids taped to the wall, fairy lights along the window, a guitar leaning on an unmade bed, piles of cassette tapes and cables on the floor, a desk lamp glowing amber. Pixel art in the style of a late-16-bit / early-32-bit adventure game background (PC-98, Amiga): dense ordered dithering, hard pixel edges, no anti-aliasing, no outlines on scenery, light coming from within the scene. No text, no letters, no logos.",
+   "w": 512,
+   "h": 512,
+   "palette": "tape",
+   "no_background": false,
+   "seed": 10101,
+   "refs": [
+    {
+     "path": "site/static/art/eras/before.png",
+     "use": "style and colour reference: pixel-art cassette, dark teal, cream labels, red"
+    }
+   ]
+  },
+  {
+   "id": "worlds/tape/deck",
+   "prompt": "A front view of a silver 1980s portable dual cassette boombox: two empty cassette windows side by side in the middle with visible empty reel spindles, two round speaker grilles at the ends, a row of chunky piano-key buttons, two small VU meters with needles, a carry handle. Pixel art sprite, late-16-bit era, hard 1-bit alpha edges, no anti-aliasing, no shadow on the ground, whole subject inside the canvas, nothing cropped. No text.",
+   "w": 256,
+   "h": 128,
+   "palette": "tape",
+   "no_background": true,
+   "seed": 10102,
+   "refs": [
+    {
+     "path": "site/static/art/eras/before.png",
+     "use": "style and colour reference: pixel-art cassette, dark teal, cream labels, red"
+    }
+   ]
+  },
+  {
+   "id": "worlds/tape/cassette",
+   "prompt": "A cassette tape seen from the front, clear smoky shell, cream paper label with scribbled pen handwriting and a red stripe. Pixel art sprite, late-16-bit era, hard 1-bit alpha edges, no anti-aliasing, no shadow on the ground, whole subject inside the canvas, nothing cropped. No text.",
+   "w": 96,
+   "h": 64,
+   "palette": "tape",
+   "no_background": true,
+   "seed": 10103,
+   "refs": [
+    {
+     "path": "site/static/art/eras/before.png",
+     "use": "style and colour reference: pixel-art cassette, dark teal, cream labels, red"
+    }
+   ]
+  },
+  {
+   "id": "worlds/sketch/face_0",
+   "prompt": "A loose graphite pencil sketch of a young man's head and face, quick confident lines and light hatching, as drawn in a sketchbook; the paper itself is not drawn. Pixel art sprite, late-16-bit era, hard 1-bit alpha edges, no anti-aliasing, no shadow on the ground, whole subject inside the canvas, nothing cropped. No text.",
+   "w": 64,
+   "h": 64,
+   "palette": "sketch",
+   "no_background": true,
+   "seed": 11100,
+   "refs": [
+    {
+     "path": "site/static/art/eras/later.png",
+     "use": "style reference: loose pencil sketches of young men's faces on cream paper"
+    }
+   ]
+  },
+  {
+   "id": "worlds/sketch/face_1",
+   "prompt": "A loose graphite pencil sketch of a young man's head and face, quick confident lines and light hatching, as drawn in a sketchbook; the paper itself is not drawn. Pixel art sprite, late-16-bit era, hard 1-bit alpha edges, no anti-aliasing, no shadow on the ground, whole subject inside the canvas, nothing cropped. No text.",
+   "w": 64,
+   "h": 64,
+   "palette": "sketch",
+   "no_background": true,
+   "seed": 11101,
+   "refs": [
+    {
+     "path": "site/static/art/eras/later.png",
+     "use": "style reference: loose pencil sketches of young men's faces on cream paper"
+    }
+   ]
+  },
+  {
+   "id": "worlds/sketch/face_2",
+   "prompt": "A loose graphite pencil sketch of a young man's head and face, quick confident lines and light hatching, as drawn in a sketchbook; the paper itself is not drawn. Pixel art sprite, late-16-bit era, hard 1-bit alpha edges, no anti-aliasing, no shadow on the ground, whole subject inside the canvas, nothing cropped. No text.",
+   "w": 64,
+   "h": 64,
+   "palette": "sketch",
+   "no_background": true,
+   "seed": 11102,
+   "refs": [
+    {
+     "path": "site/static/art/eras/later.png",
+     "use": "style reference: loose pencil sketches of young men's faces on cream paper"
+    }
+   ]
+  },
+  {
+   "id": "worlds/sketch/note",
+   "prompt": "A small square sticky note, slightly curled, with a big hand-drawn question mark on it; pastel pink, cyan or yellow. Pixel art sprite, late-16-bit era, hard 1-bit alpha edges, no anti-aliasing, no shadow on the ground, whole subject inside the canvas, nothing cropped. No text.",
+   "w": 32,
+   "h": 32,
+   "palette": "sketch",
+   "no_background": true,
+   "seed": 11104
+  },
+  {
+   "id": "worlds/sketch/pencil",
+   "prompt": "A sharpened yellow pencil, diagonal. Pixel art sprite, late-16-bit era, hard 1-bit alpha edges, no anti-aliasing, no shadow on the ground, whole subject inside the canvas, nothing cropped. No text.",
+   "w": 64,
+   "h": 32,
+   "palette": "sketch",
+   "no_background": true,
+   "seed": 11105
+  }
+ ]
+}

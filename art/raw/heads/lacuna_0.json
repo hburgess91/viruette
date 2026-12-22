@@ -1,0 +1,12 @@
+{
+ "id": "heads/lacuna_0",
+ "endpoint": "inpaint-v3",
+ "prompt": "Keep the same pixel-art style, palette, lighting, rainy arched window behind, neck, shoulders, necklace and pedestal. The pale cream plaster mannequin bust now has a complete head: smooth round bald plaster skull, and the face is drawn like a stark black ink stipple etching on the white plaster: large intense staring eyes with heavy dark eyelids and thick dark eyebrows, the nose and lips in fine black ink hatching.",
+ "seed": 3100,
+ "inpaint": {
+  "image": "art/work/weather_src.png",
+  "mask": "art/work/mask_head.png"
+ },
+ "images": 2,
+ "seconds": 38
+}

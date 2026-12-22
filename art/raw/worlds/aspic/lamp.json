@@ -1,0 +1,18 @@
+{
+ "id": "worlds/aspic/lamp",
+ "prompt": "An old oil lamp hanging from a short chain, glowing amber, woodcut style. Pixel art sprite, late-16-bit era, hard 1-bit alpha edges, no anti-aliasing, no shadow on the ground, whole subject inside the canvas, nothing cropped. No text.",
+ "w": 64,
+ "h": 64,
+ "palette": "aspic",
+ "no_background": true,
+ "seed": 6301,
+ "refs": [
+  {
+   "path": "archive/data/intake/refs/19c22e9e1e6900d0777c-480.png",
+   "use": "style reference: scratchboard woodcut, heavy black ink with bone-white scratched lines, animal-headed people in a bar"
+  }
+ ],
+ "endpoint": "generate-image-v2",
+ "images": 16,
+ "seconds": 112
+}

@@ -1,0 +1,18 @@
+{
+ "id": "worlds/aspic/bg_bar",
+ "prompt": "The inside of a crowded old tavern drawn as a scratchboard woodcut illustration: a long wooden bar counter across the lower half, shelves of bottles behind it, three oil lamps hanging from chains, heavy wooden beams, a large blank signboard above the bar, stools; heavy black ink with bone-white scratched highlights and warm amber lamp light. No people. Pixel art in the style of a late-16-bit / early-32-bit adventure game background (PC-98, Amiga): dense ordered dithering, hard pixel edges, no anti-aliasing, no outlines on scenery, light coming from within the scene. No text, no letters, no logos.",
+ "w": 512,
+ "h": 512,
+ "palette": "aspic",
+ "no_background": false,
+ "seed": 6101,
+ "refs": [
+  {
+   "path": "archive/data/intake/refs/19c22e9e1e6900d0777c-480.png",
+   "use": "style reference: scratchboard woodcut, heavy black ink with bone-white scratched lines, animal-headed people in a bar"
+  }
+ ],
+ "endpoint": "generate-image-v2",
+ "images": 1,
+ "seconds": 410
+}

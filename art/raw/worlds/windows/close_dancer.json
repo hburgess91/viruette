@@ -1,0 +1,13 @@
+{
+ "id": "worlds/windows/close_dancer",
+ "endpoint": "animate-with-text-v3",
+ "prompt": "the silhouette dances wildly, arms swinging, hair flying",
+ "first_frame": "art/raw/worlds/windows/fig_dancer.9.png",
+ "extra": {
+  "frame_count": 8,
+  "no_background": true
+ },
+ "seed": 4405,
+ "images": 9,
+ "seconds": 32
+}

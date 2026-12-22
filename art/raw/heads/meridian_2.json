@@ -1,0 +1,12 @@
+{
+ "id": "heads/meridian_2",
+ "endpoint": "inpaint-v3",
+ "prompt": "Keep the same pixel-art style, palette, lighting, rainy arched window behind, neck, shoulders, necklace and pedestal. The pale cream plaster mannequin bust now has a complete sculpted head, a bald smooth round plaster head and face with closed eyes, splashed with bold blobs of wet paint in teal, hot pink and mustard yellow dripping across the face like a smeared painted portrait.",
+ "seed": 3152,
+ "inpaint": {
+  "image": "art/work/weather_src.png",
+  "mask": "art/work/mask_head.png"
+ },
+ "images": 2,
+ "seconds": 37
+}

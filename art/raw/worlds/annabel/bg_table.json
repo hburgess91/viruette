@@ -1,0 +1,18 @@
+{
+ "id": "worlds/annabel/bg_table",
+ "prompt": "A dark wooden table at night seen close up, lit only by candles: two lit candles in brass holders, a cut-crystal tumbler, a green glass bottle glowing, a small potted plant with big leaves and trailing ivy behind, dark ornate wallpaper, warm amber pools of light and deep shadows. Pixel art in the style of a late-16-bit / early-32-bit adventure game background (PC-98, Amiga): dense ordered dithering, hard pixel edges, no anti-aliasing, no outlines on scenery, light coming from within the scene. No text, no letters, no logos.",
+ "w": 512,
+ "h": 512,
+ "palette": "annabel",
+ "no_background": false,
+ "seed": 8101,
+ "refs": [
+  {
+   "path": "archive/data/intake/refs/8a7025b3115a4a67d6a5-480.png",
+   "use": "subject, light and colour reference: candlelit dark table, cut-crystal glass, green glass bottle, plants, a hand with rings"
+  }
+ ],
+ "endpoint": "generate-image-v2",
+ "images": 1,
+ "seconds": 354
+}

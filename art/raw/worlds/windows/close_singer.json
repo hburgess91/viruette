@@ -1,0 +1,13 @@
+{
+ "id": "worlds/windows/close_singer",
+ "endpoint": "animate-with-text-v3",
+ "prompt": "singing passionately into the microphone, head and shoulders moving with the beat, mouth opening and closing",
+ "first_frame": "art/raw/worlds/windows/fig_singer.12.png",
+ "extra": {
+  "frame_count": 8,
+  "no_background": true
+ },
+ "seed": 4402,
+ "images": 9,
+ "seconds": 32
+}

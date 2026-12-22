@@ -1,0 +1,12 @@
+{
+ "id": "worlds/windows/bg_street",
+ "prompt": "A wide street of old five-storey brick apartment blocks standing side by side at dusk, filling the entire picture from edge to edge: each block has a regular grid of dark sash windows with stone sills and black iron fire escapes, a wooden water tower on one roof, shop fronts with dark awnings at street level, a sidewalk with lamp posts and two parked cars along the bottom, a narrow strip of teal dusk sky at the very top. Faded teal-green duotone like a risograph print. All windows dark and empty, no people. Pixel art in the style of a late-16-bit / early-32-bit adventure game background (PC-98, Amiga): dense ordered dithering, hard pixel edges, no anti-aliasing, light coming from within the scene. No text, no letters, no logos.",
+ "w": 512,
+ "h": 512,
+ "palette": "windows",
+ "no_background": false,
+ "seed": 4103,
+ "endpoint": "generate-image-v2",
+ "images": 1,
+ "seconds": 259
+}

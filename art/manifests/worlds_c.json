@@ -1,0 +1,214 @@
+{
+ "assets": [
+  {
+   "id": "worlds/windows/life_reading",
+   "prompt": "a person curled in an armchair reading a book under a lamp, seen through a lit apartment window from across the street: the people are solid black silhouettes against warm yellow room light, a teal-green window frame and sill. Pixel art sprite, late-16-bit era, hard 1-bit alpha edges, no anti-aliasing, whole subject inside the canvas. No text.",
+   "w": 64,
+   "h": 64,
+   "palette": "windows",
+   "no_background": true,
+   "seed": 4600,
+   "refs": [
+    {
+     "path": "art/raw/worlds/windows/fig_dancer.png",
+     "use": "style reference: a lit apartment window seen from across the street, the person a solid black silhouette against warm yellow room light, teal-green window frame"
+    }
+   ]
+  },
+  {
+   "id": "worlds/windows/life_cooking",
+   "prompt": "a person at a stove stirring a pot, steam rising, seen through a lit apartment window from across the street: the people are solid black silhouettes against warm yellow room light, a teal-green window frame and sill. Pixel art sprite, late-16-bit era, hard 1-bit alpha edges, no anti-aliasing, whole subject inside the canvas. No text.",
+   "w": 64,
+   "h": 64,
+   "palette": "windows",
+   "no_background": true,
+   "seed": 4601,
+   "refs": [
+    {
+     "path": "art/raw/worlds/windows/fig_dancer.png",
+     "use": "style reference: a lit apartment window seen from across the street, the person a solid black silhouette against warm yellow room light, teal-green window frame"
+    }
+   ]
+  },
+  {
+   "id": "worlds/windows/life_phone",
+   "prompt": "a person pacing and talking on a telephone, one hand gesturing, seen through a lit apartment window from across the street: the people are solid black silhouettes against warm yellow room light, a teal-green window frame and sill. Pixel art sprite, late-16-bit era, hard 1-bit alpha edges, no anti-aliasing, whole subject inside the canvas. No text.",
+   "w": 64,
+   "h": 64,
+   "palette": "windows",
+   "no_background": true,
+   "seed": 4602,
+   "refs": [
+    {
+     "path": "art/raw/worlds/windows/fig_dancer.png",
+     "use": "style reference: a lit apartment window seen from across the street, the person a solid black silhouette against warm yellow room light, teal-green window frame"
+    }
+   ]
+  },
+  {
+   "id": "worlds/windows/life_plants",
+   "prompt": "a person watering potted plants on the window sill, seen through a lit apartment window from across the street: the people are solid black silhouettes against warm yellow room light, a teal-green window frame and sill. Pixel art sprite, late-16-bit era, hard 1-bit alpha edges, no anti-aliasing, whole subject inside the canvas. No text.",
+   "w": 64,
+   "h": 64,
+   "palette": "windows",
+   "no_background": true,
+   "seed": 4603,
+   "refs": [
+    {
+     "path": "art/raw/worlds/windows/fig_dancer.png",
+     "use": "style reference: a lit apartment window seen from across the street, the person a solid black silhouette against warm yellow room light, teal-green window frame"
+    }
+   ]
+  },
+  {
+   "id": "worlds/windows/life_mirror",
+   "prompt": "a person brushing their long hair in front of a mirror, seen through a lit apartment window from across the street: the people are solid black silhouettes against warm yellow room light, a teal-green window frame and sill. Pixel art sprite, late-16-bit era, hard 1-bit alpha edges, no anti-aliasing, whole subject inside the canvas. No text.",
+   "w": 64,
+   "h": 64,
+   "palette": "windows",
+   "no_background": true,
+   "seed": 4604,
+   "refs": [
+    {
+     "path": "art/raw/worlds/windows/fig_dancer.png",
+     "use": "style reference: a lit apartment window seen from across the street, the person a solid black silhouette against warm yellow room light, teal-green window frame"
+    }
+   ]
+  },
+  {
+   "id": "worlds/windows/life_sleeper",
+   "prompt": "a person asleep on a sofa with a television glowing blue, seen through a lit apartment window from across the street: the people are solid black silhouettes against warm yellow room light, a teal-green window frame and sill. Pixel art sprite, late-16-bit era, hard 1-bit alpha edges, no anti-aliasing, whole subject inside the canvas. No text.",
+   "w": 64,
+   "h": 64,
+   "palette": "windows",
+   "no_background": true,
+   "seed": 4605,
+   "refs": [
+    {
+     "path": "art/raw/worlds/windows/fig_dancer.png",
+     "use": "style reference: a lit apartment window seen from across the street, the person a solid black silhouette against warm yellow room light, teal-green window frame"
+    }
+   ]
+  },
+  {
+   "id": "worlds/windows/life_kiss",
+   "prompt": "a couple kissing by the window, seen through a lit apartment window from across the street: the people are solid black silhouettes against warm yellow room light, a teal-green window frame and sill. Pixel art sprite, late-16-bit era, hard 1-bit alpha edges, no anti-aliasing, whole subject inside the canvas. No text.",
+   "w": 64,
+   "h": 64,
+   "palette": "windows",
+   "no_background": true,
+   "seed": 4606,
+   "refs": [
+    {
+     "path": "art/raw/worlds/windows/fig_dancer.png",
+     "use": "style reference: a lit apartment window seen from across the street, the person a solid black silhouette against warm yellow room light, teal-green window frame"
+    }
+   ]
+  },
+  {
+   "id": "worlds/windows/life_argue",
+   "prompt": "two people arguing, arms thrown wide, seen through a lit apartment window from across the street: the people are solid black silhouettes against warm yellow room light, a teal-green window frame and sill. Pixel art sprite, late-16-bit era, hard 1-bit alpha edges, no anti-aliasing, whole subject inside the canvas. No text.",
+   "w": 64,
+   "h": 64,
+   "palette": "windows",
+   "no_background": true,
+   "seed": 4607,
+   "refs": [
+    {
+     "path": "art/raw/worlds/windows/fig_dancer.png",
+     "use": "style reference: a lit apartment window seen from across the street, the person a solid black silhouette against warm yellow room light, teal-green window frame"
+    }
+   ]
+  },
+  {
+   "id": "worlds/windows/life_stretch",
+   "prompt": "a person stretching and yawning, arms high, seen through a lit apartment window from across the street: the people are solid black silhouettes against warm yellow room light, a teal-green window frame and sill. Pixel art sprite, late-16-bit era, hard 1-bit alpha edges, no anti-aliasing, whole subject inside the canvas. No text.",
+   "w": 64,
+   "h": 64,
+   "palette": "windows",
+   "no_background": true,
+   "seed": 4608,
+   "refs": [
+    {
+     "path": "art/raw/worlds/windows/fig_dancer.png",
+     "use": "style reference: a lit apartment window seen from across the street, the person a solid black silhouette against warm yellow room light, teal-green window frame"
+    }
+   ]
+  },
+  {
+   "id": "worlds/windows/life_wave",
+   "prompt": "a person leaning on the sill waving at the street, seen through a lit apartment window from across the street: the people are solid black silhouettes against warm yellow room light, a teal-green window frame and sill. Pixel art sprite, late-16-bit era, hard 1-bit alpha edges, no anti-aliasing, whole subject inside the canvas. No text.",
+   "w": 64,
+   "h": 64,
+   "palette": "windows",
+   "no_background": true,
+   "seed": 4609,
+   "refs": [
+    {
+     "path": "art/raw/worlds/windows/fig_dancer.png",
+     "use": "style reference: a lit apartment window seen from across the street, the person a solid black silhouette against warm yellow room light, teal-green window frame"
+    }
+   ]
+  },
+  {
+   "id": "worlds/windows/life_laundry",
+   "prompt": "a person hanging washing on a line across the room, seen through a lit apartment window from across the street: the people are solid black silhouettes against warm yellow room light, a teal-green window frame and sill. Pixel art sprite, late-16-bit era, hard 1-bit alpha edges, no anti-aliasing, whole subject inside the canvas. No text.",
+   "w": 64,
+   "h": 64,
+   "palette": "windows",
+   "no_background": true,
+   "seed": 4610,
+   "refs": [
+    {
+     "path": "art/raw/worlds/windows/fig_dancer.png",
+     "use": "style reference: a lit apartment window seen from across the street, the person a solid black silhouette against warm yellow room light, teal-green window frame"
+    }
+   ]
+  },
+  {
+   "id": "worlds/windows/life_party",
+   "prompt": "four people dancing together at a small house party, seen through a lit apartment window from across the street: the people are solid black silhouettes against warm yellow room light, a teal-green window frame and sill. Pixel art sprite, late-16-bit era, hard 1-bit alpha edges, no anti-aliasing, whole subject inside the canvas. No text.",
+   "w": 64,
+   "h": 64,
+   "palette": "windows",
+   "no_background": true,
+   "seed": 4611,
+   "refs": [
+    {
+     "path": "art/raw/worlds/windows/fig_dancer.png",
+     "use": "style reference: a lit apartment window seen from across the street, the person a solid black silhouette against warm yellow room light, teal-green window frame"
+    }
+   ]
+  },
+  {
+   "id": "worlds/windows/life_dog",
+   "prompt": "a dog with its front paws up on the window sill, seen through a lit apartment window from across the street: the people are solid black silhouettes against warm yellow room light, a teal-green window frame and sill. Pixel art sprite, late-16-bit era, hard 1-bit alpha edges, no anti-aliasing, whole subject inside the canvas. No text.",
+   "w": 64,
+   "h": 64,
+   "palette": "windows",
+   "no_background": true,
+   "seed": 4612,
+   "refs": [
+    {
+     "path": "art/raw/worlds/windows/fig_dancer.png",
+     "use": "style reference: a lit apartment window seen from across the street, the person a solid black silhouette against warm yellow room light, teal-green window frame"
+    }
+   ]
+  },
+  {
+   "id": "worlds/windows/life_painter",
+   "prompt": "a person painting at an easel, seen through a lit apartment window from across the street: the people are solid black silhouettes against warm yellow room light, a teal-green window frame and sill. Pixel art sprite, late-16-bit era, hard 1-bit alpha edges, no anti-aliasing, whole subject inside the canvas. No text.",
+   "w": 64,
+   "h": 64,
+   "palette": "windows",
+   "no_background": true,
+   "seed": 4613,
+   "refs": [
+    {
+     "path": "art/raw/worlds/windows/fig_dancer.png",
+     "use": "style reference: a lit apartment window seen from across the street, the person a solid black silhouette against warm yellow room light, teal-green window frame"
+    }
+   ]
+  }
+ ]
+}

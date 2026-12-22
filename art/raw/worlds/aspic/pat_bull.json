@@ -1,0 +1,18 @@
+{
+ "id": "worlds/aspic/pat_bull",
+ "prompt": "a heavy figure with a bull's head in a waistcoat and flat cap, standing, full body, drawn as a scratchboard woodcut illustration: black ink with bone-white scratched highlights and a touch of amber. Pixel art sprite, late-16-bit era, hard 1-bit alpha edges, no anti-aliasing, no shadow on the ground, whole subject inside the canvas, nothing cropped. No text.",
+ "w": 96,
+ "h": 96,
+ "palette": "aspic",
+ "no_background": true,
+ "seed": 6202,
+ "refs": [
+  {
+   "path": "archive/data/intake/refs/19c22e9e1e6900d0777c-480.png",
+   "use": "style reference: scratchboard woodcut, heavy black ink with bone-white scratched lines, animal-headed people in a bar"
+  }
+ ],
+ "endpoint": "generate-image-v2",
+ "images": 4,
+ "seconds": 82
+}

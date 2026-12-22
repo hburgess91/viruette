@@ -1,0 +1,12 @@
+{
+ "id": "heads/bald_0",
+ "endpoint": "inpaint-v3",
+ "prompt": "Keep the same pixel-art style, palette, lighting, rainy arched window behind, neck, shoulders, necklace and pedestal. The pale cream plaster mannequin bust now has a complete sculpted head, all in the same pale cream plaster: a bald smooth round head, thick black rectangular-framed glasses, a short trimmed beard, calm level gaze.",
+ "seed": 3110,
+ "inpaint": {
+  "image": "art/work/weather_src.png",
+  "mask": "art/work/mask_head.png"
+ },
+ "images": 2,
+ "seconds": 38
+}

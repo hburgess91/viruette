@@ -79,8 +79,13 @@ def build(e):
     for k in ("seed", "no_background"):
         if k in e: body[k] = e[k]
     if e.get("palette"):
-        cols, name = palette_colors()
-        body["target_palette"] = {"colors": cols, "name": name}
+        if isinstance(e["palette"], str):  # a world's own palette, art/worlds/palettes.json
+            with open(os.path.join(ROOT, "art", "worlds", "palettes.json")) as f: cols = json.load(f)[e["palette"]]
+            body["target_palette"] = {"colors": cols, "name": e["palette"]}
+            body.setdefault("style_options", {"color_palette": False, "outline": False, "detail": True, "shading": True})
+        else:
+            cols, name = palette_colors()
+            body["target_palette"] = {"colors": cols, "name": name}
     if e.get("style"):
         body["style_image"] = img(os.path.join(ROOT, e["style"]))
         body.setdefault("style_options", {"color_palette": not e.get("palette"), "outline": True, "detail": True, "shading": True})

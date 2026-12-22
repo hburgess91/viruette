@@ -1,0 +1,12 @@
+{
+ "id": "worlds/sketch/note",
+ "prompt": "A small square sticky note, slightly curled, with a big hand-drawn question mark on it; pastel pink, cyan or yellow. Pixel art sprite, late-16-bit era, hard 1-bit alpha edges, no anti-aliasing, no shadow on the ground, whole subject inside the canvas, nothing cropped. No text.",
+ "w": 32,
+ "h": 32,
+ "palette": "sketch",
+ "no_background": true,
+ "seed": 11104,
+ "endpoint": "generate-image-v2",
+ "images": 64,
+ "seconds": 100
+}

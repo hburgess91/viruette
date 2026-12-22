@@ -1,0 +1,18 @@
+{
+ "id": "worlds/windows/life_cooking",
+ "prompt": "a person at a stove stirring a pot, steam rising, seen through a lit apartment window from across the street: the people are solid black silhouettes against warm yellow room light, a teal-green window frame and sill. Pixel art sprite, late-16-bit era, hard 1-bit alpha edges, no anti-aliasing, whole subject inside the canvas. No text.",
+ "w": 64,
+ "h": 64,
+ "palette": "windows",
+ "no_background": true,
+ "seed": 4601,
+ "refs": [
+  {
+   "path": "art/raw/worlds/windows/fig_dancer.png",
+   "use": "style reference: a lit apartment window seen from across the street, the person a solid black silhouette against warm yellow room light, teal-green window frame"
+  }
+ ],
+ "endpoint": "generate-image-v2",
+ "images": 16,
+ "seconds": 136
+}

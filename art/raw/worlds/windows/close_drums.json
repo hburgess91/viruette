@@ -1,0 +1,13 @@
+{
+ "id": "worlds/windows/close_drums",
+ "endpoint": "animate-with-text-v3",
+ "prompt": "the drummer hits the drums and cymbals, arms rising and falling with the beat",
+ "first_frame": "art/raw/worlds/windows/fig_drums.13.png",
+ "extra": {
+  "frame_count": 8,
+  "no_background": true
+ },
+ "seed": 4404,
+ "images": 9,
+ "seconds": 32
+}

@@ -1,0 +1,13 @@
+{
+ "id": "worlds/windows/pigeon_fly",
+ "endpoint": "animate-with-text-v3",
+ "prompt": "the pigeon flaps its wings and takes off, flying away to the right",
+ "first_frame": "art/raw/worlds/windows/pigeon.7.png",
+ "extra": {
+  "frame_count": 8,
+  "no_background": true
+ },
+ "seed": 4401,
+ "images": 9,
+ "seconds": 25
+}

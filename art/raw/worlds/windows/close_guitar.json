@@ -1,0 +1,13 @@
+{
+ "id": "worlds/windows/close_guitar",
+ "endpoint": "animate-with-text-v3",
+ "prompt": "the guitarist strums the guitar hard and nods his head to the beat",
+ "first_frame": "art/raw/worlds/windows/fig_guitar.15.png",
+ "extra": {
+  "frame_count": 8,
+  "no_background": true
+ },
+ "seed": 4403,
+ "images": 9,
+ "seconds": 44
+}

@@ -1,0 +1,12 @@
+{
+ "id": "heads/aviator_0",
+ "endpoint": "inpaint-v3",
+ "prompt": "Keep the same pixel-art style, palette, lighting, rainy arched window behind, neck, shoulders, necklace and pedestal. The pale cream plaster mannequin bust now has a complete sculpted head, all in the same pale cream plaster including the hair: tousled wavy hair swept up off the forehead, thin gold wire aviator glasses with large square lenses, a moustache, a serious stare.",
+ "seed": 3120,
+ "inpaint": {
+  "image": "art/work/weather_src.png",
+  "mask": "art/work/mask_head.png"
+ },
+ "images": 2,
+ "seconds": 31
+}

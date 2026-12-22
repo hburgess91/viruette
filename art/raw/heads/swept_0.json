@@ -1,0 +1,12 @@
+{
+ "id": "heads/swept_0",
+ "endpoint": "inpaint-v3",
+ "prompt": "Keep the same pixel-art style, palette, lighting, rainy arched window behind, neck, shoulders, necklace and pedestal. The pale cream plaster mannequin bust now has a complete sculpted head, all in the same pale cream plaster including the hair: soft wavy hair swept back and to the side, a youthful round face, wide startled eyes looking upward, lips slightly parted.",
+ "seed": 3140,
+ "inpaint": {
+  "image": "art/work/weather_src.png",
+  "mask": "art/work/mask_head.png"
+ },
+ "images": 2,
+ "seconds": 25
+}

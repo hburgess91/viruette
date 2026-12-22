@@ -3,6 +3,15 @@
 Every entry is confined to `viruette-site/`. No other file in this repository, no other repository, no hosting
 setting, no bucket and no DNS record has been changed.
 
+## Watch: pixel-art worlds (22 December 2026)
+
+- The player has a small television tab on its top edge, "WATCH", showing the sleeve and glowing while a song plays; the first few songs also show a "Watch it" tag beside it.
+- Watch can show a record's own world: a painted pixel scene drawn live, held to a fixed palette and dithered, then passed through the CRT screen. The CH key (or C) turns between the world and the earlier looks.
+- First world, for MERIDIAN and its sessions: an apartment block across the street. The sleeve's cyan disc crosses the sky, windows light up as it darkens, people in them get on with their evening, and in the choruses the whole block dances on the beat. Roof with pigeons for intros and outros, the street for choruses, one window up close for bridges.
+- Every song gets its own version of its world, fixed to that song: time of day (dusk, night, dawn, noon, storm), weather (rain, snow, fog, wind), colouring, the pattern the windows light in, how people dance, what is thrown at the picture (paint, poured paint, confetti, ribbons), the order of shots, and sometimes a tape counter.
+- No one is shown playing an instrument.
+- Generated art for the worlds is kept under `art/raw/worlds/` with its prompts; prepared images under `site/static/art/worlds/`.
+
 ## The band's live ledger (21 December 2026)
 
 - Shows now follow the band's own live ledger (the owner's workbook, revised 9 September 2026): 15 shows added (13 played, 2 cancelled; a private booking left out), one festival date made exact, and bills rewritten to who actually played. Acts the ledger says dropped off a bill are kept as "did not appear"; acts it does not mention are kept and listed for the owner.

@@ -1,0 +1,18 @@
+{
+ "id": "worlds/showroom/bust",
+ "prompt": "A white featureless mannequin bust with a long neck and a thin gold chain necklace with a pendant, three-quarter view, cobalt blue light on one side. Pixel art sprite, late-16-bit era, hard 1-bit alpha edges, no anti-aliasing, no shadow on the ground, whole subject inside the canvas, nothing cropped. No text.",
+ "w": 96,
+ "h": 128,
+ "palette": "showroom",
+ "no_background": true,
+ "seed": 7102,
+ "refs": [
+  {
+   "path": "archive/data/intake/refs/152cb7945ae68053ff75-480.png",
+   "use": "subject and colour reference: a white featureless mannequin bust with a thin gold chain necklace against deep cobalt blue"
+  }
+ ],
+ "endpoint": "generate-image-v2",
+ "images": 4,
+ "seconds": 88
+}

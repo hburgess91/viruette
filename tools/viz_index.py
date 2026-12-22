@@ -23,6 +23,11 @@ FLAVOUR = {
     'singles': (['vhs', 'tube', 'camcorder', 'teletext'], ['saver', 'demo', 'film', 'vhs']),
     'before': (['camcorder', 'vhs'], ['vhs', 'film', 'saver']),
 }
+WORLD = {'MERIDIAN': 'windows', 'MERIDIAN sessions': 'windows', 'Your Lacuna': 'lacuna', 'Your Lacuna sessions': 'lacuna',
+         'Waylaid in Aspic': 'aspic', 'Viruette': 'showroom', 'Call Me Annabel': 'annabel', 'TEMPER TEMPER': 'warp',
+         'DEADTOOTH': 'warp', 'Post Meridian': 'sketch', None: 'tape'}
+
+
 def flavour(title):
     t = (title or '').lower()
     if 'meridian' in t or 'later' in t: return 'meridian'
@@ -78,6 +83,7 @@ for rec in A['recordings']:
     art = art_of(r)
     y = year((r or {}).get('issued'))
     out[key] = {'t': rec['displayTitle'], 'g': (r or {}).get('title'), 'y': y, 'look': [v, c], 'pal': palette(art) if art else palette('/art/eras/before.png'), 'art': art, 'pics': pics(key, y)}
+    out[key]['world'] = WORLD.get(out[key]['g'], 'tape')
 eras = {e['key']: e for e in C['eras']}
 crel = {r['key']: r for r in C['releases']} if isinstance(C['releases'], list) else C['releases']
 for s in C['songs']:
@@ -91,7 +97,8 @@ for s in C['songs']:
         a = pick(key, FLAVOUR[fl][0]); b = pick(key[::-1], FLAVOUR[fl][1], a)
         y = (v.get('date') or '')[:4] or (s.get('years') or [None])[0]
         out[key] = {'t': s['title'], 'g': (era or {}).get('label') or (rel or {}).get('title'), 'y': y, 'look': [a, b], 'pal': palette(art), 'art': art, 'pics': pics(key, y)}
+        out[key]['world'] = WORLD.get(out[key]['g'], 'tape')
 have = {os.path.splitext(f)[0] for f in os.listdir(os.path.join(S, 'viz')) if f != 'index.json'}
 json.dump(out, open(os.path.join(S, 'viz', 'index.json'), 'w'), separators=(',', ':'), ensure_ascii=False)
 from collections import Counter
-print(len(out), 'songs;', len(set(out) - have), 'without analysis;', Counter(x['look'][0] for x in out.values()), Counter(x['look'][1] for x in out.values()))
+print(Counter(x['world'] for x in out.values())); print(len(out), 'songs;', len(set(out) - have), 'without analysis;', Counter(x['look'][0] for x in out.values()), Counter(x['look'][1] for x in out.values()))

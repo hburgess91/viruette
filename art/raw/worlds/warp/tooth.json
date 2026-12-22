@@ -1,0 +1,18 @@
+{
+ "id": "worlds/warp/tooth",
+ "prompt": "A single huge cracked human molar tooth with long roots, grey photocopy xerox texture, gritty, monochrome. Pixel art sprite, late-16-bit era, hard 1-bit alpha edges, no anti-aliasing, no shadow on the ground, whole subject inside the canvas, nothing cropped. No text.",
+ "w": 128,
+ "h": 128,
+ "palette": "warp",
+ "no_background": true,
+ "seed": 9101,
+ "refs": [
+  {
+   "path": "archive/data/intake/refs/6d70fb608694729dc87c-480.png",
+   "use": "style reference: gritty grey-white photocopy texture on black"
+  }
+ ],
+ "endpoint": "generate-image-v2",
+ "images": 4,
+ "seconds": 83
+}

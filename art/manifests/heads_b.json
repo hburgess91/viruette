@@ -1,0 +1,244 @@
+{
+ "assets": [
+  {
+   "id": "heads2/swept_0",
+   "endpoint": "inpaint-v3",
+   "prompt": "Keep the same pixel-art style, palette, lighting, rainy arched window behind, neck, shoulders, necklace and pedestal. The pale plaster mannequin bust now has a complete head modelled on the man in the reference photo, a recognisable likeness of him: his face shape, nose, brow and expression, with pale plaster skin but his real hair, painted in its natural colour. Thick brown hair swept back and to one side over his ears, a broad youthful clean-shaven face, strong straight nose, looking up and off to the side.",
+   "seed": 3300,
+   "inpaint": {
+    "image": "art/work/weather_src.png",
+    "mask": "art/work/mask_head.png"
+   },
+   "refs": [
+    {
+     "path": "archive/data/intake/photo_shoots/refs/swept.png",
+     "use": "the person whose likeness the head must show"
+    }
+   ]
+  },
+  {
+   "id": "heads2/swept_1",
+   "endpoint": "inpaint-v3",
+   "prompt": "Keep the same pixel-art style, palette, lighting, rainy arched window behind, neck, shoulders, necklace and pedestal. The pale plaster mannequin bust now has a complete head modelled on the man in the reference photo, a recognisable likeness of him: his face shape, nose, brow and expression, with pale plaster skin but his real hair, painted in its natural colour. Thick brown hair swept back and to one side over his ears, a broad youthful clean-shaven face, strong straight nose, looking up and off to the side.",
+   "seed": 3301,
+   "inpaint": {
+    "image": "art/work/weather_src.png",
+    "mask": "art/work/mask_head.png"
+   },
+   "refs": [
+    {
+     "path": "archive/data/intake/photo_shoots/refs/swept.png",
+     "use": "the person whose likeness the head must show"
+    }
+   ]
+  },
+  {
+   "id": "heads2/swept_2",
+   "endpoint": "inpaint-v3",
+   "prompt": "Keep the same pixel-art style, palette, lighting, rainy arched window behind, neck, shoulders, necklace and pedestal. The pale plaster mannequin bust now has a complete head modelled on the man in the reference photo, a recognisable likeness of him: his face shape, nose, brow and expression, with pale plaster skin but his real hair, painted in its natural colour. Thick brown hair swept back and to one side over his ears, a broad youthful clean-shaven face, strong straight nose, looking up and off to the side.",
+   "seed": 3302,
+   "inpaint": {
+    "image": "art/work/weather_src.png",
+    "mask": "art/work/mask_head.png"
+   },
+   "refs": [
+    {
+     "path": "archive/data/intake/photo_shoots/refs/swept.png",
+     "use": "the person whose likeness the head must show"
+    }
+   ]
+  },
+  {
+   "id": "heads2/curly_0",
+   "endpoint": "inpaint-v3",
+   "prompt": "Keep the same pixel-art style, palette, lighting, rainy arched window behind, neck, shoulders, necklace and pedestal. The pale plaster mannequin bust now has a complete head modelled on the man in the reference photo, a recognisable likeness of him: his face shape, nose, brow and expression, with pale plaster skin but his real hair, painted in its natural colour. A big messy mop of curly light brown hair, tortoiseshell rectangular glasses, a faint moustache, a heavy-lidded doubtful look.",
+   "seed": 3310,
+   "inpaint": {
+    "image": "art/work/weather_src.png",
+    "mask": "art/work/mask_head.png"
+   },
+   "refs": [
+    {
+     "path": "archive/data/intake/photo_shoots/refs/curly.png",
+     "use": "the person whose likeness the head must show"
+    }
+   ]
+  },
+  {
+   "id": "heads2/curly_1",
+   "endpoint": "inpaint-v3",
+   "prompt": "Keep the same pixel-art style, palette, lighting, rainy arched window behind, neck, shoulders, necklace and pedestal. The pale plaster mannequin bust now has a complete head modelled on the man in the reference photo, a recognisable likeness of him: his face shape, nose, brow and expression, with pale plaster skin but his real hair, painted in its natural colour. A big messy mop of curly light brown hair, tortoiseshell rectangular glasses, a faint moustache, a heavy-lidded doubtful look.",
+   "seed": 3311,
+   "inpaint": {
+    "image": "art/work/weather_src.png",
+    "mask": "art/work/mask_head.png"
+   },
+   "refs": [
+    {
+     "path": "archive/data/intake/photo_shoots/refs/curly.png",
+     "use": "the person whose likeness the head must show"
+    }
+   ]
+  },
+  {
+   "id": "heads2/curly_2",
+   "endpoint": "inpaint-v3",
+   "prompt": "Keep the same pixel-art style, palette, lighting, rainy arched window behind, neck, shoulders, necklace and pedestal. The pale plaster mannequin bust now has a complete head modelled on the man in the reference photo, a recognisable likeness of him: his face shape, nose, brow and expression, with pale plaster skin but his real hair, painted in its natural colour. A big messy mop of curly light brown hair, tortoiseshell rectangular glasses, a faint moustache, a heavy-lidded doubtful look.",
+   "seed": 3312,
+   "inpaint": {
+    "image": "art/work/weather_src.png",
+    "mask": "art/work/mask_head.png"
+   },
+   "refs": [
+    {
+     "path": "archive/data/intake/photo_shoots/refs/curly.png",
+     "use": "the person whose likeness the head must show"
+    }
+   ]
+  },
+  {
+   "id": "heads2/shades_0",
+   "endpoint": "inpaint-v3",
+   "prompt": "Keep the same pixel-art style, palette, lighting, rainy arched window behind, neck, shoulders, necklace and pedestal. The pale plaster mannequin bust now has a complete head modelled on the man in the reference photo, a recognisable likeness of him: his face shape, nose, brow and expression, with pale plaster skin but his real hair, painted in its natural colour. A shaggy mane of curly ginger-brown hair to the jaw, small dark oval sunglasses, chin raised, cool and amused.",
+   "seed": 3320,
+   "inpaint": {
+    "image": "art/work/weather_src.png",
+    "mask": "art/work/mask_head.png"
+   },
+   "refs": [
+    {
+     "path": "archive/data/intake/photo_shoots/refs/shades.png",
+     "use": "the person whose likeness the head must show"
+    }
+   ]
+  },
+  {
+   "id": "heads2/shades_1",
+   "endpoint": "inpaint-v3",
+   "prompt": "Keep the same pixel-art style, palette, lighting, rainy arched window behind, neck, shoulders, necklace and pedestal. The pale plaster mannequin bust now has a complete head modelled on the man in the reference photo, a recognisable likeness of him: his face shape, nose, brow and expression, with pale plaster skin but his real hair, painted in its natural colour. A shaggy mane of curly ginger-brown hair to the jaw, small dark oval sunglasses, chin raised, cool and amused.",
+   "seed": 3321,
+   "inpaint": {
+    "image": "art/work/weather_src.png",
+    "mask": "art/work/mask_head.png"
+   },
+   "refs": [
+    {
+     "path": "archive/data/intake/photo_shoots/refs/shades.png",
+     "use": "the person whose likeness the head must show"
+    }
+   ]
+  },
+  {
+   "id": "heads2/shades_2",
+   "endpoint": "inpaint-v3",
+   "prompt": "Keep the same pixel-art style, palette, lighting, rainy arched window behind, neck, shoulders, necklace and pedestal. The pale plaster mannequin bust now has a complete head modelled on the man in the reference photo, a recognisable likeness of him: his face shape, nose, brow and expression, with pale plaster skin but his real hair, painted in its natural colour. A shaggy mane of curly ginger-brown hair to the jaw, small dark oval sunglasses, chin raised, cool and amused.",
+   "seed": 3322,
+   "inpaint": {
+    "image": "art/work/weather_src.png",
+    "mask": "art/work/mask_head.png"
+   },
+   "refs": [
+    {
+     "path": "archive/data/intake/photo_shoots/refs/shades.png",
+     "use": "the person whose likeness the head must show"
+    }
+   ]
+  },
+  {
+   "id": "heads2/aviator_0",
+   "endpoint": "inpaint-v3",
+   "prompt": "Keep the same pixel-art style, palette, lighting, rainy arched window behind, neck, shoulders, necklace and pedestal. The pale plaster mannequin bust now has a complete head modelled on the man in the reference photo, a recognisable likeness of him: his face shape, nose, brow and expression, with pale plaster skin but his real hair, painted in its natural colour. Wavy brown hair swept up off the forehead, thin metal aviator glasses with big square lenses, a thin moustache, deadpan stare.",
+   "seed": 3330,
+   "inpaint": {
+    "image": "art/work/weather_src.png",
+    "mask": "art/work/mask_head.png"
+   },
+   "refs": [
+    {
+     "path": "archive/data/intake/photo_shoots/refs/aviator.png",
+     "use": "the person whose likeness the head must show"
+    }
+   ]
+  },
+  {
+   "id": "heads2/aviator_1",
+   "endpoint": "inpaint-v3",
+   "prompt": "Keep the same pixel-art style, palette, lighting, rainy arched window behind, neck, shoulders, necklace and pedestal. The pale plaster mannequin bust now has a complete head modelled on the man in the reference photo, a recognisable likeness of him: his face shape, nose, brow and expression, with pale plaster skin but his real hair, painted in its natural colour. Wavy brown hair swept up off the forehead, thin metal aviator glasses with big square lenses, a thin moustache, deadpan stare.",
+   "seed": 3331,
+   "inpaint": {
+    "image": "art/work/weather_src.png",
+    "mask": "art/work/mask_head.png"
+   },
+   "refs": [
+    {
+     "path": "archive/data/intake/photo_shoots/refs/aviator.png",
+     "use": "the person whose likeness the head must show"
+    }
+   ]
+  },
+  {
+   "id": "heads2/aviator_2",
+   "endpoint": "inpaint-v3",
+   "prompt": "Keep the same pixel-art style, palette, lighting, rainy arched window behind, neck, shoulders, necklace and pedestal. The pale plaster mannequin bust now has a complete head modelled on the man in the reference photo, a recognisable likeness of him: his face shape, nose, brow and expression, with pale plaster skin but his real hair, painted in its natural colour. Wavy brown hair swept up off the forehead, thin metal aviator glasses with big square lenses, a thin moustache, deadpan stare.",
+   "seed": 3332,
+   "inpaint": {
+    "image": "art/work/weather_src.png",
+    "mask": "art/work/mask_head.png"
+   },
+   "refs": [
+    {
+     "path": "archive/data/intake/photo_shoots/refs/aviator.png",
+     "use": "the person whose likeness the head must show"
+    }
+   ]
+  },
+  {
+   "id": "heads2/shaggy_0",
+   "endpoint": "inpaint-v3",
+   "prompt": "Keep the same pixel-art style, palette, lighting, rainy arched window behind, neck, shoulders, necklace and pedestal. The pale plaster mannequin bust now has a complete head modelled on the man in the reference photo, a recognisable likeness of him: his face shape, nose, brow and expression, with pale plaster skin but his real hair, painted in its natural colour. A heavy shaggy fringe of very dark brown hair falling over the brow and ears, heavy-lidded dark eyes, a broad face, a sly look.",
+   "seed": 3340,
+   "inpaint": {
+    "image": "art/work/weather_src.png",
+    "mask": "art/work/mask_head.png"
+   },
+   "refs": [
+    {
+     "path": "archive/data/intake/photo_shoots/refs/shaggy.png",
+     "use": "the person whose likeness the head must show"
+    }
+   ]
+  },
+  {
+   "id": "heads2/shaggy_1",
+   "endpoint": "inpaint-v3",
+   "prompt": "Keep the same pixel-art style, palette, lighting, rainy arched window behind, neck, shoulders, necklace and pedestal. The pale plaster mannequin bust now has a complete head modelled on the man in the reference photo, a recognisable likeness of him: his face shape, nose, brow and expression, with pale plaster skin but his real hair, painted in its natural colour. A heavy shaggy fringe of very dark brown hair falling over the brow and ears, heavy-lidded dark eyes, a broad face, a sly look.",
+   "seed": 3341,
+   "inpaint": {
+    "image": "art/work/weather_src.png",
+    "mask": "art/work/mask_head.png"
+   },
+   "refs": [
+    {
+     "path": "archive/data/intake/photo_shoots/refs/shaggy.png",
+     "use": "the person whose likeness the head must show"
+    }
+   ]
+  },
+  {
+   "id": "heads2/shaggy_2",
+   "endpoint": "inpaint-v3",
+   "prompt": "Keep the same pixel-art style, palette, lighting, rainy arched window behind, neck, shoulders, necklace and pedestal. The pale plaster mannequin bust now has a complete head modelled on the man in the reference photo, a recognisable likeness of him: his face shape, nose, brow and expression, with pale plaster skin but his real hair, painted in its natural colour. A heavy shaggy fringe of very dark brown hair falling over the brow and ears, heavy-lidded dark eyes, a broad face, a sly look.",
+   "seed": 3342,
+   "inpaint": {
+    "image": "art/work/weather_src.png",
+    "mask": "art/work/mask_head.png"
+   },
+   "refs": [
+    {
+     "path": "archive/data/intake/photo_shoots/refs/shaggy.png",
+     "use": "the person whose likeness the head must show"
+    }
+   ]
+  }
+ ]
+}

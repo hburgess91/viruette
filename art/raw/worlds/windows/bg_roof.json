@@ -1,0 +1,12 @@
+{
+ "id": "worlds/windows/bg_roof",
+ "prompt": "A flat city rooftop at dusk: tar paper, a wooden water tower on stilts on the right, TV antennas, chimney pots and a skylight, a low parapet wall in the foreground, a distant skyline of apartment blocks with a few lit windows along the lower third, and an enormous empty clear dusk sky filling the top half. Faded teal-green duotone. Pixel art in the style of a late-16-bit / early-32-bit adventure game background (PC-98, Amiga): dense ordered dithering, hard pixel edges, no anti-aliasing, no outlines on scenery, light coming from within the scene. No text, no letters, no logos.",
+ "w": 512,
+ "h": 512,
+ "palette": "windows",
+ "no_background": false,
+ "seed": 4102,
+ "endpoint": "generate-image-v2",
+ "images": 1,
+ "seconds": 569
+}

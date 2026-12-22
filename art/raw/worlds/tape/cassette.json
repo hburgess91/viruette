@@ -1,0 +1,18 @@
+{
+ "id": "worlds/tape/cassette",
+ "prompt": "A cassette tape seen from the front, clear smoky shell, cream paper label with scribbled pen handwriting and a red stripe. Pixel art sprite, late-16-bit era, hard 1-bit alpha edges, no anti-aliasing, no shadow on the ground, whole subject inside the canvas, nothing cropped. No text.",
+ "w": 96,
+ "h": 64,
+ "palette": "tape",
+ "no_background": true,
+ "seed": 10103,
+ "refs": [
+  {
+   "path": "site/static/art/eras/before.png",
+   "use": "style and colour reference: pixel-art cassette, dark teal, cream labels, red"
+  }
+ ],
+ "endpoint": "generate-image-v2",
+ "images": 9,
+ "seconds": 213
+}
