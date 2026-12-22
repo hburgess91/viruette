@@ -6,12 +6,18 @@
 	// Nothing runs while the tab is hidden.
 	import { onMount } from 'svelte';
 	import { playFile, preload } from '#lib/sfx.ts';
-	let { src, alt, w, h, flash = null, rain = null, fill = 0.56, cell = false, weather = false, scenes = {}, stormFlash = null }: { src: string; alt: string; w: number; h: number; flash?: string | null; rain?: string | null; fill?: number; cell?: boolean; weather?: boolean; scenes?: Partial<Record<string, string>>; stormFlash?: string | null } = $props();
+	let { src, alt, w, h, flash = null, rain = null, fill = 0.56, cell = false, weather = false, scenes = {}, stormFlash = null, heads = [] }: { src: string; alt: string; w: number; h: number; flash?: string | null; rain?: string | null; fill?: number; cell?: boolean; weather?: boolean; scenes?: Partial<Record<string, string>>; stormFlash?: string | null; heads?: string[] } = $props();
 	const SKIES = ['rain', 'storm', 'snow', 'clear', 'dawn'] as const;
 	const SAY: Record<(typeof SKIES)[number], string> = { rain: 'Rain', storm: 'A storm', snow: 'Snow', clear: 'A clear night', dawn: 'Dawn' };
 	let sky: (typeof SKIES)[number] = $state('rain'), change = () => {};
 	let box: HTMLElement | undefined = $state(), flashEl: HTMLImageElement | undefined = $state(), canvas: HTMLCanvasElement | undefined = $state(), swap: HTMLCanvasElement | undefined = $state();
 	let wobble = $state(0);
+	// each press also changes the face: a shuffled run through the heads and the bare cut bust, never the same twice running
+	let face: string | null = $state(null), headEl: HTMLImageElement | undefined = $state(), bag: (string | null)[] = [];
+	const nextFace = () => {
+		if (!bag.length) { bag = [null, ...heads]; for (let i = bag.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [bag[i], bag[j]] = [bag[j], bag[i]]; } if (bag[0] === face) bag.push(bag.shift()!); }
+		return bag.shift()!;
+	};
 	const sceneOf = (k: string) => scenes[k] ?? src;
 	const flashOf = (k: string) => (k === 'storm' && stormFlash ? stormFlash : flash);
 
@@ -87,9 +93,9 @@
 		// the old view breaks up into blocks over the new one: a retro dissolve
 		const order = (() => { const B = 4, cells: number[] = []; for (let y = 0; y < Math.ceil(h / B); y++) for (let x = 0; x < Math.ceil(w / B); x++) cells.push(y * 1000 + x); for (let i = cells.length - 1; i > 0; i--) { const j = Math.floor(r() * (i + 1)); [cells[i], cells[j]] = [cells[j], cells[i]]; } return cells; })();
 		let dissolving = 0;
-		const dissolve = (from: HTMLImageElement) => {
+		const dissolve = (from: HTMLImageElement, head: HTMLImageElement | null) => {
 			const sc = swap?.getContext('2d'); if (!sc || !swap) return;
-			cancelAnimationFrame(dissolving); sc.globalCompositeOperation = 'source-over'; sc.clearRect(0, 0, w, h); sc.drawImage(from, 0, 0);
+			cancelAnimationFrame(dissolving); sc.globalCompositeOperation = 'source-over'; sc.clearRect(0, 0, w, h); sc.drawImage(from, 0, 0); if (head?.complete) sc.drawImage(head, 0, 0);
 			const t0 = performance.now(), D = 520, B = 4; let done = 0;
 			const go = (t: number) => {
 				const upto = Math.min(order.length, Math.floor(order.length * Math.min(1, (t - t0) / D)));
@@ -99,9 +105,11 @@
 			dissolving = requestAnimationFrame(go);
 		};
 		const base = el.querySelector<HTMLImageElement>('.hero-base');
+		for (const f of heads) { const i = new Image(); i.src = f; }
 		for (const k of SKIES) { const i = new Image(); i.src = sceneOf(k); const f = flashOf(k); if (f) { const j = new Image(); j.src = f; } }
 		change = () => {
-			if (base?.complete) { const old = new Image(); old.src = base.currentSrc || base.src; dissolve(old); }
+			if (base?.complete) { const old = new Image(); old.src = base.currentSrc || base.src; dissolve(old, face ? headEl ?? null : null); }
+			if (heads.length) face = nextFace();
 			sky = SKIES[(SKIES.indexOf(sky) + 1) % SKIES.length];
 			try { localStorage.setItem('viruette-weather', sky); } catch { /* private mode */ }
 			seed(); draw(false); plan();
@@ -118,6 +126,7 @@
 	<img class="hero-base" src={sceneOf(sky)} {alt} width={w} height={h} />
 	{#if flashOf(sky)}<img class="hero-flash" src={flashOf(sky)} alt="" width={w} height={h} bind:this={flashEl} />{/if}
 	{#if rain}<canvas class="hero-rain" width={w} height={h} bind:this={canvas} aria-hidden="true"></canvas>{/if}
+	{#key face}{#if face}<img class="hero-head" src={face} alt="" width={w} height={h} bind:this={headEl} />{/if}{/key}
 	{#if weather}<canvas class="hero-swap" width={w} height={h} bind:this={swap} aria-hidden="true"></canvas>{/if}
 {/snippet}
 {#if weather && rain}

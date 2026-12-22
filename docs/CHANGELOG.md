@@ -291,3 +291,4 @@ was inferred from the folder they came in are marked provisional in the grant ev
 - Press and booking now reads booking@viruette.com (forwarded to the band inbox by Cloudflare Email Routing).
 - Press: a review of Your Lacuna (High-Pass Filter) and the album's honourable mention in post-trash's 2024 year-end list; the section is headed Nominations and honours.
 - Demos on phones: the heading, count and tape art step aside (the lit Demos key already says where you are); Shuffle and By date share one row.
+- The bust: each press now changes the face as well as the weather, running through six heads in a shuffled order (the Your Lacuna face, the MERIDIAN face, and four band-member likenesses made in PixelLab from photo shoots) and the bare cut bust. The old view breaks up in blocks while the new face settles in.

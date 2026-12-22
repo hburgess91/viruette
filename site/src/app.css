@@ -1191,3 +1191,6 @@ a.tl-title:hover b { text-decoration: underline; text-decoration-thickness: var(
 }
 .keys .plate.plate-lead { letter-spacing: 0; gap: calc(2 * var(--t)); padding-left: 0; padding-right: 0; }
 .keys .plate.plate-lead .ico { width: .6em; height: .6em; }
+/* a new face settles in: plaster-white, then the paint comes through in steps */
+.hero-head { pointer-events: none; animation: head-in .62s steps(6) both; }
+@keyframes head-in { 0% { filter: brightness(2.4) contrast(.4); opacity: .2; } 35% { filter: brightness(1.7) contrast(.7); opacity: 1; } 100% { filter: none; opacity: 1; } }
