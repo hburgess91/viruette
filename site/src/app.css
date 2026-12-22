@@ -167,7 +167,7 @@ button { font: inherit; color: inherit; border-radius: 0; }
 .link { background: none; border: 0; padding: 0; min-height: 44px; text-decoration: underline; text-decoration-thickness: var(--t); text-underline-offset: calc(3 * var(--t)); cursor: pointer; color: var(--page); }
 
 /* ---------- the deck: out of the way until something is playing ---------- */
-.dock { position: fixed; left: 0; right: 0; bottom: 0; z-index: 20; display: grid; grid-template-columns: auto 1fr; align-items: center; column-gap: calc(6 * var(--t)); padding: calc(4 * var(--t)) calc(2 * var(--t)) calc(4 * var(--t) + env(safe-area-inset-bottom)); color: var(--page); filter: drop-shadow(0 calc(-2 * var(--t)) 0 rgba(14, 27, 29, .7)); }
+.dock { position: fixed; left: 0; right: 0; bottom: 0; z-index: 20; display: flex; align-items: center; column-gap: calc(6 * var(--t)); padding: calc(4 * var(--t)) calc(2 * var(--t)) calc(4 * var(--t) + env(safe-area-inset-bottom)); color: var(--page); filter: drop-shadow(0 calc(-2 * var(--t)) 0 rgba(14, 27, 29, .7)); }
 .dock[hidden] { display: none; }
 .dock { --cl: 14; --cr: 14; border-image-slice: var(--ct) var(--cr) var(--cb) var(--cl); background: linear-gradient(rgba(25, 47, 48, .5), rgba(25, 47, 48, .5)), var(--petrol) url("/art/ui/tapecloth.png") 0 0 / calc(216 * var(--t)); background-clip: padding-box; }
 @media (min-width: 760px) { .dock { --cl: 30; --cr: 30; } }

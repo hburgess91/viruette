@@ -4,8 +4,12 @@
 	import Icon from '#lib/components/Icon.svelte';
 	import RecordTracks from '#lib/components/RecordTracks.svelte';
 	import { player } from '#lib/player.svelte.ts';
+	import { watch } from '#lib/watch.svelte.ts';
+	import TvIcon from '#lib/components/TvIcon.svelte';
 	let { data } = $props();
 	const KIND: Record<string, string> = { album: 'Album', ep: 'EP', single: 'Single' };
+	// Watch: start the record if it isn't already playing, and open its world full screen
+	function watchIt() { if (!data.queue.some((q) => player.is(q.uid))) playAll(); try { localStorage.setItem('watched', '1'); } catch {} watch.show(); }
 	function playAll() { for (const q of data.queue) player.add(q); if (data.queue[0]) player.playNow(data.queue[0]); }
 </script>
 <svelte:head><title>{data.title} / Viruette</title><meta name="description" content="{data.title}, {data.kind}, {data.issued}." /></svelte:head>
@@ -19,7 +23,7 @@
 			<p class="spot-kind">{KIND[data.kind] ?? data.kind}{#if data.fixture} <i class="stamp">Fixture</i>{/if}</p>
 			<h1 id="rec-title" class="rec-h" style:view-transition-name={vtName('rtitle', data.slug)}>{data.title}</h1>
 			<p class="spot-meta">{data.issued}{#if data.by && data.by !== 'Viruette'} / {data.by}{/if}{#if data.label} / {data.label}{/if} / {data.tracks.length} {data.tracks.length === 1 ? 'track' : 'tracks'}</p>
-			{#if data.queue.length}<div class="spot-keys"><p><button type="button" class="btn lamp" onclick={playAll}><Icon /> Play</button></p></div>{/if}
+			{#if data.queue.length}<div class="spot-keys"><p><button type="button" class="btn lamp" onclick={playAll}><Icon /> Play</button> <button type="button" class="btn lamp rec-watch" onclick={watchIt}><TvIcon /> Watch</button></p></div>{/if}
 		</div>
 		<RecordTracks title={data.title} kind={KIND[data.kind] ?? 'Album'} tracks={data.tracks.map((t) => ({ n: t.n, title: t.title, length: t.length, play: t.play, words: t.song?.words && t.song.href ? `${t.song.href}#words` : null }))} demos={data.demos} />
 		{#if data.links.length}<p class="spot-links">{#each data.links as l}<a class="btn" href={l.url} target="_blank" rel="noopener">{l.text}</a>{/each}</p>{/if}

@@ -13,6 +13,7 @@ setting, no bucket and no DNS record has been changed.
 - Eight more worlds, each with a version for every song: Your Lacuna (an engraved eye over a bare plain, a staircase into cloud, a room, a fall down a shaft, moths), Waylaid in Aspic (a woodcut tavern of animal-headed patrons, wobbling like jelly on the beat), Call Me Annabel (a candlelit night told as a short film), the Viruette single (a shop window of mannequin busts in the rain), TEMPER TEMPER and DEADTOOTH (ransom-note title type that bends and shatters, an x-ray jaw, a tooth).
 - Demos have three lo-fi themes besides their era's own world, each coloured by the era: a bedroom four-track late at night, a notebook of boiling pencil faces and doodles, and a VHS home movie of ordinary days. Each demo is dealt one of the four, fixed to it; singles keep their own world.
 - On-screen camcorder and tape words show only a running counter: never a calendar date.
+- Watch is easier to find: the player's right-hand end is now a little lit television showing a still of the playing song's world, and every record page has a WATCH key beside PLAY that starts the record and opens its world.
 - The words on a song page are headed just "Words": the notes saying where the words came from are gone, from the page and its data.
 - Generated art for the worlds is kept under `art/raw/worlds/` with its prompts; prepared images under `site/static/art/worlds/`.
 

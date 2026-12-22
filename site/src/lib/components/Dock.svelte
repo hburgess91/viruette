@@ -15,6 +15,15 @@
 		if (n >= 4) return;
 		hint = true; const t = setTimeout(() => (hint = false), 7000); return () => clearTimeout(t);
 	});
+	// which world the song opens into, so the set can show a still of it
+	const WORLDS = ['windows', 'lacuna', 'aspic', 'annabel', 'showroom', 'warp', 'tape', 'sketch', 'homevideo'];
+	let worlds = $state<Record<string, { world?: string }> | null>(null);
+	$effect(() => { if (player.current && !worlds) fetch('/viz/index.json').then((r) => (r.ok ? r.json() : {})).then((x) => (worlds = x)).catch(() => (worlds = {})); });
+	const still = $derived.by(() => {
+		const key = player.current?.url.split('/').pop()?.replace(/\.[a-z0-9]+$/i, '') ?? '';
+		const i = WORLDS.indexOf(worlds?.[key]?.world ?? '');
+		return i >= 0 ? { image: 'url(/art/worlds/tv.webp)', size: `${WORLDS.length * 100}% 100%`, at: `${(i / (WORLDS.length - 1)) * 100}% 0` } : null;
+	});
 	const open = () => { hint = false; try { localStorage.setItem('watched', '1'); } catch {} watch.show(); };
 	// the dock's height, so a page that fills the screen can leave room for it
 	function room(el: HTMLElement) {
@@ -38,13 +47,6 @@
 				<button type="button" class="dock-step fit fit-plate" aria-label="Next" disabled={player.index >= player.queue.length - 1} onclick={() => player.next()}>&gt;</button>
 			</div>
 		{/if}
-		<div class="dock-tab">
-			{#if hint}<button type="button" class="tv-hint" onclick={open} tabindex="-1" aria-hidden="true">Watch it <b>▸</b></button>{/if}
-			<button type="button" class="dock-tv" onclick={open} aria-label="Watch: the song's world, full screen">
-				<span class={['tv-screen', { on: player.playing }]} style:background-image={player.current.art ? `url(${player.current.art})` : null}><i></i></span>
-				<span class="tv-word">Watch</span>
-			</button>
-		</div>
 		{#if player.current.alt}
 			<div class="dock-flip" role="group" aria-label="Version">
 				<button type="button" class="plate key-s" aria-pressed={demo} onclick={() => demo || player.flip()}>Demo</button>
@@ -52,6 +54,15 @@
 				<button type="button" class="plate key-s flip-one" aria-label="Version: {demo ? 'demo' : 'released'}. Switch" onclick={() => player.flip()}><small>Version</small>{demo ? 'Demo' : 'Album'}</button>
 			</div>
 		{/if}
+		<div class="tv-slot">
+			{#if hint}<button type="button" class="tv-hint" onclick={open} tabindex="-1" aria-hidden="true">Watch it</button>{/if}
+			<button type="button" class="dock-tv" onclick={open} aria-label="Watch: the song's world, full screen">
+				<span class={['tv-set', { on: player.playing }]}>
+					<span class="tv-glass" style:background-image={still?.image ?? (player.current.art ? `url(${player.current.art})` : null)} style:background-size={still?.size ?? 'cover'} style:background-position={still?.at ?? 'center'}><i></i></span>
+					<span class="tv-word"><b aria-hidden="true">▸</b> Watch</span>
+				</span>
+			</button>
+		</div>
 		<div class="dock-seek">
 			{#if player.current.peaks?.length}
 				<div class="dock-wave" aria-hidden="true">{#each player.current.peaks as p, i}<i class={{ done: (i + 0.5) / player.current.peaks.length <= done }} style:height="{Math.max(12, p)}%"></i>{/each}</div>
@@ -62,40 +73,42 @@
 {/if}
 <p class="vh" role="status" aria-live="polite">{player.playing && player.current ? `Playing: ${player.current.title}${player.current.sub ? ', ' + player.current.sub : ''}` : ''}</p>
 <style>
-	.dock { grid-template-columns: auto auto 1fr auto; }
-	.dock:has(.dock-flip):not(:has(.dock-skip)) { grid-template-columns: auto auto 1fr auto; }
-	.dock:has(.dock-flip):not(:has(.dock-skip)):not(:has(.dock-art)) { grid-template-columns: auto 1fr auto; }
-	/* Watch: a tab standing on the player's top edge, right-hand end */
-	.dock-tab { position: absolute; right: 10px; bottom: calc(100% + 12 * var(--t) + 2 * var(--t) - 2px); display: flex; align-items: center; gap: 10px; }
-	.dock-tv { display: flex; align-items: center; gap: 7px; height: 34px; padding: 4px 10px 4px 6px; border: 2px solid #000; border-bottom: 0; background: var(--night); color: var(--page); cursor: pointer; box-shadow: inset 0 2px 0 color-mix(in srgb, var(--rain) 40%, transparent); }
-	.tv-screen { position: relative; width: 30px; height: 21px; border-radius: 4px / 5px; background: #0c1514 center / cover no-repeat; box-shadow: 0 0 0 2px #000, 0 0 0 3px var(--rain); overflow: hidden; image-rendering: pixelated; filter: saturate(.7) brightness(.55); }
-	.tv-screen.on { filter: none; animation: tv-glow 1.6s steps(4) infinite; }
-	.tv-screen i { position: absolute; inset: 0; background: repeating-linear-gradient(#0000 0 1px, #0006 1px 2px); }
-	.tv-screen.on i::after { content: ''; position: absolute; left: 0; right: 0; height: 30%; background: linear-gradient(#fff0, #fff3, #fff0); animation: tv-roll 2.4s linear infinite; }
+	/* Watch: a little lit television at the right-hand end of the player, showing a still of the song's world */
+	.dock-text { flex: 1 1 0; }
+	.tv-slot { position: relative; flex: none; }
+	.dock-tv { display: block; padding: 0; border: 0; background: none; color: inherit; cursor: pointer; }
+	.tv-set { display: grid; justify-items: center; width: calc(40 * var(--t)); padding: calc(2 * var(--t)) calc(2 * var(--t)) 0; border-radius: calc(3 * var(--t)); background: linear-gradient(#22383a, #101c1d); box-shadow: 0 0 0 var(--t) #000, inset 0 var(--t) 0 color-mix(in srgb, var(--rain) 45%, transparent), var(--t) var(--t) 0 var(--t) #000; }
+	.tv-glass { position: relative; display: block; width: calc(36 * var(--t)); height: calc(24 * var(--t)); border-radius: calc(4 * var(--t)) / calc(5 * var(--t)); background: #0c1514 center / cover no-repeat; box-shadow: 0 0 0 var(--t) #000; overflow: hidden; filter: saturate(.6) brightness(.6); transition: filter .2s steps(3); }
+	.tv-set.on .tv-glass, .dock-tv:hover .tv-glass, .dock-tv:focus-visible .tv-glass { filter: none; }
+	.tv-set.on { animation: tv-glow 1.6s steps(4) infinite; }
+	.tv-glass i { position: absolute; inset: 0; background: repeating-linear-gradient(#0000 0 1px, #0005 1px 2px), radial-gradient(ellipse at center, #0000 55%, #0008); }
+	.tv-set.on .tv-glass i::after { content: ''; position: absolute; left: 0; right: 0; height: 30%; background: linear-gradient(#fff0, #fff3, #fff0); animation: tv-roll 2.4s linear infinite; }
 	@keyframes tv-roll { from { top: -30%; } to { top: 100%; } }
-	@keyframes tv-glow { 0%, 100% { box-shadow: 0 0 0 2px #000, 0 0 0 3px var(--rain); } 50% { box-shadow: 0 0 0 2px #000, 0 0 0 3px var(--lamp), 0 0 8px 2px color-mix(in srgb, var(--lamp) 45%, transparent); } }
-	.tv-word { font-family: var(--typed); font-size: 14px; letter-spacing: .12em; text-transform: uppercase; line-height: 1; }
-	.dock-tv:hover .tv-word { color: var(--lamp); }
-	.tv-hint { white-space: nowrap; padding: 4px 8px 5px; border: 2px solid #000; background: var(--lamp); color: var(--ink); font: 13px/1 var(--typed); text-transform: uppercase; letter-spacing: .06em; cursor: pointer; box-shadow: 3px 3px 0 #000; animation: tv-hint 7s steps(1) both, tv-bob .8s steps(2) infinite; }
-	.tv-hint b { font-weight: normal; }
+	@keyframes tv-glow { 0%, 100% { box-shadow: 0 0 0 var(--t) #000, inset 0 var(--t) 0 color-mix(in srgb, var(--rain) 45%, transparent), var(--t) var(--t) 0 var(--t) #000; } 50% { box-shadow: 0 0 0 var(--t) var(--lamp), inset 0 var(--t) 0 color-mix(in srgb, var(--rain) 45%, transparent), var(--t) var(--t) 0 var(--t) #000, 0 0 calc(6 * var(--t)) var(--t) color-mix(in srgb, var(--lamp) 40%, transparent); } }
+	.tv-word { display: block; font: calc(5.5 * var(--t)) / calc(8 * var(--t)) var(--typed); letter-spacing: .14em; text-transform: uppercase; color: var(--lamp); white-space: nowrap; }
+	.tv-word b { font-weight: normal; }
+	.dock-tv:hover .tv-set { box-shadow: 0 0 0 var(--t) var(--lamp), inset 0 var(--t) 0 color-mix(in srgb, var(--rain) 45%, transparent), var(--t) var(--t) 0 var(--t) #000; }
+	.dock-tv:focus-visible { outline: calc(2 * var(--t)) solid var(--lamp); outline-offset: calc(2 * var(--t)); }
+	.tv-hint { position: absolute; right: calc(-2 * var(--t)); bottom: calc(100% + 20 * var(--t)); white-space: nowrap; padding: 4px 8px 5px; border: 2px solid #000; background: var(--lamp); color: var(--ink); font: 13px/1 var(--typed); text-transform: uppercase; letter-spacing: .06em; cursor: pointer; box-shadow: 3px 3px 0 #000; animation: tv-hint 7s steps(1) both, tv-bob .8s steps(2) infinite; }
+	.tv-hint::after { content: ''; position: absolute; right: calc(16 * var(--t) - 6px); top: 100%; border: 6px solid transparent; border-top-color: #000; }
+	/* on a computer the set is bigger: the dock has room */
+	@media (min-width: 760px) {
+		.tv-set { width: calc(50 * var(--t)); }
+		.tv-glass { width: calc(45 * var(--t)); height: calc(30 * var(--t)); }
+		.tv-word { font-size: calc(6 * var(--t)); }
+	}
 	@keyframes tv-hint { 0% { opacity: 0; } 4% { opacity: 1; } 94% { opacity: 1; } 100% { opacity: 0; } }
 	@keyframes tv-bob { 50% { translate: 0 -3px; } }
 	.dock-art { width: calc(34 * var(--t)); height: calc(34 * var(--t)); min-width: 44px; min-height: 44px; object-fit: cover; image-rendering: auto; box-shadow: 0 0 0 var(--t) #000; }
-	.dock:not(:has(.dock-art)) { grid-template-columns: auto 1fr auto; }
-	.dock:has(.dock-flip) { grid-template-columns: auto auto 1fr auto auto; }
-	.dock:has(.dock-flip):not(:has(.dock-art)) { grid-template-columns: auto 1fr auto auto; }
 	.dock-flip { display: flex; gap: var(--t); }
 	.flip-one { display: none; }
 	.dock-flip button { min-height: 44px; padding-inline: calc(6 * var(--t)); font-size: calc(7 * var(--t)); }
 	@media (max-width: 759px) {
 		.dock:has(.dock-flip) .dock-art { display: none; }
-		.dock:has(.dock-flip) { grid-template-columns: auto 1fr auto auto; }
 		.dock-flip button[aria-pressed] { display: none; }
 		.dock-flip .flip-one { display: grid; justify-items: center; line-height: 1; min-height: 44px; padding-inline: calc(5 * var(--t)); }
 		.dock-flip .flip-one small { font-size: .7em; opacity: .7; }
 		.dock-text { grid-template-columns: minmax(0, 1fr) auto; }
-		.dock:has(.dock-flip):not(:has(.dock-skip)) { grid-template-columns: auto 1fr auto; }
-		.dock-tab { right: 6px; }
 		.dock-title { grid-column: 1 / -1; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; letter-spacing: 0; }
 		.dock-sub { grid-column: 1; }
 		.dock-step { min-width: 40px; }
