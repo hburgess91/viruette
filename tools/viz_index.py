@@ -97,7 +97,11 @@ for s in C['songs']:
         a = pick(key, FLAVOUR[fl][0]); b = pick(key[::-1], FLAVOUR[fl][1], a)
         y = (v.get('date') or '')[:4] or (s.get('years') or [None])[0]
         out[key] = {'t': s['title'], 'g': (era or {}).get('label') or (rel or {}).get('title'), 'y': y, 'look': [a, b], 'pal': palette(art), 'art': art, 'pics': pics(key, y)}
-        out[key]['world'] = WORLD.get(out[key]['g'], 'tape')
+        # a demo gets one of four themes, fixed to it: its era's own world (twice as likely), the bedroom four-track,
+        # the notebook, or the home video; the last three colour themselves by the era
+        own = WORLD.get(out[key]['g'], 'tape')
+        single = out[key]['g'] in ('Viruette', 'Call Me Annabel', 'TEMPER TEMPER', 'DEADTOOTH')  # a single keeps its own world
+        out[key]['world'] = own if single else pick(key + ':world', [own, own] + [w for w in ('tape', 'sketch', 'homevideo') if w != own])
 have = {os.path.splitext(f)[0] for f in os.listdir(os.path.join(S, 'viz')) if f != 'index.json'}
 json.dump(out, open(os.path.join(S, 'viz', 'index.json'), 'w'), separators=(',', ':'), ensure_ascii=False)
 from collections import Counter

@@ -10,6 +10,7 @@ setting, no bucket and no DNS record has been changed.
 - First world, for MERIDIAN and its sessions: an apartment block across the street. The sleeve's cyan disc crosses the sky, windows light up as it darkens, people in them get on with their evening, and in the choruses the whole block dances on the beat. Roof with pigeons for intros and outros, the street for choruses, one window up close for bridges.
 - Every song gets its own version of its world, fixed to that song: time of day (dusk, night, dawn, noon, storm), weather (rain, snow, fog, wind), colouring, the pattern the windows light in, how people dance, what is thrown at the picture (paint, poured paint, confetti, ribbons), the order of shots, and sometimes a tape counter.
 - No one is shown playing an instrument.
+- The words on a song page are headed just "Words": the notes saying where the words came from are gone, from the page and its data.
 - Generated art for the worlds is kept under `art/raw/worlds/` with its prompts; prepared images under `site/static/art/worlds/`.
 
 ## The band's live ledger (21 December 2026)

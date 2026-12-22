@@ -15,7 +15,7 @@ export const load = ({ params }) => {
 		peaks: peaks.length ? Array.from({ length: Math.min(bars, peaks.length) }, (_, i) => Math.max(...peaks.slice(i * step, (i + 1) * step))) : [],
 		songs: worksOf(r.uid).map((w) => ({ title: w.title, href: href(w) })),
 		// the words sung on this recording if a version is tied to it, otherwise the song's first approved version
-		words: worksOf(r.uid).flatMap((w) => { const v = lyricsOf(w.uid).filter((l) => l.body); const pick = v.find((l) => l.recording?.uid === r.uid) ?? v[0]; return pick ? [{ title: w.title, label: pick.versionLabel as string, body: pick.body as string, lang: (pick.language ?? 'en') as string, more: v.length > 1 ? `${href(w)}#words` : null }] : []; }),
+		words: worksOf(r.uid).flatMap((w) => { const v = lyricsOf(w.uid).filter((l) => l.body); const pick = v.find((l) => l.recording?.uid === r.uid) ?? v[0]; return pick ? [{ title: w.title, body: pick.body as string, lang: (pick.language ?? 'en') as string, more: v.length > 1 ? `${href(w)}#words` : null }] : []; }),
 		releases: releasesOf(r.uid).map((x) => ({ title: x.release.title as string, href: `/releases/${x.release.slug}`, as: x.track.displayTitle as string, n: x.track.position as number })),
 		// the song's writers and this recording's players together, then the credits of each release it is on
 		credits: [...(() => { const lines = [...worksOf(r.uid).flatMap((w) => creditGroup(w.uid)), ...creditGroup(r.uid)].flatMap((g) => g.lines); return lines.length ? [{ title: null, href: null, lines }] : []; })(), ...releasesOf(r.uid).flatMap((x) => creditGroup(x.release.uid, x.release.title, `/releases/${x.release.slug}`))],
