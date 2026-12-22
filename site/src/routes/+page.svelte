@@ -30,7 +30,7 @@
 <section class="home-screen" aria-labelledby="h-name">
 	<div class="home-brand">
 		<h1 id="h-name" class="home-name"><span class="vh">Viruette</span><span class="logo-wave" aria-hidden="true" style:view-transition-name="vt-logo"></span></h1>
-		<p class="home-tag">{BAND.tagline}</p>
+		<p class="home-tag">{BAND.tagline.replace(/, (\S+)$/, ',\u00a0$1')}</p>
 		{#each data.nav.filter((n) => n.lead) as n}<a class="plate plate-lead home-listen" href={n.href} style:view-transition-name={keyName(n.href)}><Icon />{n.text}</a>{/each}
 		{#each data.nav.filter((n) => n.second) as n}<a class="plate home-demos" href={n.href} style:view-transition-name={keyName(n.href)}>{n.long}</a>{/each}
 		<Elsewhere links={data.social} />
