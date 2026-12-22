@@ -74,5 +74,4 @@
 
 <style>
 	main:focus { outline: none; }
-	.foot .link { display: inline-flex; align-items: center; }
 </style>

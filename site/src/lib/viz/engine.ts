@@ -65,7 +65,7 @@ export class Viz {
 	#logo: HTMLImageElement | null = null;
 	#look: Look | null = null; #lookName = ''; #state: Record<string, Record<string, any>> = {};
 	#tear = 0; #secI = -1; #smoothE = 0; #crt = 0.6;
-	#world: { id: string; def: WorldDef; inst: { draw: (g: any) => void; pal?: string[] }; lut: ReturnType<typeof lut> } | null = null;
+	#world: { id: string; def: WorldDef; inst: { draw: (g: any) => void; pal?: string[] }; lut: ReturnType<typeof lut>; anim: Record<string, HTMLCanvasElement[]> } | null = null;
 	#worldKey = ''; #shot: string | undefined; #post: Post = freshPost(); #short = SHORT;
 	#channel = 0; #osd = 0; #onChange: ((name: string) => void) | null = null;
 	#clock: () => { t: number; playing: boolean };
@@ -88,14 +88,16 @@ export class Viz {
 		const song = { key, a: a ?? stand(durationS || 240), meta: m, art, pics: pics.filter(Boolean) as HTMLImageElement[] };
 		// the old song's picture stays up until the new one's world is wholly ready, then the set cuts over through static:
 		// never a frame of anything in between
-		const world = m.world && WORLDS[m.world] ? await this.#buildWorld(m.world, song) : null;
+		const world = m.world && WORLDS[m.world] ? await this.#buildWorld(m.world, song).catch((e) => { console.warn('world', m.world, e); return null; }) : null;
 		if (this.#loading !== key) return;
 		const had = !!this.#song, old = document.createElement('canvas');
 		if (had) { old.width = this.#pic.width; old.height = this.#pic.height; old.getContext('2d')!.drawImage(this.#pic, 0, 0); }
+		const gone = this.#world; if (gone && gone !== world) for (const strip of Object.values(gone.anim)) for (const cv of strip) { cv.width = 0; cv.height = 0; }
 		this.#song = song; this.#world = world; this.#worldKey = world ? key : ''; if (world) this.#short = world.def.short ?? 180;
 		this.#state = {}; this.#secI = -1; this.#lookName = '';
 		this.resize();
 		if (had) { const pc = this.#prev.getContext('2d')!; pc.imageSmoothingEnabled = false; pc.drawImage(old, 0, 0, this.#prev.width, this.#prev.height); this.#tear = 1; }
+		old.width = 0; old.height = 0;
 	}
 	async #buildWorld(id: string, song: { key: string; a: Analysis; meta: Meta }) {
 		const key = song.key;
@@ -106,7 +108,7 @@ export class Viz {
 			...Object.entries(def.anim ?? {}).map(async ([n, [f, n0]]) => { let count = n0;
 				const i = await load(base + f); if (!i) return;
 				const w = count > 0 ? Math.floor(i.width / count) : -count; count = Math.max(1, Math.floor(i.width / w));
-				anim[n] = Array.from({ length: count }, (_, k) => { const cv = document.createElement('canvas'); cv.width = w; cv.height = i.height; cv.getContext('2d')!.drawImage(i, -k * w, 0); return cv; });
+				anim[n] = Array.from({ length: count }, (_, k) => { const cv = document.createElement('canvas'); cv.width = w; cv.height = i.height; cv.getContext('2d')?.drawImage(i, -k * w, 0); return cv; });
 			}),
 		]);
 		const seed = (Math.random() * 1e9) | 0;
@@ -115,7 +117,7 @@ export class Viz {
 		const table = lut(def.pal);
 		// a world may colour the song its own way: same picture, each palette slot shown in another colour
 		if (inst.pal) inst.pal.forEach((c, i) => { if (i < table.P.length) table.P[i] = hex(c); });
-		return { id, def, lut: table, inst };
+		return { id, def, lut: table, inst, anim };
 	}
 	/** The channels this song has: its world first if it has one, then the looks. */
 	channels() { return [...(this.#world ? ['world'] : []), 'mix', ...LOOK_NAMES]; }
@@ -138,7 +140,14 @@ export class Viz {
 	}
 	#onWorld() { return !!this.#world && this.#channel === 0; }
 	start() { const go = (now: number) => { this.#raf = requestAnimationFrame(go); this.#frame(now); }; this.#raf = requestAnimationFrame(go); }
-	stop() { cancelAnimationFrame(this.#raf); }
+	stop() {
+		cancelAnimationFrame(this.#raf);
+		// hand the memory back at once: phones cap canvas memory and graphics contexts, and reclaim them slowly
+		if (this.#world) for (const strip of Object.values(this.#world.anim)) for (const cv of strip) { cv.width = 0; cv.height = 0; }
+		this.#world = null; this.#song = null;
+		this.#pic.width = this.#pic.height = this.#prev.width = this.#prev.height = 0;
+		this.#gl?.getExtension('WEBGL_lose_context')?.loseContext(); this.#gl = null;
+	}
 
 	#frame(now: number) {
 		const dt = Math.min(0.1, (now - (this.#last || now)) / 1000); this.#last = now;
