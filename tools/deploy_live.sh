@@ -9,3 +9,5 @@ D=archive/data/deploy
 rm -rf "$D/site" && cp -r site/build "$D/site"
 python3 -I tools/write_sitemap.py "$D/site" https://viruette.com
 PUBLIC_HOST=viruette.com python3 -I tools/preview-worker/deploy.py "$D/site" "$D/password.txt"
+# tell Bing and the other IndexNow engines which pages changed (after the site is live, so they can fetch them)
+sleep 25; python3 -I tools/indexnow.py "$D/site" https://viruette.com || echo "IndexNow skipped"

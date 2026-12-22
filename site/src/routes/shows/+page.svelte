@@ -10,7 +10,7 @@
 	let year: string | null = $state(null);
 	const shown = (y: string) => year === null || year === 'all' || year === y;
 </script>
-<svelte:head><title>Shows / Viruette</title><meta name="description" content="Viruette live dates, announced and past." /></svelte:head>
+<svelte:head><title>Shows / Viruette</title><meta name="description" content="Live dates for Viruette, an indie art rock band from Boston, MA: announced shows and every past gig." /></svelte:head>
 <div class="page">
 	<h1 class="title">Shows</h1>
 	<h2 class="label">Announced</h2>

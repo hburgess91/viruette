@@ -11,7 +11,7 @@
 		performer: { '@type': 'MusicGroup', name: 'Viruette', url: data.origin + '/' },
 		...(data.tickets ? { offers: { '@type': 'Offer', url: data.tickets } } : {}) }) : '');
 </script>
-<svelte:head><title>{data.title} / Viruette</title><meta name="description" content="Viruette at {data.title}." />{@html ld}</svelte:head>
+<svelte:head><title>{data.title} / Viruette</title><meta name="description" content="Viruette, the Boston indie art rock band, at {data.title}." />{@html ld}</svelte:head>
 <div class="page">
 	<p class="crumb"><a href="/">Home</a> / <a href="/shows">Shows</a></p>
 	<h1 class="title" style:view-transition-name={vtName('show', page.params.uid ?? '')}>{data.venue?.name ?? data.title}</h1>

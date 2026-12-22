@@ -347,3 +347,9 @@ was inferred from the folder they came in are marked provisional in the grant ev
 - Press opens with the booking address, then the nominations and honours.
 - Call Me Annabel and VIRUETTE play on the site (listening copies of the masters the owner put in Dropbox), with Watch.
 - Press opens with the band bio, as the owner wrote it; the home page gives it to search engines.
+
+## 22 December 2026: search and AI visibility
+- Home: a plain line under the name, "Indie art rock from Boston, MA"; title and descriptions say what and where the band is.
+- Search data: the band (founded December 2021 in Boston, members, genre, albums) on the home page; each record page describes its record and tracks.
+- /llms.txt: a plain summary of the band for AI tools, written from the archive at build time.
+- IndexNow: after each deploy, changed pages are sent to Bing and the other IndexNow engines (key file in site/static).

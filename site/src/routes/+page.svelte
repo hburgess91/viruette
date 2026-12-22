@@ -1,5 +1,6 @@
 <script lang="ts">
 	import { merchUrl, ldJson } from '#lib/format.ts';
+	import { BAND, bandLd } from '#lib/band.ts';
 	import { live } from '#lib/live.svelte.ts';
 	import Icon from '#lib/components/Icon.svelte';
 	import Hero from '#lib/components/Hero.svelte';
@@ -19,15 +20,17 @@
 
 </script>
 <svelte:head>
-	<title>Viruette / Boston indie rock</title>
-	<meta name="description" content="Viruette, Boston indie rock. Music, shows, demos, lyrics and press kit." />
-	{@html ldJson({ '@context': 'https://schema.org', '@type': 'MusicGroup', name: 'Viruette', url: data.origin + '/', logo: data.origin + '/art/logo/logo.png',
-		...(data.contact ? { email: data.contact } : {}), ...(data.bio ? { description: data.bio } : {}), sameAs: data.social.map((l) => l.url) })}
+	<title>Viruette / Indie art rock band from Boston, MA</title>
+	<meta name="description" content="Viruette is an indie art rock band from Boston, MA. Listen to the records, and find shows, demos, lyrics, videos and press." />
+	{@html ldJson({ '@context': 'https://schema.org', ...bandLd(data.origin, { logo: data.origin + '/art/logo/logo.png',
+		...(data.contact ? { email: data.contact } : {}), ...(data.bio ? { description: data.bio } : {}), sameAs: data.social.map((l) => l.url),
+		album: data.albums.map((a) => ({ '@type': 'MusicAlbum', name: a.title, url: data.origin + a.href, datePublished: a.date })) }) })}
 </svelte:head>
 
 <section class="home-screen" aria-labelledby="h-name">
 	<div class="home-brand">
 		<h1 id="h-name" class="home-name"><span class="vh">Viruette</span><span class="logo-wave" aria-hidden="true" style:view-transition-name="vt-logo"></span></h1>
+		<p class="home-tag">{BAND.tagline}</p>
 		{#each data.nav.filter((n) => n.lead) as n}<a class="plate plate-lead home-listen" href={n.href} style:view-transition-name={keyName(n.href)}><Icon />{n.text}</a>{/each}
 		{#each data.nav.filter((n) => n.second) as n}<a class="plate home-demos" href={n.href} style:view-transition-name={keyName(n.href)}>{n.long}</a>{/each}
 		<Elsewhere links={data.social} />

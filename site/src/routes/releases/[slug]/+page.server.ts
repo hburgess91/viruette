@@ -14,7 +14,7 @@ export const load = ({ params }) => {
 			play: released(rec, r.title as string), song: work ? { href: href(work), words: lyricsOf(work.uid).some((l) => l.body) } : null };
 	});
 	const og = { title: `${r.title} / Viruette`, description: [r.releaseType === 'ep' ? 'EP' : r.releaseType === 'album' ? 'Album' : 'Single', when(r.issued)].filter(Boolean).join(', '), image: `/media/og/${r.slug}.png` };
-	return { og, slug: params.slug, title: r.title as string, kind: r.releaseType as string, issued: when(r.issued), label: r.label ?? null, by: r.act?.title ?? null, notes: r.notesPublic ?? null, fixture: !!r.fixture,
+	return { og, iso: ((r.issued?.value ?? '') as string) || null, slug: params.slug, title: r.title as string, kind: r.releaseType as string, issued: when(r.issued), label: r.label ?? null, by: r.act?.title ?? null, notes: r.notesPublic ?? null, fixture: !!r.fixture,
 		art: photo(r.artwork), tracks, queue: tracks.map((t) => t.play).filter((p) => p !== null), credits: creditGroup(r.uid),
 		links: listenLinks(r), demos: recordShelf().find((x) => x.release.href === `/releases/${r.slug}`)?.songs ?? [],
 		// every record, for the strip of sleeves along the top: newest first, as on Listen

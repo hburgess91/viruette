@@ -34,5 +34,7 @@ export const load = () => {
 	// what the archive already has, so the daily news check (/live.json) shows only what it does not
 	const known = { showDates: all('shows').map((s) => (s.localDate?.value ?? '') as string).filter(Boolean), titles: all('releases').map((r) => titleKey(r.title as string)),
 		newest: ((releases()[0]?.issued?.value ?? '') as string).slice(0, 10) };
-	return { bio: (desk?.bioShort ?? null) as string | null, known, nav, next, origin, meta: { fixtures: meta.fixtures as number, asIfApproved: !!meta.asIfApproved, mode: meta.mode as string }, rooms, featured: featured(), social: bandLinks(), contact: (desk?.bookingContact ?? desk?.pressContact ?? null) as string | null };
+	// the albums and EPs, for the band's search data on the home page
+	const albums = releases().filter((r) => r.releaseType !== 'single').map((r) => ({ title: r.title as string, href: `/releases/${r.slug}`, date: ((r.issued?.value ?? '') as string) || undefined }));
+	return { albums, bio: (desk?.bioShort ?? null) as string | null, known, nav, next, origin, meta: { fixtures: meta.fixtures as number, asIfApproved: !!meta.asIfApproved, mode: meta.mode as string }, rooms, featured: featured(), social: bandLinks(), contact: (desk?.bookingContact ?? desk?.pressContact ?? null) as string | null };
 };

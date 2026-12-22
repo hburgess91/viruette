@@ -1,5 +1,7 @@
 <script lang="ts">
-	import { srcsetOf } from '#lib/format.ts';
+	import { srcsetOf, ldJson } from '#lib/format.ts';
+	import { bandLd } from '#lib/band.ts';
+	import { page } from '$app/state';
 	import { vtName } from '#lib/vt.ts';
 	import Credits from '#lib/components/Credits.svelte';
 	import Icon from '#lib/components/Icon.svelte';
@@ -11,9 +13,17 @@
 	const KIND: Record<string, string> = { album: 'Album', ep: 'EP', single: 'Single' };
 	// Watch: start the record if it isn't already playing, and open its world full screen
 	function watchIt() { if (!data.queue.some((q) => player.is(q.uid))) playAll(); try { localStorage.setItem('watched', '1'); } catch {} watch.show(); }
+	// the record for search engines and AI tools: what it is, who made it, when, and its tracks
+	const iso8601 = (len: string) => { const m = /^(\d+):(\d\d)$/.exec(len); return m ? `PT${+m[1]}M${+m[2]}S` : undefined; };
+	const ld = $derived(ldJson({ '@context': 'https://schema.org', '@type': 'MusicAlbum', name: data.title, url: data.origin + page.url.pathname,
+		albumReleaseType: `https://schema.org/${data.kind === 'single' ? 'SingleRelease' : data.kind === 'ep' ? 'EPRelease' : 'AlbumRelease'}`,
+		byArtist: bandLd(data.origin), ...(data.iso ? { datePublished: data.iso } : {}), ...(data.art ? { image: data.origin + data.art.url } : {}),
+		...(data.label ? { recordLabel: { '@type': 'Organization', name: data.label } } : {}),
+		numTracks: data.tracks.length, track: data.tracks.map((t) => ({ '@type': 'MusicRecording', name: t.title, position: t.n, ...(iso8601(t.length) ? { duration: iso8601(t.length) } : {}) })),
+		sameAs: data.links.map((l) => l.url) }));
 	function playAll() { for (const q of data.queue) player.add(q); if (data.queue[0]) player.playNow(data.queue[0]); }
 </script>
-<svelte:head><title>{data.title}, {KIND[data.kind] ?? 'record'} / Viruette</title><meta name="description" content="{data.title}, {data.kind}, {data.issued}." /></svelte:head>
+<svelte:head><title>{data.title}, {KIND[data.kind] ?? 'record'} / Viruette</title><meta name="description" content="{data.title}, {(KIND[data.kind] ?? 'record').toLowerCase()} by Viruette, an indie art rock band from Boston, MA. Released {data.issued}." />{@html ld}</svelte:head>
 <div class="page music-page">
 	<nav class="rstrip" aria-label="Records" style:--n={data.crate.length + 1}>
 		<a class="btn rstrip-all" href="/music"><span aria-hidden="true">◂</span> All<span class="rstrip-word"> records</span></a>
