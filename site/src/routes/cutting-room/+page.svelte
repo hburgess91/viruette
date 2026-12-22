@@ -2,12 +2,15 @@
 	import { onMount } from 'svelte';
 	import SongRow from '#lib/components/SongRow.svelte';
 	import Icon from '#lib/components/Icon.svelte';
-	import { vtName } from '#lib/vt.ts';
+	import { vtName, within } from '#lib/vt.ts';
 	import ShelfPicker, { type PickGroup } from '#lib/components/ShelfPicker.svelte';
 	import { player } from '#lib/player.svelte.ts';
 	let { data } = $props();
 	let current: string | null = $state(null);
 	let opened: string | null = $state(null); // one song open at a time
+	let byDate = $state(false);
+	const dated = $derived(data.byDate.flatMap((g) => g.songs));
+	const dRun = $derived(dated.map((s) => s.lead.play));
 	const shelves = $derived(data.groups.flatMap((g) => g.shelves));
 	const groups: PickGroup[] = $derived(data.groups.map((g) => ({ label: g.label, picks: g.shelves.map((x) => ({ key: x.key, title: x.title, sub: x.sub, arts: x.arts })) })));
 	// one run through everything, in the order the shelves are shown
@@ -30,18 +33,26 @@
 		<div class="floor-title">
 			<h1 class="title">The Cutting Room Floor</h1>
 			{#if data.recordings}<p class="floor-count">{data.recordings} recordings of {data.songs} songs{#if data.fixture} / development fixtures{/if}</p>
-			<div class="floor-actions"><button type="button" onclick={shuffle}><Icon /> Shuffle everything</button><a href="/timeline">By date</a></div>
+			<div class="floor-actions"><button type="button" onclick={shuffle}><Icon /> Shuffle everything</button><button type="button" aria-pressed={byDate} onclick={() => within(() => (byDate = !byDate))}>{byDate ? 'By record' : 'By date'}</button></div>
 			{/if}
 		</div>
 	</header>
 	{#if !data.recordings}<p class="unavailable">Nothing has been brought up from the basement yet.</p>
 	{:else}
-	<aside class="floor-side">
+	<aside class="floor-side" hidden={byDate}>
 		<ShelfPicker {groups} label="Records and eras" bind:current {resolve} />
 	</aside>
 	{/if}
 	{#if data.recordings}
-		<div class="floor-main">
+		<div class={['floor-main', { wide: byDate }]}>
+		{#if byDate}
+			{#each data.byDate as g (g.year)}
+				<section class="shelf records by-date" aria-labelledby="y-{g.year}">
+					<header class="record-head"><div class="head-text"><h2 id="y-{g.year}">{g.year}</h2><p>{g.songs.length} {g.songs.length === 1 ? 'song' : 'songs'} first recorded</p></div></header>
+					<ul class="songs">{#each g.songs as s (s.slug)}<SongRow song={s} run={dRun} at={dated.indexOf(s)} n={dated.indexOf(s) + 1} aside={s.lead.when} bind:open={() => opened === s.slug, (v) => (opened = v ? s.slug : opened === s.slug ? null : opened)} />{/each}</ul>
+				</section>
+			{/each}
+		{:else}
 		{#each shelves as x (x.key)}
 			<section class={['shelf', x.kind === 'record' ? 'records' : x.kind === 'era' ? 'outtakes' : 'before']} aria-labelledby="h-{x.key}" id={x.key} hidden={!shown(x.key)}>
 				<header class="record-head">
@@ -52,6 +63,7 @@
 				<ul class="songs">{#each x.songs as s, i (s.slug)}<SongRow song={s} numbered={x.kind === 'record' && x.key !== 'singles'} n={i + 1} {run} at={at(s.slug)} aside={x.kind === 'before' ? null : s.aside} bind:open={() => opened === s.slug, (v) => (opened = v ? s.slug : opened === s.slug ? null : opened)} />{/each}</ul>
 			</section>
 		{/each}
+		{/if}
 		</div>
 	{/if}
 </div>

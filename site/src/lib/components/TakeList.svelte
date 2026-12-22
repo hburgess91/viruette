@@ -25,7 +25,7 @@
 		<span class="take-when">{t.when}</span>
 		<span class="take-len">{t.length}</span>
 		<a class="take-no" href={t.href} aria-label="Link to {song.title}, {t.label}, take {t.id}" title="Link to this version">#</a>
-		{#if full && (detail(t).length || t.note)}<p class="take-detail">{detail(t).join('. ')}{detail(t).length ? '.' : ''}{#if t.note} {t.note}{/if}</p>{/if}
+		{#if full && t.note}<p class="take-detail">{t.note}</p>{/if}
 	</li>
 {/snippet}
 <ol class={["takes", { full }]}>
@@ -36,5 +36,5 @@
 	{#if showExtra}<ol class={["takes extras", { full }]}>{#each extra as t (t.id)}{@render row(t)}{/each}</ol>{/if}
 {/if}
 {#if !full}
-	<p class="takes-out"><a href={song.href}>About this song</a>{#if song.finished}<a href={song.finished}>The finished recording</a>{/if}{#if song.words}<a href={song.words}>Words</a>{/if}</p>
+	<p class="takes-out">{#if song.finished}<a href={song.finished}>The finished recording</a>{/if}{#if song.words}<a href={song.words}>Words</a>{/if}</p>
 {/if}

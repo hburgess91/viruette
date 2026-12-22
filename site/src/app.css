@@ -1154,3 +1154,6 @@ a.tl-title:hover b { text-decoration: underline; text-decoration-thickness: var(
   .spot-text { container-type: inline-size; }
   .spot-text :is(h1, h2) { font-size: min(calc(1.9 * var(--f)), 7.6vw, 12cqi); overflow-wrap: normal; word-break: normal; hyphens: none; }
 }
+.floor-side[hidden] { display: none; }
+.floor-main.wide { grid-column: 1 / -1; }
+.shelf.by-date + .shelf.by-date { margin-top: calc(8 * var(--t)); }

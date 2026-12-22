@@ -59,6 +59,13 @@ export function beforeShelf() {
 	const years = [...new Set(early.map((s) => firstDate(s, true).slice(0, 4)))].sort();
 	return years.map((year) => ({ year, songs: early.filter((s) => firstDate(s, true).slice(0, 4) === year).sort((a, b) => firstDate(a, true).localeCompare(firstDate(b, true)) || a.title.localeCompare(b.title)).map((s) => songView(s, (v) => v.before, s.leadBefore)) }));
 }
+/** Every song once, by the date of its earliest recording, in year groups (oldest first). */
+export function dateShelf() {
+	const first = (x: Song) => x.versions.map((v) => v.date).sort()[0] ?? '9999';
+	const list = [...songs].sort((a, b) => first(a).localeCompare(first(b)) || a.title.localeCompare(b.title));
+	const years = [...new Set(list.map((x) => first(x).slice(0, 4)))];
+	return years.map((year) => ({ year: year === '9999' ? 'Undated' : year, songs: list.filter((x) => first(x).slice(0, 4) === year).map((x) => songView(x)) }));
+}
 export const counts = () => ({ records: songs.filter((s) => s.release).length, outtakes: songs.filter((s) => s.shelf === 'outtakes').length, before: songs.filter((s) => s.versions.some((v) => v.before)).length, recordings: meta.recordings, songs: meta.songs });
 
 /** The whole Cutting Room Floor on one page: the records (newest first, then the singles), then the songs that were
