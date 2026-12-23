@@ -23,7 +23,7 @@
 	<title>Viruette / Indie art rock band from Boston, MA</title>
 	<meta name="description" content="Viruette is an indie art rock band from Boston, MA. Listen to the records, and find shows, demos, lyrics, videos and press." />
 	{@html ldJson({ '@context': 'https://schema.org', ...bandLd(data.origin, { logo: data.origin + '/art/logo/logo.png',
-		...(data.contact ? { email: data.contact } : {}), ...(data.bio ? { description: data.bio } : {}), sameAs: data.social.map((l) => l.url),
+		...(data.contact ? { email: data.contact } : {}), ...(data.bio ? { description: data.bio } : {}), sameAs: [...data.social.map((l) => l.url), ...BAND.databases.map((d) => d.url)],
 		album: data.albums.map((a) => ({ '@type': 'MusicAlbum', name: a.title, url: data.origin + a.href, datePublished: a.date })) }) })}
 </svelte:head>
 

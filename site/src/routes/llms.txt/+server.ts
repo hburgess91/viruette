@@ -32,6 +32,6 @@ export const GET = () => {
 		`- [Listen](${origin}/music): every record, playable`, `- [Shows](${origin}/shows): announced and past gigs; [Most played](${origin}/shows/played)`,
 		`- [Demos](${origin}/cutting-room): demo recordings by record and era`, `- [Lyrics](${origin}/lyrics)`, `- [Videos](${origin}/videos)`,
 		`- [Photos](${origin}/photos)`, `- [Press](${origin}/epk): bio, nominations and coverage`, '',
-		'## Elsewhere', '', ...bandLinks().map((l) => `- [${l.text}](${l.url})`), '');
+		'## Elsewhere', '', ...bandLinks().map((l) => `- [${l.text}](${l.url})`), ...BAND.databases.map((d) => `- [${d.name}](${d.url})`), '');
 	return new Response(lines.join('\n'), { headers: { 'Content-Type': 'text/plain; charset=utf-8' } });
 };

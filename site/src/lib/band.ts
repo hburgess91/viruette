@@ -10,6 +10,11 @@ export const BAND = {
 		{ name: 'George Heffernan', role: 'Bass, vocals' },
 		{ name: 'Andrew Ring', role: 'Drums' },
 		{ name: 'Dan Wrona', role: 'Guitar' }
+	],
+	// the band's entries in the open music databases, which search engines use to tie its profiles together
+	databases: [
+		{ name: 'Wikidata', url: 'https://www.wikidata.org/wiki/Q142884643' },
+		{ name: 'MusicBrainz', url: 'https://musicbrainz.org/artist/1d2ba0b3-b04d-42ea-a162-62be73859279' }
 	]
 };
 /** The band, for schema.org data on any page. */
