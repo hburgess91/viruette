@@ -22,6 +22,7 @@ const allowed = () => !!id && !blocked && analyticsConsent.state === 'granted';
 // a blocked or broken script must never get in the way of the page or of a link: its errors stop here
 const send = (...args: unknown[]) => { try { if (live()) window.gtag?.(...args); else window.__gaMock?.(...args); } catch { /* nothing to do */ } };
 
+const QUIET = { send_page_view: false, allow_google_signals: false, allow_ad_personalization_signals: false };
 function start() {
 	if (started) return true;
 	// a Google tag already on the page (one put there by something outside this site's code) would count everything twice
@@ -33,11 +34,17 @@ function start() {
 		window.gtag = function () { window.dataLayer!.push(arguments); };
 		const s = document.createElement('script'); s.async = true; s.src = `https://www.googletagmanager.com/gtag/js?id=${id}`; document.head.append(s);
 	}
-	send('js', new Date());
+	// The ORDER of these four matters, and was found by trial against Google's own tag (25 December 2026). This property's
+	// tag sets itself up the moment it meets 'js', and sends a page view of its own then, with the address exactly as it
+	// stands (fbclid and all) and none of this file's labels; it ignores a 'config' that says otherwise. Only what is
+	// already in the queue AHEAD of 'js' is respected. So: consent first, then a 'set' that switches the tag's own page
+	// view off and gives it the cleaned address, then 'js'. The 'config' stays for a tag that does read it.
 	// analytics only: nothing here is for advertising, whatever the visitor has said about marketing
 	send('consent', 'default', { analytics_storage: 'granted', ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied' });
 	// page views are sent by this file, one per page (below), so the tag must not also send its own
-	send('config', id, { send_page_view: false, allow_google_signals: false, allow_ad_personalization_signals: false });
+	send('set', { ...QUIET, page_location: cleanLocation(), page_title: document.title });
+	send('js', new Date());
+	send('config', id, QUIET);
 	return true;
 }
 
@@ -53,7 +60,9 @@ function cleanLocation() {
 // The campaign labels of the page being looked at, as event details, so one advert can be told from another in any report:
 // which creative (utm_content), which campaign, which source and medium, which placement (utm_term). Short lower-case
 // identifiers only; anything else is left out. They are read from the address at the moment of the event and kept nowhere.
-const LABELS: Record<string, string> = { creative_id: 'utm_content', campaign_id: 'utm_campaign', traffic_source: 'utm_source', traffic_medium: 'utm_medium', placement: 'utm_term' };
+// 'campaign_id' is a name Google's tag keeps for itself (it swallows it and sends its own short field instead), so the
+// campaign label travels as 'ad_campaign'.
+const LABELS: Record<string, string> = { creative_id: 'utm_content', ad_campaign: 'utm_campaign', traffic_source: 'utm_source', traffic_medium: 'utm_medium', placement: 'utm_term' };
 const TOKEN = /^[a-z0-9]+(?:[_-][a-z0-9]+)*$/;
 export function labels(search: string) {
 	const q = new URLSearchParams(search), out: Record<string, string> = {};

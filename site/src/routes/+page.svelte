@@ -43,7 +43,7 @@
 	</div>
 	<div class="home-side">
 		<nav class="plates home-plates" aria-label="Main">
-			{#each data.nav.filter((n) => !n.lead && !n.second) as n}<a class="plate" href={n.href} style:view-transition-name={keyName(n.href)}>{n.text}{#if n.href === '/shows'}{#if nextShort}<span class="plate-tag"><span class="vh">, next show </span>{nextShort}</span>{:else}<span class="plate-tag quiet"><span class="vh">, next show </span>TBA</span>{/if}{/if}</a>{/each}
+			{#each data.nav.filter((n) => !n.lead && !n.second) as n}<a class="plate" href={n.href} style:view-transition-name={keyName(n.href)}>{n.text}{#if n.href === '/shows'}{#if nextShort}<span class="plate-tag"><span class="vh">, next show </span>{nextShort}</span>{/if}{/if}</a>{/each}
 		</nav>
 	</div>
 </section>

@@ -392,3 +392,17 @@ was inferred from the folder they came in are marked provisional in the grant ev
 - The owner approved it. `tools/deploy_live.sh` now builds with `METRICOOL=1`. The Meta pixel and Google Analytics stay off.
 - No consent wording is approved yet, so there is no strip: visitors outside the UK and EU are counted, visitors in the UK and EU are not.
 - With analytics able to run on every page, the consent strip (when it exists) can appear on every page. The home page now ends where the strip begins, and the link that reopens the question is left off the home page.
+
+## 25 December 2026: Google Analytics, the Meta pixel and the consent strip configured (local, not published)
+- The owner supplied the measurement id `G-PTZZ8PFWSG` and approved the consent strip's words.
+- New `tools/live_env.sh` holds the public site's tracker switches and the strip's words; `tools/deploy_live.sh` reads it, and local test builds read the same file.
+- New `tools/ga_stream_check.sh` reads the Google Analytics stream's settings as Google serves them. The publish stops while "Page changes based on browser history events" is on, because that setting would count pages twice.
+- New `tools/tracking_sweep.cjs` checks all three trackers on every landing page and on the ordinary pages.
+- Home page: the "TBA" tag on the Shows key is gone. The key carries a tag only when a next show has a date.
+
+## 25 December 2026: Google Analytics, the Meta pixel and the consent strip published; two faults found live and one fixed
+- Published with the owner's approval after Google's stream showed the history setting off.
+- Found on the live site: Google's tag sent a page view of its own on arrival, beside the site's, with the raw address. The tag configures itself when it meets `js` and ignores a later `config`. Fixed by queueing consent and a `set` (own page view off, cleaned address) ahead of `js`, and republished.
+- Found by the same check: Google's tag swallows a parameter named `campaign_id`. The campaign label is now sent as `ad_campaign`.
+- Found on the live site, not fixable from the site: Meta refuses the pixel on viruette.com because of the pixel's traffic permission settings. No pixel event is sent until the domain is allowed in Events Manager.
+- New `tools/real_tag_check.cjs` runs a build, or the published site, against Google's and Meta's real scripts with every event request answered locally. The stand-in checks could not have caught either fault.

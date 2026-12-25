@@ -12,6 +12,8 @@ const SONGS = {
 };
 const TAG = (source, content) => `utm_source=${source}&utm_medium=paid_social&utm_campaign=viruette_swaya&utm_content=${content}`;
 const SUBSTACK = 'https://viruette.substack.com/api/v1/free';
+// the measurement id the tracking build was made with (tools/live_env.sh)
+const GA_ID = process.env.GA_MEASUREMENT_ID || 'G-PTZZ8PFWSG';
 let pass = 0; const fails = [], notes = [];
 const ok = (cond, what, detail = '') => { if (cond) { pass++; console.log('  pass  ' + what); } else { fails.push(what); console.log('  FAIL  ' + what + (detail ? '  -> ' + detail : '')); } };
 const same = (a, b) => JSON.stringify(a) === JSON.stringify(b);
@@ -300,11 +302,12 @@ const hop = async (page, href) => { await page.waitForSelector(`a[href^="${href}
 		ok((await v.ga()).length === 0 && (await v.calls()).length === 0 && (await v.page.evaluate(() => typeof window.gtag)) === 'undefined', 'a visitor who has not answered: nothing to Google, nothing to Meta, however much they tap'); await v.close(); }
 	{ // the landing page: start-up, one page view, one event per tap, labelled with the advert
 		const v = await visitor({ consent: 'granted' }); await v.go(ON, URL_G); let g = await v.ga();
-		ok(g.length === 5 && g[0][0] === 'js' && same(g[1], ['consent', 'default', { analytics_storage: 'granted', ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied' }]) && g[2][0] === 'config' && g[2][1] === 'G-TEST000000' && g[2][2].send_page_view === false && g[2][2].allow_google_signals === false && g[3][0] === 'set' && g[4][1] === 'page_view', 'start-up: analytics storage only, advertising features off, the tag sends no page view of its own', JSON.stringify(g));
-		const pv = g[4][2], want = { page_kind: 'landing', song_slug: 'swaya', creative_id: 'swaya_chorus', campaign_id: 'viruette_swaya', traffic_source: 'instagram', traffic_medium: 'paid_social', placement: 'instagram_reels' };
+		// the order is the point: Google's tag sends a page view of its own the moment it meets 'js', and only what is ahead of 'js' can stop it
+		ok(g.length === 6 && same(g[0], ['consent', 'default', { analytics_storage: 'granted', ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied' }]) && g[1][0] === 'set' && g[1][1].send_page_view === false && g[1][1].allow_google_signals === false && !g[1][1].page_location.includes('fbclid') && g[2][0] === 'js' && g[3][0] === 'config' && g[3][1] === GA_ID && g[3][2].send_page_view === false && g[3][2].allow_google_signals === false && g[4][0] === 'set' && g[5][1] === 'page_view', 'start-up: consent, then the tag\'s own page view switched off and the cleaned address given, all ahead of js; advertising features off', JSON.stringify(g));
+		const pv = g[5][2], want = { page_kind: 'landing', song_slug: 'swaya', creative_id: 'swaya_chorus', ad_campaign: 'viruette_swaya', traffic_source: 'instagram', traffic_medium: 'paid_social', placement: 'instagram_reels' };
 		ok(Object.entries(want).every(([k, x]) => pv[k] === x), 'page_view says: landing view, which song, which creative, campaign, source, medium and placement', JSON.stringify(pv));
 		ok(pv.page_location.endsWith('/songs/swaya?utm_source=instagram&utm_medium=paid_social&utm_campaign=viruette_swaya&utm_content=swaya_chorus&utm_term=instagram_reels') && !JSON.stringify(g).includes('fbclid') && !JSON.stringify(g).includes('AbCdEf'), 'the address given to Google keeps the campaign labels and drops fbclid', pv.page_location);
-		samples['GA page_view'] = g[4];
+		samples['GA page_view'] = g[5];
 		const taps = [['.ad-hub .hub-main', 'spotify_click', 'track'], ['.ad-hub .hub-second', 'instagram_click', 'band'], ['.hub-rest a >> nth=0', 'youtube_click', 'video'], ['.hub-rest a >> nth=1', 'apple_music_click', 'track'], ['.hub-rest a >> nth=2', 'bandcamp_click', 'release']];
 		for (const [sel] of taps) { await v.page.tap(sel); await v.page.waitForTimeout(250); }
 		const ev = (await v.gaEvents()).filter((e) => e.name !== 'page_view');

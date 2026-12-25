@@ -1290,7 +1290,6 @@ html.watching .dock { visibility: hidden; }
 .home-extras { margin: 0; display: flex; justify-content: center; flex-wrap: wrap; gap: calc(4 * var(--t)); }
 .home-extras .btn { display: inline-flex; align-items: center; gap: calc(3 * var(--t)); min-height: 40px; font-size: max(12px, calc(var(--f) * .8)); }
 .home-extras img { width: calc(9 * var(--t)); height: auto; image-rendering: pixelated; }
-.plate-tag.quiet { background: var(--paper); }
 .none-yet { display: grid; gap: calc(6 * var(--t)); max-width: calc(260 * var(--t)); }
 
 /* less motion, when the visitor's device asks for it: movement becomes an instant change */

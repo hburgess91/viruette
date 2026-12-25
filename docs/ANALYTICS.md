@@ -6,14 +6,14 @@ How visits to viruette.com are measured, how links are named, and how to compare
 
 | Piece | State |
 |---|---|
-| Landing view of song pages | Built. Shown for `utm_medium=paid_social`, `ref=ad` or `ref=landing`. |
-| Meta pixel `1901643983573691` | Built, switched off. Sends `PageView` and `SpotifyClick` on song pages only. |
-| Google Analytics 4 | Built, switched off. Needs a measurement ID (below). No Google tag or Tag Manager was on the site before. |
-| Consent | Visitors in the UK, EU, EEA and Switzerland are asked first, separately for analytics and marketing. Nobody else is asked. Wording awaits approval. |
-| Metricool website tracker | Built, switched off. Metricool's own script, one count per page, under analytics consent. |
-| Metricool account | Connected to Instagram (`viruette.band`), the Facebook page and the YouTube channel. Read only. |
+| Landing view of song pages | Live. Shown for `utm_medium=paid_social`, `ref=ad` or `ref=landing`. 34 songs have one. |
+| Metricool website tracker | Live since 25 December 2026. |
+| Google Analytics 4, `G-PTZZ8PFWSG` | Live since 25 December 2026. |
+| Meta pixel `1901643983573691` | Switched on in the site since 25 December 2026, but **Meta refuses it on viruette.com**: the pixel's traffic permissions in Events Manager do not include the domain, so no event is sent until that is changed. Sends `PageView` and `SpotifyClick` on song pages only. |
+| Consent strip | Words approved and live, 25 December 2026. Visitors in the UK, EU, EEA and Switzerland are asked first, separately for analytics and marketing. Nobody else is asked. |
+| Metricool account | Instagram, Facebook, YouTube, TikTok, the website and the Meta ad account are connected. Read only. |
 
-Nothing is sent to Google or Meta until the site is built with the switches on and published.
+The live settings are in `tools/live_env.sh`, which `tools/deploy_live.sh` reads. Local builds without it have every tracker off.
 
 ## Setting up Google Analytics
 
@@ -22,8 +22,9 @@ Menu names are Google's at the time of writing and do move.
 1. Go to analytics.google.com, sign in with the band's Google account, then **Admin → Create → Property**.
 2. Name it `Viruette`. Set the reporting time zone to **United States, New York** (the Metricool brand uses the same zone, so days line up). Currency: US dollar.
 3. Choose **Web** as the platform, enter `viruette.com`, name the stream `viruette.com`, and create it.
-4. Copy the **Measurement ID** (it looks like `G-XXXXXXXXXX`) and send it over. It is not a secret.
-5. In the stream's **Enhanced measurement** settings, open the page-views options and turn off **Page changes based on browser history events**. The site sends its own page views; leaving this on counts in-site page changes twice.
+4. Copy the **Measurement ID**. Viruette's is `G-PTZZ8PFWSG`. It is not a secret.
+5. **Required.** In the stream's **Enhanced measurement** settings, open the page-views options and turn off **Page changes based on browser history events**. The site sends its own page views; leaving this on counts in-site page changes twice. `sh tools/ga_stream_check.sh` reads the setting as Google serves it, and the publish script stops while it is on.
+   In the same panel, turn off **Form interactions** (the site sends `mailing_list_submit` itself; Google's `form_submit` would be a second, less reliable sign-up event). Leave **Outbound clicks** on: its `click` event, by link domain, covers taps on Spotify, Bandcamp and the rest from the ordinary pages, where the site's own click events do not run.
 6. **Admin → Data display → Custom definitions → Create custom dimension**, event scope, one for each row of the table under "Custom dimensions".
 7. **Admin → Data display → Key events**: add `spotify_click`, `instagram_click`, `youtube_click`, `apple_music_click`, `bandcamp_click`, `mailing_list_submit`. They can only be marked after each has been received once, or typed in by name.
 8. **Admin → Data collection → Data retention**: set to 14 months.
@@ -35,6 +36,14 @@ Menu names are Google's at the time of writing and do move.
 2. In Google Analytics open **Reports → Realtime**. Within a minute there should be one `page_view`.
 3. Tap Spotify. `spotify_click` should appear once, with `song_slug` = `swaya` and `creative_id` = `test`.
 4. Tap "Full site". There should be one more `page_view`, not two.
+
+### How Google's tag is started, and why the order matters
+
+This property's Google tag sets itself up the moment it meets the `js` command, and at that moment sends a page view of its own: the address exactly as it stands (with `fbclid`), none of the site's labels, and consent as it stood then. It ignores `send_page_view: false` in a `config` that comes later. Only what is already queued ahead of `js` is respected. The site therefore queues, in this order: `consent default`, then `set` with `send_page_view: false` and the cleaned address, then `js`, then `config`. Changing that order brings the second page view back.
+
+Stand-ins for `gtag` cannot show this, so `tools/real_tag_check.cjs` runs the local build against Google's real tag (and Meta's real script) with every event request answered locally. Run it before any publish that touches `lib/analytics.ts`, and against `https://viruette.com` afterwards.
+
+Google's tag also keeps some parameter names for itself. `campaign_id` is one: it is swallowed and never arrives as an event parameter, which is why the campaign label is sent as `ad_campaign`.
 
 ## Events
 
@@ -81,7 +90,7 @@ All event scope.
 |---|---|---|
 | Song | `song_slug` | The song's address name, e.g. `swaya` |
 | Creative | `creative_id` | Which video or post (`utm_content`), e.g. `swaya_chorus` |
-| Campaign ID | `campaign_id` | `utm_campaign`, e.g. `viruette_swaya` |
+| Ad campaign | `ad_campaign` | `utm_campaign`, e.g. `viruette_swaya` |
 | Traffic source | `traffic_source` | `utm_source` |
 | Traffic medium | `traffic_medium` | `utm_medium` |
 | Placement | `placement` | `utm_term`, filled by Meta, e.g. `instagram_reels` |
@@ -175,15 +184,15 @@ Expect the tools to disagree. Meta counts a link click when the advert is tapped
 
 ## Switching it on
 
-The site is built with tracking off unless these are set at build time:
+The settings for the public site are in `tools/live_env.sh`. Leave a line out and that tracker is off.
 
 | Setting | Effect |
 |---|---|
-| `GA_MEASUREMENT_ID=G-...` | Turns Google Analytics on |
+| `GA_MEASUREMENT_ID=G-PTZZ8PFWSG` | Turns Google Analytics on |
 | `META_PIXEL=1` | Turns the Meta pixel on |
 | `METRICOOL=1` | Turns Metricool's website tracker on |
 | `CONSENT_ASK`, `CONSENT_YES`, `CONSENT_NO` | The strip's question and two answers. Without them there is no strip and UK and EU visitors are never counted |
 | `CONSENT_AGAIN` | The link that reopens the question |
 | `CONSENT_CHOOSE`, `CONSENT_ANALYTICS`, `CONSENT_MARKETING`, `CONSENT_SAVE` | Let a visitor pick one purpose without the other |
 
-The checks are in `tools/ad_view_test.cjs` and run against two local builds with stand-ins for Google, Meta and Substack.
+The checks are `tools/ad_view_test.cjs` (behaviour, consent, layout) and `tools/tracking_sweep.cjs` (every landing page and the ordinary pages). Both run against local builds with stand-ins for Google, Meta, Metricool and Substack.
