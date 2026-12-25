@@ -9,7 +9,7 @@ How visits to viruette.com are measured, how links are named, and how to compare
 | Landing view of song pages | Live. Shown for `utm_medium=paid_social`, `ref=ad` or `ref=landing`. 34 songs have one. |
 | Metricool website tracker | Live since 25 December 2026. |
 | Google Analytics 4, `G-PTZZ8PFWSG` | Live since 25 December 2026. |
-| Meta pixel `1901643983573691` | Switched on in the site since 25 December 2026, but **Meta refuses it on viruette.com**: the pixel's traffic permissions in Events Manager do not include the domain, so no event is sent until that is changed. Sends `PageView` and `SpotifyClick` on song pages only. |
+| Meta pixel `1901643983573691` | Live since 25 December 2026. Sends `PageView` and `SpotifyClick` on song pages only. Meta first refused it on viruette.com (the pixel's traffic permissions); the owner allowed the domain the same day. |
 | Consent strip | Words approved and live, 25 December 2026. Visitors in the UK, EU, EEA and Switzerland are asked first, separately for analytics and marketing. Nobody else is asked. |
 | Metricool account | Instagram, Facebook, YouTube, TikTok, the website and the Meta ad account are connected. Read only. |
 

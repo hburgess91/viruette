@@ -6,11 +6,12 @@
 // check serves the local build under the public address (so the site's trackers switch on), lets the real scripts load,
 // and answers every event request itself (Google's /g/collect with an empty 204, Meta's /tr and Metricool's count are
 // stopped), reading what each one would have carried.
-const { chromium } = require('playwright'); const crypto = require('crypto');
+const { chromium, devices } = require('playwright'); const crypto = require('crypto');
 const LOCAL = process.argv[2] || 'http://localhost:4182', LIVE = 'https://viruette.com';
 let pass = 0, fail = 0; const ok = (c, name, detail) => { if (c) pass++; else { fail++; console.log('  FAIL', name, detail === undefined ? '' : String(detail).slice(0, 900)); } };
 (async () => { const b = await chromium.launch();
-  const visitor = async ({ free = true } = {}) => { const c = await b.newContext({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 2, isMobile: true, hasTouch: true }); const p = await c.newPage();
+  const visitor = async ({ free = true } = {}) => { // as an iPhone: Meta's script sends nothing at all to a browser that calls itself headless
+    const c = await b.newContext({ ...devices['iPhone 14'] }); const p = await c.newPage();
     const ga = [], raw = [], fb = [], mc = [], warn = []; let gtagLoads = 0;
     // the local build, under the public address
     await c.route(LIVE + '/**', async (r) => { const u = new URL(r.request().url()); try { const res = await r.fetch({ url: LOCAL + u.pathname + u.search });
@@ -51,7 +52,12 @@ let pass = 0, fail = 0; const ok = (c, name, detail) => { if (c) pass++; else { 
     await v.p.locator('a.brand').first().tap(); await v.settle();
     pv = v.ev('page_view'); ok(pv.length === 2 && pv[1].dl === LIVE + '/' && pv[1]['ep.page_kind'] === 'site' && pv[1].dr === clean, 'on to the full site: one more page view, for the home page', JSON.stringify(pv.map((e) => ({ dl: e.dl, dr: e.dr, kind: e['ep.page_kind'] }))));
     ok(v.mc.length === 2 && v.mc[0] === clean && v.mc[1] === LIVE + '/', 'Metricool: one count per page, cleaned address', JSON.stringify(v.mc));
-    console.log('   Meta:', v.fb.length ? v.fb.length + ' request(s) read and stopped: ' + v.fb.map((x) => (x.match(/[?&]ev=([^&\n]+)/) || [])[1]).join(', ') : 'no event request' + (v.warn.length ? ' (' + v.warn[0] + ')' : ''));
+    const fbEv = v.fb.map((x) => Object.fromEntries(new URL(x.split('\n')[0]).searchParams)).filter((e) => e.ev);
+    if (v.warn.some((w) => /unavailable on this website/.test(w))) ok(false, 'Meta accepts the pixel on this website', v.warn[0]);
+    else { const pvs = fbEv.filter((e) => e.ev === 'PageView'), scs = fbEv.filter((e) => e.ev === 'SpotifyClick');
+      ok(pvs.length === 1 && pvs[0].id === '1901643983573691', 'Meta: one PageView for the song page, none for the home page', JSON.stringify(fbEv.map((e) => e.ev)));
+      ok(scs.length === 1 && scs[0]['cd[song_slug]'] === 'swaya' && /^[A-Za-z0-9]{22}$/.test(scs[0]['cd[spotify_track_id]'] || '') && scs[0]['cd[utm_campaign]'] === 'viruette_swaya' && scs[0]['cd[utm_content]'] === 'swaya_chorus' && scs[0]['cd[utm_source]'] === 'instagram', 'Meta: one SpotifyClick, with the song, track and advert labels', JSON.stringify(scs));
+      ok(fbEv.every((e) => !Object.keys(e).some((k) => /^ud\[|^udff\[/.test(k))) && fbEv.length === 2, 'Meta: only those two events, and no visitor details with either', JSON.stringify(fbEv.map((e) => [e.ev, Object.keys(e).filter((k) => /^ud/.test(k))]))); }
     ok(!v.fb.join('\n').includes('tester') && !v.fb.join('\n').includes(hash), 'nothing typed reaches Meta');
     await v.close(); }
 

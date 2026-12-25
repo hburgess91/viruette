@@ -406,3 +406,7 @@ was inferred from the folder they came in are marked provisional in the grant ev
 - Found by the same check: Google's tag swallows a parameter named `campaign_id`. The campaign label is now sent as `ad_campaign`.
 - Found on the live site, not fixable from the site: Meta refuses the pixel on viruette.com because of the pixel's traffic permission settings. No pixel event is sent until the domain is allowed in Events Manager.
 - New `tools/real_tag_check.cjs` runs a build, or the published site, against Google's and Meta's real scripts with every event request answered locally. The stand-in checks could not have caught either fault.
+
+## 25 December 2026: Meta accepts the pixel
+- The owner allowed viruette.com in the pixel's traffic permissions. On the published site Meta's real script now sends one `PageView` per song page and one `SpotifyClick` per tap, with the song, track and advert labels and no visitor details.
+- `tools/real_tag_check.cjs` now checks Meta's events too, and runs as an iPhone: Meta's script sends nothing to a browser that calls itself headless.
