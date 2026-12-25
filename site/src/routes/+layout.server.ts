@@ -36,5 +36,13 @@ export const load = () => {
 		newest: ((releases()[0]?.issued?.value ?? '') as string).slice(0, 10) };
 	// the albums and EPs, for the band's search data on the home page
 	const albums = releases().filter((r) => r.releaseType !== 'single').map((r) => ({ title: r.title as string, href: `/releases/${r.slug}`, date: ((r.issued?.value ?? '') as string) || undefined }));
-	return { albums, bio: (desk?.bioShort ?? null) as string | null, known, nav, next, origin, meta: { fixtures: meta.fixtures as number, asIfApproved: !!meta.asIfApproved, mode: meta.mode as string }, rooms, featured: featured(), social: bandLinks(), contact: (desk?.bookingContact ?? desk?.pressContact ?? null) as string | null };
+	// the band's Meta pixel on song pages (lib/pixel.ts): off unless a build is made with META_PIXEL=1, and even then
+	// nothing is sent until a visitor agrees to marketing tracking
+	const tracking = process.env.META_PIXEL === '1';
+	// The consent notice's wording is the owner's to approve, so none of it lives in the code: it is given when the site is built
+	// (CONSENT_ASK, CONSENT_YES, CONSENT_NO, and CONSENT_AGAIN for the link that asks again). Without all of the first three there
+	// is no notice, nobody can agree, and the pixel sends nothing.
+	const e = process.env;
+	const consentWords = tracking && e.CONSENT_ASK && e.CONSENT_YES && e.CONSENT_NO ? { ask: e.CONSENT_ASK, yes: e.CONSENT_YES, no: e.CONSENT_NO, again: e.CONSENT_AGAIN ?? null } : null;
+	return { tracking, consentWords, albums, bio: (desk?.bioShort ?? null) as string | null, known, nav, next, origin, meta: { fixtures: meta.fixtures as number, asIfApproved: !!meta.asIfApproved, mode: meta.mode as string }, rooms, featured: featured(), social: bandLinks(), contact: (desk?.bookingContact ?? desk?.pressContact ?? null) as string | null };
 };

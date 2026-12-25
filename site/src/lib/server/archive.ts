@@ -116,6 +116,34 @@ export function nextSteps(uid: string): { label: string; reason: string; href: s
 }
 
 /** What the player needs to know about a recording, and nothing else. */
+/** A song page reached from an advert offers six ways on, together (lib/components/AdHub.svelte). These are the first
+ *  five, in order, each the most exact address the archive holds and never a guessed one: the song's own Spotify track;
+ *  the band on Instagram; the song's official video, else the band's channel; the song on Apple Music, else the band
+ *  there; the song's Bandcamp track, else its release, else the band's page. `exact` says which was found. A song with
+ *  no Spotify track of its own has no advert view. The sixth, the mailing list, is the site's own form. */
+export const adHub = (work: string) => {
+	const live = (uid: string | undefined, service: string) => (uid ? linksOf(uid).find((c) => c.linkStatus !== 'dead' && c.service === service) : undefined);
+	const TRACK = /^https:\/\/open\.spotify\.com\/track\/([A-Za-z0-9]{22})$/, VIDEO = /^https:\/\/(?:www\.youtube\.com\/watch\?v=|youtu\.be\/)[A-Za-z0-9_-]{11}$/;
+	const tracks = all('tracks').filter((t) => t.recording && worksOf(t.recording.uid).some((w) => w.uid === work))
+		.sort((a, b) => String(get(a.release?.uid)?.issued?.value ?? '9').localeCompare(String(get(b.release?.uid)?.issued?.value ?? '9')));
+	const t = tracks.find((t) => TRACK.test((live(t.recording.uid, 'spotify')?.canonicalUrl ?? '') as string));
+	if (!t) return null;
+	const rec = t.recording.uid as string, band = (desk?.homeAct?.uid ?? 'act_viruette') as string, spotify = live(rec, 'spotify')!;
+	const film = all('films').find((f) => f.type === 'music-video' && f.embedOk && VIDEO.test(f.externalUrl ?? '') && (f.about ?? []).some((a: Ref) => a.uid === work));
+	const apple = live(rec, 'apple-music'), bcTrack = live(rec, 'bandcamp'), bcRelease = releasesOf(rec).map((x) => live(x.release.uid as string, 'bandcamp')).find(Boolean);
+	// the words are the ones these links already carry elsewhere on the site: the service's name on a song's own page,
+	// and "Viruette on <service>" as the spoken name of a link to the band's page (components/Elsewhere.svelte)
+	const own = (service: string, text: string, url: string, exact: string) => ({ service, text, url, exact, name: null as string | null });
+	const bands = (service: string, url?: string, exact = 'band') => { const c = live(band, service); return c ? { service, text: c.linkText as string, url: url ?? (c.canonicalUrl as string), exact, name: `Viruette on ${c.linkText}` } : null; };
+	const links = [
+		own('spotify', 'Spotify', spotify.canonicalUrl as string, 'track'),
+		bands('instagram'),
+		bands('youtube', film?.externalUrl as string | undefined, film ? 'video' : 'band'),
+		apple ? own('apple-music', 'Apple Music', apple.canonicalUrl as string, 'track') : bands('apple-music'),
+		bands('bandcamp', (bcTrack ?? bcRelease)?.canonicalUrl as string | undefined, bcTrack ? 'track' : bcRelease ? 'release' : 'band')
+	].filter((l) => l !== null);
+	return { trackId: TRACK.exec(spotify.canonicalUrl as string)![1], spotify: spotify.canonicalUrl as string, links };
+};
 /** The sleeve a recording came in: the artwork of the first release it is on. */
 export const coverOf = (recording: string) => releasesOf(recording).map((x) => photo(x.release.artwork)).find((p) => p !== null) ?? null;
 export const playable = (r?: Rec | null) => r?.audio ? { uid: r.uid as string, title: r.displayTitle as string, url: '/' + r.audio.url, durationS: (r.audio.durationS ?? r.durationS ?? 0) as number, href: `/recordings/${r.uid}`, fixture: !!r.fixture, art: coverOf(r.uid)?.thumb ?? null } : null;

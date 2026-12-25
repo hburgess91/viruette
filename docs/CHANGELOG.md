@@ -357,3 +357,18 @@ was inferred from the folder they came in are marked provisional in the grant ev
 - Photos: no written descriptions anywhere (the owner asked twice). Each photo is labelled by album and number, covers by record, video stills by video.
 - Demos on a phone: "All demos" stays pinned at the top while scrolling a record's demos, and the Demos key always returns to the list of records.
 - Search data and llms.txt: the band's Wikidata (Q142884643) and MusicBrainz entries.
+
+## 24 December 2026: advert view of song pages (LOCAL, not published)
+- Song pages: an advert view (ref=ad or utm_medium=paid_social in the address) gathers six ways on under the title: the song on Spotify, the band on Instagram, the video, Apple Music, Bandcamp and the mailing list. Every other visit is unchanged, pixel for pixel. No new wording.
+- Meta pixel for song pages (lib/pixel.ts): written and tested against a stand-in, switched off (META_PIXEL=1 at build turns it on) and held behind a consent state that nothing can yet grant. Nothing was sent to Meta.
+- tools/ad_view_test.cjs: the local checks. Song pages now declare their canonical address.
+- Later the same day, at the owner's direction (still LOCAL, not published): in the advert view the sleeve gives way to the pixel mannequin (15 KB, in place of a 116 KB picture), and the on-site recordings list and the whole footer are left out, so the only ways off the page are the six choices, the sign-up form and the Home key.
+- Every page: the sign-up form's email field is now at least 16px, so iPhones no longer zoom the page when it is tapped. This is the one change to ordinary pages.
+- Tile names are sized to the tile, so no name breaks mid-word.
+- A consent strip is built but holds no wording: its words are given when the site is built (CONSENT_ASK, CONSENT_YES, CONSENT_NO, CONSENT_AGAIN, alongside META_PIXEL=1). Without them there is no strip, nobody can agree, and nothing is sent. The wording awaits the owner's approval.
+- The key beside the wordmark in the advert view reads "Full site" (the owner's wording), since a visitor from an advert does not know what "Home" is home to.
+
+## 25 December 2026: advert view published; who is asked about tracking
+- Published to viruette.com at the owner's word, with tracking still OFF (the build switch META_PIXEL is unset, so there is no Meta script, request, cookie or strip for anyone).
+- The owner's rule for when tracking is switched on: visitors in the UK and the EU are asked first (the strip along the bottom); nobody else is asked. The Worker reads the country Cloudflare gives for each request and marks the page for visitors known to be elsewhere; with no mark the page asks, so an unknown country ends in asking. The country is kept nowhere.
+- Still needed before tracking can be switched on: the owner's approval of the strip's wording (given at build time, held nowhere in the code), and the owner's word to switch it on.

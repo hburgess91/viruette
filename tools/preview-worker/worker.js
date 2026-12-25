@@ -37,6 +37,25 @@ p{color:#a8322d;font:14px "Courier New",monospace;margin:10px 0 0}</style>
 		{ status: 401, headers: { 'Content-Type': TYPES.html, 'Cache-Control': 'no-store', ...quiet } });
 }
 
+// ---- who must be asked before marketing tracking ----
+// The owner's rule: visitors in the UK and the EU are asked before the site's Meta pixel does anything; nobody else is asked.
+// Cloudflare tells the Worker which country a request comes from. When that country is known and is not one of those below,
+// the page's <html> gets data-consent="free", which lib/consent.ts reads. With no such mark the page asks first, so an unknown
+// country, a hidden one, or any fault here ends in asking. The country is used for this and kept nowhere.
+// >>> ask-first rule (tools/ad_view_test.cjs runs the lines between these two marks)
+// The EU's 27, the rest of the EEA (IS LI NO), the UK with its Crown Dependencies and Gibraltar, Switzerland, and the EU's
+// outlying territories that have codes of their own.
+const ASK_FIRST = new Set('AT BE BG HR CY CZ DK EE FI FR DE GR HU IE IT LV LT LU MT NL PL PT RO SK SI ES SE IS LI NO GB GG JE IM GI CH AX GF GP MQ RE YT MF BL PM'.split(' '));
+const freeToCount = (cf) => !!cf && typeof cf.country === 'string' && /^[A-Z]{2}$/.test(cf.country) && cf.country !== 'XX' && cf.isEUCountry !== '1' && !ASK_FIRST.has(cf.country);
+function marked(bytes, cf) {
+	try {
+		if (!freeToCount(cf)) return bytes;
+		const html = new TextDecoder().decode(bytes), i = html.indexOf('<html ');
+		return i < 0 || i > 200 ? bytes : new TextEncoder().encode(html.slice(0, i + 6) + 'data-consent="free" ' + html.slice(i + 6));
+	} catch { return bytes; }
+}
+// <<< ask-first rule
+
 // The static build writes /x as x.html and /x/ as x/index.html or x.html.
 function candidates(pathname) {
 	let p = decodeURIComponent(pathname).replace(/^\/+/, '');
@@ -56,7 +75,7 @@ async function serve(request, env) {
 		const hashed = /^(_app\/immutable|media)\//.test(key);
 		const base = { 'Content-Type': type, 'Accept-Ranges': 'bytes', 'Cache-Control': hashed ? 'public, max-age=31536000, immutable' : 'public, no-cache', ...quiet };
 		const range = request.headers.get('Range'), inner = INDEX[key];
-		if (inner && !range) return new Response(request.method === 'HEAD' ? null : SITE.slice(inner[0], inner[0] + inner[1]), { status: 200, headers: base });
+		if (inner && !range) { const body = SITE.slice(inner[0], inner[0] + inner[1]); return new Response(request.method === 'HEAD' ? null : ext === 'html' ? marked(body, request.cf) : body, { status: 200, headers: base }); }
 		if (range) {
 			const body = inner ? SITE.slice(inner[0], inner[0] + inner[1]) : await env.FILES.get(key, { type: 'arrayBuffer' });
 			if (body === null) continue;

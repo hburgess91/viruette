@@ -962,7 +962,7 @@ a.tl-title:hover b { text-decoration: underline; text-decoration-thickness: var(
 .list { display: grid; gap: calc(3 * var(--t)); width: min(100%, calc(190 * var(--t))); }
 .list label { font-family: var(--typed); font-size: calc(6 * var(--t)); letter-spacing: .12em; text-transform: uppercase; color: var(--rain); }
 .list-row { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: calc(3 * var(--t)); }
-.list input[type="email"] { min-width: 0; min-height: 44px; padding: 0 calc(5 * var(--t)); font-family: var(--typed); font-size: calc(7 * var(--t)); color: var(--ink); background: var(--page); border: 0; box-shadow: inset 0 0 0 var(--t) #000, inset calc(2 * var(--t)) calc(2 * var(--t)) 0 rgba(0, 0, 0, .18); border-radius: 0; }
+.list input[type="email"] { min-width: 0; min-height: 44px; padding: 0 calc(5 * var(--t)); font-family: var(--typed); font-size: max(16px, calc(7 * var(--t))); color: var(--ink); background: var(--page); border: 0; box-shadow: inset 0 0 0 var(--t) #000, inset calc(2 * var(--t)) calc(2 * var(--t)) 0 rgba(0, 0, 0, .18); border-radius: 0; }
 .list input[type="email"]::placeholder { color: var(--petrol-3); opacity: .7; }
 .list input[type="email"]:focus-visible { outline: calc(2 * var(--t)) solid var(--lamp); outline-offset: var(--t); }
 .list button { min-height: 44px; padding-inline: calc(7 * var(--t)); cursor: pointer; }
@@ -1309,3 +1309,78 @@ html.watching .dock { visibility: hidden; }
 .press-bio { margin: 0 0 calc(10 * var(--t)); max-width: 40rem; color: var(--page); font-size: max(15px, calc(var(--f) * .95)); line-height: 1.5; }
 /* home: one plain line under the name, so a reader (and a search engine) knows what and where the band is */
 .home-tag { margin: calc(-4 * var(--t)) 0 0; font-family: var(--typed); text-transform: uppercase; letter-spacing: .08em; text-wrap: balance; color: var(--paper); font-size: max(12px, calc(var(--f) * .72)); text-align: center; }
+
+/* ---------- a song page reached from an advert (ref=ad or utm_medium=paid_social; lib/ad.svelte.ts) ----------
+   The song's six ways on sit together under its title: Spotify as the lit key, Instagram under it, then the video,
+   Apple Music and Bandcamp, and the mailing list. Without the class on <html> none of this shows and the page is as
+   it always was. */
+.ad-head { display: contents; }
+.hub-art, .ad-hub { display: none; }
+/* the sleeve is large enough to be recognised at once by someone who has just seen it in the advert */
+/* one centred column, the way a release page is usually set: the sleeve as the picture, the song's name under it, then the ways to hear it */
+html.ad-view .page.has-hub, html.ad-view:has(.has-hub) .keys-bar { max-width: calc(max(230 * var(--t), 400px) + 2 * var(--pad)); }
+/* On a short screen the sleeve is the one part that gives, so the sign-up form still shows without scrolling. Its height is the window less
+   what stands above it (--ad-top, the header) and what follows it in the block (--ad-rest, an estimate: if a long title runs to two lines the
+   form simply sits a little lower). */
+html.ad-view .has-hub .ad-head { --ad-top: calc(64 * var(--t)); --ad-rest: max(388px, calc(210 * var(--t) + 76px)); --ad-strip: 0px; --ad-room: calc(100vh - var(--ad-top) - 3 * var(--t) - var(--ad-rest) - var(--ad-strip)); display: flex; flex-direction: column; align-items: center; gap: calc(5 * var(--t)); text-align: center; }
+@supports (height: 100svh) { html.ad-view .has-hub .ad-head { --ad-room: calc(100svh - var(--ad-top) - 3 * var(--t) - var(--ad-rest) - var(--ad-strip)); } }
+html.ad-view .has-hub .hub-art { display: block; flex: none; height: clamp(calc(44 * var(--t)), var(--ad-room), calc(128 * var(--t))); width: auto; aspect-ratio: 212 / 308; image-rendering: pixelated; }
+html.ad-view .has-hub .ad-head > .title { flex: none; }
+html.ad-view .has-hub .ad-hub { display: grid; flex: none; gap: calc(5 * var(--t)); width: 100%; }
+html.ad-view .has-hub .stream-btns { display: none; }
+/* no words in the advert view; what else is known about the song stays, in the one column */
+html.ad-view .has-hub #words .sheet, html.ad-view .has-hub #words:not(:has(> :not(.sheet))) { display: none; }
+html.ad-view .has-hub .grid2 { grid-template-columns: minmax(0, 1fr); }
+/* the one mailing-list form moves from the footer into the block; its place is kept so nothing jumps as it arrives */
+html.ad-view:has(.has-hub) .foot, html.ad-view .has-hub .ad-off { display: none; }
+/* the advert view has one job, so the row of keys steps aside; the wordmark still leads home, and the breadcrumb and footer still lead into the site */
+html.ad-view:has(.has-hub) .keys-bar .keys { display: none; }
+/* in their place, one key home beside the wordmark; the line of links above the title goes too */
+.ad-home { display: none; }
+html.ad-view:has(.has-hub) .keys-bar { justify-content: space-between; flex-wrap: nowrap; }
+html.ad-view:has(.has-hub) .ad-home { display: inline-flex; flex: none; align-items: center; justify-content: center; gap: calc(3 * var(--t)); padding: 0 calc(8 * var(--t)); min-width: calc(54 * var(--t)); }
+.ad-home .ico-home { width: calc(8 * var(--t)); height: calc(8 * var(--t)); fill: currentColor; shape-rendering: crispEdges; }
+html.ad-view .has-hub .crumb { display: none; }
+.ad-hub :is(.plate, .btn) img { width: calc(11 * var(--t)); height: auto; image-rendering: pixelated; flex: none; }
+.ad-hub .btn { gap: calc(4 * var(--t)); min-width: 0; }
+.ad-hub .hub-main { width: 100%; min-height: max(52px, calc(30 * var(--t))); gap: calc(5 * var(--t)); font-size: calc(var(--f) * 1.25); letter-spacing: .06em; }
+.ad-hub .hub-main img { width: calc(13 * var(--t)); }
+/* the lit key is already lit, so keyboard focus gets a plain ring as well */
+.ad-hub .hub-main:focus-visible { outline: calc(2 * var(--t)) solid var(--page); outline-offset: calc(2 * var(--t)); }
+.ad-hub .hub-second { width: 100%; min-height: 48px; }
+/* size says what matters: the song on Spotify largest, Instagram next, then three small tiles side by side, sign above name */
+.hub-rest { margin: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: calc(4 * var(--t)); }
+.hub-rest .hub-tile { flex-direction: column; justify-content: flex-start; gap: calc(2 * var(--t)); min-height: 0; height: 100%; padding: calc(4 * var(--t)) 0 calc(3 * var(--t)); font-size: max(12px, calc(var(--f) * .66)); line-height: 1.15; overflow-wrap: anywhere; min-width: 0; letter-spacing: 0; text-align: center; white-space: normal; text-wrap: balance; }
+@supports (width: 1cqw) { .ad-hub .hub-rest { container-type: inline-size; } .hub-rest .hub-tile { font-size: clamp(12px, calc(((100cqw - 8 * var(--t)) / 3 - 24 * var(--t)) / 5.85), calc(var(--f) * .9)); } }
+.hub-rest .hub-tile img { width: calc(13 * var(--t)); }
+.hub-list { min-height: calc(58 * var(--t)); margin-top: calc(3 * var(--t)); }
+.hub-list .list { width: 100%; }
+/* the form's one line of explanation stays on one line, so the block's height is known */
+.hub-list .list-why { font-size: clamp(12px, 3.4vw, calc(var(--f) * .72)); }
+/* one small movement on the page: a glint crosses the Spotify key twice, soon after it appears, and then it is still */
+.ad-hub .hub-main { position: relative; overflow: hidden; }
+.ad-hub .hub-main::after { content: ""; position: absolute; top: 0; bottom: 0; left: -30%; width: calc(14 * var(--t)); pointer-events: none; background: linear-gradient(90deg, transparent, rgba(255, 252, 228, .8) 35% 65%, transparent); transform: skewX(-22deg); opacity: 0; }
+@media (prefers-reduced-motion: no-preference) { html.ad-view .ad-hub .hub-main::after { animation: ad-glint 1.1s steps(16) 1.1s 2; } }
+@keyframes ad-glint { 0% { left: -30%; opacity: 1; } 100% { left: 115%; opacity: 1; } }
+/* a phone on its side: sleeve and title share a row, so the Spotify key is still on the first screen */
+@media (orientation: landscape) and (max-height: 500px) {
+  html.ad-view .has-hub .ad-head { flex-direction: row; flex-wrap: wrap; justify-content: center; }
+  html.ad-view .has-hub .hub-art { height: calc(36 * var(--t)); }
+  html.ad-view .has-hub .ad-hub { flex: 1 0 100%; }
+}
+@media (max-width: 759px), (max-aspect-ratio: 1/1) {
+  /* a phone: the title, the sleeve and the Spotify key all on the first screen */
+  html.ad-view .page.has-hub { gap: calc(5 * var(--t)); padding-top: calc(2 * var(--t)); }
+  html.ad-view .has-hub .ad-head { --ad-top: calc(58 * var(--t)); }
+  .ad-hub .hub-second { min-height: 44px; }
+}
+
+/* The consent strip (shown only when the site is built with tracking on and with its approved wording): thin, along the bottom, over none of
+   the ways to listen. Room is kept for it from the first paint while the question is open, so nothing moves when it arrives. */
+.consent { position: fixed; z-index: 25; left: 0; right: 0; bottom: 0; display: flex; align-items: center; justify-content: center; gap: calc(4 * var(--t)); min-height: 64px; padding: calc(3 * var(--t)) var(--pad) calc(3 * var(--t) + env(safe-area-inset-bottom)); background: var(--night); border-top: var(--t) solid #000; box-shadow: 0 calc(-2 * var(--t)) 0 rgba(0, 0, 0, .35); }
+.consent p { margin: 0; flex: 0 1 46ch; font: 13px/1.3 var(--text); color: var(--mist); }
+.consent .btn { flex: none; min-width: 52px; min-height: 44px; font-size: max(13px, calc(var(--f) * .72)); letter-spacing: 0; }
+html:not(.consent-done, [data-consent="free"]) main.has-consent:has(.has-hub, .page) { padding-bottom: 64px; }
+html:not(.consent-done, [data-consent="free"]) main.has-consent .ad-head { --ad-strip: 64px; }
+.consent-again { margin: 0; padding: calc(4 * var(--t)) var(--pad) calc(10 * var(--t)); text-align: center; }
+.consent-again button { min-height: 44px; padding: 0 calc(4 * var(--t)); background: none; border: 0; font: 12px var(--typed); letter-spacing: .08em; text-transform: uppercase; color: var(--rain); text-decoration: underline; cursor: pointer; }
