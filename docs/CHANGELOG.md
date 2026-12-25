@@ -417,3 +417,6 @@ was inferred from the folder they came in are marked provisional in the grant ev
 
 ## 25 December 2026: bio reworded for search
 - The owner asked for the bio to be reworded for search. It now opens "Viruette is a Boston indie rock band", names both albums with their years and the 2025 Boston Music Awards nomination, and keeps the owner's closing line. It shows on Press, in the home page's search data and in llms.txt.
+
+## 25 December 2026: clip tool
+- `tools/clip.cjs` films a released song's Watch picture as a vertical 1080 by 1920 clip with its audio, opening two bars before the loudest chorus, frame by frame against a stopped clock. `--canvas` makes a silent loop of at most 8 seconds with no lettering. The clips are for the band to post; nothing on the site changed.
