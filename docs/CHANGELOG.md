@@ -411,6 +411,9 @@ was inferred from the folder they came in are marked provisional in the grant ev
 - The owner allowed viruette.com in the pixel's traffic permissions. On the published site Meta's real script now sends one `PageView` per song page and one `SpotifyClick` per tap, with the song, track and advert labels and no visitor details.
 - `tools/real_tag_check.cjs` now checks Meta's events too, and runs as an iPhone: Meta's script sends nothing to a browser that calls itself headless.
 
-## 26 December 2026: home page title, description and accolades for search
+## 25 December 2026: home page title, description and accolades for search
 - With the owner's approval the home page title is now "Viruette / Boston indie rock band" and its description names the 2025 Boston Music Awards nomination.
 - The nominations and honours shown on Press are now also in the band's search data on the home page (schema.org `award`).
+
+## 25 December 2026: bio reworded for search
+- The owner asked for the bio to be reworded for search. It now opens "Viruette is a Boston indie rock band", names both albums with their years and the 2025 Boston Music Awards nomination, and keeps the owner's closing line. It shows on Press, in the home page's search data and in llms.txt.
