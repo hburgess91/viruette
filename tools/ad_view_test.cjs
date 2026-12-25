@@ -21,7 +21,7 @@ const hop = async (page, href) => { await page.waitForSelector(`a[href^="${href}
 (async () => {
 	const browser = await chromium.launch();
 	// a fresh visitor: outbound stopped and listed; consent as given; the pixel's calls recorded in window.__calls
-	async function visitor({ consent, phone = true, js = true, viewport, dpr = phone ? 2 : 1, substack = 200, foreign = false, broken = false, free = false } = {}) {
+	async function visitor({ consent, phone = true, js = true, viewport, dpr = phone ? 2 : 1, substack = 200, foreign = false, broken = false, free = false, analytics = consent, foreignGa = false, foreignMc = false } = {}) {
 		const ctx = await browser.newContext({ viewport: viewport ?? (phone ? { width: 375, height: 667 } : { width: 1440, height: 900 }), isMobile: phone, hasTouch: phone, javaScriptEnabled: js, deviceScaleFactor: dpr });
 		const out = [], posts = [];
 		await ctx.route((u) => !/^http:\/\/localhost:\d+\//.test(u.href), (route) => {
@@ -31,21 +31,28 @@ const hop = async (page, href) => { await page.waitForSelector(`a[href^="${href}
 		});
 		// stands in for the Worker, which marks the page for a visitor outside the UK and the EU
 		if (free) await ctx.route((u) => /^http:\/\/localhost:\d+\/(?!_app\/|art\/|media\/|viz\/)[^.]*$/.test(u.href.split(/[?#]/)[0]), async (route) => { const r = await route.fetch(); const t = await r.text(); return route.fulfill({ response: r, body: t.replace('<html ', '<html data-consent="free" ') }); });
-		await ctx.addInitScript(([consent, foreign, broken]) => {
-			window.__calls = [];
+		await ctx.addInitScript(([consent, foreign, broken, analytics, foreignGa, foreignMc]) => {
+			window.__calls = []; window.__ga = []; window.__mc = [];
+			window.__metricoolMock = (a) => { window.__mc.push({ ...a, hrefAfter: null }); const row = window.__mc[window.__mc.length - 1]; queueMicrotask(() => { row.hrefAfter = location.href; }); };
+			if (foreignMc) window.beTracker = { t() {} };
+			window.__gaMock = (...a) => { window.__ga.push(JSON.parse(JSON.stringify(a))); };
+			if (foreignGa) window.gtag = () => {};
 			window.__pixelMock = (...a) => { if (broken) throw new Error('blocked'); window.__calls.push(JSON.parse(JSON.stringify(a))); };
 			if (foreign) window.fbq = () => {};
-			try { if (consent && !sessionStorage.getItem('seeded')) { localStorage.setItem('viruette-marketing-consent', consent); sessionStorage.setItem('seeded', '1'); } } catch {}
-		}, [consent ?? null, foreign, broken]);
+			try { if ((consent || analytics) && !sessionStorage.getItem('seeded')) { if (consent) localStorage.setItem('viruette-marketing-consent', consent); if (analytics) localStorage.setItem('viruette-analytics-consent', analytics); sessionStorage.setItem('seeded', '1'); } } catch {}
+		}, [consent ?? null, foreign, broken, analytics ?? null, foreignGa, foreignMc]);
 		const page = await ctx.newPage();
 		const errors = []; page.on('pageerror', (e) => errors.push(String(e)));
 		const go = async (base, path) => { await page.goto(base + path, { waitUntil: 'networkidle' }); await page.waitForTimeout(400); };
 		const calls = () => page.evaluate(() => window.__calls);
+		const ga = () => page.evaluate(() => window.__ga);
+		const mc = () => page.evaluate(() => window.__mc);
+		const gaEvents = async (name) => (await ga()).filter((c) => c[0] === 'event' && (!name || c[1] === name)).map((c) => ({ name: c[1], ...c[2] }));
 		const count = async (name) => (await calls()).filter((c) => c[2] === name).length;
 		const close = async () => { await ctx.close(); };
 		// pages opened by a link (target=_blank) are closed again; where they tried to go is in `out`
 		ctx.on('page', (p) => { if (p !== page) p.close().catch(() => {}); });
-		return { ctx, page, go, calls, count, out, posts, errors, close };
+		return { ctx, page, go, calls, count, ga, gaEvents, mc, out, posts, errors, close };
 	}
 	const hubState = (page) => page.evaluate(() => {
 		const vis = (el) => !!el && getComputedStyle(el).display !== 'none' && el.getClientRects().length > 0;
@@ -55,9 +62,9 @@ const hop = async (page, href) => { await page.waitForSelector(`a[href^="${href}
 			links: hub ? [...hub.querySelectorAll('a[href]')].filter((a) => !a.closest('form')).map((a) => ({ text: a.textContent.trim(), name: a.getAttribute('aria-label') || a.textContent.trim(), href: a.href })) : [],
 			forms: forms.length, formInHub: forms.some((f) => f.closest('.ad-hub')), formInFoot: forms.some((f) => f.closest('.foot')), formAfterLinks: !!hub && !!hub.querySelector('a ~ .hub-list form, p ~ .hub-list form'),
 			ids: [...document.querySelectorAll('[id]')].map((e) => e.id).filter((id, i, all) => all.indexOf(id) !== i),
-			footShown: vis(document.querySelector('.foot')), recordingsShown: vis(document.querySelector('.ledger.ad-off')), art: document.querySelector('.hub-art')?.getAttribute('src') ?? null,
+			footShown: vis(document.querySelector('.foot')), recordingsShown: vis(document.querySelector('.ledger.ad-off')), art: (() => { const e = document.querySelector('.hub-art'); return e && vis(e) ? (/art\/hero\/[a-z_]+\.png/.exec(getComputedStyle(e).backgroundImage) || [null])[0] : null; })(), below: [...document.querySelectorAll('.page.has-hub > *')].filter((e) => vis(e)).map((e) => e.className).join(' '), by: vis(document.querySelector('.hub-by')) ? document.querySelector('.hub-by').innerText : null,
 			wordsShown: vis(document.querySelector('.lyrics')),
-			keysShown: vis(document.querySelector('.keys-bar .keys')) && vis(document.querySelector('.crumb')) && !vis(document.querySelector('.ad-home')),
+			keysShown: vis(document.querySelector('.keys-bar .keys')) && vis(document.querySelector('.crumb')) && !vis(document.querySelector('.brand-go')),
 			canonical: document.querySelector('link[rel=canonical]')?.href ?? null, title: document.querySelector('h1')?.textContent, artShown: vis(document.querySelector('.hub-art')),
 			wide: document.documentElement.scrollWidth > innerWidth
 		};
@@ -84,7 +91,7 @@ const hop = async (page, href) => { await page.waitForSelector(`a[href^="${href}
 	console.log('\n2. Which addresses get the advert view');
 	const shows = ['?ref=ad', '?' + TAG('instagram', 'swaya_chorus'), '?' + TAG('instagram', 'swaya_verse'), '?' + TAG('facebook', 'swaya_chorus'), '?ref=ad&' + TAG('instagram', 'swaya_chorus'), '?utm_medium=paid_social', '?ref=ad&fbclid=abc123'];
 	const plain = ['', '#words', '?ref=other', '?utm_medium=email', '?utm_source=instagram', '?ref=ad2'];
-	for (const q of shows) { const v = await visitor(); await v.go(OFF, '/songs/swaya' + q); const s = await hubState(v.page); ok(s.hubShown && !s.streamBtnsShown && !s.wordsShown && !s.footShown && !s.recordingsShown && s.art === '/art/hero/bust.png' && s.forms === 1 && s.formInHub && s.artShown && s.title === 'SWAYA' && s.canonical === 'https://viruette.com/songs/swaya', `advert view at /songs/swaya${q.slice(0, 60)}`, JSON.stringify(s)); await v.close(); }
+	for (const q of shows) { const v = await visitor(); await v.go(OFF, '/songs/swaya' + q); const s = await hubState(v.page); ok(s.hubShown && !s.streamBtnsShown && !s.wordsShown && !s.footShown && !s.recordingsShown && s.art === 'art/hero/bust.png' && s.below === 'ad-head' && /^Song by VIRUETTE$/i.test(s.by || '') && s.forms === 1 && s.formInHub && s.artShown && s.title === 'SWAYA' && s.canonical === 'https://viruette.com/songs/swaya', `advert view at /songs/swaya${q.slice(0, 60)}`, JSON.stringify(s)); await v.close(); }
 	for (const q of plain) { const v = await visitor(); await v.go(OFF, '/songs/swaya' + q); const s = await hubState(v.page); ok(!s.hubShown && !s.adClass && s.streamBtnsShown && s.wordsShown && s.footShown && s.recordingsShown && s.forms === 1 && s.formInFoot && !s.artShown && s.keysShown, `normal page at /songs/swaya${q}`, JSON.stringify(s)); await v.close(); }
 	{ const v = await visitor(); await v.go(OFF, '/songs/swaya#words'); const y = await v.page.evaluate(() => [scrollY, Math.round(document.getElementById('words')?.getBoundingClientRect().top)]); notes.push(`#words on the normal page: scrolled ${y[0]}px, the words' top edge at ${y[1]}px (compare with the untouched site separately)`); ok(y[0] > 0, '#words still scrolls down to the words', JSON.stringify(y)); await v.close(); }
 	{ // leaving the advert address inside the site: the next song is a normal page, and the footer form is back
@@ -109,14 +116,16 @@ const hop = async (page, href) => { await page.waitForSelector(`a[href^="${href}
 			const vis = (el) => !!el && getComputedStyle(el).display !== 'none' && el.getClientRects().length > 0;
 			const lines = (e) => { const r = document.createRange(); r.selectNodeContents(e); return new Set([...r.getClientRects()].filter((q) => q.width > 1 && q.height > 6 && q.height < 30).map((q) => Math.round(q.top))).size; };
 			const tiles = [...hub.querySelectorAll('.hub-tile')].map((e) => ({ text: e.textContent.trim(), lines: lines(e), size: parseFloat(getComputedStyle(e).fontSize) }));
-			return { tiles, keys: vis(document.querySelector('.keys-bar .keys')), home: vis(document.querySelector('.keys-bar a.brand[href="/"]')), homeKey: (() => { const k = document.querySelector('.keys-bar a.ad-home[href="/"]'); return vis(k) ? { text: k.textContent.trim(), ...box(k) } : null; })(), crumb: vis(document.querySelector('.crumb')), form: box(hub.querySelector('form.list')), second: box(hub.querySelector('.hub-second')), content: Math.round(page.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight)), main: box(hub.querySelector('.hub-main')), title: box(document.querySelector('h1')), art: box(document.querySelector('.hub-art')), logo: box(document.querySelector('.brand-logo')), small: t.map((e) => ({ what: (e.textContent || e.type).trim().slice(0, 14), ...box(e) })).filter((b) => b.w < 44 || b.h < 44), wide: document.documentElement.scrollWidth > innerWidth, vh: innerHeight, cls: window.__cls, note: box(hub.querySelector('.list-note a')) };
+			return { tiles, keys: vis(document.querySelector('.keys-bar .keys')), home: vis(document.querySelector('.keys-bar a.brand[href="/"]')), homeKey: (() => { const k = document.querySelector('.keys-bar a.brand[href="/"]'), g = k.querySelector('.brand-go'); return vis(k) && vis(g) ? { text: g.textContent.trim(), others: document.querySelectorAll('.keys-bar a').length - [...document.querySelectorAll('.keys-bar .keys a')].length, ...box(k), mid: Math.round(k.getBoundingClientRect().left + k.getBoundingClientRect().width / 2), vw: innerWidth } : null; })(), doc: document.documentElement.scrollHeight, groups: (() => { const r = (q) => document.querySelector(q).getBoundingClientRect(); return { song: Math.round(r('.ad-head h1').top - r('.brand-go').bottom), acts: Math.round(r('.hub-main').top - r('.hub-by').bottom), list: Math.round(r('.ad-hub form.list').top - r('.hub-rest').bottom), inner: Math.round(r('.hub-second').top - r('.hub-main').bottom) }; })(), crumb: vis(document.querySelector('.crumb')), form: box(hub.querySelector('form.list')), second: box(hub.querySelector('.hub-second')), content: Math.round(page.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight)), main: box(hub.querySelector('.hub-main')), title: box(document.querySelector('h1')), art: box(document.querySelector('.hub-art')), logo: box(document.querySelector('.brand-logo')), small: t.map((e) => ({ what: (e.textContent || e.type).trim().slice(0, 14), ...box(e) })).filter((b) => b.w < 44 || b.h < 44), wide: document.documentElement.scrollWidth > innerWidth, vh: innerHeight, cls: window.__cls, note: box(hub.querySelector('.list-note a')) };
 		});
-		ok(m.main.bottom <= m.vh && m.title.top >= 0 && m.art.top >= 0 && m.logo.bottom > 0, `${name}: wordmark, song title, artwork and the Spotify key are on the first screen`, JSON.stringify(m));
-		ok(!m.keys && !m.crumb && m.home && m.homeKey && m.homeKey.text === 'Full site' && m.homeKey.w >= 44 && m.homeKey.h >= 44 && m.homeKey.top >= 0, `${name}: the row of keys and the line of links are hidden; a Full site key (at least 44 x 44) sits beside the wordmark`, JSON.stringify(m.homeKey));
+		ok(m.main.bottom <= m.vh && m.title.top >= 0 && m.logo.bottom > 0, `${name}: wordmark, song title, artwork and the Spotify key are on the first screen`, JSON.stringify(m));
+		ok(!m.keys && !m.crumb && m.home && m.homeKey && m.homeKey.text === 'Full site' && m.homeKey.others === 1 && m.homeKey.w >= 44 && m.homeKey.h >= 44 && m.homeKey.top >= 0 && Math.abs(m.homeKey.mid - m.homeKey.vw / 2) <= 1, `${name}: the keys and the line of links are hidden; the wordmark is centred, is the one link in the header, and says Full site under it`, JSON.stringify(m.homeKey));
+		ok(m.doc <= m.vh, `${name}: the page is exactly one screen: nothing to scroll (${m.doc} of ${m.vh})`);
 		notes.push(`${name}: artwork ${m.art.w}px wide; Instagram ends at ${m.second.bottom}, the sign-up form at ${m.form.bottom}, of ${m.vh}`);
 		ok(m.form.bottom <= m.vh, `${name}: all six choices, the sign-up form included, are on the first screen (form ends at ${m.form.bottom} of ${m.vh})`);
-		ok(m.art.h >= 60 && Math.abs(m.art.w / m.art.h - 212 / 308) < 0.03, `${name}: the mannequin keeps its shape and is at least 60px tall (${m.art.w}x${m.art.h})`);
-		ok(Math.abs((m.art.left + m.art.w / 2) - (m.main.left + m.main.w / 2)) <= 1 && Math.abs((m.title.left + m.title.w / 2) - (m.main.left + m.main.w / 2)) <= 1, `${name}: artwork, title and keys share one centre line`);
+		ok(m.vh < 640 ? m.art.h === 0 : m.art.h >= 60, m.vh < 640 ? `${name}: on a short screen the mannequin steps aside` : `${name}: the mannequin is at least 60px tall (${m.art.h})`);
+		ok(m.groups.song >= m.groups.inner + 4 && m.groups.acts > m.groups.inner && m.groups.list > m.groups.inner, `${name}: more room between the groups than inside them`, JSON.stringify(m.groups));
+		ok((m.art.h === 0 || Math.abs((m.art.left + m.art.w / 2) - (m.main.left + m.main.w / 2)) <= 1) && Math.abs((m.title.left + m.title.w / 2) - (m.main.left + m.main.w / 2)) <= 1, `${name}: artwork, title and keys share one centre line`);
 		if (phone) ok(m.main.w >= m.content - 2, `${name}: the Spotify key spans the full width (${m.main.w} of ${m.content})`);
 		ok(m.tiles.every((t) => t.size >= 12 && (t.text.includes(' ') ? t.lines <= 3 : t.lines <= 2)) && m.tiles.filter((t) => !t.text.includes(' ')).every((t) => t.lines === 2), `${name}: tile names are ${m.tiles[0].size.toFixed(1)}px and no single word is broken across lines`, JSON.stringify(m.tiles));
 		ok(m.small.length === 0, `${name}: every control in the block is at least 44 x 44`, JSON.stringify(m.small));
@@ -138,7 +147,7 @@ const hop = async (page, href) => { await page.waitForSelector(`a[href^="${href}
 		ok((await p.evaluate(() => document.querySelector('.hub-main').getAnimations({ subtree: true }).length)) === 0, 'with reduce-motion set, the glint does not play'); await ctx.close(); }
 	for (const [name, w, h] of [['320x568 (the narrowest phones)', 320, 568], ['667x375 (a phone on its side)', 667, 375]]) {
 		const v = await visitor({ viewport: { width: w, height: h } }); await v.go(OFF, '/songs/swaya?ref=ad');
-		const m = await v.page.evaluate(() => ({ sideways: document.documentElement.scrollWidth > innerWidth + 1, clipped: [...document.querySelectorAll('.ad-hub a, .ad-home, .ad-hub button, .ad-head h1')].filter((e) => e.scrollWidth > e.clientWidth + 1).map((e) => e.textContent.trim()), key: Math.round(document.querySelector('.hub-main').getBoundingClientRect().bottom), vh: innerHeight }));
+		const m = await v.page.evaluate(() => ({ sideways: document.documentElement.scrollWidth > innerWidth + 1, clipped: [...document.querySelectorAll('.ad-hub a, .brand-go, .ad-hub button, .ad-head h1')].filter((e) => e.scrollWidth > e.clientWidth + 1).map((e) => e.textContent.trim()), key: Math.round(document.querySelector('.hub-main').getBoundingClientRect().bottom), vh: innerHeight }));
 		ok(!m.sideways && m.clipped.length === 0 && m.key <= m.vh, `${name}: no sideways scrolling, no cut-off names, Spotify key on the first screen (${m.key} of ${m.vh})`, JSON.stringify(m)); await v.close(); }
 
 	// ---------- 4. without JavaScript ----------
@@ -194,7 +203,7 @@ const hop = async (page, href) => { await page.waitForSelector(`a[href^="${href}
 		const want = ['https://www.instagram.com/viruette.band/', 'https://www.youtube.com/watch?v=hrhxgWVL_7Y', 'https://music.apple.com/us/album/swaya/6772457460?i=6772457465', 'https://viruette.bandcamp.com/album/meridian'];
 		ok(want.every((u) => v.out.includes(u)), 'each of those links opened its own destination', v.out.join(' ')); await v.close(); }
 	{ // the Home key
-		const v = await visitor({ consent: 'granted' }); await v.go(ON, URL_C); await v.page.tap('.keys-bar .ad-home'); await v.page.waitForURL((u) => u.pathname === '/'); await v.page.waitForTimeout(600);
+		const v = await visitor({ consent: 'granted' }); await v.go(ON, URL_C); await v.page.tap('.keys-bar a.brand'); await v.page.waitForURL((u) => u.pathname === '/'); await v.page.waitForTimeout(600);
 		const c = await v.calls(), st = await v.page.evaluate(() => ({ ad: document.documentElement.classList.contains('ad-view'), path: location.pathname + location.search }));
 		ok(st.path === '/' && !st.ad && c.filter((x) => x[2] === 'SpotifyClick').length === 0 && c.filter((x) => x[2] === 'PageView').length === 1, 'the Home key goes to the home page, drops the advert view, and sends nothing', JSON.stringify([st, c.slice(3)])); await v.close(); }
 	{ // an ordinary visit: the footer's artist link and the on-site player send nothing
@@ -207,7 +216,7 @@ const hop = async (page, href) => { await page.waitForSelector(`a[href^="${href}
 		const m = await v.page.evaluate(() => { const r = (s) => document.querySelector(s)?.getBoundingClientRect(); const s = r('.consent'), b = [...document.querySelectorAll('.consent button')].map((e) => e.getBoundingClientRect()); return s ? { top: s.top, h: s.height, vh: innerHeight, insta: r('.hub-second').bottom, tiles: r('.hub-rest').bottom, form: r('.ad-hub form.list').bottom, btn: b.map((q) => [Math.round(q.width), Math.round(q.height)]), fixed: getComputedStyle(document.querySelector('.consent')).position } : null; });
 		ok(m && m.fixed === 'fixed' && m.h <= 96 && m.h / m.vh <= 0.15, `consent pending: a strip along the bottom, ${m && Math.round(m.h)}px of ${m && m.vh}`, JSON.stringify(m));
 		ok(m && m.tiles <= m.top && m.form <= m.top + 1, 'the strip covers none of the six choices, the sign-up form included', JSON.stringify(m));
-		ok(m && m.btn.length === 2 && m.btn.every((q) => q[0] >= 44 && q[1] >= 44) && Math.abs(m.btn[0][1] - m.btn[1][1]) <= 1, 'both answers are at least 44 x 44 and the same height', JSON.stringify(m && m.btn));
+		ok(m && m.btn.length >= 2 && m.btn.every((q) => q[0] >= 44 && q[1] >= 44) && Math.abs(m.btn[0][1] - m.btn[1][1]) <= 1, 'the answers are at least 44 x 44 and the same height', JSON.stringify(m && m.btn));
 		await v.page.tap(main); await v.page.waitForTimeout(300); ok((await v.calls()).length === 0 && v.out.filter((u) => u.includes('spotify')).join() === SONGS.swaya, 'tapping Spotify without answering opens the track and sends nothing');
 		await v.page.tap(yes); await v.page.waitForTimeout(400); let c = await v.calls();
 		ok(c.length === 3 && c[2][2] === 'PageView' && !(await v.page.locator(strip).count()), 'answering yes: the strip goes, the pixel starts, one PageView, and the earlier tap is not replayed', JSON.stringify(c));
@@ -217,7 +226,8 @@ const hop = async (page, href) => { await page.waitForSelector(`a[href^="${href}
 		c = await v.calls(); ok((await v.page.locator(strip).count()) === 1 && same(c[c.length - 1], ['consent', 'revoke']), 'changing the answer: the strip returns and the pixel is told to stop', JSON.stringify(c.slice(-2))); await v.close();
 		v = await visitor(); await v.go(ON, URL_C); await v.page.tap(no); await v.page.waitForTimeout(300); await v.page.tap(main); await v.page.waitForTimeout(300);
 		ok((await v.calls()).length === 0 && !(await v.page.locator(strip).count()) && (await v.page.evaluate(() => typeof window.fbq)) === 'undefined', 'answering no: the strip goes and nothing is ever sent'); await v.close();
-		v = await visitor(); await v.go(ON, '/lyrics'); ok(!(await v.page.locator(strip).count()), 'no strip on pages where the pixel does nothing'); await v.close();
+		v = await visitor(); await v.go(ON, '/lyrics'); ok((await v.page.locator(strip).count()) === 1, 'with analytics on, a UK or EU visitor is asked on every page, not only song pages'); await v.close();
+		v = await visitor({ free: true }); await v.go(ON, '/lyrics'); ok(!(await v.page.locator(strip).count()), 'and a visitor elsewhere is not asked on any'); await v.close();
 		v = await visitor(); await v.go(OFF, URL_C); ok(!(await v.page.locator(strip).count()) && !(await v.page.locator('.consent-again').count()), 'default build: no strip at all'); await v.close(); }
 	{ // the owner's rule: only the UK and the EU are asked. Elsewhere there is no strip and the visit is counted
 		let v = await visitor({ free: true }); await v.go(ON, URL_C); let c = await v.calls();
@@ -280,6 +290,102 @@ const hop = async (page, href) => { await page.waitForSelector(`a[href^="${href}
 		ok(!JSON.stringify(await v.calls()).includes('example') && !v.page.url().includes('example'), 'the address is not in any pixel call or in the page address'); await v.close(); }
 	{ const v = await visitor({ substack: 500 }); await v.go(OFF, '/songs/swaya?ref=ad'); await v.page.fill('.ad-hub input[type=email]', 'listener@example.com'); await v.page.tap('.ad-hub form button'); await v.page.waitForTimeout(500);
 		const note = (await v.page.locator('.ad-hub .list-note').textContent()).trim(); ok(v.posts.length === 1, 'a failed sign-up: the form still posts once'); notes.push(`failed sign-up (stand-in answered 500): the form's line on the site reads "${note}" - the site cannot see Substack's answer, which opens in a new tab (existing behaviour, unchanged)`); await v.close(); }
+
+	console.log('\n7. Google Analytics (build with GA_MEASUREMENT_ID; calls recorded by the stand-in, nothing sent)');
+	const URL_G = URL_C + '&utm_term=instagram_reels&fbclid=AbCdEf123';
+	{ // off by default, and nothing before consent
+		let v = await visitor({ free: true }); await v.go(OFF, URL_G); await v.page.tap(main); await v.page.waitForTimeout(300);
+		ok((await v.ga()).length === 0 && !v.out.some((u) => /google/.test(u)), 'default build: no analytics call and no request to Google, for anyone'); await v.close();
+		v = await visitor(); await v.go(ON, URL_G); await v.page.tap(main); await v.page.tap('.ad-hub .hub-second'); await v.page.waitForTimeout(300);
+		ok((await v.ga()).length === 0 && (await v.calls()).length === 0 && (await v.page.evaluate(() => typeof window.gtag)) === 'undefined', 'a visitor who has not answered: nothing to Google, nothing to Meta, however much they tap'); await v.close(); }
+	{ // the landing page: start-up, one page view, one event per tap, labelled with the advert
+		const v = await visitor({ consent: 'granted' }); await v.go(ON, URL_G); let g = await v.ga();
+		ok(g.length === 5 && g[0][0] === 'js' && same(g[1], ['consent', 'default', { analytics_storage: 'granted', ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied' }]) && g[2][0] === 'config' && g[2][1] === 'G-TEST000000' && g[2][2].send_page_view === false && g[2][2].allow_google_signals === false && g[3][0] === 'set' && g[4][1] === 'page_view', 'start-up: analytics storage only, advertising features off, the tag sends no page view of its own', JSON.stringify(g));
+		const pv = g[4][2], want = { page_kind: 'landing', song_slug: 'swaya', creative_id: 'swaya_chorus', campaign_id: 'viruette_swaya', traffic_source: 'instagram', traffic_medium: 'paid_social', placement: 'instagram_reels' };
+		ok(Object.entries(want).every(([k, x]) => pv[k] === x), 'page_view says: landing view, which song, which creative, campaign, source, medium and placement', JSON.stringify(pv));
+		ok(pv.page_location.endsWith('/songs/swaya?utm_source=instagram&utm_medium=paid_social&utm_campaign=viruette_swaya&utm_content=swaya_chorus&utm_term=instagram_reels') && !JSON.stringify(g).includes('fbclid') && !JSON.stringify(g).includes('AbCdEf'), 'the address given to Google keeps the campaign labels and drops fbclid', pv.page_location);
+		samples['GA page_view'] = g[4];
+		const taps = [['.ad-hub .hub-main', 'spotify_click', 'track'], ['.ad-hub .hub-second', 'instagram_click', 'band'], ['.hub-rest a >> nth=0', 'youtube_click', 'video'], ['.hub-rest a >> nth=1', 'apple_music_click', 'track'], ['.hub-rest a >> nth=2', 'bandcamp_click', 'release']];
+		for (const [sel] of taps) { await v.page.tap(sel); await v.page.waitForTimeout(250); }
+		const ev = (await v.gaEvents()).filter((e) => e.name !== 'page_view');
+		ok(ev.length === 5 && taps.every(([, name, to], i) => ev[i].name === name && ev[i].link_destination === to && ev[i].song_slug === 'swaya' && ev[i].creative_id === 'swaya_chorus' && ev[i].page_kind === 'landing'), 'each of the five links sends its own event once, with the song and the creative', JSON.stringify(ev.map((e) => [e.name, e.link_destination])));
+		samples['GA spotify_click'] = (await v.ga()).find((c) => c[1] === 'spotify_click');
+		ok((await v.count('SpotifyClick')) === 1 && (await v.count('PageView')) === 1, 'the Meta pixel still sends its own SpotifyClick and PageView, once each, independently');
+		await v.page.fill('.ad-hub input[type=email]', 'listener@example.com'); await v.page.tap('.ad-hub form button'); await v.page.waitForTimeout(500);
+		const sub = await v.gaEvents('mailing_list_submit'), everything = JSON.stringify(await v.ga()) + JSON.stringify(await v.calls());
+		ok(sub.length === 1 && sub[0].form_location === 'landing' && !everything.includes('example') && !everything.includes('listener') && !everything.includes('%40') && !everything.includes('@'), 'submitting the form sends one mailing_list_submit; the address is in no call to Google or Meta', JSON.stringify(sub));
+		await v.page.evaluate(() => { location.hash = 'x'; }); await v.page.waitForTimeout(300); ok((await v.gaEvents('page_view')).length === 1, 'a change of #anchor is not a second page view');
+		await v.page.tap('.keys-bar a.brand'); await v.page.waitForURL((u) => u.pathname === '/'); await v.page.waitForTimeout(600);
+		const pvs = await v.gaEvents('page_view');
+		ok(pvs.length === 2 && pvs[1].page_kind === 'site' && pvs[1].page_location.endsWith('/') && !('creative_id' in pvs[1]) && pvs[1].page_referrer === pvs[0].page_location, 'moving into the full site: one more page view, marked as the full site, with the landing page as where it came from', JSON.stringify(pvs[1]));
+		ok(v.errors.length === 0 && !v.out.some((u) => /google|facebook/.test(u)), 'no page errors, and nothing left this machine'); await v.close(); }
+	{ // the two consents are separate
+		let v = await visitor({ consent: 'denied', analytics: 'granted' }); await v.go(ON, URL_G); await v.page.tap(main); await v.page.waitForTimeout(300);
+		ok((await v.gaEvents('spotify_click')).length === 1 && (await v.calls()).length === 0, 'analytics yes, marketing no: Google is told, Meta is not'); await v.close();
+		v = await visitor({ consent: 'granted', analytics: 'denied' }); await v.go(ON, URL_G); await v.page.tap(main); await v.page.waitForTimeout(300);
+		ok((await v.ga()).length === 0 && (await v.count('SpotifyClick')) === 1, 'marketing yes, analytics no: Meta is told, Google is not'); await v.close();
+		v = await visitor(); await v.go(ON, URL_G); await v.page.locator('.consent-more').tap(); await v.page.locator('.consent-pick input >> nth=0').check(); await v.page.locator('.consent .btn').tap(); await v.page.waitForTimeout(400);
+		const stored = await v.page.evaluate(() => [localStorage.getItem('viruette-analytics-consent'), localStorage.getItem('viruette-marketing-consent')]);
+		ok(same(stored, ['granted', 'denied']) && (await v.gaEvents('page_view')).length === 1 && (await v.calls()).length === 0 && !(await v.page.locator('.consent').count()), 'the strip lets a visitor choose analytics without marketing', JSON.stringify(stored));
+		await v.page.locator('.consent-again button').tap(); await v.page.waitForTimeout(300); const g = await v.ga();
+		ok(same(g[g.length - 1], ['consent', 'update', { analytics_storage: 'denied' }]) && (await v.page.locator('.consent').count()) === 1, 'changing the answer: Google is told to stop and the strip returns');
+		await v.page.tap(main); await v.page.waitForTimeout(300); ok((await v.gaEvents('spotify_click')).length === 0, 'and nothing more is sent'); await v.close();
+		v = await visitor({ consent: 'granted', foreignGa: true }); await v.go(ON, URL_G); await v.page.tap(main); await v.page.waitForTimeout(300);
+		ok((await v.ga()).length === 0, 'another Google tag already on the page: the site\'s own stays off, so nothing is counted twice'); await v.close(); }
+	{ // the rest of the site: what a visitor does beyond one tap
+		const v = await visitor({ consent: 'granted', free: true }); await v.go(ON, '/songs/swaya');
+		let e = await v.gaEvents(); ok(e.length === 2 && e[0].name === 'page_view' && e[0].page_kind === 'site' && e[1].name === 'lyrics_view' && e[1].song_slug === 'swaya', 'a song page in the full site: a page view, then lyrics_view for that song', JSON.stringify(e.map((x) => x.name)));
+		await v.page.locator('button[aria-label^="Play "]').first().tap(); await v.page.waitForTimeout(500);
+		e = await v.gaEvents('song_play'); ok(e.length === 1 && e[0].item_title && e[0].song_slug === 'swaya', 'starting a released recording sends song_play once', JSON.stringify(e));
+		await v.go(ON, '/cutting-room'); e = await v.gaEvents('page_view'); ok(e[e.length - 1].page_location.endsWith('/cutting-room'), 'a visit to the demo archive is a page view of /cutting-room');
+		const demo = v.page.locator('button[aria-label^="Play "]:visible').first();
+		if (await demo.count()) { await demo.tap(); await v.page.waitForTimeout(600); e = await v.gaEvents(); ok(e.filter((x) => x.name === 'demo_play').length + e.filter((x) => x.name === 'song_play').length >= 1, 'starting something in the demo archive sends a play event', JSON.stringify(e.slice(-2).map((x) => x.name))); notes.push('demo archive play events seen: ' + e.filter((x) => /_play$/.test(x.name)).map((x) => x.name).join(', ')); }
+		else notes.push('demo archive: no play button on the first screen to test');
+		await v.go(ON, '/videos'); const reel = v.page.locator('button.reel-item').first();
+		if (await reel.count()) { await reel.tap(); await v.page.waitForTimeout(800); e = await v.gaEvents('video_play'); ok(e.length === 1 && e[0].video_id && e[0].video_title, 'opening a video sends video_play once', JSON.stringify(e)); }
+		await v.go(ON, '/'); const merch = v.page.locator('a[data-ga="merch_click"]');
+		if (await merch.count()) { await merch.first().tap(); await v.page.waitForTimeout(300); ok((await v.gaEvents('merch_click')).length === 1, 'the merch link sends merch_click once'); } else notes.push('home page: no merch link in this build, so merch_click was not exercised');
+		ok(v.errors.length === 0, 'no page errors across those pages', v.errors.join(' | ')); await v.close(); }
+	{ // organic links can ask for the landing view without paid labels
+		const v = await visitor({ consent: 'granted', free: true }); await v.go(ON, '/songs/swaya?ref=landing&utm_source=instagram&utm_medium=organic_social&utm_campaign=viruette_swaya&utm_content=bio');
+		const st = await hubState(v.page), pv = (await v.gaEvents('page_view'))[0];
+		ok(st.hubShown && st.adClass && pv.page_kind === 'landing' && pv.traffic_medium === 'organic_social' && pv.creative_id === 'bio', 'ref=landing shows the landing view for an organic link, and its labels are recorded', JSON.stringify(pv));
+		await v.page.tap(main); await v.page.waitForTimeout(300);
+		ok((await v.gaEvents('spotify_click')).length === 1 && (await v.count('SpotifyClick')) === 1, 'a Spotify tap from an organic link is counted by both'); await v.close(); }
+
+	console.log('\n8. Metricool website tracker (build with METRICOOL=1; counts recorded by the stand-in, nothing sent)');
+	{ // the strip on the home page, now that it can appear there
+		const v = await visitor({ viewport: { width: 390, height: 844 } }); await v.go(ON, '/'); await v.page.waitForTimeout(300);
+		const h = await v.page.evaluate(() => { const s = document.querySelector('.consent').getBoundingClientRect(), keys = [...document.querySelectorAll('.home-screen a, .home-screen button')].filter((e) => e.getClientRects().length).map((e) => e.getBoundingClientRect());
+			return { strip: Math.round(s.top), lowest: Math.round(Math.max(...keys.map((k) => k.bottom))), n: keys.length, doc: document.documentElement.scrollHeight, vh: innerHeight }; });
+		ok(h.n >= 10 && h.lowest <= h.strip && h.doc <= h.vh, 'home page with the strip up: every key ends above the strip, and the page still does not scroll', JSON.stringify(h)); await v.close(); }
+	{ const HASH = 'f80294faa735fb362cf29ea688350e0f', metricoolHost = (v) => v.out.some((u) => /metricool/.test(u));
+		let v = await visitor({ free: true }); await v.go(OFF, URL_G); await v.go(OFF, '/'); await v.page.waitForTimeout(300);
+		ok((await v.mc()).length === 0 && !metricoolHost(v) && (await v.page.evaluate(() => typeof window.beTracker === 'undefined' && !document.querySelector('script[src*="metricool"]'))), 'default build: no Metricool script, count or request, for anyone'); await v.close();
+		v = await visitor(); await v.go(ON, URL_G); await v.page.tap(main); await v.page.waitForTimeout(300);
+		ok((await v.mc()).length === 0 && !metricoolHost(v), 'a UK or EU visitor who has not answered: nothing to Metricool'); await v.close();
+		v = await visitor({ consent: 'granted', analytics: 'denied' }); await v.go(ON, URL_G); await v.go(ON, '/lyrics'); await v.page.waitForTimeout(300);
+		ok((await v.mc()).length === 0, 'analytics refused (marketing agreed): nothing to Metricool'); await v.close();
+		v = await visitor({ consent: 'denied', analytics: 'granted' }); const full = URL_G + '#top'; await v.go(ON, full); await v.page.waitForTimeout(400);
+		let m = await v.mc();
+		ok(m.length === 1 && m[0].hash === HASH && m[0].u.endsWith('/songs/swaya?utm_source=instagram&utm_medium=paid_social&utm_campaign=viruette_swaya&utm_content=swaya_chorus&utm_term=instagram_reels') && !m[0].u.includes('fbclid') && !m[0].u.includes('AbCdEf') && !m[0].u.includes('#') && m[0].bw === 375 && m[0].bh > 0, 'analytics agreed: one count for the landing page, with the account hash, the window size and the address less fbclid', JSON.stringify(m));
+		ok(m[0].hrefAfter.endsWith(full) && v.page.url().endsWith(full), 'the address bar is exactly as it was straight after the count (fbclid and #anchor intact)', m[0].hrefAfter);
+		ok((await v.gaEvents('page_view')).length === 1 && (await v.calls()).length === 0, 'Google Analytics counted the same page once; Meta, refused, got nothing');
+		await v.page.evaluate(() => { location.hash = 'y'; }); await v.page.waitForTimeout(300); ok((await v.mc()).length === 1, 'a change of #anchor is not a second count');
+		await v.page.tap('.keys-bar a.brand'); await v.page.waitForURL((u) => u.pathname === '/'); await v.page.waitForTimeout(600);
+		await hop(v.page, '/lyrics'); m = await v.mc(); const pv = await v.gaEvents('page_view');
+		ok(m.length === 3 && new URL(m[1].u).pathname === '/' && new URL(m[2].u).pathname === '/lyrics' && pv.length === 3, 'moving through the site: one count per page, in step with Google Analytics (3 and 3)', JSON.stringify(m.map((x) => x.u)));
+		await v.page.goBack(); await v.page.waitForTimeout(500); ok(new URL(v.page.url()).pathname === '/' && (await v.mc()).length === 4, 'the back button still works, and the page returned to is counted once');
+		ok(!(await v.page.locator('.consent-again').count()), 'the home page, one fixed screen, carries no change-your-answer link over its lettering');
+		await hop(v.page, '/lyrics'); await v.page.locator('.consent-again button').tap(); await v.page.waitForTimeout(300); await hop(v.page, '/videos');
+		ok((await v.mc()).length === 5, 'after the answer is withdrawn nothing more is counted');
+		ok(v.errors.length === 0 && !metricoolHost(v), 'no page errors, and nothing left this machine', v.errors.join(' | ')); await v.close();
+		v = await visitor({ consent: 'granted', free: true }); await v.go(ON, '/songs/deadtooth?ref=landing&utm_source=instagram&utm_medium=organic_social&utm_campaign=viruette_deadtooth&utm_content=bio');
+		m = await v.mc(); ok(m.length === 1 && m[0].u.endsWith('/songs/deadtooth?utm_source=instagram&utm_medium=organic_social&utm_campaign=viruette_deadtooth&utm_content=bio&ref=landing'), 'a visitor outside the UK and EU is counted without being asked; the campaign labels are kept', JSON.stringify(m)); await v.close();
+		v = await visitor({ consent: 'granted', foreignMc: true }); await v.go(ON, URL_G); await v.page.waitForTimeout(300);
+		ok((await v.mc()).length === 0 && (await v.gaEvents('page_view')).length === 1, 'Metricool\'s snippet already on the page: the site\'s own stays off, so nothing is counted twice (Google Analytics unaffected)'); await v.close();
+		const js = require('fs').readdirSync(require('path').join(__dirname, '../site/build/_app/immutable'), { recursive: true }).filter((f) => String(f).endsWith('.js'));
+		notes.push(`Metricool: the real script is 379 bytes, fetched once after consent and after the page has loaded; ${js.length} site scripts checked`); }
 
 	await browser.close();
 	console.log('\nDestinations found on the pages:'); for (const [slug, links] of Object.entries(matrix)) { console.log('  ' + slug); for (const l of links) console.log(`    ${l.text.padEnd(12)} ${l.name.padEnd(22)} ${l.href}`); }

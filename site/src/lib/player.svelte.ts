@@ -1,4 +1,5 @@
 // One sound source for the whole site. It lives in the root layout, so moving between pages never interrupts it.
+import { analytics } from './analytics.ts';
 export interface Item { uid: string; title: string; url: string; durationS: number; href: string; fixture?: boolean; art?: string | null; /** second line: which version, and when */ sub?: string; /** outline of the sound, 0 to 100 */ peaks?: number[]; /** the same song's other side: the released recording for a demo, a demo for a released track */ alt?: Item }
 
 class Player {
@@ -32,7 +33,8 @@ class Player {
 	#start(item: Item, at = 0) {
 		const el = this.#el; if (!el) return;
 		const token = ++this.#token;
-		if (this.current?.uid !== item.uid) { el.src = item.url; this.time = 0; this.duration = item.durationS; }
+		if (this.current?.uid !== item.uid) { el.src = item.url; this.time = 0; this.duration = item.durationS;
+			analytics.event(item.url.includes('media/demos/') ? 'demo_play' : 'song_play', { item_title: item.title.slice(0, 100), item_id: item.uid }); }
 		this.current = item;
 		if (at > 0 && at < (item.durationS || Infinity)) { try { el.currentTime = at; } catch { el.addEventListener('loadedmetadata', () => { if (token === this.#token) el.currentTime = at; }, { once: true }); } }
 		const p = el.play();

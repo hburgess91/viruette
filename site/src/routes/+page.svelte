@@ -34,7 +34,7 @@
 		{#each data.nav.filter((n) => n.lead) as n}<a class="plate plate-lead home-listen" href={n.href} style:view-transition-name={keyName(n.href)}><Icon />{n.text}</a>{/each}
 		{#each data.nav.filter((n) => n.second) as n}<a class="plate home-demos" href={n.href} style:view-transition-name={keyName(n.href)}>{n.long}</a>{/each}
 		<Elsewhere links={data.social} />
-		<p class="home-extras"><button type="button" class="btn" popovertarget="list-card"><img src="/art/social/list.png" alt="" width="15" height="16" /> Mailing list</button>{#if merch}<a class="btn" href={merch} target="_blank" rel="noopener">Merch</a>{/if}</p>
+		<p class="home-extras"><button type="button" class="btn" popovertarget="list-card"><img src="/art/social/list.png" alt="" width="15" height="16" /> Mailing list</button>{#if merch}<a class="btn" href={merch} target="_blank" rel="noopener" data-ga="merch_click">Merch</a>{/if}</p>
 		{#if data.contact}<p class="home-contact"><span>Press and booking</span><a href="mailto:{data.contact}">{data.contact}</a></p>{/if}
 	</div>
 	<div class="home-picture">

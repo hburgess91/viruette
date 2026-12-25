@@ -142,7 +142,9 @@ export const adHub = (work: string) => {
 		apple ? own('apple-music', 'Apple Music', apple.canonicalUrl as string, 'track') : bands('apple-music'),
 		bands('bandcamp', (bcTrack ?? bcRelease)?.canonicalUrl as string | undefined, bcTrack ? 'track' : bcRelease ? 'release' : 'band')
 	].filter((l) => l !== null);
-	return { trackId: TRACK.exec(spotify.canonicalUrl as string)![1], spotify: spotify.canonicalUrl as string, links };
+	// whose song it is, said beside the title (a visitor from an advert may know neither name); never said of a song first recorded by another act
+	const by = get(work)?.originalAct ? null : ((get(band)?.title ?? 'Viruette') as string);
+	return { trackId: TRACK.exec(spotify.canonicalUrl as string)![1], spotify: spotify.canonicalUrl as string, by, links };
 };
 /** The sleeve a recording came in: the artwork of the first release it is on. */
 export const coverOf = (recording: string) => releasesOf(recording).map((x) => photo(x.release.artwork)).find((p) => p !== null) ?? null;

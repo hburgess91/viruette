@@ -56,7 +56,7 @@ function view() {
 const LABELS: Record<string, RegExp> = {
 	utm_source: /^(?:instagram|facebook)$/,
 	utm_medium: /^paid_social$/,
-	utm_campaign: /^viruette_[a-z0-9]{1,20}(?:_[a-z0-9]{1,20}){0,2}$/,
+	utm_campaign: /^viruette_[a-z0-9]{1,20}(?:_[a-z0-9]{1,20}){0,8}$/,
 	utm_content: /^[a-z0-9]{1,20}(?:_[a-z0-9]{1,20}){0,3}$/
 };
 export function campaign(search: string) {

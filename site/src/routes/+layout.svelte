@@ -1,9 +1,9 @@
 <script lang="ts">
 	import Icon from '#lib/components/Icon.svelte';
 	import '../app.css';
-	import { onMount } from 'svelte';
+	import { onMount, untrack } from 'svelte';
 	import { page } from '$app/state';
-	import { onNavigate } from '$app/navigation';
+	import { onNavigate, afterNavigate } from '$app/navigation';
 	import { keyName } from '#lib/keys.ts';
 	import Dock from '#lib/components/Dock.svelte';
 	import Watch from '#lib/components/Watch.svelte';
@@ -16,6 +16,8 @@
 	import { keySounds } from '#lib/sfx.ts';
 	import { ad } from '#lib/ad.svelte.ts';
 	import { pixel } from '#lib/pixel.ts';
+	import { analytics } from '#lib/analytics.ts';
+	import { metricool } from '#lib/metricool.ts';
 	let { data, children } = $props();
 	let audio: HTMLAudioElement;
 	const home = $derived(page.url.pathname === '/');
@@ -23,6 +25,10 @@
 
 	onMount(keySounds);
 	onMount(() => pixel.boot(data.tracking));
+	// set up before any page below mounts, so a page's own events are not lost (the measurement id is fixed at build time)
+	const gaId = untrack(() => data.ga), mcOn = untrack(() => data.metricool);
+	if (typeof window !== 'undefined') { analytics.boot(gaId); metricool.boot(mcOn); }
+	afterNavigate(() => { analytics.page(); metricool.page(); });
 	onMount(() => {
 		player.attach(audio);
 		const root = document.documentElement;
@@ -63,15 +69,14 @@
 {#if data.meta.fixtures}<p class="study-note fit fit-notice">Development fixture preview{data.meta.asIfApproved ? ' / as if approved' : ''}</p>{/if}
 
 {#if !home}<header class="keys-bar">
-	<a class="brand" href="/" aria-label="Viruette, home"><img class="brand-logo" src="/art/logo/logo_small.png" alt="" width="76" height="44" style:view-transition-name="vt-logo" /></a>
+	<a class="brand" href="/" aria-label="Viruette, home"><img class="brand-logo" src="/art/logo/logo_small.png" alt="" width="76" height="44" style:view-transition-name="vt-logo" /><span class="brand-go"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M5 0h2v1H5zM4 1h4v1H4zM3 2h6v1H3zM2 3h8v1H2zM1 4h10v1H1zM0 5h12v1H0zM2 6h8v2H2zM2 8h3v4H2zM7 8h3v4H7z" /></svg>Full site</span></a>
 	<nav class="keys" aria-label="Main">
 		{#each data.nav as n}<a class={['plate key-s', n.lead && 'plate-lead']} href={n.href} aria-current={here(n.href) ? 'page' : undefined} style:view-transition-name={keyName(n.href)}>{#if n.lead}<Icon />{/if}{n.text}</a>{/each}
 	</nav>
-	<a class="plate key-s ad-home" href="/"><svg class="ico-home" viewBox="0 0 12 12" aria-hidden="true"><path d="M5 0h2v1H5zM4 1h4v1H4zM3 2h6v1H3zM2 3h8v1H2zM1 4h10v1H1zM0 5h12v1H0zM2 6h8v2H2zM2 8h3v4H2zM7 8h3v4H7z" /></svg>Full site</a>
 </header>{/if}
 
 <main id="main" tabindex="-1" class={{ 'has-consent': data.consentWords }}>{@render children()}</main>
-{#if data.consentWords}<Consent words={data.consentWords} />{/if}
+{#if data.consentWords}<Consent words={data.consentWords} marketing={data.tracking} analytics={!!data.ga || data.metricool} />{/if}
 
 {#if !home}<footer class="foot">
 	<Elsewhere links={data.social} />

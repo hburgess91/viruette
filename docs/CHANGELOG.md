@@ -372,3 +372,23 @@ was inferred from the folder they came in are marked provisional in the grant ev
 - Published to viruette.com at the owner's word, with tracking still OFF (the build switch META_PIXEL is unset, so there is no Meta script, request, cookie or strip for anyone).
 - The owner's rule for when tracking is switched on: visitors in the UK and the EU are asked first (the strip along the bottom); nobody else is asked. The Worker reads the country Cloudflare gives for each request and marks the page for visitors known to be elsewhere; with no mark the page asks, so an unknown country ends in asking. The country is kept nowhere.
 - Still needed before tracking can be switched on: the owner's approval of the strip's wording (given at build time, held nowhere in the code), and the owner's word to switch it on.
+
+## 25 December 2026: landing view reworked to one screen; Google Analytics built, switched off (local, not published)
+- Landing view: nothing shows below the mailing-list sign-up, and the page is exactly one screen tall on phones (no scrolling). The page is a column in which only the mannequin stretches; on screens under 640px tall the mannequin steps aside.
+- The lettering at the top is centred and larger, and is the one link to the rest of the site, with "Full site" under it. The separate Full site key is gone.
+- Under the song's title the page says whose song it is ("Song by" and the band's name, the same words the full song page uses). Not shown for a song first recorded by another act.
+- Spacing groups the page: identity, song, ways to listen, sign-up. Tile contents are centred.
+- New: `ref=landing` shows the landing view for links that are not adverts (a bio link, a story).
+- New: Google Analytics 4 (`site/src/lib/analytics.ts`). Off unless the site is built with `GA_MEASUREMENT_ID`. Sends nothing before analytics consent, which is separate from marketing consent (`site/src/lib/consent.ts`); the consent strip can let a visitor choose one without the other. Only viruette.com reaches Google; local builds use a stand-in. Events: page views, the five landing links, mailing-list form submission (an attempt: Substack's answer cannot be seen), plays of songs and demos, lyrics, videos, merch. No form content is sent. Advertising features are off.
+- New: `tools/tracked_link.cjs` makes labelled links; `docs/TRACKED_LINKS.md` lists them for every song; `docs/ANALYTICS.md` is the reference.
+- The pixel's campaign pattern now accepts song names of more than two words.
+- Checks: `tools/ad_view_test.cjs` covers the new layout and analytics with stand-ins for Google, Meta and Substack.
+
+## 25 December 2026: reworked landing view published; Metricool website tracker built, switched off (local)
+- Published to viruette.com with all tracking off: the one-screen landing view, the lettering as the link to the full site, the "Song by" line, and `ref=landing`. Checked live at four phone sizes: no scrolling, correct Spotify tracks, no tracker, no cookie.
+- New, local only: Metricool's website tracker (`site/src/lib/metricool.ts`). Off unless the site is built with `METRICOOL=1`. Metricool's own script and call, under analytics consent (the same answer as Google Analytics), one count per page, fetched after the page has loaded. The address it is given keeps campaign labels and drops click identifiers. Only viruette.com reaches Metricool; local builds use a stand-in.
+
+## 25 December 2026: Metricool website tracker switched on
+- The owner approved it. `tools/deploy_live.sh` now builds with `METRICOOL=1`. The Meta pixel and Google Analytics stay off.
+- No consent wording is approved yet, so there is no strip: visitors outside the UK and EU are counted, visitors in the UK and EU are not.
+- With analytics able to run on every page, the consent strip (when it exists) can appear on every page. The home page now ends where the strip begins, and the link that reopens the question is left off the home page.

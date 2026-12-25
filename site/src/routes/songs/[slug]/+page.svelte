@@ -6,6 +6,7 @@
 	import { player } from '#lib/player.svelte.ts';
 	import { ad, isAdSearch } from '#lib/ad.svelte.ts';
 	import { pixel } from '#lib/pixel.ts';
+	import { analytics } from '#lib/analytics.ts';
 	let { data } = $props();
 	// Arriving here, from outside or from another page of the site (this component is reused from song to song):
 	// decide the advert view from the address, and count the visit once (lib/pixel.ts; nothing is sent unless it is
@@ -14,13 +15,15 @@
 		ad.on = !!data.hub && isAdSearch(location.search);
 		document.documentElement.classList.toggle('ad-view', ad.on);
 		if (nav.type === 'enter' || nav.from?.url.pathname !== nav.to?.url.pathname) pixel.seen({ slug: data.slug, trackId: data.hub?.trackId ?? null, spotify: data.hub?.spotify ?? null });
+		// the song's words are on the page (they are not in the landing view)
+		if (data.hasWords && !ad.on && (nav.type === 'enter' || nav.from?.url.pathname !== nav.to?.url.pathname)) { analytics.page(); analytics.event('lyrics_view'); }
 	});
 	$effect(() => () => { ad.on = false; document.documentElement.classList.remove('ad-view'); pixel.left(); });
 </script>
 <svelte:head><title>{data.title} / Songs / Viruette</title><meta name="description" content="{data.title}, a song by Viruette." /><link rel="canonical" href="{data.origin}/songs/{data.slug}" /></svelte:head>
 <div class={['page', { 'has-hub': data.hub }]}>
 	<p class="crumb"><a href="/">Home</a> / {#if data.hasWords}<a href="/lyrics">Lyrics</a>{:else}<a href="/songs">Songs</a>{/if}</p>
-	<div class="ad-head">{#if data.hub}<img class="hub-art" src="/art/hero/bust.png" alt="" width="212" height="308" loading="lazy" decoding="async" />{/if}<h1 class="title">{data.title}</h1>{#if data.hub}<AdHub links={data.hub.links} />{/if}</div>
+	<div class="ad-head">{#if data.hub}<div class="hub-art" aria-hidden="true"></div>{/if}<h1 class="title">{data.title}</h1>{#if data.hub?.by}<p class="hub-by">Song by <span>{data.hub.by}</span></p>{/if}{#if data.hub}<AdHub links={data.hub.links} />{/if}</div>
 	{#if data.streams.length}<p class="stream-btns">{#each data.streams as l}<a class="btn" href={l.url} target="_blank" rel="noopener" data-spotify-track={l.url === data.hub?.spotify ? '' : undefined}><img src="/art/social/{l.service}.png" alt="" width="15" height="16" />{l.text}</a>{/each}</p>{/if}
 	<p class="facts">{#each data.facts as f}<span>{f}</span>{/each}{#if data.fixture}<span class="fx">Development fixture</span>{/if}</p>
 	<div class={["grid2", { solo: !data.words.length && !data.summary && !data.story }]}>

@@ -2,6 +2,7 @@
 	import { tick } from 'svelte';
 	import { player } from '#lib/player.svelte.ts';
 	import { within } from '#lib/vt.ts';
+	import { analytics } from '#lib/analytics.ts';
 	import Icon from '#lib/components/Icon.svelte';
 	let { data } = $props();
 	type Film = (typeof data.videos)[number];
@@ -12,6 +13,7 @@
 	async function show(f: Film) {
 		morph = f.uid; await tick();
 		player.pauseForVideo();
+		analytics.event('video_play', { video_title: f.title.slice(0, 100), video_id: f.yt });
 		within(() => { open = f.uid; });
 		await tick(); closer?.focus();
 	}

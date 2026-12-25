@@ -11,7 +11,7 @@
 	const first = $derived(links[0]), second = $derived(links[1]), rest = $derived(links.slice(2));
 </script>
 {#snippet way(l: Way, cls: string)}
-	<a class={cls} href={l.url} target="_blank" rel="noopener" aria-label={l.name} data-spotify-track={l.service === 'spotify' && l.exact === 'track' ? '' : undefined}><img src="/art/social/{l.service}.png" alt="" width="15" height="16" />{l.text}</a>
+	<a class={cls} href={l.url} target="_blank" rel="noopener" aria-label={l.name} data-spotify-track={l.service === 'spotify' && l.exact === 'track' ? '' : undefined} data-ga="{l.service.replace('-', '_')}_click" data-ga-to={l.exact}><img src="/art/social/{l.service}.png" alt="" width="15" height="16" />{l.text}</a>
 {/snippet}
 <div class="ad-hub">
 	{@render way(first, 'plate plate-lead hub-main')}

@@ -40,9 +40,14 @@ export const load = () => {
 	// nothing is sent until a visitor agrees to marketing tracking
 	const tracking = process.env.META_PIXEL === '1';
 	// The consent notice's wording is the owner's to approve, so none of it lives in the code: it is given when the site is built
-	// (CONSENT_ASK, CONSENT_YES, CONSENT_NO, and CONSENT_AGAIN for the link that asks again). Without all of the first three there
+	// (CONSENT_ASK, CONSENT_YES, CONSENT_NO; CONSENT_AGAIN for the link that asks again; CONSENT_CHOOSE, CONSENT_ANALYTICS, CONSENT_MARKETING and CONSENT_SAVE to let a visitor pick one purpose without the other). Without all of the first three there
 	// is no notice, nobody can agree, and the pixel sends nothing.
 	const e = process.env;
-	const consentWords = tracking && e.CONSENT_ASK && e.CONSENT_YES && e.CONSENT_NO ? { ask: e.CONSENT_ASK, yes: e.CONSENT_YES, no: e.CONSENT_NO, again: e.CONSENT_AGAIN ?? null } : null;
-	return { tracking, consentWords, albums, bio: (desk?.bioShort ?? null) as string | null, known, nav, next, origin, meta: { fixtures: meta.fixtures as number, asIfApproved: !!meta.asIfApproved, mode: meta.mode as string }, rooms, featured: featured(), social: bandLinks(), contact: (desk?.bookingContact ?? desk?.pressContact ?? null) as string | null };
+	// Google Analytics: off unless the site is built with the property's measurement id (GA_MEASUREMENT_ID=G-...). See lib/analytics.ts
+	const ga = /^G-[A-Z0-9]{6,14}$/.test(e.GA_MEASUREMENT_ID ?? '') ? (e.GA_MEASUREMENT_ID as string) : null;
+	// Metricool's website tracker: off unless the site is built with METRICOOL=1. See lib/metricool.ts
+	const metricool = e.METRICOOL === '1';
+	const consentWords = (tracking || ga || metricool) && e.CONSENT_ASK && e.CONSENT_YES && e.CONSENT_NO ? { ask: e.CONSENT_ASK, yes: e.CONSENT_YES, no: e.CONSENT_NO, again: e.CONSENT_AGAIN ?? null,
+		choose: e.CONSENT_CHOOSE ?? null, analytics: e.CONSENT_ANALYTICS ?? null, marketing: e.CONSENT_MARKETING ?? null, save: e.CONSENT_SAVE ?? null } : null;
+	return { tracking, ga, metricool, consentWords, albums, bio: (desk?.bioShort ?? null) as string | null, known, nav, next, origin, meta: { fixtures: meta.fixtures as number, asIfApproved: !!meta.asIfApproved, mode: meta.mode as string }, rooms, featured: featured(), social: bandLinks(), contact: (desk?.bookingContact ?? desk?.pressContact ?? null) as string | null };
 };

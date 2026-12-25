@@ -4,7 +4,10 @@ set -e
 # what the song pictures move to: new recordings are read once, then every song's looks and palette are written
 python3 tools/analyse_songs.py site/static/media/audio site/static/media/demos || echo 'analysis skipped (librosa missing?)'
 python3 -I tools/viz_index.py
-(cd site && SITE_ORIGIN=https://viruette.com npm run build)
+# Trackers switched on for the public site (each is off unless named here; see docs/ANALYTICS.md):
+#   METRICOOL=1  Metricool's website tracker, approved by the owner 25 December 2026.
+# Not on: META_PIXEL and GA_MEASUREMENT_ID (awaiting the owner), and the CONSENT_* wording, without which UK and EU visitors are never counted.
+(cd site && SITE_ORIGIN=https://viruette.com METRICOOL=1 npm run build)
 D=archive/data/deploy
 rm -rf "$D/site" && cp -r site/build "$D/site"
 python3 -I tools/write_sitemap.py "$D/site" https://viruette.com
