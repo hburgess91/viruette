@@ -49,5 +49,8 @@ export const load = () => {
 	const metricool = e.METRICOOL === '1';
 	const consentWords = (tracking || ga || metricool) && e.CONSENT_ASK && e.CONSENT_YES && e.CONSENT_NO ? { ask: e.CONSENT_ASK, yes: e.CONSENT_YES, no: e.CONSENT_NO, again: e.CONSENT_AGAIN ?? null,
 		choose: e.CONSENT_CHOOSE ?? null, analytics: e.CONSENT_ANALYTICS ?? null, marketing: e.CONSENT_MARKETING ?? null, save: e.CONSENT_SAVE ?? null } : null;
-	return { tracking, ga, metricool, consentWords, albums, bio: (desk?.bioShort ?? null) as string | null, known, nav, next, origin, meta: { fixtures: meta.fixtures as number, asIfApproved: !!meta.asIfApproved, mode: meta.mode as string }, rooms, featured: featured(), social: bandLinks(), contact: (desk?.bookingContact ?? desk?.pressContact ?? null) as string | null };
+	// the band's nominations and honours, as plain lines for its search data on the home page (they show on Press)
+	const awards = all('press').filter((p) => p.type === 'award' && !p.fixture).sort((x, y) => String(y.published?.value ?? '').localeCompare(String(x.published?.value ?? '')))
+		.map((p) => `${p.title} (${[p.outlet, String(p.published?.value ?? '').slice(0, 4)].filter(Boolean).join(', ')})`);
+	return { tracking, ga, metricool, consentWords, albums, awards, bio: (desk?.bioShort ?? null) as string | null, known, nav, next, origin, meta: { fixtures: meta.fixtures as number, asIfApproved: !!meta.asIfApproved, mode: meta.mode as string }, rooms, featured: featured(), social: bandLinks(), contact: (desk?.bookingContact ?? desk?.pressContact ?? null) as string | null };
 };
