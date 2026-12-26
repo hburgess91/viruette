@@ -36,7 +36,7 @@ len = Math.min(len, a.d - start - 0.2);
 	if (!(await p.evaluate(() => document.documentElement.dataset.vizReady === '1'))) { console.error('the picture never came up'); process.exit(1); }
 	await p.addStyleTag({ content: `.watch-close, .watch-bar, .consent, [class*=consent] { display: none !important; }
 		.clip-mark { position: fixed; left: 0; right: 0; z-index: 200; display: grid; justify-items: center; pointer-events: none; }
-		.clip-logo { top: 13%; } .clip-logo img { width: 150px; image-rendering: pixelated; filter: drop-shadow(0 2px 0 rgba(0,0,0,.7)); }
+		.clip-logo { top: 13%; } .clip-logo img { width: 150px; image-rendering: pixelated; filter: drop-shadow(2px 0 0 #14110d) drop-shadow(-2px 0 0 #14110d) drop-shadow(0 2px 0 #14110d) drop-shadow(0 -2px 0 #14110d); }
 		.clip-title { bottom: 37%; } .clip-title span { font: 17px/1.2 "Viruette Typed", "Special Elite", monospace; letter-spacing: .08em; color: #fbf7ec; background: rgba(0,0,0,.72); padding: 6px 12px 5px; }` });
 	if (!canvas && !flag('plain')) await p.evaluate((title) => {
 		const mk = (cls, node) => { const d = document.createElement('div'); d.className = 'clip-mark ' + cls; d.append(node); document.body.append(d); };
