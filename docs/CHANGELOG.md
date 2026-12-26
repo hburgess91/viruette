@@ -420,3 +420,8 @@ was inferred from the folder they came in are marked provisional in the grant ev
 
 ## 25 December 2026: clip tool
 - `tools/clip.cjs` films a released song's Watch picture as a vertical 1080 by 1920 clip with its audio, opening two bars before the loudest chorus, frame by frame against a stopped clock. `--canvas` makes a silent loop of at most 8 seconds with no lettering. The clips are for the band to post; nothing on the site changed.
+
+## 26 December 2026: reel tool, second pass
+- `tools/clip.cjs`: logo at 17.5% from the top, title a third larger with its lower edge 40% from the bottom and long titles on two lines; `--v` picks which version of a world is filmed, `--pickup` starts the sound ahead of the bar line while the opening scene holds, `--gain` is a plain level change, `--fade` sets the sound fades (now 0.03 s in, 0.12 s out), `--hold` keeps a clip from opening on a black or stray frame, `--noblack` takes out the black frames some worlds cut through, `--layout 1` gives the old lettering. Clip lengths are whole bars so loops stay in tempo.
+- `tools/shotmap.cjs` (new): lists which scene a song shows at each moment, for one or many versions, to choose what a clip opens on.
+- No change to the site or its data. Three songs have beat data that stops before the recording ends (the second, eighth and eleventh tracks of the second album); for filming, a temporary copy outside the repository carried it to the end. Fixing the site data is a separate, unapproved change.
